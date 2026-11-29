@@ -1,0 +1,137 @@
+{
+  "superviz26": {
+    "source_record": "Zenodo 21068333",
+    "cached_rows_by_application": {
+      "AdventureWorks": 17469,
+      "OHR": 9217,
+      "OurAirports": 14406,
+      "sakila": 12580
+    },
+    "checked_member": "superviz26-cd/a.csv",
+    "member_crc32": "3d80bc6f",
+    "counts": {
+      "rows": 3503216,
+      "source_attack_rows": 333745,
+      "attack_rows_with_method": 333745,
+      "matched_source_rows": 31393,
+      "review_source_rows": 12821
+    },
+    "unique_cached_rows_matched": 11788,
+    "matched_source_status_counts": {
+      "success": 23536,
+      "failure": 7857
+    },
+    "review_cached_rows": 4594,
+    "example_links": [
+      {
+        "member_data_row_zero_based": 168100,
+        "domain": "OurAirports",
+        "cached_row": 122101
+      },
+      {
+        "member_data_row_zero_based": 168362,
+        "domain": "OurAirports",
+        "cached_row": 273924
+      },
+      {
+        "member_data_row_zero_based": 168640,
+        "domain": "OurAirports",
+        "cached_row": 219071
+      },
+      {
+        "member_data_row_zero_based": 168818,
+        "domain": "OurAirports",
+        "cached_row": 254199
+      },
+      {
+        "member_data_row_zero_based": 170430,
+        "domain": "OurAirports",
+        "cached_row": 130703
+      },
+      {
+        "member_data_row_zero_based": 170738,
+        "domain": "OurAirports",
+        "cached_row": 251210
+      },
+      {
+        "member_data_row_zero_based": 171968,
+        "domain": "OurAirports",
+        "cached_row": 170458
+      },
+      {
+        "member_data_row_zero_based": 172447,
+        "domain": "OurAirports",
+        "cached_row": 323955
+      },
+      {
+        "member_data_row_zero_based": 174238,
+        "domain": "OurAirports",
+        "cached_row": 272962
+      },
+      {
+        "member_data_row_zero_based": 174961,
+        "domain": "OurAirports",
+        "cached_row": 250414
+      }
+    ],
+    "review_filter": "Source status success and source method beyond the four plain case/spacing labels. Manual evidence review required.",
+    "scope": "Source annotations for attack and nonempty tamper method. Exact SQL, template, campaign and technique link to an opened reservoir. Candidates only; no verified semantic parent, policy effect or independent split assigned."
+  },
+  "historical_mysql": {
+    "corpus_sha256": "9ed1fef9562b25a911e20228db9e74aea7d0d4b42bf64ef46a3c5934650cba23",
+    "candidate_ids": [
+      "obs_s5_01a332e40bd67ff260fa58e9178634ca",
+      "obs_s5_188bc48fa8060ddb9868d6f8037f6527",
+      "obs_s5_1a569db953e21a0ac3aa0c04d304d1f8",
+      "obs_s5_1dc4467601982c95d446628612e9a62a",
+      "obs_s5_1f91de67db00fb4f95d9a26437f53236",
+      "obs_s5_1fe72b85cf2013a084d6da4bf2820b8e",
+      "obs_s5_204dae931e0b6ed9c775ff032f3d27f0",
+      "obs_s5_2810777c6340bf6bbb24903b5918e732",
+      "obs_s5_326ad94b55772985a2bfac3a21122df5",
+      "obs_s5_3adcda2730be8a25264a42982550a02a",
+      "obs_s5_3cc41c32aff33ed9efed68d99a057b46",
+      "obs_s5_4c388efb58610693f1a2f74ab83bfe6a",
+      "obs_s5_4c43dc5cc6db0b7cd638eb135a170acd",
+      "obs_s5_4d119a62a0c3f403af35b362dd73def2",
+      "obs_s5_4ebcf7d07ba70daa782808127fa5ae91",
+      "obs_s5_50aae501411a356e085f8591ad0e1a2d",
+      "obs_s5_59ff1e51144e345f21fd376ba6ad3784",
+      "obs_s5_5a4461e2200bd8e2b492a4b6e265efb8",
+      "obs_s5_5e3c84cd0f8daf0b8a24a7be51a9e07a",
+      "obs_s5_601415e928478b828c16bae7cf12a8c7",
+      "obs_s5_624fb840904800abfa9ecc19e0d6501e",
+      "obs_s5_68d85c9b7cd9b04dbfd7f0477459ae56",
+      "obs_s5_69165215e178d57f936801f57dded692",
+      "obs_s5_707f1196a55aa2051d2f3ca89420c4ba",
+      "obs_s5_74ac53036251f20343076097c009d9fa",
+      "obs_s5_841a818a8322b63abf5cd3d9a6b1cb24",
+      "obs_s5_84de3ebe5d300cbda31a5cda870c185e",
+      "obs_s5_853f9697494131a3591545543aadf5a8",
+      "obs_s5_8797b57c88ccfccb440b46450606640d",
+      "obs_s5_9ce9f4adf159cc15c74d90eb3262cf8d",
+      "obs_s5_a177ead289977f76fe43e0461f8d8de1",
+      "obs_s5_a5f3c58dcce640af305732088ca695f0",
+      "obs_s5_aec8df36d16142efe833edd8440bbfc2",
+      "obs_s5_b1bee9bc468326778e8e7c5150c17df6",
+      "obs_s5_b25626a051af404f3804bba0fb591408",
+      "obs_s5_b76eafe4144136ddc0fd91fcc004e63c",
+      "obs_s5_b7d1de269e36129bd5f4f12c3755f52a",
+      "obs_s5_b9b2b0b5af5f38dffff1ed0243641775",
+      "obs_s5_ba47370774612fe75a745b79fb5b3ee4",
+      "obs_s5_be55a89627410867af9566582e5ca6d8",
+      "obs_s5_c428b2996776ae743743b76e8b19e01b",
+      "obs_s5_c47413fa1c1dcd0c178f56feedc653ea",
+      "obs_s5_c8f7b4c975831ec407617514f0dc7db6",
+      "obs_s5_dca0b23abbac24dd25509295eba329d0",
+      "obs_s5_dfe6515c8c5154e620971017f8d864b1",
+      "obs_s5_f03ccb46afe08e210c42ed9b358d2911",
+      "obs_s5_f482709b7815f80f4338f6ef5fbb99b6",
+      "obs_s5_f60f7d80733cbe5b535b16f3917e0adf",
+      "obs_s5_f91a4676cb9c80a2f04b12ec1b48a309",
+      "obs_s5_fc3e7f68f53182e2079c06e28da90c62"
+    ],
+    "reviewer": "stage5-static-v1",
+    "scope": "Positive derived examples with a parent, checked by the historical static policy rule. Independent masking adjudication pending."
+  }
+}

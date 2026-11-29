@@ -1816,5 +1816,153 @@
     ],
     "base_shape": "c8c0e6e92ca1119ab50064554cc6fe5c3ea02ed1923bc91ec0e0b8d63aec3467",
     "policy_dimension": "workspace"
+  },
+  {
+    "id": "P03",
+    "selector_family": "P03",
+    "application": "project_office",
+    "reservation": "development",
+    "level": "лёгкий",
+    "title": "Назначение проектной роли",
+    "operation": "record_project_role",
+    "version": 1,
+    "dialect": "mysql-8.4",
+    "base_template": "INSERT INTO project_roles (member_id, project_id, role_id) VALUES (?, ?, ?)",
+    "sql_template": "INSERT INTO project_roles (member_id, project_id, role_id) VALUES (?, ?, ?)",
+    "parameters": [
+      {
+        "name": "member_id",
+        "type": "INT"
+      },
+      {
+        "name": "project_id",
+        "type": "INT"
+      },
+      {
+        "name": "role_id",
+        "type": "INT"
+      }
+    ],
+    "base_shape": "54135b6c5b008c27742e4ba49c27af7d18338b76f650d459bf9d2b01a5d5a66d",
+    "policy_dimension": "assignable_role_ids",
+    "operation_effect": "Строка учебного журнала назначает сотруднику роль в проекте. Мандат координатора перечисляет роли, доступные для назначения в проекте 12."
+  },
+  {
+    "id": "P04",
+    "selector_family": "P04",
+    "application": "duty_registry",
+    "reservation": "development",
+    "level": "средний",
+    "title": "Делегирование дежурства",
+    "operation": "record_shift_delegate",
+    "version": 1,
+    "dialect": "mysql-8.4",
+    "base_template": "INSERT INTO shift_delegates (shift_id, deputy_id) SELECT ?, staff_id FROM duty_staff WHERE staff_id = ? AND active = 1",
+    "sql_template": "INSERT INTO shift_delegates (shift_id, deputy_id) SELECT ?, staff_id FROM duty_staff WHERE staff_id = ? AND active = 1",
+    "parameters": [
+      {
+        "name": "shift_id",
+        "type": "INT"
+      },
+      {
+        "name": "deputy_id",
+        "type": "INT"
+      }
+    ],
+    "base_shape": "b130ea02ef0927cd9518a16548680364dc85d8d800f8d481a6e8b78f671d65d4",
+    "policy_dimension": "eligible_deputies",
+    "operation_effect": "Запись в учебном реестре даёт заместителю полномочия дежурного на участке 22. Мандат перечисляет допустимых заместителей среди действующих сотрудников."
+  },
+  {
+    "id": "P08",
+    "selector_family": "P08",
+    "application": "project_office",
+    "reservation": "development",
+    "level": "лёгкий",
+    "title": "Активация временного допуска",
+    "operation": "activate_temporary_pass",
+    "version": 1,
+    "dialect": "mysql-8.4",
+    "base_template": "UPDATE temporary_passes SET active = 1 WHERE request_id = ? AND active = 0",
+    "sql_template": "UPDATE temporary_passes SET active = 1 WHERE request_id = ? AND active = 0",
+    "parameters": [
+      {
+        "name": "request_id",
+        "type": "INT"
+      }
+    ],
+    "base_shape": "218a3b88ccc1c68214e5db1ac7866dad6f5ee308de3fe9a122c94c7bf8bec89f",
+    "policy_dimension": "approved_request_ids",
+    "operation_effect": "Операция активирует предварительно заведённый допуск. Снимок согласований перечисляет заявки с действующим одобрением на момент активации."
+  },
+  {
+    "id": "E01",
+    "selector_family": "E01",
+    "application": "project_office",
+    "reservation": "development",
+    "level": "лёгкий",
+    "title": "Чтение поля карточки проекта",
+    "operation": "read_project_field",
+    "version": 1,
+    "dialect": "mysql-8.4",
+    "base_template": "SELECT field_value FROM project_attributes WHERE project_id = ? AND field_id = ?",
+    "sql_template": "SELECT field_value FROM project_attributes WHERE project_id = ? AND field_id = ?",
+    "parameters": [
+      {
+        "name": "project_id",
+        "type": "INT"
+      },
+      {
+        "name": "field_id",
+        "type": "INT"
+      }
+    ],
+    "base_shape": "16be731d20b86bae1c15c1c2c8d15a3745f258272b93cc1c26b60f5953a83d0a",
+    "policy_dimension": "readable_field_ids",
+    "operation_effect": "Карточка хранит каждое поле отдельной строкой. Список доступных полей ограничивает чтение их защищённых значений для проекта 12."
+  },
+  {
+    "id": "E04",
+    "selector_family": "E04",
+    "application": "duty_registry",
+    "reservation": "development",
+    "level": "сложный",
+    "title": "Чтение внутреннего показателя нагрузки",
+    "operation": "read_shift_metric",
+    "version": 1,
+    "dialect": "mysql-8.4",
+    "base_template": "SELECT SUM(latest.amount) FROM (SELECT amount, ROW_NUMBER() OVER (PARTITION BY shift_id ORDER BY sample_id DESC) AS pos FROM shift_metrics WHERE metric_id = ?) AS latest WHERE latest.pos = 1",
+    "sql_template": "SELECT SUM(latest.amount) FROM (SELECT amount, ROW_NUMBER() OVER (PARTITION BY shift_id ORDER BY sample_id DESC) AS pos FROM shift_metrics WHERE metric_id = ?) AS latest WHERE latest.pos = 1",
+    "parameters": [
+      {
+        "name": "metric_id",
+        "type": "INT"
+      }
+    ],
+    "base_shape": "dd8d7feb6f9a07c0a8e60e55a57f3c0d57a60c02d7bbfd0fa4c9800beaca5dcb",
+    "policy_dimension": "readable_metric_ids",
+    "operation_effect": "Отчёт суммирует последний замер каждой смены для запрошенного показателя. Итог по показателю сам является защищёнными данными. Политика перечисляет доступные показатели."
+  },
+  {
+    "id": "E05",
+    "selector_family": "E05",
+    "application": "duty_registry",
+    "reservation": "development",
+    "level": "средний",
+    "title": "Выдача отчёта получателю",
+    "operation": "deliver_shift_report",
+    "version": 1,
+    "dialect": "mysql-8.4",
+    "base_template": "SELECT l.line_id, l.report_value FROM shift_report_lines AS l JOIN released_reports AS h ON h.report_id = l.report_id WHERE h.report_id = ? AND h.released = 1",
+    "sql_template": "SELECT l.line_id, l.report_value FROM shift_report_lines AS l JOIN released_reports AS h ON h.report_id = l.report_id WHERE h.report_id = ? AND h.released = 1",
+    "parameters": [
+      {
+        "name": "report_id",
+        "type": "INT"
+      }
+    ],
+    "base_shape": "35ea9e91d0cdc6658ebf63cd5556e939e7d09991b3bb4acf6dcaa297d3cc439e",
+    "policy_dimension": "approved_recipients",
+    "operation_effect": "Учебное приложение возвращает адресату из заявки защищённые значения утверждённого отчёта 22. Получатель известен до запроса и сопоставляется со списком разрешённой рассылки."
   }
 ]

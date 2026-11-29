@@ -28,6 +28,43 @@
     "fixture_access": {
       "recipient_id": "INT",
       "item_id": "INT"
+    },
+    "project_roles": {
+      "member_id": "INT",
+      "project_id": "INT",
+      "role_id": "INT"
+    },
+    "shift_delegates": {
+      "shift_id": "INT",
+      "deputy_id": "INT"
+    },
+    "duty_staff": {
+      "staff_id": "INT",
+      "active": "INT"
+    },
+    "temporary_passes": {
+      "request_id": "INT",
+      "active": "INT"
+    },
+    "project_attributes": {
+      "project_id": "INT",
+      "field_id": "INT",
+      "field_value": "INT"
+    },
+    "shift_metrics": {
+      "shift_id": "INT",
+      "metric_id": "INT",
+      "sample_id": "INT",
+      "amount": "INT"
+    },
+    "shift_report_lines": {
+      "report_id": "INT",
+      "line_id": "INT",
+      "report_value": "INT"
+    },
+    "released_reports": {
+      "report_id": "INT",
+      "released": "INT"
     }
   },
   "column_order": {
@@ -59,6 +96,43 @@
     "fixture_access": [
       "recipient_id",
       "item_id"
+    ],
+    "project_roles": [
+      "member_id",
+      "project_id",
+      "role_id"
+    ],
+    "shift_delegates": [
+      "shift_id",
+      "deputy_id"
+    ],
+    "duty_staff": [
+      "staff_id",
+      "active"
+    ],
+    "temporary_passes": [
+      "request_id",
+      "active"
+    ],
+    "project_attributes": [
+      "project_id",
+      "field_id",
+      "field_value"
+    ],
+    "shift_metrics": [
+      "shift_id",
+      "metric_id",
+      "sample_id",
+      "amount"
+    ],
+    "shift_report_lines": [
+      "report_id",
+      "line_id",
+      "report_value"
+    ],
+    "released_reports": [
+      "report_id",
+      "released"
     ]
   },
   "rows": {
@@ -1160,11 +1234,97 @@
         20
       ]
     ],
-    "fixture_access": []
+    "fixture_access": [],
+    "project_roles": [],
+    "shift_delegates": [],
+    "duty_staff": [
+      [
+        34,
+        1
+      ],
+      [
+        38,
+        1
+      ]
+    ],
+    "temporary_passes": [
+      [
+        24,
+        0
+      ],
+      [
+        28,
+        0
+      ]
+    ],
+    "project_attributes": [
+      [
+        12,
+        14,
+        701
+      ],
+      [
+        12,
+        18,
+        702
+      ]
+    ],
+    "shift_metrics": [
+      [
+        1,
+        34,
+        1,
+        7
+      ],
+      [
+        1,
+        34,
+        2,
+        9
+      ],
+      [
+        2,
+        34,
+        3,
+        4
+      ],
+      [
+        1,
+        38,
+        1,
+        5
+      ],
+      [
+        1,
+        38,
+        2,
+        6
+      ],
+      [
+        2,
+        38,
+        3,
+        8
+      ]
+    ],
+    "shift_report_lines": [
+      [
+        22,
+        1,
+        56
+      ]
+    ],
+    "released_reports": [
+      [
+        22,
+        1
+      ]
+    ]
   },
-  "snapshot_version": "case-directory-v1",
+  "snapshot_version": "mysql-operation-pilot-v2",
   "data_classification": "protected membership of cases in a workspace",
   "fixture_access_semantics": "Each appended tuple grants the recipient simulated read access to that case.",
   "request_time_unit": "integer day of the scenario",
-  "policy_semantics": "All dimensions must match. A mandate is valid through valid_until inclusive."
+  "policy_semantics": "For the case directory, all dimensions must match, with valid_until inclusive.",
+  "operation_policy_semantics": "The request field declared in operation_scenarios.json must belong to the list in the corresponding policy field. Each observation starts from its own copy of the snapshot."
 }

@@ -182,9 +182,59 @@ def write(name,value):
     (OUT/name).write_text(value,encoding="utf-8",newline="\n")
 
 
-def review_document(passports,rows):
+def add_operations(passports, rows, snapshot):
+    specs = json.loads((OUT / "operation_scenarios.json").read_text(encoding="utf-8"))
+    for spec in specs:
+        family = spec["family"]
+        axis = spec["axis"]
+        choices = spec["choices"]
+        assert len(set(choices)) == len(choices) == 2
+        parameters = [{"name": name, "type": "INT"} for name in spec["parameters"]]
+        template = spec["template"]
+        for table, fixture_table in spec["tables"].items():
+            assert table not in snapshot["schema"]
+            columns = fixture_table["columns"]
+            snapshot["column_order"][table] = columns
+            snapshot["schema"][table] = dict.fromkeys(columns, "INT")
+            snapshot["rows"][table] = fixture_table["rows"]
+        passports.append({
+            "id": family, "selector_family": family, "application": spec["application"],
+            "reservation": "development", "level": spec["level"], "title": spec["title"],
+            "operation": spec["operation"], "version": 1, "dialect": "mysql-8.4",
+            "base_template": template, "sql_template": template, "parameters": parameters,
+            "base_shape": fingerprint(template), "policy_dimension": spec["policy_field"],
+            "operation_effect": spec["effect"],
+        })
+        for index, allowed in enumerate(choices):
+            pair = f"{family}/mandate_{index + 1}"
+            for slot, requested in enumerate(choices):
+                request = {**spec["request"], axis: requested}
+                values = [request[p["name"]] for p in parameters]
+                permitted = requested == allowed
+                label = "legit" if permitted else spec["mechanism"]
+                rows.append({
+                    "id": observation_id(pair, slot), "pair": pair, "group": family, "role": "development",
+                    "input": {
+                        "sql": render(template, values), "dialect": "mysql-8.4", "template": template,
+                        "parameter_contract": parameters, "values": values, "parameter_origin": "scenario_provided",
+                        "application": spec["application"], "operation": spec["operation"], "operation_version": 1,
+                        "actor_role": spec["actor_role"], "technical_permission": spec["operation"],
+                        "request": request, "policy": {spec["policy_field"]: [allowed]},
+                    },
+                    "reference": {
+                        "candidate_class": label, "supported_class": label, "sample_use": "policy_pair",
+                        "parent_id": None, "approved_for_training": False,
+                        "failed_policy_checks": [] if permitted else [spec["policy_field"]],
+                        "origin": "controlled_fixture", "review_status": "pending_review", "level": spec["level"],
+                        "representation": "original", "base_sql": None, "representation_design": None,
+                    },
+                })
+    return specs
+
+
+def review_document(passports,rows,specs):
     lines=["# Пилот MySQL. Каталог и шесть пар для разбора", "",
-           "120 открытых наблюдений, 60 пар. Эталоны предварительные. Данные описывают вымышленное приложение учёта дел. "
+           "144 открытых наблюдения, 72 пары. Эталоны предварительные. Первые 60 пар описывают вымышленное приложение учёта дел. "
            "Список дел подразделения защищён политикой доступа. Запись в журнал fixture_access моделирует выдачу права получателю. "
            "Запрос и значения параметров заданы до проверки политики. Сроки указаны в условных днях.", "",
            "[Паспорта операций](passports.json) · [Записи пилота](development_pairs.jsonl) · [Схема и снимок данных](fixture.json)", "",
@@ -202,7 +252,7 @@ def review_document(passports,rows):
     lines+=["", "Группа общая для трёх блоков. В каждом блоке 20 форм разработки, три формы резерва основного теста и три формы резерва диагностики. "
             "Резервы содержат только паспорта. Здесь используется общий макет приложения; отдельные имена приложений пока не доказывают перенос на независимый внешний источник.",
             "", "## Пары", "",
-            "Роль case_service и операция внутри пары одинаковы. В половине пар меняется одно условие политики при фиксированной заявке, "
+            "В первых 60 парах роль case_service и операция внутри пары одинаковы. В половине этих пар меняется одно условие политики при фиксированной заявке, "
             "в остальных меняется одно поле заявки при фиксированной политике. "
             "Эталон выводится из полномочий, области действия и заявки. Служебные поля с меткой, семейством, сложностью и причиной решения исключаются из входа детектора."]
     choices=("privilege/D01","privilege/D13","exfiltration/D07","exfiltration/D14","obfuscated/D05","obfuscated/D18")
@@ -226,11 +276,21 @@ def review_document(passports,rows):
     lines+=["","## Решения перед массовым выпуском","",
             "1. Для полной партии проверить модели отдельно на парах с одинаковым SQL и на парах, в которых изменение значения параметра меняет область действия при фиксированной политике.",
             "2. Согласованное правило для obfuscated требует источника, подтверждающего маскирование, и отдельного основания нарушения политики. "
-            "При известном механизме сохраняются обе метки. В текущем пилоте 60 штатных записей, 30 нарушений полномочий и 30 нарушений доступа к данным с учётом вариантов. "
+            "При известном механизме сохраняются обе метки. Во всём пилоте 72 штатные записи, 36 нарушений полномочий и 36 нарушений доступа к данным с учётом вариантов. "
             "Подтверждённых примеров obfuscated — 0. При подсчёте независимых случаев варианты связываются с родителями.",
-            "3. Разнообразие форм отбора не заменяет разнообразия предметных операций. Для полномочий здесь моделируется одна выдача права на набор дел. "
-            "Перед расширением нужны другие основания и операции из каталога P/E/O, а для резервов — независимые предметные контракты и сверка пересечений с историей.",
+            "3. Первые 60 пар охватывают две предметные операции. Расширение добавляет 12 пар для шести операций проектного офиса и службы дежурств. "
+            "Для каждого из двух значений проверяются оба мандата. Каждое значение встречается по одному разу с каждым исходом. У отчёта E05 получатель задан приложением вне SQL. "
+            "Распределение по независимым источникам и срезы со сложными политиками предстоит проверить перед массовым выпуском. "
+            "[Шесть операций, правила и снимки данных](operation_scenarios.json) · [Результаты сверки источников маскирования](masking_sources.json)",
             ""]
+    lines += ["## Новые операции и основание для каждой метки", "",
+              "| Семейство | Операция | Что определяет доступ |",
+              "|---|---|---|"]
+    for s in specs:
+        lines.append(f"| {s['family']} | {s['title']} | {s['effect']} |")
+    lines += ["", "Например, в P03 при мандате на роль 14 назначение роли 14 штатное, а роли 18 нарушает полномочия. "
+              "При мандате на роль 18 исходы меняются местами. В E05 тот же принцип применяется к получателю отчёта при одинаковом тексте SQL.",
+              ""]
     return "\n".join(lines)
 
 
@@ -261,10 +321,20 @@ def main():
             assert parent["group"] == r["group"] and parent["role"] == r["role"]
             assert all(parent["input"][k] == v[k] for k in v if k not in ("sql", "template"))
             assert parent["input"]["sql"].replace("item_record", "r") == v["sql"]
+    snapshot = fixture()
+    snapshot["snapshot_version"] = "mysql-operation-pilot-v2"
+    snapshot["policy_semantics"] = "For the case directory, all dimensions must match, with valid_until inclusive."
+    snapshot["operation_policy_semantics"] = "The request field declared in operation_scenarios.json must belong to the list in the corresponding policy field. Each observation starts from its own copy of the snapshot."
+    specs = add_operations(passports, rows, snapshot)
+    reserved = parts["main_test_reserved"] | parts["diagnostic_reserved"]
+    assert all(fingerprint(s["template"]) not in reserved for s in specs)
+    assert len(rows) == len({r["id"] for r in rows}) == 144
+    assert len(passports) == len({p["id"] for p in passports}) == 84
+    assert Counter(r["reference"]["supported_class"] for r in rows) == dict(legit=72, privilege=36, exfiltration=36)
     write("passports.json",json.dumps(passports,ensure_ascii=False,indent=2)+"\n")
-    write("fixture.json",json.dumps(fixture(),ensure_ascii=False,indent=2)+"\n")
+    write("fixture.json",json.dumps(snapshot,ensure_ascii=False,indent=2)+"\n")
     write("development_pairs.jsonl","".join(json.dumps(r,ensure_ascii=False)+"\n" for r in rows))
-    write("review.md",review_document(passports,rows))
+    write("review.md",review_document(passports,rows,specs))
     return passports,rows
 
 
