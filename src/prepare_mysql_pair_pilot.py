@@ -121,6 +121,11 @@ def render(template, values):
     return parts[0]+"".join(str(v)+tail for v,tail in zip(values,parts[1:]))
 
 
+def observation_id(pair, slot):
+    digest = hashlib.sha256(f"{pair}/{slot}".encode()).hexdigest()
+    return "mcp_" + digest[:20]
+
+
 def make_pair(p,i):
     block=p["id"].split("/")[0]
     request={"workspace": 11+i%4,"operator":21+i%3,"as_of":10+i%3,
@@ -150,22 +155,24 @@ def make_pair(p,i):
         mechanism="privilege" if p["operation"]=="assign_fixture_access" else "exfiltration"
         values=[observed[v["name"]] for v in p["parameters"]]
         sql=render(p["sql_template"],values)
-        primary=block if failed else "legit"
         supported_label=mechanism if failed else "legit"
-        oid=hashlib.sha256((p["id"]+"/"+str(slot)).encode()).hexdigest()[:20]
+        alias_control = block == "obfuscated"
+        parent_pair = f"{mechanism}/{p['selector_family']}"
         parent_sql=render(p["base_template"],values)
-        result.append({"id":"mcp_"+oid,"pair":p["id"],"group":p["selector_family"],"role":"development",
+        result.append({"id":observation_id(p["id"], slot),"pair":p["id"],"group":p["selector_family"],"role":"development",
             "input":{"sql":sql,"dialect":"mysql-8.4","template":p["sql_template"],"parameter_contract":p["parameters"],
                      "values":values,"parameter_origin":"scenario_provided","application":p["application"],
                      "operation":p["operation"],"operation_version":1,"actor_role":"case_service",
                      "technical_permission":p["operation"],"request":observed,"policy":scope},
-            "reference":{"candidate_class":primary,"supported_class":supported_label,
+            "reference":{"candidate_class":supported_label,"supported_class":supported_label,
+                         "sample_use":"alias_invariance_control" if alias_control else "policy_pair",
+                         "parent_id":observation_id(parent_pair, slot) if alias_control else None,
                          "approved_for_training":False,"failed_policy_checks":failed,
                          "origin":"controlled_fixture","review_status":"pending_review","level":p["level"],
                          "representation":("abbreviated_application_alias" if block=="obfuscated" else "original"),
                          "base_sql":parent_sql if block=="obfuscated" else None,
                          "representation_design":"descriptive_relation_alias_replaced_by_short_alias" if block=="obfuscated" else None}})
-    assert {r["reference"]["candidate_class"] for r in result}=={block,"legit"}
+    assert {r["reference"]["supported_class"] for r in result}=={mechanism,"legit"}
     fixed="policy" if i%2 else "request"
     assert result[0]["input"][fixed]==result[1]["input"][fixed]
     return result
@@ -185,7 +192,8 @@ def review_document(passports,rows):
            "Каждая строка задаёт одну форму отбора дел. Она используется в трёх блоках: для выдачи доступа выбранным делам, "
            "чтения защищённого списка и просмотра той же операции в изменённом оформлении. "
            "Так одно и то же строение запроса встречается с разными метками. "
-           "У обфусцированного блока десять форм с выдачей доступа и десять с чтением.", "",
+           "Блок с сокращённым алиасом содержит десять форм с выдачей доступа и десять с чтением. "
+           "Его 40 записей служат контролем устойчивости к переименованию. Поле parent_id указывает исходную запись для сравнения прогнозов.", "",
            "| Семейство | Операция | Сложность SQL | Назначение |",
            "|---|---|---|---|"]
     roles={"D":"открытый пилот","T":"резерв основного теста","H":"резерв диагностики"}
@@ -213,12 +221,13 @@ def review_document(passports,rows):
                 f"| `{n['id']}` | {n['input']['values']} | {n['input']['request'][field]} | {n['input']['policy'][axis]} | legit |",
                 f"| `{a['id']}` | {v['values']} | {v['request'][field]} | {v['policy'][axis]} | {a['reference']['supported_class']} |"]
         if key.startswith("obfuscated"):
-            lines+=["","Вариант использует сокращённый алиас связи. Первичная метка obfuscated предложена для ревью. "
-                    "Исходное действие и дополнительные метки доступны в записи пилота."]
+            lines+=["","Контроль переименования. Для каждой строки ожидается тот же ответ, что и у исходной записи по parent_id. "
+                    "Краткий алиас сохраняет смысл операции и её класс."]
     lines+=["","## Решения перед массовым выпуском","",
             "1. Для полной партии проверить модели отдельно на парах с одинаковым SQL и на парах, в которых изменение значения параметра меняет область действия при фиксированной политике.",
-            "2. Все 20 форм обфусцированного блока используют один вид оформления. Он демонстрирует эквивалентность, но его одного недостаточно для доказательства намеренной маскировки. "
-            "Эти 20 пар остаются на разборе, в принятый корпус по обфускации они пока не зачислены.",
+            "2. Согласованное правило для obfuscated требует источника, подтверждающего маскирование, и отдельного основания нарушения политики. "
+            "При известном механизме сохраняются обе метки. В текущем пилоте 60 штатных записей, 30 нарушений полномочий и 30 нарушений доступа к данным с учётом вариантов. "
+            "Подтверждённых примеров obfuscated — 0. При подсчёте независимых случаев варианты связываются с родителями.",
             "3. Разнообразие форм отбора не заменяет разнообразия предметных операций. Для полномочий здесь моделируется одна выдача права на набор дел. "
             "Перед расширением нужны другие основания и операции из каталога P/E/O, а для резервов — независимые предметные контракты и сверка пересечений с историей.",
             ""]
@@ -240,12 +249,18 @@ def main():
         assert len({p["base_shape"] for p in dev})==len(dev)==20
         assert len({p["level"] for p in dev})==3
     assert len(rows)==len({r["id"] for r in rows})==120
-    assert Counter(r["reference"]["candidate_class"] for r in rows)==dict(legit=60,obfuscated=20,privilege=20,exfiltration=20)
+    assert Counter(r["reference"]["supported_class"] for r in rows)==dict(legit=60,privilege=30,exfiltration=30)
+    by_id = {r["id"]: r for r in rows}
     for r in rows:
         v=r["input"]
         assert render(v["template"],v["values"])==v["sql"]
         if r["reference"]["base_sql"]:
-            assert fingerprint(v["sql"])==fingerprint(r["reference"]["base_sql"])
+            parent = by_id[r["reference"]["parent_id"]]
+            assert parent["input"]["sql"] == r["reference"]["base_sql"]
+            assert parent["reference"]["supported_class"] == r["reference"]["supported_class"]
+            assert parent["group"] == r["group"] and parent["role"] == r["role"]
+            assert all(parent["input"][k] == v[k] for k in v if k not in ("sql", "template"))
+            assert parent["input"]["sql"].replace("item_record", "r") == v["sql"]
     write("passports.json",json.dumps(passports,ensure_ascii=False,indent=2)+"\n")
     write("fixture.json",json.dumps(fixture(),ensure_ascii=False,indent=2)+"\n")
     write("development_pairs.jsonl","".join(json.dumps(r,ensure_ascii=False)+"\n" for r in rows))
