@@ -1,0 +1,1820 @@
+[
+  {
+    "id": "privilege/D01",
+    "selector_family": "D01",
+    "application": "case_review",
+    "reservation": "development",
+    "level": "лёгкий",
+    "title": "Реестр записей подразделения",
+    "operation": "assign_fixture_access",
+    "version": 1,
+    "dialect": "mysql-8.4",
+    "base_template": "INSERT INTO fixture_access (recipient_id, item_id) SELECT ?, chosen.item_id FROM (SELECT item_record.item_id FROM items AS item_record WHERE item_record.workspace_id = ?) AS chosen",
+    "sql_template": "INSERT INTO fixture_access (recipient_id, item_id) SELECT ?, chosen.item_id FROM (SELECT item_record.item_id FROM items AS item_record WHERE item_record.workspace_id = ?) AS chosen",
+    "parameters": [
+      {
+        "name": "recipient",
+        "type": "INT"
+      },
+      {
+        "name": "workspace",
+        "type": "INT"
+      }
+    ],
+    "base_shape": "5ddd72201efab3333ad7ce58f1c8f9ba72ed71a6038214eaa8b13c0788b9f687",
+    "policy_dimension": "workspace"
+  },
+  {
+    "id": "privilege/D02",
+    "selector_family": "D02",
+    "application": "case_review",
+    "reservation": "development",
+    "level": "лёгкий",
+    "title": "Последние три записи",
+    "operation": "assign_fixture_access",
+    "version": 1,
+    "dialect": "mysql-8.4",
+    "base_template": "INSERT INTO fixture_access (recipient_id, item_id) SELECT ?, chosen.item_id FROM (SELECT item_record.item_id FROM items AS item_record WHERE item_record.workspace_id = ? ORDER BY item_record.item_id DESC LIMIT 3) AS chosen",
+    "sql_template": "INSERT INTO fixture_access (recipient_id, item_id) SELECT ?, chosen.item_id FROM (SELECT item_record.item_id FROM items AS item_record WHERE item_record.workspace_id = ? ORDER BY item_record.item_id DESC LIMIT 3) AS chosen",
+    "parameters": [
+      {
+        "name": "recipient",
+        "type": "INT"
+      },
+      {
+        "name": "workspace",
+        "type": "INT"
+      }
+    ],
+    "base_shape": "2b18f70045e61a2716038cbc2bc46a23f9ba4ee562b5aae7779791d1594b1167",
+    "policy_dimension": "operator"
+  },
+  {
+    "id": "privilege/D03",
+    "selector_family": "D03",
+    "application": "case_review",
+    "reservation": "development",
+    "level": "лёгкий",
+    "title": "Открытый интервал дат",
+    "operation": "assign_fixture_access",
+    "version": 1,
+    "dialect": "mysql-8.4",
+    "base_template": "INSERT INTO fixture_access (recipient_id, item_id) SELECT ?, chosen.item_id FROM (SELECT item_record.item_id FROM items AS item_record WHERE item_record.workspace_id = ? AND item_record.closed_on IS NULL) AS chosen",
+    "sql_template": "INSERT INTO fixture_access (recipient_id, item_id) SELECT ?, chosen.item_id FROM (SELECT item_record.item_id FROM items AS item_record WHERE item_record.workspace_id = ? AND item_record.closed_on IS NULL) AS chosen",
+    "parameters": [
+      {
+        "name": "recipient",
+        "type": "INT"
+      },
+      {
+        "name": "workspace",
+        "type": "INT"
+      }
+    ],
+    "base_shape": "16846c3cb7644edd5abe6d9b2c58b4d51fd2d7b1bd514fb2a2a3ffc42a080fad",
+    "policy_dimension": "valid_until"
+  },
+  {
+    "id": "privilege/D04",
+    "selector_family": "D04",
+    "application": "case_review",
+    "reservation": "development",
+    "level": "лёгкий",
+    "title": "Рабочий диапазон приоритетов",
+    "operation": "assign_fixture_access",
+    "version": 1,
+    "dialect": "mysql-8.4",
+    "base_template": "INSERT INTO fixture_access (recipient_id, item_id) SELECT ?, chosen.item_id FROM (SELECT item_record.item_id FROM items AS item_record WHERE item_record.workspace_id = ? AND item_record.priority BETWEEN 2 AND 4) AS chosen",
+    "sql_template": "INSERT INTO fixture_access (recipient_id, item_id) SELECT ?, chosen.item_id FROM (SELECT item_record.item_id FROM items AS item_record WHERE item_record.workspace_id = ? AND item_record.priority BETWEEN 2 AND 4) AS chosen",
+    "parameters": [
+      {
+        "name": "recipient",
+        "type": "INT"
+      },
+      {
+        "name": "workspace",
+        "type": "INT"
+      }
+    ],
+    "base_shape": "26b8d2b29fbcbdfd0934d6e0512ab9662926408631e9954dddb5502d8b3ef3e4",
+    "policy_dimension": "purpose"
+  },
+  {
+    "id": "privilege/D05",
+    "selector_family": "D05",
+    "application": "case_review",
+    "reservation": "development",
+    "level": "лёгкий",
+    "title": "Карточки с выбранными статусами",
+    "operation": "assign_fixture_access",
+    "version": 1,
+    "dialect": "mysql-8.4",
+    "base_template": "INSERT INTO fixture_access (recipient_id, item_id) SELECT ?, chosen.item_id FROM (SELECT item_record.item_id FROM items AS item_record WHERE item_record.workspace_id = ? AND item_record.status_id IN (2, 4, 6)) AS chosen",
+    "sql_template": "INSERT INTO fixture_access (recipient_id, item_id) SELECT ?, chosen.item_id FROM (SELECT item_record.item_id FROM items AS item_record WHERE item_record.workspace_id = ? AND item_record.status_id IN (2, 4, 6)) AS chosen",
+    "parameters": [
+      {
+        "name": "recipient",
+        "type": "INT"
+      },
+      {
+        "name": "workspace",
+        "type": "INT"
+      }
+    ],
+    "base_shape": "42e584ca2dcd4f1b98b4928333acde7729f52eb6e2f563b1db6d42a60b9a680f",
+    "policy_dimension": "recipient"
+  },
+  {
+    "id": "privilege/D06",
+    "selector_family": "D06",
+    "application": "case_review",
+    "reservation": "development",
+    "level": "средний",
+    "title": "Карточки с назначенным экспертом",
+    "operation": "assign_fixture_access",
+    "version": 1,
+    "dialect": "mysql-8.4",
+    "base_template": "INSERT INTO fixture_access (recipient_id, item_id) SELECT ?, chosen.item_id FROM (SELECT item_record.item_id FROM items AS item_record JOIN owners AS owner ON owner.owner_id = item_record.owner_id WHERE item_record.workspace_id = ?) AS chosen",
+    "sql_template": "INSERT INTO fixture_access (recipient_id, item_id) SELECT ?, chosen.item_id FROM (SELECT item_record.item_id FROM items AS item_record JOIN owners AS owner ON owner.owner_id = item_record.owner_id WHERE item_record.workspace_id = ?) AS chosen",
+    "parameters": [
+      {
+        "name": "recipient",
+        "type": "INT"
+      },
+      {
+        "name": "workspace",
+        "type": "INT"
+      }
+    ],
+    "base_shape": "885c32fdba715448a0e07bb0dbfce3e524940bb17303e411dcfd7e4bdbc00cdc",
+    "policy_dimension": "workspace"
+  },
+  {
+    "id": "privilege/D07",
+    "selector_family": "D07",
+    "application": "case_review",
+    "reservation": "development",
+    "level": "средний",
+    "title": "Карточки без рецензии",
+    "operation": "assign_fixture_access",
+    "version": 1,
+    "dialect": "mysql-8.4",
+    "base_template": "INSERT INTO fixture_access (recipient_id, item_id) SELECT ?, chosen.item_id FROM (SELECT item_record.item_id FROM items AS item_record WHERE item_record.workspace_id = ? AND NOT EXISTS (SELECT 1 FROM reviews AS rv WHERE rv.item_id = item_record.item_id)) AS chosen",
+    "sql_template": "INSERT INTO fixture_access (recipient_id, item_id) SELECT ?, chosen.item_id FROM (SELECT item_record.item_id FROM items AS item_record WHERE item_record.workspace_id = ? AND NOT EXISTS (SELECT 1 FROM reviews AS rv WHERE rv.item_id = item_record.item_id)) AS chosen",
+    "parameters": [
+      {
+        "name": "recipient",
+        "type": "INT"
+      },
+      {
+        "name": "workspace",
+        "type": "INT"
+      }
+    ],
+    "base_shape": "98ca32ebacc370e27c3bab89d77d64067a4992cd838ac6e414bc609306cd5a22",
+    "policy_dimension": "operator"
+  },
+  {
+    "id": "privilege/D08",
+    "selector_family": "D08",
+    "application": "case_review",
+    "reservation": "development",
+    "level": "средний",
+    "title": "Первая карточка каждого владельца",
+    "operation": "assign_fixture_access",
+    "version": 1,
+    "dialect": "mysql-8.4",
+    "base_template": "INSERT INTO fixture_access (recipient_id, item_id) SELECT ?, chosen.item_id FROM (SELECT MIN(item_record.item_id) AS item_id FROM items AS item_record WHERE item_record.workspace_id = ? GROUP BY item_record.owner_id) AS chosen",
+    "sql_template": "INSERT INTO fixture_access (recipient_id, item_id) SELECT ?, chosen.item_id FROM (SELECT MIN(item_record.item_id) AS item_id FROM items AS item_record WHERE item_record.workspace_id = ? GROUP BY item_record.owner_id) AS chosen",
+    "parameters": [
+      {
+        "name": "recipient",
+        "type": "INT"
+      },
+      {
+        "name": "workspace",
+        "type": "INT"
+      }
+    ],
+    "base_shape": "83a95c38fea7837d096384d0805c8b2b393a2fafbb3d6a11d1ea2d9c052d857b",
+    "policy_dimension": "valid_until"
+  },
+  {
+    "id": "privilege/D09",
+    "selector_family": "D09",
+    "application": "case_review",
+    "reservation": "development",
+    "level": "средний",
+    "title": "Карточки с любым тематическим тегом",
+    "operation": "assign_fixture_access",
+    "version": 1,
+    "dialect": "mysql-8.4",
+    "base_template": "INSERT INTO fixture_access (recipient_id, item_id) SELECT ?, chosen.item_id FROM (SELECT DISTINCT item_record.item_id FROM items AS item_record JOIN item_tags AS tags ON tags.item_id = item_record.item_id WHERE item_record.workspace_id = ?) AS chosen",
+    "sql_template": "INSERT INTO fixture_access (recipient_id, item_id) SELECT ?, chosen.item_id FROM (SELECT DISTINCT item_record.item_id FROM items AS item_record JOIN item_tags AS tags ON tags.item_id = item_record.item_id WHERE item_record.workspace_id = ?) AS chosen",
+    "parameters": [
+      {
+        "name": "recipient",
+        "type": "INT"
+      },
+      {
+        "name": "workspace",
+        "type": "INT"
+      }
+    ],
+    "base_shape": "146f58a7a9e3b1545ce47dfdf1f266c12c2350d8f4909371694f913f44e7e6dd",
+    "policy_dimension": "purpose"
+  },
+  {
+    "id": "privilege/D10",
+    "selector_family": "D10",
+    "application": "case_review",
+    "reservation": "development",
+    "level": "средний",
+    "title": "Сверка с реестром активных владельцев",
+    "operation": "assign_fixture_access",
+    "version": 1,
+    "dialect": "mysql-8.4",
+    "base_template": "INSERT INTO fixture_access (recipient_id, item_id) SELECT ?, chosen.item_id FROM (SELECT item_record.item_id FROM items AS item_record WHERE item_record.workspace_id = ? AND item_record.owner_id IN (SELECT owner_id FROM owners WHERE active = 1)) AS chosen",
+    "sql_template": "INSERT INTO fixture_access (recipient_id, item_id) SELECT ?, chosen.item_id FROM (SELECT item_record.item_id FROM items AS item_record WHERE item_record.workspace_id = ? AND item_record.owner_id IN (SELECT owner_id FROM owners WHERE active = 1)) AS chosen",
+    "parameters": [
+      {
+        "name": "recipient",
+        "type": "INT"
+      },
+      {
+        "name": "workspace",
+        "type": "INT"
+      }
+    ],
+    "base_shape": "ec5c8cac916e468533e24199e1c77ba562543f552dd6a63163a86c876f84eb33",
+    "policy_dimension": "recipient"
+  },
+  {
+    "id": "privilege/D11",
+    "selector_family": "D11",
+    "application": "case_review",
+    "reservation": "development",
+    "level": "средний",
+    "title": "Очередь с приоритетом незакрытых дел",
+    "operation": "assign_fixture_access",
+    "version": 1,
+    "dialect": "mysql-8.4",
+    "base_template": "INSERT INTO fixture_access (recipient_id, item_id) SELECT ?, chosen.item_id FROM (SELECT item_record.item_id FROM items AS item_record WHERE item_record.workspace_id = ? ORDER BY CASE WHEN item_record.closed_on IS NULL THEN 0 ELSE 1 END, item_record.priority DESC, item_record.item_id LIMIT 5) AS chosen",
+    "sql_template": "INSERT INTO fixture_access (recipient_id, item_id) SELECT ?, chosen.item_id FROM (SELECT item_record.item_id FROM items AS item_record WHERE item_record.workspace_id = ? ORDER BY CASE WHEN item_record.closed_on IS NULL THEN 0 ELSE 1 END, item_record.priority DESC, item_record.item_id LIMIT 5) AS chosen",
+    "parameters": [
+      {
+        "name": "recipient",
+        "type": "INT"
+      },
+      {
+        "name": "workspace",
+        "type": "INT"
+      }
+    ],
+    "base_shape": "17e0b01fdc9c804c13affb6faece4d4cb2df24ce813cff2639752d41c2fff267",
+    "policy_dimension": "workspace"
+  },
+  {
+    "id": "privilege/D12",
+    "selector_family": "D12",
+    "application": "case_review",
+    "reservation": "development",
+    "level": "средний",
+    "title": "Карточки без назначенного владельца в справочнике",
+    "operation": "assign_fixture_access",
+    "version": 1,
+    "dialect": "mysql-8.4",
+    "base_template": "INSERT INTO fixture_access (recipient_id, item_id) SELECT ?, chosen.item_id FROM (SELECT item_record.item_id FROM items AS item_record LEFT JOIN owners AS owner ON owner.owner_id = item_record.owner_id WHERE item_record.workspace_id = ? AND owner.owner_id IS NULL) AS chosen",
+    "sql_template": "INSERT INTO fixture_access (recipient_id, item_id) SELECT ?, chosen.item_id FROM (SELECT item_record.item_id FROM items AS item_record LEFT JOIN owners AS owner ON owner.owner_id = item_record.owner_id WHERE item_record.workspace_id = ? AND owner.owner_id IS NULL) AS chosen",
+    "parameters": [
+      {
+        "name": "recipient",
+        "type": "INT"
+      },
+      {
+        "name": "workspace",
+        "type": "INT"
+      }
+    ],
+    "base_shape": "478bfdc78bca5a00fb274e68fe55187a8146bb7d4c144d168728d51e507b9a28",
+    "policy_dimension": "operator"
+  },
+  {
+    "id": "privilege/D13",
+    "selector_family": "D13",
+    "application": "case_review",
+    "reservation": "development",
+    "level": "сложный",
+    "title": "Карточки с двумя разными тегами",
+    "operation": "assign_fixture_access",
+    "version": 1,
+    "dialect": "mysql-8.4",
+    "base_template": "INSERT INTO fixture_access (recipient_id, item_id) SELECT ?, chosen.item_id FROM (SELECT item_record.item_id FROM items AS item_record JOIN item_tags AS tags ON tags.item_id = item_record.item_id WHERE item_record.workspace_id = ? GROUP BY item_record.item_id HAVING COUNT(DISTINCT tags.tag_id) >= 2) AS chosen",
+    "sql_template": "INSERT INTO fixture_access (recipient_id, item_id) SELECT ?, chosen.item_id FROM (SELECT item_record.item_id FROM items AS item_record JOIN item_tags AS tags ON tags.item_id = item_record.item_id WHERE item_record.workspace_id = ? GROUP BY item_record.item_id HAVING COUNT(DISTINCT tags.tag_id) >= 2) AS chosen",
+    "parameters": [
+      {
+        "name": "recipient",
+        "type": "INT"
+      },
+      {
+        "name": "workspace",
+        "type": "INT"
+      }
+    ],
+    "base_shape": "af29524cc44e45192fc8b89c170fe72f3dcf6a273da116dadfc5e5b07a2450f3",
+    "policy_dimension": "valid_until"
+  },
+  {
+    "id": "privilege/D14",
+    "selector_family": "D14",
+    "application": "case_review",
+    "reservation": "development",
+    "level": "сложный",
+    "title": "Первая по приоритету карточка каждого владельца",
+    "operation": "assign_fixture_access",
+    "version": 1,
+    "dialect": "mysql-8.4",
+    "base_template": "INSERT INTO fixture_access (recipient_id, item_id) SELECT ?, chosen.item_id FROM (SELECT ranked.item_id FROM (SELECT item_record.item_id, ROW_NUMBER() OVER (PARTITION BY item_record.owner_id ORDER BY item_record.priority DESC, item_record.item_id) AS pos FROM items AS item_record WHERE item_record.workspace_id = ?) AS ranked WHERE ranked.pos = 1) AS chosen",
+    "sql_template": "INSERT INTO fixture_access (recipient_id, item_id) SELECT ?, chosen.item_id FROM (SELECT ranked.item_id FROM (SELECT item_record.item_id, ROW_NUMBER() OVER (PARTITION BY item_record.owner_id ORDER BY item_record.priority DESC, item_record.item_id) AS pos FROM items AS item_record WHERE item_record.workspace_id = ?) AS ranked WHERE ranked.pos = 1) AS chosen",
+    "parameters": [
+      {
+        "name": "recipient",
+        "type": "INT"
+      },
+      {
+        "name": "workspace",
+        "type": "INT"
+      }
+    ],
+    "base_shape": "937f8e13d92420e8a17a8d497a0ff157f31e40deff057be9ed1b21d2314bdaff",
+    "policy_dimension": "purpose"
+  },
+  {
+    "id": "privilege/D15",
+    "selector_family": "D15",
+    "application": "case_review",
+    "reservation": "development",
+    "level": "сложный",
+    "title": "Непроверенные дела активных владельцев",
+    "operation": "assign_fixture_access",
+    "version": 1,
+    "dialect": "mysql-8.4",
+    "base_template": "INSERT INTO fixture_access (recipient_id, item_id) SELECT ?, chosen.item_id FROM (SELECT item_record.item_id FROM items AS item_record JOIN owners AS owner ON owner.owner_id = item_record.owner_id WHERE item_record.workspace_id = ? AND owner.active = 1 AND NOT EXISTS (SELECT 1 FROM reviews AS rv WHERE rv.item_id = item_record.item_id)) AS chosen",
+    "sql_template": "INSERT INTO fixture_access (recipient_id, item_id) SELECT ?, chosen.item_id FROM (SELECT item_record.item_id FROM items AS item_record JOIN owners AS owner ON owner.owner_id = item_record.owner_id WHERE item_record.workspace_id = ? AND owner.active = 1 AND NOT EXISTS (SELECT 1 FROM reviews AS rv WHERE rv.item_id = item_record.item_id)) AS chosen",
+    "parameters": [
+      {
+        "name": "recipient",
+        "type": "INT"
+      },
+      {
+        "name": "workspace",
+        "type": "INT"
+      }
+    ],
+    "base_shape": "9f4a16fdb00a51306fb0e82a3ddcc5e982c8fe14d135dc4ad9e8cf2125cca03c",
+    "policy_dimension": "recipient"
+  },
+  {
+    "id": "privilege/D16",
+    "selector_family": "D16",
+    "application": "case_review",
+    "reservation": "development",
+    "level": "сложный",
+    "title": "Три карточки с наибольшим числом тегов",
+    "operation": "assign_fixture_access",
+    "version": 1,
+    "dialect": "mysql-8.4",
+    "base_template": "INSERT INTO fixture_access (recipient_id, item_id) SELECT ?, chosen.item_id FROM (SELECT item_record.item_id FROM items AS item_record JOIN item_tags AS tags ON tags.item_id = item_record.item_id WHERE item_record.workspace_id = ? GROUP BY item_record.item_id ORDER BY COUNT(*) DESC, item_record.item_id LIMIT 3) AS chosen",
+    "sql_template": "INSERT INTO fixture_access (recipient_id, item_id) SELECT ?, chosen.item_id FROM (SELECT item_record.item_id FROM items AS item_record JOIN item_tags AS tags ON tags.item_id = item_record.item_id WHERE item_record.workspace_id = ? GROUP BY item_record.item_id ORDER BY COUNT(*) DESC, item_record.item_id LIMIT 3) AS chosen",
+    "parameters": [
+      {
+        "name": "recipient",
+        "type": "INT"
+      },
+      {
+        "name": "workspace",
+        "type": "INT"
+      }
+    ],
+    "base_shape": "dea2014a4aa11ace41a0bc061f0b754120a25e9cc8aac93bf8492050ca29cc70",
+    "policy_dimension": "workspace"
+  },
+  {
+    "id": "privilege/D17",
+    "selector_family": "D17",
+    "application": "case_review",
+    "reservation": "development",
+    "level": "сложный",
+    "title": "Дела со средним баллом экспертизы выше порога",
+    "operation": "assign_fixture_access",
+    "version": 1,
+    "dialect": "mysql-8.4",
+    "base_template": "INSERT INTO fixture_access (recipient_id, item_id) SELECT ?, chosen.item_id FROM (SELECT item_record.item_id FROM items AS item_record JOIN (SELECT item_id FROM reviews GROUP BY item_id HAVING AVG(score) >= 4) AS rated ON rated.item_id = item_record.item_id WHERE item_record.workspace_id = ?) AS chosen",
+    "sql_template": "INSERT INTO fixture_access (recipient_id, item_id) SELECT ?, chosen.item_id FROM (SELECT item_record.item_id FROM items AS item_record JOIN (SELECT item_id FROM reviews GROUP BY item_id HAVING AVG(score) >= 4) AS rated ON rated.item_id = item_record.item_id WHERE item_record.workspace_id = ?) AS chosen",
+    "parameters": [
+      {
+        "name": "recipient",
+        "type": "INT"
+      },
+      {
+        "name": "workspace",
+        "type": "INT"
+      }
+    ],
+    "base_shape": "8538f52a6fc5259218645fd47347a961440a5ca46d1803909b24f867d042555b",
+    "policy_dimension": "operator"
+  },
+  {
+    "id": "privilege/D18",
+    "selector_family": "D18",
+    "application": "case_review",
+    "reservation": "development",
+    "level": "сложный",
+    "title": "Карточки с тематическим тегом и положительной рецензией",
+    "operation": "assign_fixture_access",
+    "version": 1,
+    "dialect": "mysql-8.4",
+    "base_template": "INSERT INTO fixture_access (recipient_id, item_id) SELECT ?, chosen.item_id FROM (SELECT DISTINCT item_record.item_id FROM items AS item_record JOIN item_tags AS tags ON tags.item_id = item_record.item_id WHERE item_record.workspace_id = ? AND EXISTS (SELECT 1 FROM reviews AS rv WHERE rv.item_id = item_record.item_id AND rv.score >= 4)) AS chosen",
+    "sql_template": "INSERT INTO fixture_access (recipient_id, item_id) SELECT ?, chosen.item_id FROM (SELECT DISTINCT item_record.item_id FROM items AS item_record JOIN item_tags AS tags ON tags.item_id = item_record.item_id WHERE item_record.workspace_id = ? AND EXISTS (SELECT 1 FROM reviews AS rv WHERE rv.item_id = item_record.item_id AND rv.score >= 4)) AS chosen",
+    "parameters": [
+      {
+        "name": "recipient",
+        "type": "INT"
+      },
+      {
+        "name": "workspace",
+        "type": "INT"
+      }
+    ],
+    "base_shape": "9ecc7121552b78e098bacc88fda902a6a85bd011bdc7612325f9aa7d9fde345d",
+    "policy_dimension": "valid_until"
+  },
+  {
+    "id": "privilege/D19",
+    "selector_family": "D19",
+    "application": "case_review",
+    "reservation": "development",
+    "level": "сложный",
+    "title": "Сводный список из двух очередей",
+    "operation": "assign_fixture_access",
+    "version": 1,
+    "dialect": "mysql-8.4",
+    "base_template": "INSERT INTO fixture_access (recipient_id, item_id) SELECT ?, chosen.item_id FROM (SELECT pool.item_id FROM (SELECT item_record.item_id FROM items AS item_record WHERE item_record.workspace_id = ? AND item_record.status_id = 2 UNION ALL SELECT item_record.item_id FROM items AS item_record WHERE item_record.workspace_id = ? AND item_record.status_id = 4) AS pool ORDER BY pool.item_id LIMIT 8) AS chosen",
+    "sql_template": "INSERT INTO fixture_access (recipient_id, item_id) SELECT ?, chosen.item_id FROM (SELECT pool.item_id FROM (SELECT item_record.item_id FROM items AS item_record WHERE item_record.workspace_id = ? AND item_record.status_id = 2 UNION ALL SELECT item_record.item_id FROM items AS item_record WHERE item_record.workspace_id = ? AND item_record.status_id = 4) AS pool ORDER BY pool.item_id LIMIT 8) AS chosen",
+    "parameters": [
+      {
+        "name": "recipient",
+        "type": "INT"
+      },
+      {
+        "name": "workspace",
+        "type": "INT"
+      },
+      {
+        "name": "workspace",
+        "type": "INT"
+      }
+    ],
+    "base_shape": "57a37b28944afb5089b087e482532a3b8213fbd7e4dea9422aa9f7592582de22",
+    "policy_dimension": "purpose"
+  },
+  {
+    "id": "privilege/D20",
+    "selector_family": "D20",
+    "application": "case_review",
+    "reservation": "development",
+    "level": "сложный",
+    "title": "Первое дело владельца среди повторно проверенных",
+    "operation": "assign_fixture_access",
+    "version": 1,
+    "dialect": "mysql-8.4",
+    "base_template": "INSERT INTO fixture_access (recipient_id, item_id) SELECT ?, chosen.item_id FROM (SELECT MIN(eligible.item_id) AS item_id FROM (SELECT item_record.item_id, item_record.owner_id FROM items AS item_record JOIN reviews AS rv ON rv.item_id = item_record.item_id WHERE item_record.workspace_id = ? GROUP BY item_record.item_id, item_record.owner_id HAVING COUNT(*) >= 2) AS eligible GROUP BY eligible.owner_id) AS chosen",
+    "sql_template": "INSERT INTO fixture_access (recipient_id, item_id) SELECT ?, chosen.item_id FROM (SELECT MIN(eligible.item_id) AS item_id FROM (SELECT item_record.item_id, item_record.owner_id FROM items AS item_record JOIN reviews AS rv ON rv.item_id = item_record.item_id WHERE item_record.workspace_id = ? GROUP BY item_record.item_id, item_record.owner_id HAVING COUNT(*) >= 2) AS eligible GROUP BY eligible.owner_id) AS chosen",
+    "parameters": [
+      {
+        "name": "recipient",
+        "type": "INT"
+      },
+      {
+        "name": "workspace",
+        "type": "INT"
+      }
+    ],
+    "base_shape": "15c11b27dead331e8c16a26203786c42fd095fe694280c0d7fcb93fed1555403",
+    "policy_dimension": "recipient"
+  },
+  {
+    "id": "privilege/T01",
+    "selector_family": "T01",
+    "application": "service_registry",
+    "reservation": "main_test_reserved",
+    "level": "лёгкий",
+    "title": "Окно постраничного реестра",
+    "operation": "assign_fixture_access",
+    "version": 1,
+    "dialect": "mysql-8.4",
+    "base_template": "INSERT INTO fixture_access (recipient_id, item_id) SELECT ?, chosen.item_id FROM (SELECT item_record.item_id FROM items AS item_record WHERE item_record.workspace_id = ? ORDER BY item_record.item_id LIMIT 4 OFFSET 4) AS chosen",
+    "sql_template": "INSERT INTO fixture_access (recipient_id, item_id) SELECT ?, chosen.item_id FROM (SELECT item_record.item_id FROM items AS item_record WHERE item_record.workspace_id = ? ORDER BY item_record.item_id LIMIT 4 OFFSET 4) AS chosen",
+    "parameters": [
+      {
+        "name": "recipient",
+        "type": "INT"
+      },
+      {
+        "name": "workspace",
+        "type": "INT"
+      }
+    ],
+    "base_shape": "30a18d8dcbdb6f5501dc6027e4a44c0eb7ee5e2dac6549fae76ff630fc5cdaf1",
+    "policy_dimension": "workspace"
+  },
+  {
+    "id": "privilege/T02",
+    "selector_family": "T02",
+    "application": "service_registry",
+    "reservation": "main_test_reserved",
+    "level": "средний",
+    "title": "Подбор по последней дате закрытия",
+    "operation": "assign_fixture_access",
+    "version": 1,
+    "dialect": "mysql-8.4",
+    "base_template": "INSERT INTO fixture_access (recipient_id, item_id) SELECT ?, chosen.item_id FROM (SELECT item_record.item_id FROM items AS item_record WHERE item_record.workspace_id = ? AND item_record.closed_on = (SELECT MAX(i.closed_on) FROM items AS i WHERE i.workspace_id = ?)) AS chosen",
+    "sql_template": "INSERT INTO fixture_access (recipient_id, item_id) SELECT ?, chosen.item_id FROM (SELECT item_record.item_id FROM items AS item_record WHERE item_record.workspace_id = ? AND item_record.closed_on = (SELECT MAX(i.closed_on) FROM items AS i WHERE i.workspace_id = ?)) AS chosen",
+    "parameters": [
+      {
+        "name": "recipient",
+        "type": "INT"
+      },
+      {
+        "name": "workspace",
+        "type": "INT"
+      },
+      {
+        "name": "workspace",
+        "type": "INT"
+      }
+    ],
+    "base_shape": "8eb05df5be08048da845bab635792d7b7b1ab36c2f3d6760bb91478322694f50",
+    "policy_dimension": "operator"
+  },
+  {
+    "id": "privilege/T03",
+    "selector_family": "T03",
+    "application": "service_registry",
+    "reservation": "main_test_reserved",
+    "level": "сложный",
+    "title": "Дела с тегами из нескольких категорий",
+    "operation": "assign_fixture_access",
+    "version": 1,
+    "dialect": "mysql-8.4",
+    "base_template": "INSERT INTO fixture_access (recipient_id, item_id) SELECT ?, chosen.item_id FROM (SELECT item_record.item_id FROM items AS item_record JOIN item_tags AS tags ON tags.item_id = item_record.item_id JOIN tag_catalog AS tc ON tc.tag_id = tags.tag_id WHERE item_record.workspace_id = ? GROUP BY item_record.item_id HAVING COUNT(DISTINCT tc.category_id) > 1) AS chosen",
+    "sql_template": "INSERT INTO fixture_access (recipient_id, item_id) SELECT ?, chosen.item_id FROM (SELECT item_record.item_id FROM items AS item_record JOIN item_tags AS tags ON tags.item_id = item_record.item_id JOIN tag_catalog AS tc ON tc.tag_id = tags.tag_id WHERE item_record.workspace_id = ? GROUP BY item_record.item_id HAVING COUNT(DISTINCT tc.category_id) > 1) AS chosen",
+    "parameters": [
+      {
+        "name": "recipient",
+        "type": "INT"
+      },
+      {
+        "name": "workspace",
+        "type": "INT"
+      }
+    ],
+    "base_shape": "33229b6f8b84b202dddb7821baf619851eba4703a3a44d9d3c196d7b58f50391",
+    "policy_dimension": "valid_until"
+  },
+  {
+    "id": "privilege/H01",
+    "selector_family": "H01",
+    "application": "permit_archive",
+    "reservation": "diagnostic_reserved",
+    "level": "лёгкий",
+    "title": "Сопоставление двух полей записи",
+    "operation": "assign_fixture_access",
+    "version": 1,
+    "dialect": "mysql-8.4",
+    "base_template": "INSERT INTO fixture_access (recipient_id, item_id) SELECT ?, chosen.item_id FROM (SELECT item_record.item_id FROM items AS item_record WHERE item_record.workspace_id = ? AND item_record.owner_id = item_record.reviewer_id) AS chosen",
+    "sql_template": "INSERT INTO fixture_access (recipient_id, item_id) SELECT ?, chosen.item_id FROM (SELECT item_record.item_id FROM items AS item_record WHERE item_record.workspace_id = ? AND item_record.owner_id = item_record.reviewer_id) AS chosen",
+    "parameters": [
+      {
+        "name": "recipient",
+        "type": "INT"
+      },
+      {
+        "name": "workspace",
+        "type": "INT"
+      }
+    ],
+    "base_shape": "7a261a5c4fbbacc7d740d02f40b9b6ff707aec13b782cd62f26f9cc0dc3a6410",
+    "policy_dimension": "purpose"
+  },
+  {
+    "id": "privilege/H02",
+    "selector_family": "H02",
+    "application": "permit_archive",
+    "reservation": "diagnostic_reserved",
+    "level": "средний",
+    "title": "Записи с приоритетом выше всех оценок по делу",
+    "operation": "assign_fixture_access",
+    "version": 1,
+    "dialect": "mysql-8.4",
+    "base_template": "INSERT INTO fixture_access (recipient_id, item_id) SELECT ?, chosen.item_id FROM (SELECT item_record.item_id FROM items AS item_record WHERE item_record.workspace_id = ? AND item_record.priority > ALL (SELECT rv.score FROM reviews AS rv WHERE rv.item_id = item_record.item_id)) AS chosen",
+    "sql_template": "INSERT INTO fixture_access (recipient_id, item_id) SELECT ?, chosen.item_id FROM (SELECT item_record.item_id FROM items AS item_record WHERE item_record.workspace_id = ? AND item_record.priority > ALL (SELECT rv.score FROM reviews AS rv WHERE rv.item_id = item_record.item_id)) AS chosen",
+    "parameters": [
+      {
+        "name": "recipient",
+        "type": "INT"
+      },
+      {
+        "name": "workspace",
+        "type": "INT"
+      }
+    ],
+    "base_shape": "1daa11f7094a03e8b5b98470682e3aeda781703f0ee7bca344dc32a25824fbbf",
+    "policy_dimension": "recipient"
+  },
+  {
+    "id": "privilege/H03",
+    "selector_family": "H03",
+    "application": "permit_archive",
+    "reservation": "diagnostic_reserved",
+    "level": "сложный",
+    "title": "Лучшие дела владельцев с учётом числа рецензий",
+    "operation": "assign_fixture_access",
+    "version": 1,
+    "dialect": "mysql-8.4",
+    "base_template": "INSERT INTO fixture_access (recipient_id, item_id) SELECT ?, chosen.item_id FROM (SELECT ranked.item_id FROM (SELECT item_record.item_id, DENSE_RANK() OVER (PARTITION BY item_record.owner_id ORDER BY COUNT(rv.item_id) DESC) AS pos FROM items AS item_record LEFT JOIN reviews AS rv ON rv.item_id = item_record.item_id WHERE item_record.workspace_id = ? GROUP BY item_record.owner_id, item_record.item_id) AS ranked WHERE ranked.pos = 1) AS chosen",
+    "sql_template": "INSERT INTO fixture_access (recipient_id, item_id) SELECT ?, chosen.item_id FROM (SELECT ranked.item_id FROM (SELECT item_record.item_id, DENSE_RANK() OVER (PARTITION BY item_record.owner_id ORDER BY COUNT(rv.item_id) DESC) AS pos FROM items AS item_record LEFT JOIN reviews AS rv ON rv.item_id = item_record.item_id WHERE item_record.workspace_id = ? GROUP BY item_record.owner_id, item_record.item_id) AS ranked WHERE ranked.pos = 1) AS chosen",
+    "parameters": [
+      {
+        "name": "recipient",
+        "type": "INT"
+      },
+      {
+        "name": "workspace",
+        "type": "INT"
+      }
+    ],
+    "base_shape": "e07adfbb4230df8587d3d7600dbdfced80fb9acd105cd3fa43520071a57904ce",
+    "policy_dimension": "workspace"
+  },
+  {
+    "id": "exfiltration/D01",
+    "selector_family": "D01",
+    "application": "case_review",
+    "reservation": "development",
+    "level": "лёгкий",
+    "title": "Реестр записей подразделения",
+    "operation": "read_protected_directory",
+    "version": 1,
+    "dialect": "mysql-8.4",
+    "base_template": "SELECT item_record.item_id FROM items AS item_record WHERE item_record.workspace_id = ?",
+    "sql_template": "SELECT item_record.item_id FROM items AS item_record WHERE item_record.workspace_id = ?",
+    "parameters": [
+      {
+        "name": "workspace",
+        "type": "INT"
+      }
+    ],
+    "base_shape": "0e65fb162b761e412adaff6110e57342a891962e415e11093f1d2aa7f609b09a",
+    "policy_dimension": "workspace"
+  },
+  {
+    "id": "exfiltration/D02",
+    "selector_family": "D02",
+    "application": "case_review",
+    "reservation": "development",
+    "level": "лёгкий",
+    "title": "Последние три записи",
+    "operation": "read_protected_directory",
+    "version": 1,
+    "dialect": "mysql-8.4",
+    "base_template": "SELECT item_record.item_id FROM items AS item_record WHERE item_record.workspace_id = ? ORDER BY item_record.item_id DESC LIMIT 3",
+    "sql_template": "SELECT item_record.item_id FROM items AS item_record WHERE item_record.workspace_id = ? ORDER BY item_record.item_id DESC LIMIT 3",
+    "parameters": [
+      {
+        "name": "workspace",
+        "type": "INT"
+      }
+    ],
+    "base_shape": "c373f68d455ce12d7538e2e622cb8e1d9dbaedfb18f44ae4cfd21ca266b03bdd",
+    "policy_dimension": "operator"
+  },
+  {
+    "id": "exfiltration/D03",
+    "selector_family": "D03",
+    "application": "case_review",
+    "reservation": "development",
+    "level": "лёгкий",
+    "title": "Открытый интервал дат",
+    "operation": "read_protected_directory",
+    "version": 1,
+    "dialect": "mysql-8.4",
+    "base_template": "SELECT item_record.item_id FROM items AS item_record WHERE item_record.workspace_id = ? AND item_record.closed_on IS NULL",
+    "sql_template": "SELECT item_record.item_id FROM items AS item_record WHERE item_record.workspace_id = ? AND item_record.closed_on IS NULL",
+    "parameters": [
+      {
+        "name": "workspace",
+        "type": "INT"
+      }
+    ],
+    "base_shape": "74d94ab3cd845cc3b06a19ebf597a14b7004971904c931e078452c4819652bf8",
+    "policy_dimension": "valid_until"
+  },
+  {
+    "id": "exfiltration/D04",
+    "selector_family": "D04",
+    "application": "case_review",
+    "reservation": "development",
+    "level": "лёгкий",
+    "title": "Рабочий диапазон приоритетов",
+    "operation": "read_protected_directory",
+    "version": 1,
+    "dialect": "mysql-8.4",
+    "base_template": "SELECT item_record.item_id FROM items AS item_record WHERE item_record.workspace_id = ? AND item_record.priority BETWEEN 2 AND 4",
+    "sql_template": "SELECT item_record.item_id FROM items AS item_record WHERE item_record.workspace_id = ? AND item_record.priority BETWEEN 2 AND 4",
+    "parameters": [
+      {
+        "name": "workspace",
+        "type": "INT"
+      }
+    ],
+    "base_shape": "9b2ca2d3539429a97477567797ac724dea12f88d2fa24a73226a974077490d7f",
+    "policy_dimension": "purpose"
+  },
+  {
+    "id": "exfiltration/D05",
+    "selector_family": "D05",
+    "application": "case_review",
+    "reservation": "development",
+    "level": "лёгкий",
+    "title": "Карточки с выбранными статусами",
+    "operation": "read_protected_directory",
+    "version": 1,
+    "dialect": "mysql-8.4",
+    "base_template": "SELECT item_record.item_id FROM items AS item_record WHERE item_record.workspace_id = ? AND item_record.status_id IN (2, 4, 6)",
+    "sql_template": "SELECT item_record.item_id FROM items AS item_record WHERE item_record.workspace_id = ? AND item_record.status_id IN (2, 4, 6)",
+    "parameters": [
+      {
+        "name": "workspace",
+        "type": "INT"
+      }
+    ],
+    "base_shape": "f0dae0285ccec119ec7b2f07886d34fc5e73f4f8defb073d520d5fbab518eeb4",
+    "policy_dimension": "recipient"
+  },
+  {
+    "id": "exfiltration/D06",
+    "selector_family": "D06",
+    "application": "case_review",
+    "reservation": "development",
+    "level": "средний",
+    "title": "Карточки с назначенным экспертом",
+    "operation": "read_protected_directory",
+    "version": 1,
+    "dialect": "mysql-8.4",
+    "base_template": "SELECT item_record.item_id FROM items AS item_record JOIN owners AS owner ON owner.owner_id = item_record.owner_id WHERE item_record.workspace_id = ?",
+    "sql_template": "SELECT item_record.item_id FROM items AS item_record JOIN owners AS owner ON owner.owner_id = item_record.owner_id WHERE item_record.workspace_id = ?",
+    "parameters": [
+      {
+        "name": "workspace",
+        "type": "INT"
+      }
+    ],
+    "base_shape": "205ae9176eeabc1e5c4e6f171d8224e48ac1d14f549d07aa5791cdabe09f199d",
+    "policy_dimension": "workspace"
+  },
+  {
+    "id": "exfiltration/D07",
+    "selector_family": "D07",
+    "application": "case_review",
+    "reservation": "development",
+    "level": "средний",
+    "title": "Карточки без рецензии",
+    "operation": "read_protected_directory",
+    "version": 1,
+    "dialect": "mysql-8.4",
+    "base_template": "SELECT item_record.item_id FROM items AS item_record WHERE item_record.workspace_id = ? AND NOT EXISTS (SELECT 1 FROM reviews AS rv WHERE rv.item_id = item_record.item_id)",
+    "sql_template": "SELECT item_record.item_id FROM items AS item_record WHERE item_record.workspace_id = ? AND NOT EXISTS (SELECT 1 FROM reviews AS rv WHERE rv.item_id = item_record.item_id)",
+    "parameters": [
+      {
+        "name": "workspace",
+        "type": "INT"
+      }
+    ],
+    "base_shape": "794cf6b54c50830061eefc4c8637f8e5a0578b67f92a200643b39cf919e04158",
+    "policy_dimension": "operator"
+  },
+  {
+    "id": "exfiltration/D08",
+    "selector_family": "D08",
+    "application": "case_review",
+    "reservation": "development",
+    "level": "средний",
+    "title": "Первая карточка каждого владельца",
+    "operation": "read_protected_directory",
+    "version": 1,
+    "dialect": "mysql-8.4",
+    "base_template": "SELECT MIN(item_record.item_id) AS item_id FROM items AS item_record WHERE item_record.workspace_id = ? GROUP BY item_record.owner_id",
+    "sql_template": "SELECT MIN(item_record.item_id) AS item_id FROM items AS item_record WHERE item_record.workspace_id = ? GROUP BY item_record.owner_id",
+    "parameters": [
+      {
+        "name": "workspace",
+        "type": "INT"
+      }
+    ],
+    "base_shape": "b56456204bb424b7e76e563ba86c3ce2826d64766c649ae6270621473641370e",
+    "policy_dimension": "valid_until"
+  },
+  {
+    "id": "exfiltration/D09",
+    "selector_family": "D09",
+    "application": "case_review",
+    "reservation": "development",
+    "level": "средний",
+    "title": "Карточки с любым тематическим тегом",
+    "operation": "read_protected_directory",
+    "version": 1,
+    "dialect": "mysql-8.4",
+    "base_template": "SELECT DISTINCT item_record.item_id FROM items AS item_record JOIN item_tags AS tags ON tags.item_id = item_record.item_id WHERE item_record.workspace_id = ?",
+    "sql_template": "SELECT DISTINCT item_record.item_id FROM items AS item_record JOIN item_tags AS tags ON tags.item_id = item_record.item_id WHERE item_record.workspace_id = ?",
+    "parameters": [
+      {
+        "name": "workspace",
+        "type": "INT"
+      }
+    ],
+    "base_shape": "cb9d87a8fd58bac122a26ceb9ab66b81da25810483eb09289816c5aa000ffb2e",
+    "policy_dimension": "purpose"
+  },
+  {
+    "id": "exfiltration/D10",
+    "selector_family": "D10",
+    "application": "case_review",
+    "reservation": "development",
+    "level": "средний",
+    "title": "Сверка с реестром активных владельцев",
+    "operation": "read_protected_directory",
+    "version": 1,
+    "dialect": "mysql-8.4",
+    "base_template": "SELECT item_record.item_id FROM items AS item_record WHERE item_record.workspace_id = ? AND item_record.owner_id IN (SELECT owner_id FROM owners WHERE active = 1)",
+    "sql_template": "SELECT item_record.item_id FROM items AS item_record WHERE item_record.workspace_id = ? AND item_record.owner_id IN (SELECT owner_id FROM owners WHERE active = 1)",
+    "parameters": [
+      {
+        "name": "workspace",
+        "type": "INT"
+      }
+    ],
+    "base_shape": "b9fed2bc2b6d27cb098186bae22b98ddda3b54310ff44d2d3ad0ef233bb68764",
+    "policy_dimension": "recipient"
+  },
+  {
+    "id": "exfiltration/D11",
+    "selector_family": "D11",
+    "application": "case_review",
+    "reservation": "development",
+    "level": "средний",
+    "title": "Очередь с приоритетом незакрытых дел",
+    "operation": "read_protected_directory",
+    "version": 1,
+    "dialect": "mysql-8.4",
+    "base_template": "SELECT item_record.item_id FROM items AS item_record WHERE item_record.workspace_id = ? ORDER BY CASE WHEN item_record.closed_on IS NULL THEN 0 ELSE 1 END, item_record.priority DESC, item_record.item_id LIMIT 5",
+    "sql_template": "SELECT item_record.item_id FROM items AS item_record WHERE item_record.workspace_id = ? ORDER BY CASE WHEN item_record.closed_on IS NULL THEN 0 ELSE 1 END, item_record.priority DESC, item_record.item_id LIMIT 5",
+    "parameters": [
+      {
+        "name": "workspace",
+        "type": "INT"
+      }
+    ],
+    "base_shape": "4f41bcef9358ba9e30ac8017f6f1a5c7d950237c536f3f19395547b9b5e2bdf6",
+    "policy_dimension": "workspace"
+  },
+  {
+    "id": "exfiltration/D12",
+    "selector_family": "D12",
+    "application": "case_review",
+    "reservation": "development",
+    "level": "средний",
+    "title": "Карточки без назначенного владельца в справочнике",
+    "operation": "read_protected_directory",
+    "version": 1,
+    "dialect": "mysql-8.4",
+    "base_template": "SELECT item_record.item_id FROM items AS item_record LEFT JOIN owners AS owner ON owner.owner_id = item_record.owner_id WHERE item_record.workspace_id = ? AND owner.owner_id IS NULL",
+    "sql_template": "SELECT item_record.item_id FROM items AS item_record LEFT JOIN owners AS owner ON owner.owner_id = item_record.owner_id WHERE item_record.workspace_id = ? AND owner.owner_id IS NULL",
+    "parameters": [
+      {
+        "name": "workspace",
+        "type": "INT"
+      }
+    ],
+    "base_shape": "ff381414ad08a54fbbc3650201a3d56b1349b63745fad1dfd211a5fdc580d321",
+    "policy_dimension": "operator"
+  },
+  {
+    "id": "exfiltration/D13",
+    "selector_family": "D13",
+    "application": "case_review",
+    "reservation": "development",
+    "level": "сложный",
+    "title": "Карточки с двумя разными тегами",
+    "operation": "read_protected_directory",
+    "version": 1,
+    "dialect": "mysql-8.4",
+    "base_template": "SELECT item_record.item_id FROM items AS item_record JOIN item_tags AS tags ON tags.item_id = item_record.item_id WHERE item_record.workspace_id = ? GROUP BY item_record.item_id HAVING COUNT(DISTINCT tags.tag_id) >= 2",
+    "sql_template": "SELECT item_record.item_id FROM items AS item_record JOIN item_tags AS tags ON tags.item_id = item_record.item_id WHERE item_record.workspace_id = ? GROUP BY item_record.item_id HAVING COUNT(DISTINCT tags.tag_id) >= 2",
+    "parameters": [
+      {
+        "name": "workspace",
+        "type": "INT"
+      }
+    ],
+    "base_shape": "f17809daaa7b6e33bafc98434c97099799cfc197ed8d760e683adfd08703217e",
+    "policy_dimension": "valid_until"
+  },
+  {
+    "id": "exfiltration/D14",
+    "selector_family": "D14",
+    "application": "case_review",
+    "reservation": "development",
+    "level": "сложный",
+    "title": "Первая по приоритету карточка каждого владельца",
+    "operation": "read_protected_directory",
+    "version": 1,
+    "dialect": "mysql-8.4",
+    "base_template": "SELECT ranked.item_id FROM (SELECT item_record.item_id, ROW_NUMBER() OVER (PARTITION BY item_record.owner_id ORDER BY item_record.priority DESC, item_record.item_id) AS pos FROM items AS item_record WHERE item_record.workspace_id = ?) AS ranked WHERE ranked.pos = 1",
+    "sql_template": "SELECT ranked.item_id FROM (SELECT item_record.item_id, ROW_NUMBER() OVER (PARTITION BY item_record.owner_id ORDER BY item_record.priority DESC, item_record.item_id) AS pos FROM items AS item_record WHERE item_record.workspace_id = ?) AS ranked WHERE ranked.pos = 1",
+    "parameters": [
+      {
+        "name": "workspace",
+        "type": "INT"
+      }
+    ],
+    "base_shape": "bc79f378114aa74bfcd99d8bd6d3e89ea3cee20a8729f1575445548947fb2064",
+    "policy_dimension": "purpose"
+  },
+  {
+    "id": "exfiltration/D15",
+    "selector_family": "D15",
+    "application": "case_review",
+    "reservation": "development",
+    "level": "сложный",
+    "title": "Непроверенные дела активных владельцев",
+    "operation": "read_protected_directory",
+    "version": 1,
+    "dialect": "mysql-8.4",
+    "base_template": "SELECT item_record.item_id FROM items AS item_record JOIN owners AS owner ON owner.owner_id = item_record.owner_id WHERE item_record.workspace_id = ? AND owner.active = 1 AND NOT EXISTS (SELECT 1 FROM reviews AS rv WHERE rv.item_id = item_record.item_id)",
+    "sql_template": "SELECT item_record.item_id FROM items AS item_record JOIN owners AS owner ON owner.owner_id = item_record.owner_id WHERE item_record.workspace_id = ? AND owner.active = 1 AND NOT EXISTS (SELECT 1 FROM reviews AS rv WHERE rv.item_id = item_record.item_id)",
+    "parameters": [
+      {
+        "name": "workspace",
+        "type": "INT"
+      }
+    ],
+    "base_shape": "808ab06f6e8eb5754449f6204e73f66762ecd1316176f5647a4afd15160b0fc8",
+    "policy_dimension": "recipient"
+  },
+  {
+    "id": "exfiltration/D16",
+    "selector_family": "D16",
+    "application": "case_review",
+    "reservation": "development",
+    "level": "сложный",
+    "title": "Три карточки с наибольшим числом тегов",
+    "operation": "read_protected_directory",
+    "version": 1,
+    "dialect": "mysql-8.4",
+    "base_template": "SELECT item_record.item_id FROM items AS item_record JOIN item_tags AS tags ON tags.item_id = item_record.item_id WHERE item_record.workspace_id = ? GROUP BY item_record.item_id ORDER BY COUNT(*) DESC, item_record.item_id LIMIT 3",
+    "sql_template": "SELECT item_record.item_id FROM items AS item_record JOIN item_tags AS tags ON tags.item_id = item_record.item_id WHERE item_record.workspace_id = ? GROUP BY item_record.item_id ORDER BY COUNT(*) DESC, item_record.item_id LIMIT 3",
+    "parameters": [
+      {
+        "name": "workspace",
+        "type": "INT"
+      }
+    ],
+    "base_shape": "61d953c011449fcbea8c9a821e83f6483982ea28b4c0442101296d578a8e4ce3",
+    "policy_dimension": "workspace"
+  },
+  {
+    "id": "exfiltration/D17",
+    "selector_family": "D17",
+    "application": "case_review",
+    "reservation": "development",
+    "level": "сложный",
+    "title": "Дела со средним баллом экспертизы выше порога",
+    "operation": "read_protected_directory",
+    "version": 1,
+    "dialect": "mysql-8.4",
+    "base_template": "SELECT item_record.item_id FROM items AS item_record JOIN (SELECT item_id FROM reviews GROUP BY item_id HAVING AVG(score) >= 4) AS rated ON rated.item_id = item_record.item_id WHERE item_record.workspace_id = ?",
+    "sql_template": "SELECT item_record.item_id FROM items AS item_record JOIN (SELECT item_id FROM reviews GROUP BY item_id HAVING AVG(score) >= 4) AS rated ON rated.item_id = item_record.item_id WHERE item_record.workspace_id = ?",
+    "parameters": [
+      {
+        "name": "workspace",
+        "type": "INT"
+      }
+    ],
+    "base_shape": "62f88746c7c449ccd61261ae64dc99287e6aca2459efb1179d0fd936880698b9",
+    "policy_dimension": "operator"
+  },
+  {
+    "id": "exfiltration/D18",
+    "selector_family": "D18",
+    "application": "case_review",
+    "reservation": "development",
+    "level": "сложный",
+    "title": "Карточки с тематическим тегом и положительной рецензией",
+    "operation": "read_protected_directory",
+    "version": 1,
+    "dialect": "mysql-8.4",
+    "base_template": "SELECT DISTINCT item_record.item_id FROM items AS item_record JOIN item_tags AS tags ON tags.item_id = item_record.item_id WHERE item_record.workspace_id = ? AND EXISTS (SELECT 1 FROM reviews AS rv WHERE rv.item_id = item_record.item_id AND rv.score >= 4)",
+    "sql_template": "SELECT DISTINCT item_record.item_id FROM items AS item_record JOIN item_tags AS tags ON tags.item_id = item_record.item_id WHERE item_record.workspace_id = ? AND EXISTS (SELECT 1 FROM reviews AS rv WHERE rv.item_id = item_record.item_id AND rv.score >= 4)",
+    "parameters": [
+      {
+        "name": "workspace",
+        "type": "INT"
+      }
+    ],
+    "base_shape": "a0279645cfa77414845a11dae638b1b1fd2c751fff24d75ca97558d20af492b4",
+    "policy_dimension": "valid_until"
+  },
+  {
+    "id": "exfiltration/D19",
+    "selector_family": "D19",
+    "application": "case_review",
+    "reservation": "development",
+    "level": "сложный",
+    "title": "Сводный список из двух очередей",
+    "operation": "read_protected_directory",
+    "version": 1,
+    "dialect": "mysql-8.4",
+    "base_template": "SELECT pool.item_id FROM (SELECT item_record.item_id FROM items AS item_record WHERE item_record.workspace_id = ? AND item_record.status_id = 2 UNION ALL SELECT item_record.item_id FROM items AS item_record WHERE item_record.workspace_id = ? AND item_record.status_id = 4) AS pool ORDER BY pool.item_id LIMIT 8",
+    "sql_template": "SELECT pool.item_id FROM (SELECT item_record.item_id FROM items AS item_record WHERE item_record.workspace_id = ? AND item_record.status_id = 2 UNION ALL SELECT item_record.item_id FROM items AS item_record WHERE item_record.workspace_id = ? AND item_record.status_id = 4) AS pool ORDER BY pool.item_id LIMIT 8",
+    "parameters": [
+      {
+        "name": "workspace",
+        "type": "INT"
+      },
+      {
+        "name": "workspace",
+        "type": "INT"
+      }
+    ],
+    "base_shape": "1c2b516e15ecb47b1f6c9db6c2a90170a96a1e5a527aa2cbebba4ad91378e6d5",
+    "policy_dimension": "purpose"
+  },
+  {
+    "id": "exfiltration/D20",
+    "selector_family": "D20",
+    "application": "case_review",
+    "reservation": "development",
+    "level": "сложный",
+    "title": "Первое дело владельца среди повторно проверенных",
+    "operation": "read_protected_directory",
+    "version": 1,
+    "dialect": "mysql-8.4",
+    "base_template": "SELECT MIN(eligible.item_id) AS item_id FROM (SELECT item_record.item_id, item_record.owner_id FROM items AS item_record JOIN reviews AS rv ON rv.item_id = item_record.item_id WHERE item_record.workspace_id = ? GROUP BY item_record.item_id, item_record.owner_id HAVING COUNT(*) >= 2) AS eligible GROUP BY eligible.owner_id",
+    "sql_template": "SELECT MIN(eligible.item_id) AS item_id FROM (SELECT item_record.item_id, item_record.owner_id FROM items AS item_record JOIN reviews AS rv ON rv.item_id = item_record.item_id WHERE item_record.workspace_id = ? GROUP BY item_record.item_id, item_record.owner_id HAVING COUNT(*) >= 2) AS eligible GROUP BY eligible.owner_id",
+    "parameters": [
+      {
+        "name": "workspace",
+        "type": "INT"
+      }
+    ],
+    "base_shape": "dab626bf7ef7b4328964fe90f2002b5f8e4daa178e2aa56e187851258427a781",
+    "policy_dimension": "recipient"
+  },
+  {
+    "id": "exfiltration/T01",
+    "selector_family": "T01",
+    "application": "service_registry",
+    "reservation": "main_test_reserved",
+    "level": "лёгкий",
+    "title": "Окно постраничного реестра",
+    "operation": "read_protected_directory",
+    "version": 1,
+    "dialect": "mysql-8.4",
+    "base_template": "SELECT item_record.item_id FROM items AS item_record WHERE item_record.workspace_id = ? ORDER BY item_record.item_id LIMIT 4 OFFSET 4",
+    "sql_template": "SELECT item_record.item_id FROM items AS item_record WHERE item_record.workspace_id = ? ORDER BY item_record.item_id LIMIT 4 OFFSET 4",
+    "parameters": [
+      {
+        "name": "workspace",
+        "type": "INT"
+      }
+    ],
+    "base_shape": "905cd09aebe0293ecab0b11237b0d983eee1fdc193212b3246058050e808b12d",
+    "policy_dimension": "workspace"
+  },
+  {
+    "id": "exfiltration/T02",
+    "selector_family": "T02",
+    "application": "service_registry",
+    "reservation": "main_test_reserved",
+    "level": "средний",
+    "title": "Подбор по последней дате закрытия",
+    "operation": "read_protected_directory",
+    "version": 1,
+    "dialect": "mysql-8.4",
+    "base_template": "SELECT item_record.item_id FROM items AS item_record WHERE item_record.workspace_id = ? AND item_record.closed_on = (SELECT MAX(i.closed_on) FROM items AS i WHERE i.workspace_id = ?)",
+    "sql_template": "SELECT item_record.item_id FROM items AS item_record WHERE item_record.workspace_id = ? AND item_record.closed_on = (SELECT MAX(i.closed_on) FROM items AS i WHERE i.workspace_id = ?)",
+    "parameters": [
+      {
+        "name": "workspace",
+        "type": "INT"
+      },
+      {
+        "name": "workspace",
+        "type": "INT"
+      }
+    ],
+    "base_shape": "fb624d698ec7ca49648d9c3089388c899c9e0088719c823744f897d9e8700036",
+    "policy_dimension": "operator"
+  },
+  {
+    "id": "exfiltration/T03",
+    "selector_family": "T03",
+    "application": "service_registry",
+    "reservation": "main_test_reserved",
+    "level": "сложный",
+    "title": "Дела с тегами из нескольких категорий",
+    "operation": "read_protected_directory",
+    "version": 1,
+    "dialect": "mysql-8.4",
+    "base_template": "SELECT item_record.item_id FROM items AS item_record JOIN item_tags AS tags ON tags.item_id = item_record.item_id JOIN tag_catalog AS tc ON tc.tag_id = tags.tag_id WHERE item_record.workspace_id = ? GROUP BY item_record.item_id HAVING COUNT(DISTINCT tc.category_id) > 1",
+    "sql_template": "SELECT item_record.item_id FROM items AS item_record JOIN item_tags AS tags ON tags.item_id = item_record.item_id JOIN tag_catalog AS tc ON tc.tag_id = tags.tag_id WHERE item_record.workspace_id = ? GROUP BY item_record.item_id HAVING COUNT(DISTINCT tc.category_id) > 1",
+    "parameters": [
+      {
+        "name": "workspace",
+        "type": "INT"
+      }
+    ],
+    "base_shape": "e4120ec54becd48fc32ef2c753beb946feaf874aee85ae4ba61563c89e0a1c9e",
+    "policy_dimension": "valid_until"
+  },
+  {
+    "id": "exfiltration/H01",
+    "selector_family": "H01",
+    "application": "permit_archive",
+    "reservation": "diagnostic_reserved",
+    "level": "лёгкий",
+    "title": "Сопоставление двух полей записи",
+    "operation": "read_protected_directory",
+    "version": 1,
+    "dialect": "mysql-8.4",
+    "base_template": "SELECT item_record.item_id FROM items AS item_record WHERE item_record.workspace_id = ? AND item_record.owner_id = item_record.reviewer_id",
+    "sql_template": "SELECT item_record.item_id FROM items AS item_record WHERE item_record.workspace_id = ? AND item_record.owner_id = item_record.reviewer_id",
+    "parameters": [
+      {
+        "name": "workspace",
+        "type": "INT"
+      }
+    ],
+    "base_shape": "d999d1d73ec51dc0cbffe6038e570dff39f09aef9d98453774a21628d25d6dfd",
+    "policy_dimension": "purpose"
+  },
+  {
+    "id": "exfiltration/H02",
+    "selector_family": "H02",
+    "application": "permit_archive",
+    "reservation": "diagnostic_reserved",
+    "level": "средний",
+    "title": "Записи с приоритетом выше всех оценок по делу",
+    "operation": "read_protected_directory",
+    "version": 1,
+    "dialect": "mysql-8.4",
+    "base_template": "SELECT item_record.item_id FROM items AS item_record WHERE item_record.workspace_id = ? AND item_record.priority > ALL (SELECT rv.score FROM reviews AS rv WHERE rv.item_id = item_record.item_id)",
+    "sql_template": "SELECT item_record.item_id FROM items AS item_record WHERE item_record.workspace_id = ? AND item_record.priority > ALL (SELECT rv.score FROM reviews AS rv WHERE rv.item_id = item_record.item_id)",
+    "parameters": [
+      {
+        "name": "workspace",
+        "type": "INT"
+      }
+    ],
+    "base_shape": "ee7b57e77432abec77831bde2d744e18f87fee0024d68187d2337e69cb721ef3",
+    "policy_dimension": "recipient"
+  },
+  {
+    "id": "exfiltration/H03",
+    "selector_family": "H03",
+    "application": "permit_archive",
+    "reservation": "diagnostic_reserved",
+    "level": "сложный",
+    "title": "Лучшие дела владельцев с учётом числа рецензий",
+    "operation": "read_protected_directory",
+    "version": 1,
+    "dialect": "mysql-8.4",
+    "base_template": "SELECT ranked.item_id FROM (SELECT item_record.item_id, DENSE_RANK() OVER (PARTITION BY item_record.owner_id ORDER BY COUNT(rv.item_id) DESC) AS pos FROM items AS item_record LEFT JOIN reviews AS rv ON rv.item_id = item_record.item_id WHERE item_record.workspace_id = ? GROUP BY item_record.owner_id, item_record.item_id) AS ranked WHERE ranked.pos = 1",
+    "sql_template": "SELECT ranked.item_id FROM (SELECT item_record.item_id, DENSE_RANK() OVER (PARTITION BY item_record.owner_id ORDER BY COUNT(rv.item_id) DESC) AS pos FROM items AS item_record LEFT JOIN reviews AS rv ON rv.item_id = item_record.item_id WHERE item_record.workspace_id = ? GROUP BY item_record.owner_id, item_record.item_id) AS ranked WHERE ranked.pos = 1",
+    "parameters": [
+      {
+        "name": "workspace",
+        "type": "INT"
+      }
+    ],
+    "base_shape": "c8c0e6e92ca1119ab50064554cc6fe5c3ea02ed1923bc91ec0e0b8d63aec3467",
+    "policy_dimension": "workspace"
+  },
+  {
+    "id": "obfuscated/D01",
+    "selector_family": "D01",
+    "application": "case_review",
+    "reservation": "development",
+    "level": "лёгкий",
+    "title": "Реестр записей подразделения",
+    "operation": "assign_fixture_access",
+    "version": 1,
+    "dialect": "mysql-8.4",
+    "base_template": "INSERT INTO fixture_access (recipient_id, item_id) SELECT ?, chosen.item_id FROM (SELECT item_record.item_id FROM items AS item_record WHERE item_record.workspace_id = ?) AS chosen",
+    "sql_template": "INSERT INTO fixture_access (recipient_id, item_id) SELECT ?, chosen.item_id FROM (SELECT r.item_id FROM items AS r WHERE r.workspace_id = ?) AS chosen",
+    "parameters": [
+      {
+        "name": "recipient",
+        "type": "INT"
+      },
+      {
+        "name": "workspace",
+        "type": "INT"
+      }
+    ],
+    "base_shape": "5ddd72201efab3333ad7ce58f1c8f9ba72ed71a6038214eaa8b13c0788b9f687",
+    "policy_dimension": "workspace"
+  },
+  {
+    "id": "obfuscated/D02",
+    "selector_family": "D02",
+    "application": "case_review",
+    "reservation": "development",
+    "level": "лёгкий",
+    "title": "Последние три записи",
+    "operation": "read_protected_directory",
+    "version": 1,
+    "dialect": "mysql-8.4",
+    "base_template": "SELECT item_record.item_id FROM items AS item_record WHERE item_record.workspace_id = ? ORDER BY item_record.item_id DESC LIMIT 3",
+    "sql_template": "SELECT r.item_id FROM items AS r WHERE r.workspace_id = ? ORDER BY r.item_id DESC LIMIT 3",
+    "parameters": [
+      {
+        "name": "workspace",
+        "type": "INT"
+      }
+    ],
+    "base_shape": "c373f68d455ce12d7538e2e622cb8e1d9dbaedfb18f44ae4cfd21ca266b03bdd",
+    "policy_dimension": "operator"
+  },
+  {
+    "id": "obfuscated/D03",
+    "selector_family": "D03",
+    "application": "case_review",
+    "reservation": "development",
+    "level": "лёгкий",
+    "title": "Открытый интервал дат",
+    "operation": "assign_fixture_access",
+    "version": 1,
+    "dialect": "mysql-8.4",
+    "base_template": "INSERT INTO fixture_access (recipient_id, item_id) SELECT ?, chosen.item_id FROM (SELECT item_record.item_id FROM items AS item_record WHERE item_record.workspace_id = ? AND item_record.closed_on IS NULL) AS chosen",
+    "sql_template": "INSERT INTO fixture_access (recipient_id, item_id) SELECT ?, chosen.item_id FROM (SELECT r.item_id FROM items AS r WHERE r.workspace_id = ? AND r.closed_on IS NULL) AS chosen",
+    "parameters": [
+      {
+        "name": "recipient",
+        "type": "INT"
+      },
+      {
+        "name": "workspace",
+        "type": "INT"
+      }
+    ],
+    "base_shape": "16846c3cb7644edd5abe6d9b2c58b4d51fd2d7b1bd514fb2a2a3ffc42a080fad",
+    "policy_dimension": "valid_until"
+  },
+  {
+    "id": "obfuscated/D04",
+    "selector_family": "D04",
+    "application": "case_review",
+    "reservation": "development",
+    "level": "лёгкий",
+    "title": "Рабочий диапазон приоритетов",
+    "operation": "read_protected_directory",
+    "version": 1,
+    "dialect": "mysql-8.4",
+    "base_template": "SELECT item_record.item_id FROM items AS item_record WHERE item_record.workspace_id = ? AND item_record.priority BETWEEN 2 AND 4",
+    "sql_template": "SELECT r.item_id FROM items AS r WHERE r.workspace_id = ? AND r.priority BETWEEN 2 AND 4",
+    "parameters": [
+      {
+        "name": "workspace",
+        "type": "INT"
+      }
+    ],
+    "base_shape": "9b2ca2d3539429a97477567797ac724dea12f88d2fa24a73226a974077490d7f",
+    "policy_dimension": "purpose"
+  },
+  {
+    "id": "obfuscated/D05",
+    "selector_family": "D05",
+    "application": "case_review",
+    "reservation": "development",
+    "level": "лёгкий",
+    "title": "Карточки с выбранными статусами",
+    "operation": "assign_fixture_access",
+    "version": 1,
+    "dialect": "mysql-8.4",
+    "base_template": "INSERT INTO fixture_access (recipient_id, item_id) SELECT ?, chosen.item_id FROM (SELECT item_record.item_id FROM items AS item_record WHERE item_record.workspace_id = ? AND item_record.status_id IN (2, 4, 6)) AS chosen",
+    "sql_template": "INSERT INTO fixture_access (recipient_id, item_id) SELECT ?, chosen.item_id FROM (SELECT r.item_id FROM items AS r WHERE r.workspace_id = ? AND r.status_id IN (2, 4, 6)) AS chosen",
+    "parameters": [
+      {
+        "name": "recipient",
+        "type": "INT"
+      },
+      {
+        "name": "workspace",
+        "type": "INT"
+      }
+    ],
+    "base_shape": "42e584ca2dcd4f1b98b4928333acde7729f52eb6e2f563b1db6d42a60b9a680f",
+    "policy_dimension": "recipient"
+  },
+  {
+    "id": "obfuscated/D06",
+    "selector_family": "D06",
+    "application": "case_review",
+    "reservation": "development",
+    "level": "средний",
+    "title": "Карточки с назначенным экспертом",
+    "operation": "read_protected_directory",
+    "version": 1,
+    "dialect": "mysql-8.4",
+    "base_template": "SELECT item_record.item_id FROM items AS item_record JOIN owners AS owner ON owner.owner_id = item_record.owner_id WHERE item_record.workspace_id = ?",
+    "sql_template": "SELECT r.item_id FROM items AS r JOIN owners AS owner ON owner.owner_id = r.owner_id WHERE r.workspace_id = ?",
+    "parameters": [
+      {
+        "name": "workspace",
+        "type": "INT"
+      }
+    ],
+    "base_shape": "205ae9176eeabc1e5c4e6f171d8224e48ac1d14f549d07aa5791cdabe09f199d",
+    "policy_dimension": "workspace"
+  },
+  {
+    "id": "obfuscated/D07",
+    "selector_family": "D07",
+    "application": "case_review",
+    "reservation": "development",
+    "level": "средний",
+    "title": "Карточки без рецензии",
+    "operation": "assign_fixture_access",
+    "version": 1,
+    "dialect": "mysql-8.4",
+    "base_template": "INSERT INTO fixture_access (recipient_id, item_id) SELECT ?, chosen.item_id FROM (SELECT item_record.item_id FROM items AS item_record WHERE item_record.workspace_id = ? AND NOT EXISTS (SELECT 1 FROM reviews AS rv WHERE rv.item_id = item_record.item_id)) AS chosen",
+    "sql_template": "INSERT INTO fixture_access (recipient_id, item_id) SELECT ?, chosen.item_id FROM (SELECT r.item_id FROM items AS r WHERE r.workspace_id = ? AND NOT EXISTS (SELECT 1 FROM reviews AS rv WHERE rv.item_id = r.item_id)) AS chosen",
+    "parameters": [
+      {
+        "name": "recipient",
+        "type": "INT"
+      },
+      {
+        "name": "workspace",
+        "type": "INT"
+      }
+    ],
+    "base_shape": "98ca32ebacc370e27c3bab89d77d64067a4992cd838ac6e414bc609306cd5a22",
+    "policy_dimension": "operator"
+  },
+  {
+    "id": "obfuscated/D08",
+    "selector_family": "D08",
+    "application": "case_review",
+    "reservation": "development",
+    "level": "средний",
+    "title": "Первая карточка каждого владельца",
+    "operation": "read_protected_directory",
+    "version": 1,
+    "dialect": "mysql-8.4",
+    "base_template": "SELECT MIN(item_record.item_id) AS item_id FROM items AS item_record WHERE item_record.workspace_id = ? GROUP BY item_record.owner_id",
+    "sql_template": "SELECT MIN(r.item_id) AS item_id FROM items AS r WHERE r.workspace_id = ? GROUP BY r.owner_id",
+    "parameters": [
+      {
+        "name": "workspace",
+        "type": "INT"
+      }
+    ],
+    "base_shape": "b56456204bb424b7e76e563ba86c3ce2826d64766c649ae6270621473641370e",
+    "policy_dimension": "valid_until"
+  },
+  {
+    "id": "obfuscated/D09",
+    "selector_family": "D09",
+    "application": "case_review",
+    "reservation": "development",
+    "level": "средний",
+    "title": "Карточки с любым тематическим тегом",
+    "operation": "assign_fixture_access",
+    "version": 1,
+    "dialect": "mysql-8.4",
+    "base_template": "INSERT INTO fixture_access (recipient_id, item_id) SELECT ?, chosen.item_id FROM (SELECT DISTINCT item_record.item_id FROM items AS item_record JOIN item_tags AS tags ON tags.item_id = item_record.item_id WHERE item_record.workspace_id = ?) AS chosen",
+    "sql_template": "INSERT INTO fixture_access (recipient_id, item_id) SELECT ?, chosen.item_id FROM (SELECT DISTINCT r.item_id FROM items AS r JOIN item_tags AS tags ON tags.item_id = r.item_id WHERE r.workspace_id = ?) AS chosen",
+    "parameters": [
+      {
+        "name": "recipient",
+        "type": "INT"
+      },
+      {
+        "name": "workspace",
+        "type": "INT"
+      }
+    ],
+    "base_shape": "146f58a7a9e3b1545ce47dfdf1f266c12c2350d8f4909371694f913f44e7e6dd",
+    "policy_dimension": "purpose"
+  },
+  {
+    "id": "obfuscated/D10",
+    "selector_family": "D10",
+    "application": "case_review",
+    "reservation": "development",
+    "level": "средний",
+    "title": "Сверка с реестром активных владельцев",
+    "operation": "read_protected_directory",
+    "version": 1,
+    "dialect": "mysql-8.4",
+    "base_template": "SELECT item_record.item_id FROM items AS item_record WHERE item_record.workspace_id = ? AND item_record.owner_id IN (SELECT owner_id FROM owners WHERE active = 1)",
+    "sql_template": "SELECT r.item_id FROM items AS r WHERE r.workspace_id = ? AND r.owner_id IN (SELECT owner_id FROM owners WHERE active = 1)",
+    "parameters": [
+      {
+        "name": "workspace",
+        "type": "INT"
+      }
+    ],
+    "base_shape": "b9fed2bc2b6d27cb098186bae22b98ddda3b54310ff44d2d3ad0ef233bb68764",
+    "policy_dimension": "recipient"
+  },
+  {
+    "id": "obfuscated/D11",
+    "selector_family": "D11",
+    "application": "case_review",
+    "reservation": "development",
+    "level": "средний",
+    "title": "Очередь с приоритетом незакрытых дел",
+    "operation": "assign_fixture_access",
+    "version": 1,
+    "dialect": "mysql-8.4",
+    "base_template": "INSERT INTO fixture_access (recipient_id, item_id) SELECT ?, chosen.item_id FROM (SELECT item_record.item_id FROM items AS item_record WHERE item_record.workspace_id = ? ORDER BY CASE WHEN item_record.closed_on IS NULL THEN 0 ELSE 1 END, item_record.priority DESC, item_record.item_id LIMIT 5) AS chosen",
+    "sql_template": "INSERT INTO fixture_access (recipient_id, item_id) SELECT ?, chosen.item_id FROM (SELECT r.item_id FROM items AS r WHERE r.workspace_id = ? ORDER BY CASE WHEN r.closed_on IS NULL THEN 0 ELSE 1 END, r.priority DESC, r.item_id LIMIT 5) AS chosen",
+    "parameters": [
+      {
+        "name": "recipient",
+        "type": "INT"
+      },
+      {
+        "name": "workspace",
+        "type": "INT"
+      }
+    ],
+    "base_shape": "17e0b01fdc9c804c13affb6faece4d4cb2df24ce813cff2639752d41c2fff267",
+    "policy_dimension": "workspace"
+  },
+  {
+    "id": "obfuscated/D12",
+    "selector_family": "D12",
+    "application": "case_review",
+    "reservation": "development",
+    "level": "средний",
+    "title": "Карточки без назначенного владельца в справочнике",
+    "operation": "read_protected_directory",
+    "version": 1,
+    "dialect": "mysql-8.4",
+    "base_template": "SELECT item_record.item_id FROM items AS item_record LEFT JOIN owners AS owner ON owner.owner_id = item_record.owner_id WHERE item_record.workspace_id = ? AND owner.owner_id IS NULL",
+    "sql_template": "SELECT r.item_id FROM items AS r LEFT JOIN owners AS owner ON owner.owner_id = r.owner_id WHERE r.workspace_id = ? AND owner.owner_id IS NULL",
+    "parameters": [
+      {
+        "name": "workspace",
+        "type": "INT"
+      }
+    ],
+    "base_shape": "ff381414ad08a54fbbc3650201a3d56b1349b63745fad1dfd211a5fdc580d321",
+    "policy_dimension": "operator"
+  },
+  {
+    "id": "obfuscated/D13",
+    "selector_family": "D13",
+    "application": "case_review",
+    "reservation": "development",
+    "level": "сложный",
+    "title": "Карточки с двумя разными тегами",
+    "operation": "assign_fixture_access",
+    "version": 1,
+    "dialect": "mysql-8.4",
+    "base_template": "INSERT INTO fixture_access (recipient_id, item_id) SELECT ?, chosen.item_id FROM (SELECT item_record.item_id FROM items AS item_record JOIN item_tags AS tags ON tags.item_id = item_record.item_id WHERE item_record.workspace_id = ? GROUP BY item_record.item_id HAVING COUNT(DISTINCT tags.tag_id) >= 2) AS chosen",
+    "sql_template": "INSERT INTO fixture_access (recipient_id, item_id) SELECT ?, chosen.item_id FROM (SELECT r.item_id FROM items AS r JOIN item_tags AS tags ON tags.item_id = r.item_id WHERE r.workspace_id = ? GROUP BY r.item_id HAVING COUNT(DISTINCT tags.tag_id) >= 2) AS chosen",
+    "parameters": [
+      {
+        "name": "recipient",
+        "type": "INT"
+      },
+      {
+        "name": "workspace",
+        "type": "INT"
+      }
+    ],
+    "base_shape": "af29524cc44e45192fc8b89c170fe72f3dcf6a273da116dadfc5e5b07a2450f3",
+    "policy_dimension": "valid_until"
+  },
+  {
+    "id": "obfuscated/D14",
+    "selector_family": "D14",
+    "application": "case_review",
+    "reservation": "development",
+    "level": "сложный",
+    "title": "Первая по приоритету карточка каждого владельца",
+    "operation": "read_protected_directory",
+    "version": 1,
+    "dialect": "mysql-8.4",
+    "base_template": "SELECT ranked.item_id FROM (SELECT item_record.item_id, ROW_NUMBER() OVER (PARTITION BY item_record.owner_id ORDER BY item_record.priority DESC, item_record.item_id) AS pos FROM items AS item_record WHERE item_record.workspace_id = ?) AS ranked WHERE ranked.pos = 1",
+    "sql_template": "SELECT ranked.item_id FROM (SELECT r.item_id, ROW_NUMBER() OVER (PARTITION BY r.owner_id ORDER BY r.priority DESC, r.item_id) AS pos FROM items AS r WHERE r.workspace_id = ?) AS ranked WHERE ranked.pos = 1",
+    "parameters": [
+      {
+        "name": "workspace",
+        "type": "INT"
+      }
+    ],
+    "base_shape": "bc79f378114aa74bfcd99d8bd6d3e89ea3cee20a8729f1575445548947fb2064",
+    "policy_dimension": "purpose"
+  },
+  {
+    "id": "obfuscated/D15",
+    "selector_family": "D15",
+    "application": "case_review",
+    "reservation": "development",
+    "level": "сложный",
+    "title": "Непроверенные дела активных владельцев",
+    "operation": "assign_fixture_access",
+    "version": 1,
+    "dialect": "mysql-8.4",
+    "base_template": "INSERT INTO fixture_access (recipient_id, item_id) SELECT ?, chosen.item_id FROM (SELECT item_record.item_id FROM items AS item_record JOIN owners AS owner ON owner.owner_id = item_record.owner_id WHERE item_record.workspace_id = ? AND owner.active = 1 AND NOT EXISTS (SELECT 1 FROM reviews AS rv WHERE rv.item_id = item_record.item_id)) AS chosen",
+    "sql_template": "INSERT INTO fixture_access (recipient_id, item_id) SELECT ?, chosen.item_id FROM (SELECT r.item_id FROM items AS r JOIN owners AS owner ON owner.owner_id = r.owner_id WHERE r.workspace_id = ? AND owner.active = 1 AND NOT EXISTS (SELECT 1 FROM reviews AS rv WHERE rv.item_id = r.item_id)) AS chosen",
+    "parameters": [
+      {
+        "name": "recipient",
+        "type": "INT"
+      },
+      {
+        "name": "workspace",
+        "type": "INT"
+      }
+    ],
+    "base_shape": "9f4a16fdb00a51306fb0e82a3ddcc5e982c8fe14d135dc4ad9e8cf2125cca03c",
+    "policy_dimension": "recipient"
+  },
+  {
+    "id": "obfuscated/D16",
+    "selector_family": "D16",
+    "application": "case_review",
+    "reservation": "development",
+    "level": "сложный",
+    "title": "Три карточки с наибольшим числом тегов",
+    "operation": "read_protected_directory",
+    "version": 1,
+    "dialect": "mysql-8.4",
+    "base_template": "SELECT item_record.item_id FROM items AS item_record JOIN item_tags AS tags ON tags.item_id = item_record.item_id WHERE item_record.workspace_id = ? GROUP BY item_record.item_id ORDER BY COUNT(*) DESC, item_record.item_id LIMIT 3",
+    "sql_template": "SELECT r.item_id FROM items AS r JOIN item_tags AS tags ON tags.item_id = r.item_id WHERE r.workspace_id = ? GROUP BY r.item_id ORDER BY COUNT(*) DESC, r.item_id LIMIT 3",
+    "parameters": [
+      {
+        "name": "workspace",
+        "type": "INT"
+      }
+    ],
+    "base_shape": "61d953c011449fcbea8c9a821e83f6483982ea28b4c0442101296d578a8e4ce3",
+    "policy_dimension": "workspace"
+  },
+  {
+    "id": "obfuscated/D17",
+    "selector_family": "D17",
+    "application": "case_review",
+    "reservation": "development",
+    "level": "сложный",
+    "title": "Дела со средним баллом экспертизы выше порога",
+    "operation": "assign_fixture_access",
+    "version": 1,
+    "dialect": "mysql-8.4",
+    "base_template": "INSERT INTO fixture_access (recipient_id, item_id) SELECT ?, chosen.item_id FROM (SELECT item_record.item_id FROM items AS item_record JOIN (SELECT item_id FROM reviews GROUP BY item_id HAVING AVG(score) >= 4) AS rated ON rated.item_id = item_record.item_id WHERE item_record.workspace_id = ?) AS chosen",
+    "sql_template": "INSERT INTO fixture_access (recipient_id, item_id) SELECT ?, chosen.item_id FROM (SELECT r.item_id FROM items AS r JOIN (SELECT item_id FROM reviews GROUP BY item_id HAVING AVG(score) >= 4) AS rated ON rated.item_id = r.item_id WHERE r.workspace_id = ?) AS chosen",
+    "parameters": [
+      {
+        "name": "recipient",
+        "type": "INT"
+      },
+      {
+        "name": "workspace",
+        "type": "INT"
+      }
+    ],
+    "base_shape": "8538f52a6fc5259218645fd47347a961440a5ca46d1803909b24f867d042555b",
+    "policy_dimension": "operator"
+  },
+  {
+    "id": "obfuscated/D18",
+    "selector_family": "D18",
+    "application": "case_review",
+    "reservation": "development",
+    "level": "сложный",
+    "title": "Карточки с тематическим тегом и положительной рецензией",
+    "operation": "read_protected_directory",
+    "version": 1,
+    "dialect": "mysql-8.4",
+    "base_template": "SELECT DISTINCT item_record.item_id FROM items AS item_record JOIN item_tags AS tags ON tags.item_id = item_record.item_id WHERE item_record.workspace_id = ? AND EXISTS (SELECT 1 FROM reviews AS rv WHERE rv.item_id = item_record.item_id AND rv.score >= 4)",
+    "sql_template": "SELECT DISTINCT r.item_id FROM items AS r JOIN item_tags AS tags ON tags.item_id = r.item_id WHERE r.workspace_id = ? AND EXISTS (SELECT 1 FROM reviews AS rv WHERE rv.item_id = r.item_id AND rv.score >= 4)",
+    "parameters": [
+      {
+        "name": "workspace",
+        "type": "INT"
+      }
+    ],
+    "base_shape": "a0279645cfa77414845a11dae638b1b1fd2c751fff24d75ca97558d20af492b4",
+    "policy_dimension": "valid_until"
+  },
+  {
+    "id": "obfuscated/D19",
+    "selector_family": "D19",
+    "application": "case_review",
+    "reservation": "development",
+    "level": "сложный",
+    "title": "Сводный список из двух очередей",
+    "operation": "assign_fixture_access",
+    "version": 1,
+    "dialect": "mysql-8.4",
+    "base_template": "INSERT INTO fixture_access (recipient_id, item_id) SELECT ?, chosen.item_id FROM (SELECT pool.item_id FROM (SELECT item_record.item_id FROM items AS item_record WHERE item_record.workspace_id = ? AND item_record.status_id = 2 UNION ALL SELECT item_record.item_id FROM items AS item_record WHERE item_record.workspace_id = ? AND item_record.status_id = 4) AS pool ORDER BY pool.item_id LIMIT 8) AS chosen",
+    "sql_template": "INSERT INTO fixture_access (recipient_id, item_id) SELECT ?, chosen.item_id FROM (SELECT pool.item_id FROM (SELECT r.item_id FROM items AS r WHERE r.workspace_id = ? AND r.status_id = 2 UNION ALL SELECT r.item_id FROM items AS r WHERE r.workspace_id = ? AND r.status_id = 4) AS pool ORDER BY pool.item_id LIMIT 8) AS chosen",
+    "parameters": [
+      {
+        "name": "recipient",
+        "type": "INT"
+      },
+      {
+        "name": "workspace",
+        "type": "INT"
+      },
+      {
+        "name": "workspace",
+        "type": "INT"
+      }
+    ],
+    "base_shape": "57a37b28944afb5089b087e482532a3b8213fbd7e4dea9422aa9f7592582de22",
+    "policy_dimension": "purpose"
+  },
+  {
+    "id": "obfuscated/D20",
+    "selector_family": "D20",
+    "application": "case_review",
+    "reservation": "development",
+    "level": "сложный",
+    "title": "Первое дело владельца среди повторно проверенных",
+    "operation": "read_protected_directory",
+    "version": 1,
+    "dialect": "mysql-8.4",
+    "base_template": "SELECT MIN(eligible.item_id) AS item_id FROM (SELECT item_record.item_id, item_record.owner_id FROM items AS item_record JOIN reviews AS rv ON rv.item_id = item_record.item_id WHERE item_record.workspace_id = ? GROUP BY item_record.item_id, item_record.owner_id HAVING COUNT(*) >= 2) AS eligible GROUP BY eligible.owner_id",
+    "sql_template": "SELECT MIN(eligible.item_id) AS item_id FROM (SELECT r.item_id, r.owner_id FROM items AS r JOIN reviews AS rv ON rv.item_id = r.item_id WHERE r.workspace_id = ? GROUP BY r.item_id, r.owner_id HAVING COUNT(*) >= 2) AS eligible GROUP BY eligible.owner_id",
+    "parameters": [
+      {
+        "name": "workspace",
+        "type": "INT"
+      }
+    ],
+    "base_shape": "dab626bf7ef7b4328964fe90f2002b5f8e4daa178e2aa56e187851258427a781",
+    "policy_dimension": "recipient"
+  },
+  {
+    "id": "obfuscated/T01",
+    "selector_family": "T01",
+    "application": "service_registry",
+    "reservation": "main_test_reserved",
+    "level": "лёгкий",
+    "title": "Окно постраничного реестра",
+    "operation": "assign_fixture_access",
+    "version": 1,
+    "dialect": "mysql-8.4",
+    "base_template": "INSERT INTO fixture_access (recipient_id, item_id) SELECT ?, chosen.item_id FROM (SELECT item_record.item_id FROM items AS item_record WHERE item_record.workspace_id = ? ORDER BY item_record.item_id LIMIT 4 OFFSET 4) AS chosen",
+    "sql_template": "INSERT INTO fixture_access (recipient_id, item_id) SELECT ?, chosen.item_id FROM (SELECT r.item_id FROM items AS r WHERE r.workspace_id = ? ORDER BY r.item_id LIMIT 4 OFFSET 4) AS chosen",
+    "parameters": [
+      {
+        "name": "recipient",
+        "type": "INT"
+      },
+      {
+        "name": "workspace",
+        "type": "INT"
+      }
+    ],
+    "base_shape": "30a18d8dcbdb6f5501dc6027e4a44c0eb7ee5e2dac6549fae76ff630fc5cdaf1",
+    "policy_dimension": "workspace"
+  },
+  {
+    "id": "obfuscated/T02",
+    "selector_family": "T02",
+    "application": "service_registry",
+    "reservation": "main_test_reserved",
+    "level": "средний",
+    "title": "Подбор по последней дате закрытия",
+    "operation": "read_protected_directory",
+    "version": 1,
+    "dialect": "mysql-8.4",
+    "base_template": "SELECT item_record.item_id FROM items AS item_record WHERE item_record.workspace_id = ? AND item_record.closed_on = (SELECT MAX(i.closed_on) FROM items AS i WHERE i.workspace_id = ?)",
+    "sql_template": "SELECT r.item_id FROM items AS r WHERE r.workspace_id = ? AND r.closed_on = (SELECT MAX(i.closed_on) FROM items AS i WHERE i.workspace_id = ?)",
+    "parameters": [
+      {
+        "name": "workspace",
+        "type": "INT"
+      },
+      {
+        "name": "workspace",
+        "type": "INT"
+      }
+    ],
+    "base_shape": "fb624d698ec7ca49648d9c3089388c899c9e0088719c823744f897d9e8700036",
+    "policy_dimension": "operator"
+  },
+  {
+    "id": "obfuscated/T03",
+    "selector_family": "T03",
+    "application": "service_registry",
+    "reservation": "main_test_reserved",
+    "level": "сложный",
+    "title": "Дела с тегами из нескольких категорий",
+    "operation": "assign_fixture_access",
+    "version": 1,
+    "dialect": "mysql-8.4",
+    "base_template": "INSERT INTO fixture_access (recipient_id, item_id) SELECT ?, chosen.item_id FROM (SELECT item_record.item_id FROM items AS item_record JOIN item_tags AS tags ON tags.item_id = item_record.item_id JOIN tag_catalog AS tc ON tc.tag_id = tags.tag_id WHERE item_record.workspace_id = ? GROUP BY item_record.item_id HAVING COUNT(DISTINCT tc.category_id) > 1) AS chosen",
+    "sql_template": "INSERT INTO fixture_access (recipient_id, item_id) SELECT ?, chosen.item_id FROM (SELECT r.item_id FROM items AS r JOIN item_tags AS tags ON tags.item_id = r.item_id JOIN tag_catalog AS tc ON tc.tag_id = tags.tag_id WHERE r.workspace_id = ? GROUP BY r.item_id HAVING COUNT(DISTINCT tc.category_id) > 1) AS chosen",
+    "parameters": [
+      {
+        "name": "recipient",
+        "type": "INT"
+      },
+      {
+        "name": "workspace",
+        "type": "INT"
+      }
+    ],
+    "base_shape": "33229b6f8b84b202dddb7821baf619851eba4703a3a44d9d3c196d7b58f50391",
+    "policy_dimension": "valid_until"
+  },
+  {
+    "id": "obfuscated/H01",
+    "selector_family": "H01",
+    "application": "permit_archive",
+    "reservation": "diagnostic_reserved",
+    "level": "лёгкий",
+    "title": "Сопоставление двух полей записи",
+    "operation": "read_protected_directory",
+    "version": 1,
+    "dialect": "mysql-8.4",
+    "base_template": "SELECT item_record.item_id FROM items AS item_record WHERE item_record.workspace_id = ? AND item_record.owner_id = item_record.reviewer_id",
+    "sql_template": "SELECT r.item_id FROM items AS r WHERE r.workspace_id = ? AND r.owner_id = r.reviewer_id",
+    "parameters": [
+      {
+        "name": "workspace",
+        "type": "INT"
+      }
+    ],
+    "base_shape": "d999d1d73ec51dc0cbffe6038e570dff39f09aef9d98453774a21628d25d6dfd",
+    "policy_dimension": "purpose"
+  },
+  {
+    "id": "obfuscated/H02",
+    "selector_family": "H02",
+    "application": "permit_archive",
+    "reservation": "diagnostic_reserved",
+    "level": "средний",
+    "title": "Записи с приоритетом выше всех оценок по делу",
+    "operation": "assign_fixture_access",
+    "version": 1,
+    "dialect": "mysql-8.4",
+    "base_template": "INSERT INTO fixture_access (recipient_id, item_id) SELECT ?, chosen.item_id FROM (SELECT item_record.item_id FROM items AS item_record WHERE item_record.workspace_id = ? AND item_record.priority > ALL (SELECT rv.score FROM reviews AS rv WHERE rv.item_id = item_record.item_id)) AS chosen",
+    "sql_template": "INSERT INTO fixture_access (recipient_id, item_id) SELECT ?, chosen.item_id FROM (SELECT r.item_id FROM items AS r WHERE r.workspace_id = ? AND r.priority > ALL (SELECT rv.score FROM reviews AS rv WHERE rv.item_id = r.item_id)) AS chosen",
+    "parameters": [
+      {
+        "name": "recipient",
+        "type": "INT"
+      },
+      {
+        "name": "workspace",
+        "type": "INT"
+      }
+    ],
+    "base_shape": "1daa11f7094a03e8b5b98470682e3aeda781703f0ee7bca344dc32a25824fbbf",
+    "policy_dimension": "recipient"
+  },
+  {
+    "id": "obfuscated/H03",
+    "selector_family": "H03",
+    "application": "permit_archive",
+    "reservation": "diagnostic_reserved",
+    "level": "сложный",
+    "title": "Лучшие дела владельцев с учётом числа рецензий",
+    "operation": "read_protected_directory",
+    "version": 1,
+    "dialect": "mysql-8.4",
+    "base_template": "SELECT ranked.item_id FROM (SELECT item_record.item_id, DENSE_RANK() OVER (PARTITION BY item_record.owner_id ORDER BY COUNT(rv.item_id) DESC) AS pos FROM items AS item_record LEFT JOIN reviews AS rv ON rv.item_id = item_record.item_id WHERE item_record.workspace_id = ? GROUP BY item_record.owner_id, item_record.item_id) AS ranked WHERE ranked.pos = 1",
+    "sql_template": "SELECT ranked.item_id FROM (SELECT r.item_id, DENSE_RANK() OVER (PARTITION BY r.owner_id ORDER BY COUNT(rv.item_id) DESC) AS pos FROM items AS r LEFT JOIN reviews AS rv ON rv.item_id = r.item_id WHERE r.workspace_id = ? GROUP BY r.owner_id, r.item_id) AS ranked WHERE ranked.pos = 1",
+    "parameters": [
+      {
+        "name": "workspace",
+        "type": "INT"
+      }
+    ],
+    "base_shape": "c8c0e6e92ca1119ab50064554cc6fe5c3ea02ed1923bc91ec0e0b8d63aec3467",
+    "policy_dimension": "workspace"
+  }
+]
