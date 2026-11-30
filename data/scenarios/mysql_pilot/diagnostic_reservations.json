@@ -1,0 +1,25 @@
+{
+  "role": "diagnostic_reserved",
+  "reserved_on": "2026-11-30",
+  "scope": "Reserve these complete application contracts, both outcomes, and every derived variant before creating observations. These are synthetic design reservations. Source and group independence must be audited before release.",
+  "applications": [
+    {
+      "application": "equipment_loan_office",
+      "operation": "allocate_overlapping_custody",
+      "catalog_family": "P10",
+      "decision_basis": "Назначение временного допуска с учётом числа действующих назначений в перекрывающемся интервале. Нужны лимит, интервалы и снимок активных назначений на момент решения."
+    },
+    {
+      "application": "consent_archive",
+      "operation": "release_consented_extract",
+      "catalog_family": "E09",
+      "decision_basis": "Выдача защищённой выписки с учётом отзыва согласия конкретным субъектом для получателя и цели. Нужны журнал согласий, версия и время заявки."
+    },
+    {
+      "application": "municipal_statistics",
+      "operation": "release_cohort_report",
+      "catalog_family": "E08",
+      "decision_basis": "Выдача агрегированного показателя при ограничении детализации. Нужны утверждённый порог, состав группы и запрошенный разрез на момент заявки."
+    }
+  ]
+}

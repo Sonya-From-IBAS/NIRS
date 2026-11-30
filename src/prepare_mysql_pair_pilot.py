@@ -326,6 +326,14 @@ def main():
     snapshot["policy_semantics"] = "For the case directory, all dimensions must match, with valid_until inclusive."
     snapshot["operation_policy_semantics"] = "The request field declared in operation_scenarios.json must belong to the list in the corresponding policy field. Each observation starts from its own copy of the snapshot."
     specs = add_operations(passports, rows, snapshot)
+    reservations = json.loads((OUT / "diagnostic_reservations.json").read_text(encoding="utf-8"))
+    reserved_apps = {entry["application"] for entry in reservations["applications"]}
+    reserved_ops = {entry["operation"] for entry in reservations["applications"]}
+    for p in passports:
+        if p["reservation"] != "diagnostic_reserved" and (
+            p["application"] in reserved_apps or p["operation"] in reserved_ops
+        ):
+            raise ValueError(f"Diagnostic contract assigned to {p['reservation']}: {p['id']}")
     reserved = parts["main_test_reserved"] | parts["diagnostic_reserved"]
     assert all(fingerprint(s["template"]) not in reserved for s in specs)
     assert len(rows) == len({r["id"] for r in rows}) == 144
