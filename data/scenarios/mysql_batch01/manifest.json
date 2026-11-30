@@ -1,0 +1,50 @@
+{
+  "version": "mysql-pe-train-batch01",
+  "scope": "training-only",
+  "pilot_pairs_accepted": 54,
+  "new_pairs": 22,
+  "excluded_alias_pairs": 20,
+  "accepted_component_sizes": [
+    8,
+    16,
+    20,
+    28,
+    80
+  ],
+  "accepted_rows_by_class": {
+    "legit": 76,
+    "privilege": 40,
+    "exfiltration": 36
+  },
+  "statement_heads": {
+    "legit": {
+      "INSERT": 38,
+      "SELECT": 36,
+      "UPDATE": 2
+    },
+    "privilege": {
+      "INSERT": 36,
+      "UPDATE": 2,
+      "SELECT": 2
+    },
+    "exfiltration": {
+      "SELECT": 34,
+      "INSERT": 2
+    }
+  },
+  "slots_remaining_pairs": {
+    "privilege": 960,
+    "exfiltration": 964
+  },
+  "sha256": {
+    "mysql_pilot/development_pairs.jsonl": "84e0df638fd3fb45a77221613feb5444f25d6190a233e8dc75f415f8dc1b1588",
+    "mysql_pilot/fixture.json": "ec00eb9da03857d58fe90ccb4a8e10dc678ddc969b0d64c6f0c882dea0d66c6b",
+    "mysql_pilot/passports.json": "c87e88e4529c79e0665802072812686a8b5e21e3331fa2e7747d9d1775ce4d00",
+    "mysql_pilot/operation_scenarios.json": "1d776f0194c8abd778f32bb53973a6340cf5bca17485635c246c26d82ecee1e2",
+    "mysql_batch01/contracts.json": "3bb38d4d5efcb19f837c401c348974f2a1d562e59869d3089b6454a0a6210001",
+    "mysql_batch01/observations.jsonl": "a2ac776b27a36f639d29ce2f9a42d24e65d242e2290887ac9903fc1e3152e48b",
+    "mysql_batch01/training_membership.csv": "e07f419eef79353eb8bf9752b7f2408bd5395df650a0eddfebe11d717dd49eed",
+    "mysql_pilot/diagnostic_reservations.json": "9756613fe48a12f4ea87c3c1073dbcb033afb9e4f45df8400700c5d4fa8002e7",
+    "mysql_split_plan/family_quotas.tsv": "1728fe9b522ea3a754911e35aa95b2f091473392578f6befbe5b258a475270e9"
+  }
+}

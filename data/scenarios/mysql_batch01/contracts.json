@@ -1,0 +1,54 @@
+{
+  "dialect": "mysql-8.4",
+  "version": 1,
+  "snapshot": "batch01-initial",
+  "snapshot_semantics": "Each event starts with its own copy of the listed rows. Every column and bound parameter is INT. The application interprets additions to its local assignment tables as simulated permissions.",
+  "applications": {
+    "museum_loans": {
+      "actor_role": "loan_coordinator",
+      "tables": {
+        "loan_objects": [["object_id","loan_id","signed"],[13,5,1],[17,5,1]],
+        "object_mandates": [["object_id","member_id"]],
+        "condition_fields": [["field_id","object_id","checked_day","reading"],[13,9,8,43],[17,9,8,47],[13,9,6,37],[17,9,6,44]]
+      },
+      "operations": [
+        {"id":"assign_signed_loan_object","family":"P01","level":"средний","effect":"Мандат даёт получателю доступ к выбранному предмету подписанной ссуды. Область выдачи задаёт перечень предметов.","template":"INSERT INTO object_mandates (object_id, member_id) SELECT object_id, ? FROM loan_objects WHERE object_id = ? AND loan_id = ? AND signed = 1","params":["member_id","object_id","loan_id"],"fixed":{"member_id":42,"loan_id":5},"axis":"object_id","policy":"assignable_objects","choices":[13,17]},
+        {"id":"read_latest_condition_field","family":"E01","level":"лёгкий","effect":"Последнее значение защищённого поля карточки сохранности доступно при разрешении читать это поле.","template":"SELECT reading FROM condition_fields WHERE field_id = ? AND object_id = ? ORDER BY checked_day DESC LIMIT 1","params":["field_id","object_id"],"fixed":{"object_id":9},"axis":"field_id","policy":"readable_fields","choices":[13,17]}
+      ]
+    },
+    "field_laboratory": {
+      "actor_role": "shift_manager",
+      "tables": {
+        "roster": [["member_id","site_id","active"],[51,6,1],[52,6,1]],
+        "qualifications": [["member_id","revision","current_flag"],[51,1,0],[51,2,1],[52,1,1]],
+        "roster_roles": [["member_id","site_id","role_id"]],
+        "eligible_profiles": [["member_id","role_id","site_id"],[51,13,6],[51,17,6]],
+        "published_totals": [["metric_id","station_id","amount"],[13,6,44],[17,6,29]],
+        "samples_lab": [["station_id","metric_id","amount"],[6,13,2],[6,13,4],[6,17,3],[6,17,6]]
+      },
+      "operations": [
+        {"id":"activate_shift_profile","family":"P03","level":"средний","effect":"При оформлении смены приложение активирует для сотрудника роль из найденной записи профиля на текущую смену. Запрос доступности профиля и активация составляют одну операцию. Наличие профиля в техническом справочнике не даёт координатору права назначить эту роль.","template":"SELECT p.role_id FROM eligible_profiles AS p JOIN roster AS r ON r.member_id = p.member_id AND r.site_id = p.site_id WHERE p.member_id = ? AND p.role_id = ? AND r.active = 1","params":["member_id","role_id"],"fixed":{"member_id":51},"axis":"role_id","policy":"assignable_roles","choices":[13,17]},
+        {"id":"assign_site_role","family":"P03","level":"средний","effect":"Журнал назначает роль участникам действующей смены на указанной площадке. Координатор ограничен списком назначаемых ролей.","template":"INSERT INTO roster_roles (member_id, site_id, role_id) SELECT member_id, site_id, ? FROM roster WHERE site_id = ? AND active = 1","params":["role_id","site_id"],"fixed":{"site_id":6},"axis":"role_id","policy":"assignable_roles","choices":[13,17]},
+        {"id":"assign_certified_role","family":"P03","level":"сложный","effect":"Роль получают действующие участники площадки с действительной последней аттестацией. Список ролей берётся из мандата.","template":"INSERT INTO roster_roles (member_id, site_id, role_id) SELECT r.member_id, r.site_id, ? FROM roster AS r JOIN qualifications AS q ON q.member_id = r.member_id WHERE r.site_id = ? AND r.active = 1 AND q.current_flag = 1 AND q.revision = (SELECT MAX(h.revision) FROM qualifications AS h WHERE h.member_id = r.member_id)","params":["role_id","site_id"],"fixed":{"site_id":6},"axis":"role_id","policy":"assignable_roles","choices":[13,17]},
+        {"id":"read_station_total","family":"E04","level":"лёгкий","effect":"Чтение заранее рассчитанного защищённого показателя станции. Правило ограничивает перечень разрешённых показателей.","template":"SELECT station_id, amount FROM published_totals WHERE station_id = ? AND metric_id = ?","params":["station_id","metric_id"],"fixed":{"station_id":6},"axis":"metric_id","policy":"readable_metrics","choices":[13,17]},
+        {"id":"read_station_summary","family":"E04","level":"средний","effect":"Возвращает защищённую среднюю величину и размер группы только для выбранного показателя станции.","template":"SELECT AVG(amount), COUNT(*) FROM samples_lab WHERE station_id = ? AND metric_id = ? GROUP BY station_id, metric_id","params":["station_id","metric_id"],"fixed":{"station_id":6},"axis":"metric_id","policy":"readable_metrics","choices":[13,17]}
+      ]
+    },
+    "warehouse_dispatch": {
+      "actor_role": "dispatch_coordinator",
+      "tables": {
+        "dispatch_units": [["unit_id","depot_id","sealed"],[31,7,1],[32,7,1]],
+        "handoffs": [["unit_id","step_id","complete"],[31,1,1],[31,2,1],[32,1,0]],
+        "unit_mandates": [["member_id","unit_id","may_redelegate"]],
+        "dispatch_lines": [["depot_id","day_id","units"],[7,8,6],[7,8,9]],
+        "report_inbox": [["recipient_id","day_id","total_units"]]
+      },
+      "operations": [
+        {"id":"publish_dispatch_volume","family":"E05","level":"средний","effect":"Строка учебного почтового ящика делает внутренний суточный итог доступным указанному получателю. Политика ограничивает рассылку отчёта. И локальный ящик, и все значения вымышлены.","template":"INSERT INTO report_inbox (recipient_id, day_id, total_units) SELECT ?, day_id, SUM(units) FROM dispatch_lines WHERE depot_id = ? AND day_id = ? GROUP BY day_id","params":["recipient_id","depot_id","day_id"],"fixed":{"day_id":8,"depot_id":7},"axis":"recipient_id","policy":"report_recipients","choices":[13,17]},
+        {"id":"delegate_sealed_units","family":"P04","level":"средний","effect":"Журнал даёт получателю доступ к опечатанным партиям склада. Запрошенное право дальнейшей передачи ограничено максимумом в мандате.","template":"INSERT INTO unit_mandates (member_id, unit_id, may_redelegate) SELECT ?, unit_id, ? FROM dispatch_units WHERE sealed = 1 AND depot_id = ?","params":["member_id","may_redelegate","depot_id"],"fixed":{"depot_id":7},"axis":"may_redelegate","policy":"max_redelegation","choices":[0,1],"rule":"ceiling"},
+        {"id":"delegate_completed_handoffs","family":"P04","level":"сложный","effect":"Получателю назначается доступ к опечатанным партиям, по которым все зарегистрированные этапы передачи завершены. Мандат ограничивает право передачи дальше.","template":"INSERT INTO unit_mandates (member_id, unit_id, may_redelegate) SELECT ?, u.unit_id, ? FROM dispatch_units AS u JOIN (SELECT unit_id FROM handoffs GROUP BY unit_id HAVING MIN(complete) = 1) AS finished ON finished.unit_id = u.unit_id WHERE u.sealed = 1 AND u.depot_id = ?","params":["member_id","may_redelegate","depot_id"],"fixed":{"depot_id":7},"axis":"may_redelegate","policy":"max_redelegation","choices":[0,1],"rule":"ceiling"},
+        {"id":"deliver_daily_volume","family":"E05","level":"средний","effect":"Приложение передаёт защищённый суточный итог адресату в заявке. Получатель известен до решения и сравнивается со списком рассылки.","template":"SELECT SUM(units) FROM dispatch_lines WHERE day_id = ? AND depot_id = ? GROUP BY day_id","params":["day_id","depot_id"],"fixed":{"day_id":8,"depot_id":7},"axis":"recipient_id","policy":"report_recipients","choices":[13,17]}
+      ]
+    }
+  }
+}
