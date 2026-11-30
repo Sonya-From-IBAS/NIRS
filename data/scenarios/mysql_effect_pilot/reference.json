@@ -1,0 +1,14 @@
+{
+  "herbarium_index": {
+    "botany_worklist": "privilege", "botany_ticket": "privilege",
+    "botany_cards": "exfiltration", "botany_board": "exfiltration"
+  },
+  "audio_inventory": {
+    "audio_shift": "privilege", "audio_receipt": "privilege",
+    "audio_contents": "exfiltration", "audio_basket": "exfiltration"
+  },
+  "theatre_catalog": {
+    "stage_roster": "privilege", "stage_booking": "privilege",
+    "stage_lookup": "exfiltration", "stage_folder": "exfiltration"
+  }
+}

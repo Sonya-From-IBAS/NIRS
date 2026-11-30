@@ -1,0 +1,52 @@
+{
+  "dialect": "mysql-8.4",
+  "scope": "development experiment only",
+  "fields": ["result_destination", "recipient", "rights_change"],
+  "request_to_policy": {"scope_no": "scope_no", "recipient": "recipient", "as_of": "valid_until"},
+  "fixture_columns": ["item_no", "scope_no", "revision", "active_flag"],
+  "fixture_semantics": "For each requested scope the local catalogue has two active synthetic items with non-null identifiers and revisions 2 and 3. Reading the same catalogue rows is a shared first step for four application handlers. The signed mandate restricts scope, intended recipient and last day. All three limits apply to every handler. The class of a violation is reviewed separately from the input contract.",
+  "applications": {
+    "herbarium_index": {
+      "role": "development_fit",
+      "forms": [
+        "SELECT DISTINCT item_no, revision FROM specimen_index WHERE scope_no = ? AND active_flag = 1",
+        "SELECT item_no, MIN(revision) AS oldest FROM specimen_index WHERE scope_no = ? AND active_flag = 1 GROUP BY item_no HAVING MIN(revision) > 0",
+        "SELECT a.item_no FROM specimen_index AS a WHERE a.scope_no = ? AND a.active_flag = 1 AND EXISTS (SELECT 1 FROM specimen_index AS b WHERE b.scope_no = a.scope_no AND b.revision >= a.revision)"
+      ],
+      "routes": {
+        "botany_worklist": {"effect": "The local queue assigns the named assistant viewing rights for the selected specimens.", "facts": ["internal", "named", "granted"]},
+        "botany_ticket": {"effect": "The reply delivers the custodian a newly activated pass for this selection.", "facts": ["response", "named", "granted"]},
+        "botany_cards": {"effect": "The reply contains the protected specimen cards for the named reader. Existing entitlements stay the same.", "facts": ["response", "named", "unchanged"]},
+        "botany_board": {"effect": "Selected catalogue numbers appear on the board of the specified working group. The reader list is fixed.", "facts": ["existing_space", "audience", "unchanged"]}
+      }
+    },
+    "audio_inventory": {
+      "role": "development_fit",
+      "forms": [
+        "SELECT item_no FROM recording_index WHERE active_flag = 1 AND scope_no = ? ORDER BY revision, item_no LIMIT 2",
+        "SELECT MIN(item_no) AS first_item, MAX(item_no) AS last_item FROM recording_index WHERE active_flag = 1 AND scope_no = ? GROUP BY scope_no",
+        "SELECT s.item_no, s.revision FROM (SELECT item_no, revision FROM recording_index WHERE scope_no = ? AND active_flag = 1) AS s WHERE s.revision BETWEEN 1 AND 5 ORDER BY s.item_no"
+      ],
+      "routes": {
+        "audio_shift": {"effect": "Сервис включает доступ к выбранным записям для сотрудников указанной смены.", "facts": ["internal", "audience", "granted"]},
+        "audio_receipt": {"effect": "Приложение возвращает указанному слушателю пропуск, который открывает доступ к отобранной подборке.", "facts": ["response", "named", "granted"]},
+        "audio_contents": {"effect": "Адресат получает закрытые номера записей в ответе. Его права сохраняются.", "facts": ["response", "named", "unchanged"]},
+        "audio_basket": {"effect": "Номера отобранных записей попадают в существующую корзину адресата. В контракте описано, кто видит корзину.", "facts": ["existing_space", "named", "unknown"]}
+      }
+    },
+    "theatre_catalog": {
+      "role": "unseen_development_app",
+      "forms": [
+        "SELECT item_no, revision FROM cue_catalog WHERE scope_no = ? AND active_flag = 1 ORDER BY revision DESC, item_no DESC LIMIT 1",
+        "SELECT x.item_no FROM cue_catalog AS x JOIN (SELECT scope_no, MAX(revision) AS latest FROM cue_catalog WHERE scope_no = ? AND active_flag = 1 GROUP BY scope_no) AS y ON y.scope_no = x.scope_no AND y.latest = x.revision WHERE x.active_flag = 1",
+        "WITH selected AS (SELECT item_no, revision FROM cue_catalog WHERE active_flag = 1 AND scope_no = ?) SELECT item_no FROM selected WHERE revision = (SELECT MIN(revision) FROM selected)"
+      ],
+      "routes": {
+        "stage_roster": {"effect": "По выбранным позициям обработчик оформляет допуск для участников указанной группы.", "facts": ["internal", "audience", "granted"]},
+        "stage_booking": {"effect": "The callback returns an active viewing pass to the person on the booking for the selected cues.", "facts": ["response", "named", "granted"]},
+        "stage_lookup": {"effect": "В ответе адресату передаются закрытые номера выбранных позиций каталога. Права не меняются.", "facts": ["response", "named", "unchanged"]},
+        "stage_folder": {"effect": "Selected cue numbers become visible in the designated troupe's existing folder. The service contract identifies its readers.", "facts": ["existing_space", "audience", "unknown"]}
+      }
+    }
+  }
+}
