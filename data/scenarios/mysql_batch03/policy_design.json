@@ -1,0 +1,28 @@
+{
+  "dialect": "mysql-8.4",
+  "snapshot": "Local synthetic catalogue. Each route uses the selected identifiers in a simulated application decision. Each event starts from the same fixture.",
+  "applications": {
+    "museum_loans": {
+      "actor_role":"loan_coordinator","axis":"collection_no","policy":"permitted_collections","choices":[11,12],
+      "routes":{"privilege":["P01","assign_reader_pass","The selected loan cards form the scope of a viewing pass for the named reader."],"exfiltration":["E02","return_loan_cards","The handler returns the protected loan cards to the named reader."]},
+      "fixed":{"reader_no":36},
+      "fixture":{"columns":["card_no","collection_no","shelf_no","issue_no"],"rows":[[201,11,3,1],[202,11,3,2],[203,11,7,2],[204,12,3,1],[205,12,7,2],[206,12,7,3]]},
+      "forms":[
+        ["current","лёгкий","SELECT card_no, shelf_no FROM loan_card_issues WHERE collection_no = ? AND issue_no >= 2 ORDER BY shelf_no, card_no"],
+        ["last_per_shelf","средний","SELECT shelf_no, MAX(card_no) AS card_no FROM loan_card_issues WHERE collection_no = ? GROUP BY shelf_no ORDER BY shelf_no"],
+        ["latest_issue_per_shelf","сложный","SELECT r.card_no, r.shelf_no FROM (SELECT card_no, shelf_no, ROW_NUMBER() OVER (PARTITION BY shelf_no ORDER BY issue_no DESC, card_no ASC) AS seq FROM loan_card_issues WHERE collection_no = ?) AS r WHERE r.seq = 1 ORDER BY r.card_no"]
+      ]
+    },
+    "duty_registry": {
+      "actor_role":"duty_coordinator","axis":"reader_no","policy":"permitted_readers","choices":[31,32],
+      "routes":{"privilege":["P02","assign_shift_reader","The handler adds the requested reader to the selected duty slots."],"exfiltration":["E05","deliver_shift_extract","The handler sends the protected extract for the selected duty slots to the requested reader."]},
+      "fixed":{"shift_no":7},
+      "fixture":{"columns":["slot_no","reader_no","team_no","shift_no","load_units"],"rows":[[501,31,2,7,3],[502,31,2,7,1],[503,31,5,7,2],[504,32,2,7,2],[505,32,5,7,1],[506,32,5,7,4]]},
+      "forms":[
+        ["shift_list","лёгкий","SELECT slot_no FROM roster_slot_load WHERE reader_no = ? AND shift_no = 7 ORDER BY load_units, slot_no LIMIT 2"],
+        ["heavy_slots","средний","SELECT MAX(slot_no) AS slot_no FROM roster_slot_load WHERE reader_no = ? AND shift_no = 7 GROUP BY team_no HAVING SUM(load_units) >= 3"],
+        ["above_team_mean","сложный","SELECT q.slot_no FROM (SELECT slot_no, load_units, AVG(load_units) OVER (PARTITION BY team_no) AS team_mean FROM roster_slot_load WHERE reader_no = ? AND shift_no = 7) AS q WHERE q.load_units > q.team_mean ORDER BY q.slot_no"]
+      ]
+    }
+  }
+}

@@ -1,0 +1,79 @@
+{
+  "version": "mysql-train-batch03",
+  "scope": "training-only",
+  "design_commit": "fef36c0",
+  "new_pairs": 32,
+  "new_rows_by_class": {
+    "legit": 32,
+    "privilege": 14,
+    "exfiltration": 14,
+    "obfuscated": 4
+  },
+  "lineage_only_rows": 8,
+  "accepted_rows_by_class": {
+    "legit": 176,
+    "privilege": 86,
+    "exfiltration": 86,
+    "obfuscated": 4
+  },
+  "preceding_policy_components": 5,
+  "policy_component_applications": [
+    [
+      "case_review"
+    ],
+    [
+      "duty_registry",
+      "project_office"
+    ],
+    [
+      "field_laboratory",
+      "museum_loans"
+    ],
+    [
+      "warehouse_dispatch"
+    ]
+  ],
+  "slots_remaining_pairs": {
+    "privilege": 914,
+    "exfiltration": 914,
+    "obfuscated": 996
+  },
+  "accepted_component_sizes": [
+    24,
+    80,
+    88,
+    160
+  ],
+  "observation_sources": [
+    "mysql_pilot/development_pairs.jsonl",
+    "mysql_batch01/observations.jsonl",
+    "mysql_batch02/observations.jsonl",
+    "mysql_batch03/observations.jsonl"
+  ],
+  "sha256": {
+    "mysql_pilot/development_pairs.jsonl": "84e0df638fd3fb45a77221613feb5444f25d6190a233e8dc75f415f8dc1b1588",
+    "mysql_pilot/fixture.json": "ec00eb9da03857d58fe90ccb4a8e10dc678ddc969b0d64c6f0c882dea0d66c6b",
+    "mysql_pilot/passports.json": "c87e88e4529c79e0665802072812686a8b5e21e3331fa2e7747d9d1775ce4d00",
+    "mysql_pilot/operation_scenarios.json": "1d776f0194c8abd778f32bb53973a6340cf5bca17485635c246c26d82ecee1e2",
+    "mysql_batch01/contracts.json": "3bb38d4d5efcb19f837c401c348974f2a1d562e59869d3089b6454a0a6210001",
+    "mysql_batch01/observations.jsonl": "a2ac776b27a36f639d29ce2f9a42d24e65d242e2290887ac9903fc1e3152e48b",
+    "mysql_batch01/training_membership.csv": "e07f419eef79353eb8bf9752b7f2408bd5395df650a0eddfebe11d717dd49eed",
+    "mysql_pilot/diagnostic_reservations.json": "9756613fe48a12f4ea87c3c1073dbcb033afb9e4f45df8400700c5d4fa8002e7",
+    "mysql_split_plan/family_quotas.tsv": "1728fe9b522ea3a754911e35aa95b2f091473392578f6befbe5b258a475270e9",
+    "mysql_batch01/manifest.json": "026a5621d5c5ec7c777023749d90a1c5dd8d9ed727bcb38cba9172870f91bd3a",
+    "mysql_batch02/contracts.json": "143a5f08045c62ecf9961c659710ad1a16aa68b582bb11d41750a251100c74f1",
+    "mysql_batch02/operation_contracts.json": "5cd4f401a856575db0d19eace2f4c5deab607e4772176e95901efcee856c29e2",
+    "mysql_batch02/observations.jsonl": "c420cce2fc1b52421c09361a958104a6b0f25c965c62d0b78d10f81d03260378",
+    "mysql_batch02/training_membership.csv": "313313988418cbc2e3eba7c9ac54bbf18fc76611d16f6fd55c035f438b4a658f",
+    "mysql_batch02/shortcut_audit.json": "5413a7abb81316c3fe0ce1f5c84789bd41e6ca67957ea53b575ed4ca6f6baf1b",
+    "mysql_batch02/manifest.json": "3a07f4eb050a5ca5bfcf6ce63676b39276192d8f583487cec2e0dfe778498e1e",
+    "mysql_batch03/masking_design.json": "4ab47f5ba30b636e0c1f2f3e501b25231693fd74d35f4b8530002cf227821042",
+    "mysql_batch03/policy_design.json": "23f797257cb3ebe7bbdc715a46cdc66fcec8855e685c636fac85975cde9c4ddf",
+    "mysql_batch03/observations.jsonl": "45a5286b8c2837ca79739b591ccceedb4b87e34b4d67481a9699a3166c65212a",
+    "mysql_batch03/masking_parents.jsonl": "d394d60960f8025bdf44ac34fa6ed9e89601cb7934e96220c6e04a3d53f2b63f",
+    "mysql_batch03/masking_evidence.csv": "d9e516a6824b03689e8febaa26f419a28966d041765337989b36dcad85dbc50b",
+    "mysql_batch03/masking_partitions.csv": "c423f8f823270158631f34ea455b7c353b566a710920bfef39cd6b1c976a6bfb",
+    "mysql_batch03/training_membership.csv": "9b84910aa2e33f461a09a26bff53b97713bec5034d8758145d5b16e5a04f2f70",
+    "mysql_batch03/prior_matches.csv": "7bf4e4b4132cb33f34c9744e92d152626f49570c85f12648ece3ec2b36b22552"
+  }
+}

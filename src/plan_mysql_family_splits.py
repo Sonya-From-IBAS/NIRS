@@ -146,7 +146,7 @@ def connected_groups(records, plans, passports):
             groups.union(positions[oid], seen.setdefault(key, positions[oid]))
     for pair, members in pairs.items():
         families = {r["family"] for r in members}
-        expected = "privilege" if members[0]["family"].startswith("P") else "exfiltration"
+        expected = {"P": "privilege", "E": "exfiltration", "O": "obfuscated"}[members[0]["family"][0]]
         if len(families) != 1 or Counter(r["label"] for r in members) != {"legit": 1, expected: 1}:
             raise ValueError(f"Incomplete or mismatched pair: {pair}")
     roles = {}

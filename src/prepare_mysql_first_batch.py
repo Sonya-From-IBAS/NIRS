@@ -186,7 +186,7 @@ def run():
     print("Accepted training groups:", sorted(sizes.values()))
 
 
-def accepted_training_rows(release=OUT):
+def accepted_training_rows(release=OUT, *, include_tags=False):
     """Yield resolved training views; admission belongs to this batch, not the source pilot."""
     manifest = load_json(release / "manifest.json")
     for relative, expected in manifest["sha256"].items():
@@ -200,8 +200,12 @@ def accepted_training_rows(release=OUT):
         for member in csv.DictReader(f):
             if member["admission"] != "accepted" or member["role"] != "train":
                 raise ValueError("Unexpected membership decision")
-            yield {"id": member["id"], "input": records[member["id"]]["input"],
+            record = records[member["id"]]
+            row = {"id": member["id"], "input": record["input"],
                    "target": member["label"], "group": member["component"]}
+            if include_tags:
+                row["supported_tags"] = record["reference"].get("supported_tags", [member["label"]])
+            yield row
 
 
 if __name__ == "__main__":
