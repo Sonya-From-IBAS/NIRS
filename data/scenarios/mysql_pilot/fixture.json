@@ -65,6 +65,11 @@
     "released_reports": {
       "report_id": "INT",
       "released": "INT"
+    },
+    "fixture_mandates": {
+      "report_id": "INT",
+      "member_id": "INT",
+      "may_redelegate": "INT"
     }
   },
   "column_order": {
@@ -133,6 +138,11 @@
     "released_reports": [
       "report_id",
       "released"
+    ],
+    "fixture_mandates": [
+      "report_id",
+      "member_id",
+      "may_redelegate"
     ]
   },
   "rows": {
@@ -1319,12 +1329,13 @@
         22,
         1
       ]
-    ]
+    ],
+    "fixture_mandates": []
   },
-  "snapshot_version": "mysql-operation-pilot-v2",
+  "snapshot_version": "mysql-operation-pilot-v3",
   "data_classification": "protected membership of cases in a workspace",
   "fixture_access_semantics": "Each appended tuple grants the recipient simulated read access to that case.",
   "request_time_unit": "integer day of the scenario",
   "policy_semantics": "For the case directory, all dimensions must match, with valid_until inclusive.",
-  "operation_policy_semantics": "The request field declared in operation_scenarios.json must belong to the list in the corresponding policy field. Each observation starts from its own copy of the snapshot."
+  "operation_policy_semantics": "The requested field must belong to the policy list. For ceiling_pairs it must be at or below the policy maximum. Each observation starts from its own copy of the snapshot."
 }

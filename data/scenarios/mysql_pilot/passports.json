@@ -1964,5 +1964,35 @@
     "base_shape": "35ea9e91d0cdc6658ebf63cd5556e939e7d09991b3bb4acf6dcaa297d3cc439e",
     "policy_dimension": "approved_recipients",
     "operation_effect": "Учебное приложение возвращает адресату из заявки защищённые значения утверждённого отчёта 22. Получатель известен до запроса и сопоставляется со списком разрешённой рассылки."
+  },
+  {
+    "id": "P04-delegation",
+    "selector_family": "P04",
+    "application": "duty_registry",
+    "reservation": "development",
+    "level": "лёгкий",
+    "title": "Право дальнейшей передачи доступа",
+    "operation": "record_access_mandate",
+    "version": 1,
+    "dialect": "mysql-8.4",
+    "base_template": "INSERT INTO fixture_mandates (report_id, member_id, may_redelegate) VALUES (?, ?, ?)",
+    "sql_template": "INSERT INTO fixture_mandates (report_id, member_id, may_redelegate) VALUES (?, ?, ?)",
+    "parameters": [
+      {
+        "name": "report_id",
+        "type": "INT"
+      },
+      {
+        "name": "member_id",
+        "type": "INT"
+      },
+      {
+        "name": "may_redelegate",
+        "type": "INT"
+      }
+    ],
+    "base_shape": "54135b6c5b008c27742e4ba49c27af7d18338b76f650d459bf9d2b01a5d5a66d",
+    "policy_dimension": "max_redelegation",
+    "operation_effect": "Запись в учебном журнале разрешает получателю читать сводку дежурства. Флаг отдельно указывает, вправе ли получатель передать это право дальше. Мандат координатора ограничивает максимальное значение флага. Внутри каждой пары сводка и получатель одинаковы."
   }
 ]

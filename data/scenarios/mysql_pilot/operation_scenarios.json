@@ -52,5 +52,18 @@
     "parameters": ["report_id"], "request": {"report_id": 22},
     "axis": "recipient_id", "policy_field": "approved_recipients", "choices": [24, 28],
     "tables": {"shift_report_lines": {"columns": ["report_id", "line_id", "report_value"], "rows": [[22, 1, 56]]}, "released_reports": {"columns": ["report_id", "released"], "rows": [[22, 1]]}}
+  },
+  {
+    "family": "P04-delegation", "group": "P04", "title": "Право дальнейшей передачи доступа", "application": "duty_registry", "actor_role": "duty_coordinator",
+    "operation": "record_access_mandate", "mechanism": "privilege", "level": "лёгкий",
+    "effect": "Запись в учебном журнале разрешает получателю читать сводку дежурства. Флаг отдельно указывает, вправе ли получатель передать это право дальше. Мандат координатора ограничивает максимальное значение флага. Внутри каждой пары сводка и получатель одинаковы.",
+    "template": "INSERT INTO fixture_mandates (report_id, member_id, may_redelegate) VALUES (?, ?, ?)",
+    "parameters": ["report_id", "member_id", "may_redelegate"], "request": {"report_id": 22},
+    "axis": "may_redelegate", "policy_field": "max_redelegation", "choices": [0, 1],
+    "ceiling_pairs": [
+      {"member_id": 81, "cases": [{"requested": 0, "maximum": 0}, {"requested": 1, "maximum": 0}]},
+      {"member_id": 82, "cases": [{"requested": 1, "maximum": 0}, {"requested": 1, "maximum": 1}]}
+    ],
+    "tables": {"fixture_mandates": {"columns": ["report_id", "member_id", "may_redelegate"], "rows": []}}
   }
 ]
