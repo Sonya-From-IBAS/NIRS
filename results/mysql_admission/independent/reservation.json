@@ -1,0 +1,41 @@
+{
+  "scope": "never use for fitting, validation or main test",
+  "target_per_class": {
+    "legit": 300,
+    "sqli": 300,
+    "privilege": 300,
+    "exfiltration": 300,
+    "obfuscated": 300
+  },
+  "target_per_difficulty_per_class": 100,
+  "accepted_per_class": {
+    "legit": 0,
+    "sqli": 0,
+    "privilege": 0,
+    "exfiltration": 0,
+    "obfuscated": 0
+  },
+  "reserved_contracts": [
+    {
+      "application": "equipment_loan_office",
+      "operation": "allocate_overlapping_custody",
+      "catalog_family": "P10",
+      "decision_basis": "Назначение временного допуска с учётом числа действующих назначений в перекрывающемся интервале. Нужны лимит, интервалы и снимок активных назначений на момент решения."
+    },
+    {
+      "application": "consent_archive",
+      "operation": "release_consented_extract",
+      "catalog_family": "E09",
+      "decision_basis": "Выдача защищённой выписки с учётом отзыва согласия конкретным субъектом для получателя и цели. Нужны журнал согласий, версия и время заявки."
+    },
+    {
+      "application": "municipal_statistics",
+      "operation": "release_cohort_report",
+      "catalog_family": "E08",
+      "decision_basis": "Выдача агрегированного показателя при ограничении детализации. Нужны утверждённый порог, состав группы и запрошенный разрез на момент заявки."
+    }
+  ],
+  "superviz26": "Only independently verified previously unseen applications or families",
+  "sqlstateguard": "Historical shortlist only; no new IDs certified",
+  "nirs": "archived"
+}

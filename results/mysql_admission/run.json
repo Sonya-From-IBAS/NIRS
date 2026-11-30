@@ -1,0 +1,40 @@
+{
+  "scope": "development admission audit; PostgreSQL read only",
+  "rows": 54128,
+  "status_counts": {
+    "provided_sqli": 2080,
+    "logged_sql_control": 51244,
+    "legacy_missing_contract": 300,
+    "context_pairs": 432,
+    "opened_pilot": 72
+  },
+  "versions": [
+    "22988af6d51405c14e91b15b41b143d7dda037e1ac0e882e65037b8ee13fce2f",
+    "d679d5d5e3c01ce6bfa5c69d5724af5c8be4d09bffb2c37157953aad8b5cf768",
+    "ds_ec2aec00a31d7cf91b7df61a4076067c1472e7873f88ad98fc562ac26cfeab60",
+    "mysql-pe-train-batch02",
+    "mysql_90b8f1726c0ed14d01cc199c43e41a80fd3c35670c7a073936d5399bfc4b1280"
+  ],
+  "grouping": "application/package, scoped operation/family/campaign, pair, prior component, parent, exact/lexical/masked SQL or template",
+  "model": "DecisionTreeClassifier(max_depth=3, class_weight=balanced); leave one connected component out",
+  "seed": 20261125,
+  "availability_flags": [
+    "sql",
+    "template",
+    "operation",
+    "supplied_params",
+    "type_hint",
+    "request",
+    "policy",
+    "actor",
+    "technical_permission",
+    "result_destination",
+    "recipient_fact",
+    "rights_change"
+  ],
+  "closed_validation_rows": 0,
+  "closed_test_rows": 0,
+  "confirmed_independent_rows": 0,
+  "nirs": "archived",
+  "sqlstateguard": "separate shortlist only"
+}
