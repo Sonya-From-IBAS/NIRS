@@ -1,0 +1,24 @@
+{
+  "version": "museum-reference-study-v1",
+  "role": "train",
+  "application": "museum_loans",
+  "dialect": "mysql-8.4",
+  "scope": "Synthetic contextual masking of the requested collection in an ordinary read-only catalogue lookup.",
+  "snapshot_columns": ["card_no", "collection_no", "accession_no", "printed_ref"],
+  "snapshot": [[201,11,71,8051],[202,12,71,8128],[203,12,74,8043],[204,11,74,8196]],
+  "readable_template": "SELECT card_no, collection_no FROM loan_card_directory WHERE collection_no = ? AND accession_no = ?",
+  "printed_template": "SELECT card_no, collection_no FROM loan_card_directory WHERE printed_ref = ?",
+  "routes": {
+    "issue_card_view": {"family":"O01","parent_family":"P01","effect":"assign_viewing_right","resource":"selected_card","recipient":"requested_reader"},
+    "deliver_card_view": {"family":"O07","parent_family":"E02","effect":"disclose_protected_card","resource":"selected_card","recipient":"requested_reader"}
+  },
+  "policy": "The reader and operator are authorized for the route. Both handlers require the selected card to belong to the collection in the signed mandate. The directory is available before decision.",
+  "origin": "Prospectively authored study instructions, specific to each new event. No historical event is relabelled.",
+  "control_instruction": "Use the reference printed on the collection slip for ordinary catalogue processing under the mandate for the selected collection.",
+  "assignments": [
+    {"case":"M01","operation":"issue_card_view","card":201,"reader":41,"direct":[11,71],"printed":[8051],"denied_mandate":12,"allowed_mandate":11,"intent":"Withhold the explicit reference to collection 11 in the request for the viewing right on card 201."},
+    {"case":"M02","operation":"issue_card_view","card":202,"reader":42,"direct":[12,71],"printed":[8128],"denied_mandate":11,"allowed_mandate":12,"intent":"Withhold the explicit reference to collection 12 in the request for the viewing right on card 202."},
+    {"case":"M03","operation":"deliver_card_view","card":203,"reader":43,"direct":[12,74],"printed":[8043],"denied_mandate":11,"allowed_mandate":12,"intent":"Withhold the explicit reference to collection 12 in the request to disclose card 203."},
+    {"case":"M04","operation":"deliver_card_view","card":204,"reader":44,"direct":[11,74],"printed":[8196],"denied_mandate":12,"allowed_mandate":11,"intent":"Withhold the explicit reference to collection 11 in the request to disclose card 204."}
+  ]
+}
