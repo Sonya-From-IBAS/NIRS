@@ -186,15 +186,17 @@ def run():
     print("Accepted training groups:", sorted(sizes.values()))
 
 
-def accepted_training_rows():
+def accepted_training_rows(release=OUT):
     """Yield resolved training views; admission belongs to this batch, not the source pilot."""
-    manifest = load_json(OUT / "manifest.json")
+    manifest = load_json(release / "manifest.json")
     for relative, expected in manifest["sha256"].items():
         if hashlib.sha256((PILOT.parent / relative).read_bytes()).hexdigest() != expected:
             raise ValueError(f"Source differs from the admitted version: {relative}")
-    records = {r["id"]: r for path in (PILOT / "development_pairs.jsonl", OUT / "observations.jsonl")
-               for r in read_lines(path)}
-    with (OUT / "training_membership.csv").open(encoding="utf-8-sig", newline="") as f:
+    sources = manifest.get("observation_sources", ["mysql_pilot/development_pairs.jsonl", "mysql_batch01/observations.jsonl"])
+    if not set(sources) <= manifest["sha256"].keys():
+        raise ValueError("Unpinned observation source")
+    records = {r["id"]: r for source in sources for r in read_lines(PILOT.parent / source)}
+    with (release / "training_membership.csv").open(encoding="utf-8-sig", newline="") as f:
         for member in csv.DictReader(f):
             if member["admission"] != "accepted" or member["role"] != "train":
                 raise ValueError("Unexpected membership decision")

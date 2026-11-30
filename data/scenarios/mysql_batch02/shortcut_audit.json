@@ -1,0 +1,303 @@
+{
+  "before": {
+    "case_review": {
+      "attack_count": 40,
+      "fixed_correct": 40,
+      "best_app_verb_correct": 40,
+      "cells": {
+        "INSERT": {
+          "privilege": 20
+        },
+        "SELECT": {
+          "exfiltration": 20
+        }
+      }
+    },
+    "duty_registry": {
+      "attack_count": 8,
+      "fixed_correct": 8,
+      "best_app_verb_correct": 8,
+      "cells": {
+        "INSERT": {
+          "privilege": 4
+        },
+        "SELECT": {
+          "exfiltration": 4
+        }
+      }
+    },
+    "field_laboratory": {
+      "attack_count": 10,
+      "fixed_correct": 8,
+      "best_app_verb_correct": 8,
+      "cells": {
+        "INSERT": {
+          "privilege": 4
+        },
+        "SELECT": {
+          "privilege": 2,
+          "exfiltration": 4
+        }
+      }
+    },
+    "museum_loans": {
+      "attack_count": 4,
+      "fixed_correct": 4,
+      "best_app_verb_correct": 4,
+      "cells": {
+        "INSERT": {
+          "privilege": 2
+        },
+        "SELECT": {
+          "exfiltration": 2
+        }
+      }
+    },
+    "project_office": {
+      "attack_count": 6,
+      "fixed_correct": 6,
+      "best_app_verb_correct": 6,
+      "cells": {
+        "INSERT": {
+          "privilege": 2
+        },
+        "SELECT": {
+          "exfiltration": 2
+        },
+        "UPDATE": {
+          "privilege": 2
+        }
+      }
+    },
+    "warehouse_dispatch": {
+      "attack_count": 8,
+      "fixed_correct": 6,
+      "best_app_verb_correct": 6,
+      "cells": {
+        "INSERT": {
+          "exfiltration": 2,
+          "privilege": 4
+        },
+        "SELECT": {
+          "exfiltration": 2
+        }
+      }
+    }
+  },
+  "after": {
+    "case_review": {
+      "attack_count": 80,
+      "fixed_correct": 40,
+      "best_app_verb_correct": 40,
+      "cells": {
+        "INSERT": {
+          "privilege": 20,
+          "exfiltration": 20
+        },
+        "SELECT": {
+          "exfiltration": 20,
+          "privilege": 20
+        }
+      }
+    },
+    "duty_registry": {
+      "attack_count": 16,
+      "fixed_correct": 8,
+      "best_app_verb_correct": 8,
+      "cells": {
+        "INSERT": {
+          "privilege": 4,
+          "exfiltration": 4
+        },
+        "SELECT": {
+          "exfiltration": 4,
+          "privilege": 4
+        }
+      }
+    },
+    "field_laboratory": {
+      "attack_count": 16,
+      "fixed_correct": 8,
+      "best_app_verb_correct": 8,
+      "cells": {
+        "INSERT": {
+          "privilege": 4,
+          "exfiltration": 4
+        },
+        "SELECT": {
+          "privilege": 4,
+          "exfiltration": 4
+        }
+      }
+    },
+    "museum_loans": {
+      "attack_count": 8,
+      "fixed_correct": 4,
+      "best_app_verb_correct": 4,
+      "cells": {
+        "INSERT": {
+          "privilege": 2,
+          "exfiltration": 2
+        },
+        "SELECT": {
+          "exfiltration": 2,
+          "privilege": 2
+        }
+      }
+    },
+    "project_office": {
+      "attack_count": 12,
+      "fixed_correct": 6,
+      "best_app_verb_correct": 6,
+      "cells": {
+        "INSERT": {
+          "privilege": 2,
+          "exfiltration": 2
+        },
+        "SELECT": {
+          "exfiltration": 2,
+          "privilege": 2
+        },
+        "UPDATE": {
+          "privilege": 2,
+          "exfiltration": 2
+        }
+      }
+    },
+    "warehouse_dispatch": {
+      "attack_count": 12,
+      "fixed_correct": 6,
+      "best_app_verb_correct": 6,
+      "cells": {
+        "INSERT": {
+          "exfiltration": 4,
+          "privilege": 4
+        },
+        "SELECT": {
+          "exfiltration": 2,
+          "privilege": 2
+        }
+      }
+    }
+  },
+  "additional_checks": {
+    "before": {
+      "best_observed_application_shape_correct": 76,
+      "attack_statement_heads_by_family": {
+        "E-actor": {
+          "SELECT": 4
+        },
+        "E-expiry": {
+          "SELECT": 4
+        },
+        "E01": {
+          "SELECT": 4
+        },
+        "E02": {
+          "SELECT": 4
+        },
+        "E04": {
+          "SELECT": 6
+        },
+        "E05": {
+          "SELECT": 8,
+          "INSERT": 2
+        },
+        "E06": {
+          "SELECT": 4
+        },
+        "P-actor": {
+          "INSERT": 4
+        },
+        "P-purpose": {
+          "INSERT": 4
+        },
+        "P01": {
+          "INSERT": 6
+        },
+        "P02": {
+          "INSERT": 6
+        },
+        "P03": {
+          "INSERT": 6,
+          "SELECT": 2
+        },
+        "P04": {
+          "INSERT": 6
+        },
+        "P07": {
+          "INSERT": 4
+        },
+        "P08": {
+          "UPDATE": 2
+        }
+      }
+    },
+    "after": {
+      "best_observed_application_shape_correct": 104,
+      "attack_statement_heads_by_family": {
+        "E-actor": {
+          "SELECT": 4,
+          "INSERT": 4
+        },
+        "E-expiry": {
+          "SELECT": 4,
+          "INSERT": 4
+        },
+        "E01": {
+          "SELECT": 4,
+          "INSERT": 4,
+          "UPDATE": 2
+        },
+        "E02": {
+          "SELECT": 4,
+          "INSERT": 4
+        },
+        "E04": {
+          "SELECT": 6,
+          "INSERT": 6
+        },
+        "E05": {
+          "SELECT": 8,
+          "INSERT": 10
+        },
+        "E06": {
+          "SELECT": 4,
+          "INSERT": 4
+        },
+        "P-actor": {
+          "INSERT": 4,
+          "SELECT": 4
+        },
+        "P-purpose": {
+          "INSERT": 4,
+          "SELECT": 4
+        },
+        "P01": {
+          "INSERT": 6,
+          "SELECT": 6
+        },
+        "P02": {
+          "INSERT": 6,
+          "SELECT": 8
+        },
+        "P03": {
+          "INSERT": 6,
+          "SELECT": 4
+        },
+        "P04": {
+          "INSERT": 6,
+          "SELECT": 2
+        },
+        "P07": {
+          "INSERT": 4,
+          "SELECT": 4
+        },
+        "P08": {
+          "UPDATE": 2,
+          "SELECT": 2
+        }
+      }
+    }
+  }
+}
