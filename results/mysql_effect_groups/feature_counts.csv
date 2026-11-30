@@ -1,0 +1,7 @@
+﻿truth,policy_violations,rights_change,rows
+exfiltration,1,unchanged,44
+exfiltration,1,unknown,28
+legit,0,granted,72
+legit,0,unchanged,44
+legit,0,unknown,28
+privilege,1,granted,72
