@@ -85,7 +85,7 @@ def review(row, parent, control, scenario, checks):
     }
 
 
-def main():
+def verified_rows():
     source = json.loads((OUT / "masking_sources.json").read_bytes())["historical_mysql"]
     blob = (DATA / "corpus_v1.jsonl").read_bytes()
     if hashlib.sha256(blob).hexdigest() != source["corpus_sha256"]:
@@ -114,6 +114,11 @@ def main():
         parent_id, = r["grouping"]["parent_observation_ids"]
         control, = controls[sid]
         results.append(review(r, rows[parent_id], control, scenes[sid], checks))
+    return results
+
+
+def main():
+    results = verified_rows()
     with (OUT / "historical_pair_review.csv").open("w", encoding="utf-8-sig", newline="") as f:
         writer = csv.DictWriter(f, fieldnames=results[0], lineterminator="\n")
         writer.writeheader()
