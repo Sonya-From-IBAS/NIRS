@@ -1,0 +1,29 @@
+{
+  "corpus_manifest_sha256": "2080d120aec1cc40cc3658898cc0ed54a48579a6c230f9b5851b70f11eae195d",
+  "pair_contrasts": {
+    "test": {
+      "different": 450,
+      "identical": 0,
+      "pairs": 450,
+      "rows": 900
+    },
+    "train": {
+      "different": 2100,
+      "identical": 0,
+      "pairs": 2100,
+      "rows": 4200
+    },
+    "validation": {
+      "different": 450,
+      "identical": 0,
+      "pairs": 450,
+      "rows": 900
+    }
+  },
+  "sha256": {
+    "test/context_features.jsonl.gz": "50cc3bcd4e65163f6dfb606bb8cb44fd6fc19305b53cd906937341e18a43f20a",
+    "train/context_features.jsonl.gz": "2045d6d70b5eda989402045191a3dbd4b40e17356aa10c56e73e902fa425f282",
+    "validation/context_features.jsonl.gz": "d081f1de82cab48efa23e1dd96ed2a6ddfdc81bb81714236ae448837d69f23b6"
+  },
+  "version": "mysql-corpus-context-v1"
+}

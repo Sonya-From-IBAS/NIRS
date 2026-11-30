@@ -5,7 +5,6 @@ import hashlib
 import io
 import json
 from collections import Counter
-from pathlib import Path
 from random import Random
 
 from mysql_corpus_forms import FORMS, KEYS

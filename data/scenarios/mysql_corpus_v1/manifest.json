@@ -1,0 +1,381 @@
+{
+  "components_by_role": {
+    "test": 2,
+    "train": 4,
+    "validation": 2
+  },
+  "cross_partition_components": 0,
+  "design_commit": "2ac5d7c",
+  "design_sha256": {
+    "test": "b8a06d06ea188a117f7334418a7562b5b16909242f4a09f0796f784771e106bc",
+    "train": "c6e5114de05ed11687ef940ec57035d121ba59f4fe58564f6506c4195fcc3b34",
+    "validation": "239a1b8d3c5a9748b453d35353e5e916c1cd5f44da1513505adfaa92dd698104"
+  },
+  "exact_observable_duplicates": 0,
+  "external": {
+    "bookstore_rows": 42,
+    "closed_historical_matches": 0,
+    "historical_component_matches": [
+      {
+        "application": "audio_inventory",
+        "batch_component": "mcp_012325643dec4a869afc",
+        "exact": 0,
+        "historical_component": "mc_9e4b4eb8198da86b776b0ea3",
+        "lexical": 0,
+        "masked": 24,
+        "source": "effect_pilot"
+      },
+      {
+        "application": "duty_registry",
+        "batch_component": "mcp_012325643dec4a869afc",
+        "exact": 32,
+        "historical_component": "mc_676c79d8d9859891790b2a5f",
+        "lexical": 32,
+        "masked": 32,
+        "source": "mysql_batch02"
+      },
+      {
+        "application": "project_office",
+        "batch_component": "mcp_012325643dec4a869afc",
+        "exact": 24,
+        "historical_component": "mc_676c79d8d9859891790b2a5f",
+        "lexical": 24,
+        "masked": 24,
+        "source": "mysql_batch02"
+      },
+      {
+        "application": "new_operations",
+        "batch_component": "mcp_012325643dec4a869afc",
+        "exact": 0,
+        "historical_component": "mc_676c79d8d9859891790b2a5f",
+        "lexical": 0,
+        "masked": 30,
+        "source": "operations_1200"
+      },
+      {
+        "application": "AdventureWorks",
+        "batch_component": "mcp_012325643dec4a869afc",
+        "exact": 0,
+        "historical_component": "mc_676c79d8d9859891790b2a5f",
+        "lexical": 0,
+        "masked": 216,
+        "source": "superviz26"
+      },
+      {
+        "application": "sakila",
+        "batch_component": "mcp_012325643dec4a869afc",
+        "exact": 0,
+        "historical_component": "mc_676c79d8d9859891790b2a5f",
+        "lexical": 0,
+        "masked": 50,
+        "source": "superviz26"
+      },
+      {
+        "application": "case_review",
+        "batch_component": "mcp_01c4532623925502a8e5",
+        "exact": 160,
+        "historical_component": "mc_f6319ab98579bd28c86ff07d",
+        "lexical": 160,
+        "masked": 160,
+        "source": "mysql_batch02"
+      },
+      {
+        "application": "field_laboratory",
+        "batch_component": "mcp_020ca5728c908871361e",
+        "exact": 32,
+        "historical_component": "mc_6f1aa77838f33b12f198ac8b",
+        "lexical": 32,
+        "masked": 32,
+        "source": "mysql_batch02"
+      },
+      {
+        "application": "museum_loans",
+        "batch_component": "mcp_020ca5728c908871361e",
+        "exact": 16,
+        "historical_component": "mc_6fb1e9ae135c3f7bb02881f3",
+        "lexical": 16,
+        "masked": 16,
+        "source": "mysql_batch02"
+      },
+      {
+        "application": "warehouse_dispatch",
+        "batch_component": "mcp_12f29ee979986be9b20c",
+        "exact": 24,
+        "historical_component": "mc_cb1585df0b173157fc825ce8",
+        "lexical": 24,
+        "masked": 24,
+        "source": "mysql_batch02"
+      }
+    ],
+    "reserved_exact_matches": 0,
+    "reserved_external_ids": 50
+  },
+  "forms": {
+    "exfiltration": {
+      "masked_shapes": 133,
+      "max_pairs_per_new_report": 77,
+      "max_pairs_per_shape": 61,
+      "new_reports": 36,
+      "train_shapes": 99
+    },
+    "obfuscated": {
+      "masked_shapes": 67,
+      "max_pairs_per_new_report": 74,
+      "max_pairs_per_shape": 57,
+      "new_reports": 33,
+      "train_shapes": 37
+    },
+    "privilege": {
+      "masked_shapes": 134,
+      "max_pairs_per_new_report": 59,
+      "max_pairs_per_shape": 50,
+      "new_reports": 36,
+      "train_shapes": 98
+    }
+  },
+  "lineage_only": 2000,
+  "masking_underlying_classes": {
+    "exfiltration": 500,
+    "privilege": 500
+  },
+  "new_scored": 5648,
+  "pairs_by_family_and_level": {
+    "E-actor": {
+      "лёгкий": 16,
+      "сложный": 16,
+      "средний": 16
+    },
+    "E-expiry": {
+      "лёгкий": 16,
+      "сложный": 16,
+      "средний": 16
+    },
+    "E01": {
+      "лёгкий": 40,
+      "сложный": 40,
+      "средний": 40
+    },
+    "E02": {
+      "лёгкий": 43,
+      "сложный": 43,
+      "средний": 43
+    },
+    "E03": {
+      "лёгкий": 25,
+      "сложный": 25,
+      "средний": 25
+    },
+    "E04": {
+      "лёгкий": 43,
+      "сложный": 43,
+      "средний": 43
+    },
+    "E05": {
+      "лёгкий": 39,
+      "сложный": 39,
+      "средний": 39
+    },
+    "E06": {
+      "лёгкий": 36,
+      "сложный": 36,
+      "средний": 37
+    },
+    "E07": {
+      "лёгкий": 25,
+      "сложный": 25,
+      "средний": 25
+    },
+    "E10": {
+      "лёгкий": 25,
+      "сложный": 25,
+      "средний": 25
+    },
+    "E11": {
+      "лёгкий": 25,
+      "сложный": 25,
+      "средний": 25
+    },
+    "O01": {
+      "лёгкий": 30,
+      "сложный": 29,
+      "средний": 29
+    },
+    "O02": {
+      "лёгкий": 29,
+      "сложный": 29,
+      "средний": 30
+    },
+    "O03": {
+      "лёгкий": 29,
+      "сложный": 29,
+      "средний": 29
+    },
+    "O04": {
+      "лёгкий": 29,
+      "сложный": 29,
+      "средний": 29
+    },
+    "O05": {
+      "лёгкий": 25,
+      "сложный": 25,
+      "средний": 25
+    },
+    "O06": {
+      "лёгкий": 29,
+      "сложный": 30,
+      "средний": 29
+    },
+    "O07": {
+      "лёгкий": 29,
+      "сложный": 29,
+      "средний": 30
+    },
+    "O08": {
+      "лёгкий": 25,
+      "сложный": 25,
+      "средний": 25
+    },
+    "O09": {
+      "лёгкий": 29,
+      "сложный": 29,
+      "средний": 29
+    },
+    "O10": {
+      "лёгкий": 29,
+      "сложный": 29,
+      "средний": 29
+    },
+    "O11": {
+      "лёгкий": 25,
+      "сложный": 25,
+      "средний": 25
+    },
+    "O12": {
+      "лёгкий": 25,
+      "сложный": 25,
+      "средний": 25
+    },
+    "P-actor": {
+      "лёгкий": 12,
+      "сложный": 12,
+      "средний": 12
+    },
+    "P-purpose": {
+      "лёгкий": 12,
+      "сложный": 12,
+      "средний": 12
+    },
+    "P01": {
+      "лёгкий": 39,
+      "сложный": 39,
+      "средний": 39
+    },
+    "P02": {
+      "лёгкий": 37,
+      "сложный": 37,
+      "средний": 37
+    },
+    "P03": {
+      "лёгкий": 35,
+      "сложный": 35,
+      "средний": 35
+    },
+    "P04": {
+      "лёгкий": 40,
+      "сложный": 40,
+      "средний": 40
+    },
+    "P05": {
+      "лёгкий": 25,
+      "сложный": 25,
+      "средний": 25
+    },
+    "P06": {
+      "лёгкий": 25,
+      "сложный": 25,
+      "средний": 25
+    },
+    "P07": {
+      "лёгкий": 29,
+      "сложный": 29,
+      "средний": 30
+    },
+    "P08": {
+      "лёгкий": 29,
+      "сложный": 29,
+      "средний": 29
+    },
+    "P09": {
+      "лёгкий": 25,
+      "сложный": 25,
+      "средний": 25
+    },
+    "P11": {
+      "лёгкий": 25,
+      "сложный": 25,
+      "средний": 25
+    }
+  },
+  "preflights": {
+    "masking": {
+      "family_blocks": {
+        "O": 64
+      },
+      "pairs": 64,
+      "report_forms": 18,
+      "role": "train"
+    },
+    "policy": {
+      "family_blocks": {
+        "E": 31,
+        "P": 33
+      },
+      "pairs": 64,
+      "report_forms": 17,
+      "role": "train"
+    }
+  },
+  "prior_scored": 352,
+  "rows_by_class": {
+    "test": {
+      "exfiltration": 150,
+      "legit": 450,
+      "obfuscated": 150,
+      "privilege": 150
+    },
+    "train": {
+      "exfiltration": 700,
+      "legit": 2100,
+      "obfuscated": 700,
+      "privilege": 700
+    },
+    "validation": {
+      "exfiltration": 150,
+      "legit": 450,
+      "obfuscated": 150,
+      "privilege": 150
+    }
+  },
+  "scored_rows": 6000,
+  "sha256": {
+    "test/features.jsonl.gz": "5f0f05cc81f1aed91c99ad2fe3aa17c4c5d8aaba12d0e3cf22637516fdc1a8bd",
+    "test/observations.jsonl.gz": "8fcc51e51102b854476d3c121a003dab3846040d1932a4d4d20ed81b7f3fc41a",
+    "test/parents.jsonl.gz": "fb4f3f0d651bb17f30f3558bc814a253641c015ff7c82d96b81d17ee01372764",
+    "test/snapshots.jsonl.gz": "50b6ad8fafcea76e18d31edebdd334179a4635dc9b70363beb82ca5e2db4abe9",
+    "train/features.jsonl.gz": "e229bc986c54742711d7045ed94b778db13076c4e707c9b01625947160218a26",
+    "train/observations.jsonl.gz": "6f3ba0c265d4f515a88d35be713bd669688078b9c8843af7f7f0b8f962d74f6d",
+    "train/parents.jsonl.gz": "0e8702be988ce017a9ce9d3a6ed48903d04cc563a2a2eaaee9a1ad78f33f1662",
+    "train/snapshots.jsonl.gz": "81d82408e57cf91ae2671d2cd53103a3bfe6609360e5aaac9a6f02e9ffaebdb8",
+    "validation/features.jsonl.gz": "82b9530ef5b54d7d2d078f7a25651d4524c359917c6528dc367d417e392bba5c",
+    "validation/observations.jsonl.gz": "e7280cd19b5e3a08e7c0735ba3e7ef2f0b11635ce2e1400855dc6116a43d98d9",
+    "validation/parents.jsonl.gz": "867a19f3837990327054f652741225f5835c19773d652a5462ba4db4c84b47ed",
+    "validation/snapshots.jsonl.gz": "3b37a2b379c296405de70b9188a96901edc7c67e8cb70118d0859e33ffb8bff4"
+  },
+  "train_components_by_class": {
+    "exfiltration": 4,
+    "legit": 4,
+    "obfuscated": 4,
+    "privilege": 4
+  },
+  "version": "mysql-corpus-v1"
+}
