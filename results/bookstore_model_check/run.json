@@ -1,0 +1,34 @@
+{
+  "task": "binary SQLi attempt-origin",
+  "role": "open_development_pilot",
+  "manifest_sha256_lf": "c277be3f533e873b2c6033e988c76478d5c8146968c8bae88352423701821307",
+  "source_events_sha256": "5be8579a969b7a46c942d106d69a9900669dc8bb9c9f596fea14a3cf22761f75",
+  "models": {
+    "LogisticRegression": {
+      "artifact": "mysql_text_context/LogisticRegression_both.joblib",
+      "sha256": "85b243c4953073ee4a690b659a0299d37e8822ed21eacc73a930e47784874b28",
+      "threshold": 2.919537453457024,
+      "score_type": "decision_function"
+    },
+    "LinearSVC": {
+      "artifact": "mysql_text_context/LinearSVC_both.joblib",
+      "sha256": "2fc864ae48d43c21e326186e31dc5e608303af9af5bb118cadac0ddc155fd8af",
+      "threshold": 0.8328281111626937,
+      "score_type": "decision_function"
+    },
+    "RandomForest": {
+      "artifact": "mysql_random_forest_cycle/RandomForest_both_leaf1.joblib",
+      "sha256": "f6560ef35c7e0ddb156def9a8a7cee8b50be1e0ff150e0db94e8a74a58ce2fdf",
+      "threshold": 1.0,
+      "score_type": "predict_proba"
+    }
+  },
+  "rows_scored": 42,
+  "scope": "one operation, one bound text parameter",
+  "score_rule": "score >= frozen threshold",
+  "fits": 0,
+  "api_calls": 0,
+  "disagreements": 1,
+  "all_three_missed_sqli": 20,
+  "all_three_false_alarm": 0
+}
