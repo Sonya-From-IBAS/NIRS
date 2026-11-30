@@ -6,6 +6,7 @@ import json
 import struct
 import zipfile
 from collections import Counter, defaultdict
+from contextlib import contextmanager
 from pathlib import Path
 
 
@@ -17,6 +18,26 @@ MEMBER = "superviz26-cd/a.csv"
 
 def event_key(sql, template, campaign, technique):
     return (hashlib.sha256(sql.encode()).hexdigest(), template, campaign, technique.lower())
+
+
+@contextmanager
+def member_rows():
+    """Read the complete member from the archive prefix, verifying CRC at EOF."""
+    csv.field_size_limit(10 * 1024 * 1024)
+    with zipfile.ZipFile(LOCAL / "zip-tail.bin") as directory:
+        member = directory.getinfo(MEMBER)
+    with (LOCAL / "superviz26.partial").open("rb") as raw:
+        for expected in ("superviz26-cd/", MEMBER):
+            header = struct.unpack("<IHHHHHIIIHH", raw.read(30))
+            if header[0] != 0x04034B50 or raw.read(header[-2]).decode() != expected:
+                raise ValueError("Unexpected local ZIP prefix")
+            raw.seek(header[-1], 1)
+        with io.TextIOWrapper(zipfile.ZipExtFile(raw, "r", member), encoding="utf-8-sig", newline="") as stream:
+            yield csv.DictReader(stream), member.CRC
+
+
+EMPTY_METHODS = {"", "-", "0", "none", "no", "false", "null", "nan", "n/a", "untampered"}
+PLAIN_METHODS = {"lowercase", "uppercase", "randomcase", "multiplespaces"}
 
 
 def audit():
@@ -36,42 +57,30 @@ def audit():
     examples = []
     example_ids = set()
     status_counts = Counter()
-    csv.field_size_limit(10 * 1024 * 1024)
-    # The prefix contains the complete first CSV. Use the central directory's
-    # size and CRC, and consume the member to EOF so ZipExtFile verifies the CRC.
-    with zipfile.ZipFile(LOCAL / "zip-tail.bin") as directory:
-        member = directory.getinfo(MEMBER)
-    with (LOCAL / "superviz26.partial").open("rb") as raw:
-        for expected in ("superviz26-cd/", MEMBER):
-            header = struct.unpack("<IHHHHHIIIHH", raw.read(30))
-            if header[0] != 0x04034B50 or raw.read(header[-2]).decode() != expected:
-                raise ValueError("Unexpected local ZIP prefix")
-            raw.seek(header[-1], 1)
-        with io.TextIOWrapper(zipfile.ZipExtFile(raw, "r", member), encoding="utf-8-sig", newline="") as stream:
-            reader = csv.DictReader(stream)
-            for index, r in enumerate(reader):
-                counts["rows"] += 1
-                if r["label"] != "1":
-                    continue
-                counts["source_attack_rows"] += 1
-                if r["tamper_method"].strip().lower() in {"", "-", "0", "none", "no", "false", "null", "nan", "n/a", "untampered"}:
-                    continue
-                counts["attack_rows_with_method"] += 1
-                key = event_key(r["full_query"], r["query_template_id"], r["attack_id"], r["attack_technique"])
-                if not r["attack_id"] or key not in cached:
-                    continue
-                counts["matched_source_rows"] += 1
-                status_counts[r["attack_status"]] += 1
-                matches.update(cached[key])
-                method = r["tamper_method"].strip().lower()
-                if r["attack_status"] != "success" or method in {"lowercase", "uppercase", "randomcase", "multiplespaces"}:
-                    continue
-                counts["review_source_rows"] += 1
-                review_matches.update(cached[key])
-                if len(examples) < 10 and len(cached[key]) == 1 and cached[key][0] not in example_ids:
-                    domain, source_row = cached[key][0]
-                    example_ids.add((domain, source_row))
-                    examples.append({"member_data_row_zero_based": index, "domain": domain, "cached_row": source_row})
+    with member_rows() as (reader, crc):
+        for index, r in enumerate(reader):
+            counts["rows"] += 1
+            if r["label"] != "1":
+                continue
+            counts["source_attack_rows"] += 1
+            if r["tamper_method"].strip().lower() in EMPTY_METHODS:
+                continue
+            counts["attack_rows_with_method"] += 1
+            key = event_key(r["full_query"], r["query_template_id"], r["attack_id"], r["attack_technique"])
+            if not r["attack_id"] or key not in cached:
+                continue
+            counts["matched_source_rows"] += 1
+            status_counts[r["attack_status"]] += 1
+            matches.update(cached[key])
+            method = r["tamper_method"].strip().lower()
+            if r["attack_status"] != "success" or method in PLAIN_METHODS:
+                continue
+            counts["review_source_rows"] += 1
+            review_matches.update(cached[key])
+            if len(examples) < 10 and len(cached[key]) == 1 and cached[key][0] not in example_ids:
+                domain, source_row = cached[key][0]
+                example_ids.add((domain, source_row))
+                examples.append({"member_data_row_zero_based": index, "domain": domain, "cached_row": source_row})
 
     old = ROOT / "data/scenarios/corpus_v1.jsonl"
     historical = []
@@ -86,7 +95,7 @@ def audit():
 
     return {
         "superviz26": {"source_record": "Zenodo 21068333", "cached_rows_by_application": domain_counts,
-            "checked_member": MEMBER, "member_crc32": f"{member.CRC:08x}", "counts": dict(counts),
+            "checked_member": MEMBER, "member_crc32": f"{crc:08x}", "counts": dict(counts),
             "unique_cached_rows_matched": len(matches), "matched_source_status_counts": dict(status_counts),
             "review_cached_rows": len(review_matches), "example_links": examples,
             "review_filter": "Source status success and source method beyond the four plain case/spacing labels. Manual evidence review required.",
