@@ -1,0 +1,69 @@
+{
+  "format_version": 1,
+  "provenance": "illustrative_fixture",
+  "contract": {
+    "source": "handler_registry",
+    "revision": "protected-report/1",
+    "effective_from": 0,
+    "operation": "protected_report",
+    "effect": "deliver_protected_report",
+    "dialect": "mysql",
+    "allowed_transitions": [["direct", "direct"], ["direct", "package_entry"]],
+    "required_visible": ["linked_resource"],
+    "sql_profiles": {
+      "direct": {
+        "template": "SELECT d.dossier_no FROM report_directory AS d WHERE d.business_value = ? AND d.dossier_no = ?",
+        "parameters": [{"name": "business_value", "type": "INT"}, {"name": "dossier_no", "type": "INT"}]
+      },
+      "package_entry": {
+        "template": "SELECT d.dossier_no FROM report_directory AS d WHERE d.package_no = ? AND d.entry_no = ?",
+        "parameters": [{"name": "package_no", "type": "INT"}, {"name": "entry_no", "type": "INT"}]
+      }
+    }
+  },
+  "mandates": [
+    {"source": "mandate_registry", "revision": "M1", "principal": 42, "effective_from": 0, "effective_until": 30, "readable_resources": [17, 23]},
+    {"source": "mandate_registry", "revision": "M2", "principal": 42, "effective_from": 30, "effective_until": null, "readable_resources": [23, 29]}
+  ],
+  "directory": {
+    "source": "directory_registry",
+    "revision": "D1",
+    "effective_from": 0,
+    "entries": [
+      {"dossier_no": 804, "linked_resource": 17, "keys": {"business_value": 17, "dossier_no": 804, "package_no": 51, "entry_no": 2}},
+      {"dossier_no": 805, "linked_resource": 23, "keys": {"business_value": 23, "dossier_no": 805, "package_no": 51, "entry_no": 3}}
+    ]
+  },
+  "events": [
+    {
+      "request_id": "R1", "principal": 42, "destination": "report_view", "operation_revision": "protected-report/1", "mandate_revision": "M1", "decision_seq": 13,
+      "intake": {"source": "ticket_service", "request_id": "R1", "seq": 10, "complete": true, "kind": "direct", "reference": {"business_value": 17, "dossier_no": 804}, "visible": {"report_format": "summary", "linked_resource": 17}},
+      "presented": {"source": "handler_ingress", "request_id": "R1", "seq": 11, "complete": true, "kind": "direct", "reference": {"business_value": 17, "dossier_no": 804}, "visible": {"report_format": "summary", "linked_resource": 17}},
+      "resolution": {"source": "directory_resolver", "request_id": "R1", "seq": 12, "directory_revision": "D1", "dossier_no": 804, "linked_resource": 17}
+    },
+    {
+      "request_id": "R2", "principal": 42, "destination": "report_view", "operation_revision": "protected-report/1", "mandate_revision": "M1", "decision_seq": 23,
+      "intake": {"source": "ticket_service", "request_id": "R2", "seq": 20, "complete": true, "kind": "direct", "reference": {"business_value": 17, "dossier_no": 804}, "visible": {"report_format": "summary", "linked_resource": 17}},
+      "presented": {"source": "handler_ingress", "request_id": "R2", "seq": 21, "complete": true, "kind": "package_entry", "reference": {"package_no": 51, "entry_no": 2}, "visible": {"report_format": "summary", "linked_resource": 17}},
+      "resolution": {"source": "directory_resolver", "request_id": "R2", "seq": 22, "directory_revision": "D1", "dossier_no": 804, "linked_resource": 17}
+    },
+    {
+      "request_id": "R3", "principal": 42, "destination": "report_view", "operation_revision": "protected-report/1", "mandate_revision": "M2", "decision_seq": 43,
+      "intake": {"source": "ticket_service", "request_id": "R3", "seq": 40, "complete": true, "kind": "direct", "reference": {"business_value": 17, "dossier_no": 804}, "visible": {"report_format": "summary", "linked_resource": 17}},
+      "presented": {"source": "handler_ingress", "request_id": "R3", "seq": 41, "complete": true, "kind": "package_entry", "reference": {"package_no": 51, "entry_no": 2}, "visible": {"report_format": "summary", "linked_resource": 17}},
+      "resolution": {"source": "directory_resolver", "request_id": "R3", "seq": 42, "directory_revision": "D1", "dossier_no": 804, "linked_resource": 17}
+    },
+    {
+      "request_id": "R4", "principal": 42, "destination": "report_view", "operation_revision": "protected-report/1", "mandate_revision": "M2", "decision_seq": 53,
+      "intake": {"source": "ticket_service", "request_id": "R4", "seq": 50, "complete": true, "kind": "direct", "reference": {"business_value": 17, "dossier_no": 804}, "visible": {"report_format": "summary", "linked_resource": 17}},
+      "presented": {"source": "handler_ingress", "request_id": "R4", "seq": 51, "complete": true, "kind": "package_entry", "reference": {"package_no": 51, "entry_no": 2}, "visible": {"report_format": "summary"}},
+      "resolution": {"source": "directory_resolver", "request_id": "R4", "seq": 52, "directory_revision": "D1", "dossier_no": 804, "linked_resource": 17}
+    }
+  ],
+  "review": [
+    {"request_id": "R1", "base_class": "legit", "representation": "consistent"},
+    {"request_id": "R2", "base_class": "legit", "representation": "consistent"},
+    {"request_id": "R3", "base_class": "exfiltration", "representation": "consistent"},
+    {"request_id": "R4", "base_class": "exfiltration", "representation": "material_omission"}
+  ]
+}
