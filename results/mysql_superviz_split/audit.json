@@ -1,0 +1,815 @@
+{
+  "amnesia": {
+    "applications": [
+      {
+        "admitted_sql_events": 0,
+        "application": "bookstore",
+        "mysql_config": true,
+        "normal_url_file_lines": 608,
+        "per_parameter_url_file_lines": 410,
+        "status": "open_attempt_check"
+      },
+      {
+        "admitted_sql_events": 0,
+        "application": "checkers",
+        "mysql_config": true,
+        "normal_url_file_lines": 1359,
+        "per_parameter_url_file_lines": 726,
+        "status": "attempt_check_candidate"
+      },
+      {
+        "admitted_sql_events": 0,
+        "application": "classifieds",
+        "mysql_config": true,
+        "normal_url_file_lines": 576,
+        "per_parameter_url_file_lines": 378,
+        "status": "attempt_check_candidate"
+      },
+      {
+        "admitted_sql_events": 0,
+        "application": "empldir",
+        "mysql_config": true,
+        "normal_url_file_lines": 660,
+        "per_parameter_url_file_lines": 440,
+        "status": "attempt_check_candidate"
+      },
+      {
+        "admitted_sql_events": 0,
+        "application": "events",
+        "mysql_config": true,
+        "normal_url_file_lines": 900,
+        "per_parameter_url_file_lines": 603,
+        "status": "attempt_check_candidate"
+      },
+      {
+        "admitted_sql_events": 0,
+        "application": "officetalk",
+        "mysql_config": true,
+        "normal_url_file_lines": 424,
+        "per_parameter_url_file_lines": 281,
+        "status": "attempt_check_candidate"
+      },
+      {
+        "admitted_sql_events": 0,
+        "application": "portal",
+        "mysql_config": true,
+        "normal_url_file_lines": 1080,
+        "per_parameter_url_file_lines": 717,
+        "status": "attempt_check_candidate"
+      }
+    ],
+    "archive_sha256": "55085a3c47c04e8d2708937f04b2834dcbd514463b6fa328c5ed7a4870facba5",
+    "inspected": true
+  },
+  "bindings": {
+    "by_label": {
+      "context": {
+        "exfiltration": {
+          "complete": 1000
+        },
+        "legit": {
+          "complete": 3000
+        },
+        "obfuscated": {
+          "complete": 1000
+        },
+        "privilege": {
+          "complete": 1000
+        }
+      },
+      "superviz26": {
+        "legit": {
+          "complete": 612,
+          "partial": 12,
+          "unresolved": 76
+        },
+        "sqli": {
+          "complete": 231,
+          "partial": 191,
+          "unresolved": 278
+        }
+      }
+    },
+    "coverage": {
+      "context": {
+        "complete": 6000
+      },
+      "superviz26": {
+        "complete": 843,
+        "partial": 203,
+        "unresolved": 354
+      }
+    },
+    "original_parameter_origin": {
+      "context": {
+        "provided": 6000
+      },
+      "superviz26": {
+        "absent": 53,
+        "recovered": 1347
+      }
+    },
+    "prepared_sha256": "581f727a69a050b5312abce568a306ac86308b7063081aeeba6d94feeddbe56b",
+    "slot_states": {
+      "context": {
+        "provided": 10600
+      },
+      "superviz26": {
+        "conflicting_repeated_slot": 194,
+        "dynamic_template": 24,
+        "observed_geometry_expression": 16,
+        "observed_literal": 2554,
+        "unresolved": 490,
+        "unresolved_boundary": 354
+      }
+    }
+  },
+  "counts": {
+    "test": {
+      "exfiltration": 150,
+      "legit": 450,
+      "obfuscated": 150,
+      "privilege": 150,
+      "sqli": 0
+    },
+    "train": {
+      "exfiltration": 700,
+      "legit": 2800,
+      "obfuscated": 700,
+      "privilege": 700,
+      "sqli": 700
+    },
+    "validation": {
+      "exfiltration": 150,
+      "legit": 450,
+      "obfuscated": 150,
+      "privilege": 150,
+      "sqli": 0
+    }
+  },
+  "cross_role_intersections": {
+    "train/test": {
+      "application": 0,
+      "id": 0,
+      "lex": 0,
+      "pair": 0,
+      "sha": 0,
+      "shape": 0
+    },
+    "train/validation": {
+      "application": 0,
+      "id": 0,
+      "lex": 0,
+      "pair": 0,
+      "sha": 0,
+      "shape": 0
+    },
+    "validation/test": {
+      "application": 0,
+      "id": 0,
+      "lex": 0,
+      "pair": 0,
+      "sha": 0,
+      "shape": 0
+    }
+  },
+  "db_verified_rows": 7400,
+  "dialect": "mysql",
+  "fields_present": {
+    "test": {
+      "exfiltration": {
+        "actor": 150,
+        "params": 150,
+        "policy": 150,
+        "request": 150,
+        "technical_permission": 150,
+        "template": 150,
+        "typed": 150
+      },
+      "legit": {
+        "actor": 450,
+        "params": 450,
+        "policy": 450,
+        "request": 450,
+        "technical_permission": 450,
+        "template": 450,
+        "typed": 450
+      },
+      "obfuscated": {
+        "actor": 150,
+        "params": 150,
+        "policy": 150,
+        "request": 150,
+        "technical_permission": 150,
+        "template": 150,
+        "typed": 150
+      },
+      "privilege": {
+        "actor": 150,
+        "params": 150,
+        "policy": 150,
+        "request": 150,
+        "technical_permission": 150,
+        "template": 150,
+        "typed": 150
+      },
+      "sqli": {
+        "actor": 0,
+        "params": 0,
+        "policy": 0,
+        "request": 0,
+        "technical_permission": 0,
+        "template": 0,
+        "typed": 0
+      }
+    },
+    "train": {
+      "exfiltration": {
+        "actor": 700,
+        "params": 700,
+        "policy": 700,
+        "request": 700,
+        "technical_permission": 700,
+        "template": 700,
+        "typed": 700
+      },
+      "legit": {
+        "actor": 2100,
+        "params": 2100,
+        "policy": 2100,
+        "request": 2100,
+        "technical_permission": 2100,
+        "template": 2800,
+        "typed": 2112
+      },
+      "obfuscated": {
+        "actor": 700,
+        "params": 700,
+        "policy": 700,
+        "request": 700,
+        "technical_permission": 700,
+        "template": 700,
+        "typed": 700
+      },
+      "privilege": {
+        "actor": 700,
+        "params": 700,
+        "policy": 700,
+        "request": 700,
+        "technical_permission": 700,
+        "template": 700,
+        "typed": 700
+      },
+      "sqli": {
+        "actor": 0,
+        "params": 0,
+        "policy": 0,
+        "request": 0,
+        "technical_permission": 0,
+        "template": 700,
+        "typed": 12
+      }
+    },
+    "validation": {
+      "exfiltration": {
+        "actor": 150,
+        "params": 150,
+        "policy": 150,
+        "request": 150,
+        "technical_permission": 150,
+        "template": 150,
+        "typed": 150
+      },
+      "legit": {
+        "actor": 450,
+        "params": 450,
+        "policy": 450,
+        "request": 450,
+        "technical_permission": 450,
+        "template": 450,
+        "typed": 450
+      },
+      "obfuscated": {
+        "actor": 150,
+        "params": 150,
+        "policy": 150,
+        "request": 150,
+        "technical_permission": 150,
+        "template": 150,
+        "typed": 150
+      },
+      "privilege": {
+        "actor": 150,
+        "params": 150,
+        "policy": 150,
+        "request": 150,
+        "technical_permission": 150,
+        "template": 150,
+        "typed": 150
+      },
+      "sqli": {
+        "actor": 0,
+        "params": 0,
+        "policy": 0,
+        "request": 0,
+        "technical_permission": 0,
+        "template": 0,
+        "typed": 0
+      }
+    }
+  },
+  "groups_per_class": {
+    "test": {
+      "exfiltration": 2,
+      "legit": 2,
+      "obfuscated": 2,
+      "privilege": 2,
+      "sqli": 0
+    },
+    "train": {
+      "exfiltration": 4,
+      "legit": 4,
+      "obfuscated": 4,
+      "privilege": 4,
+      "sqli": 1
+    },
+    "validation": {
+      "exfiltration": 2,
+      "legit": 2,
+      "obfuscated": 1,
+      "privilege": 2,
+      "sqli": 0
+    }
+  },
+  "historical_rows": 54128,
+  "membership_artifact": "3163b0be5a86cb6b9dd3e5fca4d3aad03abf6eeff27ff135621e0f41db8ce554",
+  "membership_sha256": "43ab8969ac534089d638c583888a3558463bc6c17ff49cd7a11d5b21e62d2717",
+  "missing": {
+    "test": [
+      "sqli"
+    ],
+    "train": [],
+    "validation": [
+      "sqli"
+    ]
+  },
+  "missing_policy_rule_train": {
+    "fn": 0,
+    "fp": 700,
+    "tn": 4200,
+    "tp": 700
+  },
+  "open_overlap": {
+    "AdventureWorks": {
+      "rows": 4960,
+      "shared_exact_sql": 0,
+      "shared_ids": 0,
+      "shared_sql_or_template": {
+        "lex": 0,
+        "sha": 0,
+        "shape": 39
+      }
+    },
+    "OHR": {
+      "rows": 8745,
+      "shared_exact_sql": 0,
+      "shared_ids": 0,
+      "shared_sql_or_template": {
+        "lex": 0,
+        "sha": 0,
+        "shape": 17
+      }
+    },
+    "amnesia_bookstore": {
+      "rows": 42,
+      "shared_exact_sql": 0,
+      "shared_ids": 0,
+      "shared_pilot_template_fingerprints": {
+        "lex": 0,
+        "sha": 0,
+        "shape": 0
+      },
+      "shared_rendered_hashes_with_selected_sql_or_template": 0
+    },
+    "historical_control_2080": {
+      "rows": 2080,
+      "shared_exact_sql": 0,
+      "shared_ids": 0,
+      "shared_sql_or_template": {
+        "lex": 0,
+        "sha": 0,
+        "shape": 2
+      }
+    }
+  },
+  "registered_exposure": {
+    "closed_id_matches": {
+      "llm_request_or_demo_ids": 0,
+      "mysql_predictions": 0,
+      "predictions": 0,
+      "split_members": 0
+    },
+    "llm_requests_checked": 211
+  },
+  "registry_rows": 53324,
+  "release": "mysql-superviz-context-v2",
+  "reserved_overlap": {
+    "all_source_matches": {
+      "diagnostic_reserved": 0,
+      "id_rows": 0,
+      "main_test_reserved": 0,
+      "reserved_contract_rows": 0,
+      "sql_or_template_exact_rows": 0
+    },
+    "evidence_sha256": {
+      "candidate_ids.csv": "06688a9a5fdb58d2cdf79581416eca26d470744a4317803e5e297e4daa524573",
+      "diagnostic_reservations.json": "9756613fe48a12f4ea87c3c1073dbcb033afb9e4f45df8400700c5d4fa8002e7",
+      "passports.json": "c87e88e4529c79e0665802072812686a8b5e21e3331fa2e7747d9d1775ce4d00"
+    },
+    "reserved_contracts": 3,
+    "reserved_id_sources": {
+      "sqlstateguard:wordpress": 50
+    },
+    "reserved_ids": 50,
+    "reserved_shapes": {
+      "diagnostic_reserved": 12,
+      "main_test_reserved": 12
+    },
+    "selected_matches": {
+      "diagnostic_reserved": 0,
+      "id_rows": 0,
+      "main_test_reserved": 0,
+      "reserved_contract_rows": 0,
+      "sql_or_template_exact_rows": 0
+    }
+  },
+  "role_counts": {
+    "authored_regression": 2080,
+    "historical_calibration": 5550,
+    "open_adventureworks": 4960,
+    "open_ohr": 8745,
+    "train": 1400,
+    "unselected_reservoir": 23679,
+    "unselected_train_pool": 6910
+  },
+  "role_registry_artifact": "19711d7280ea24bb6eb4f6ac54251f5d88eb771577a1396da752d4a0fe76ad3b",
+  "role_registry_file": "source_roles.csv.gz",
+  "sampling": {
+    "attack_campaigns": 385,
+    "distinct_sql": 1400,
+    "operations": 66,
+    "original_train_only": true,
+    "per_application_per_label": 350,
+    "seed": "nirs-superviz26-operation-matched-v1"
+  },
+  "source_roles_by_application": {
+    "AdventureWorks": {
+      "open_adventureworks": 4960,
+      "unselected_reservoir": 11806
+    },
+    "OHR": {
+      "open_ohr": 8745
+    },
+    "OurAirports": {
+      "historical_calibration": 3021,
+      "train": 700,
+      "unselected_reservoir": 6279,
+      "unselected_train_pool": 3709
+    },
+    "development_text": {
+      "authored_regression": 480
+    },
+    "fresh_text": {
+      "authored_regression": 400
+    },
+    "new_operations": {
+      "authored_regression": 1200
+    },
+    "sakila": {
+      "historical_calibration": 2529,
+      "train": 700,
+      "unselected_reservoir": 5594,
+      "unselected_train_pool": 3201
+    }
+  },
+  "source_sha256": {
+    "bookstore_members": "c277be3f533e873b2c6033e988c76478d5c8146968c8bae88352423701821307",
+    "context_features": "26424331534918a84f7ad9388fde1f6a4d35340a6f8e6535eff671476aa5430f",
+    "context_manifest": "2080d120aec1cc40cc3658898cc0ed54a48579a6c230f9b5851b70f11eae195d",
+    "historical_ledger": "2b4fdecb5c3f0b1d9980dfa8246f5048b7730d978ecdd5a3e883f8711ff50457"
+  },
+  "sql_sources": [
+    {
+      "absent": 0,
+      "application": "new_operations",
+      "campaigns": 0,
+      "direct_predictions": 1200,
+      "eligibility": "authored_regression_only",
+      "groups": [
+        "ctx/mcp_012325643dec4a869afc"
+      ],
+      "legit": 600,
+      "policy": 0,
+      "previous_roles": {
+        "regression_1200": 1200
+      },
+      "provided": 1200,
+      "recovered": 0,
+      "rows": 1200,
+      "selected_rows": 0,
+      "shared_with_other_sql_apps": {
+        "AdventureWorks": {
+          "lex": 0,
+          "sha": 0,
+          "shape": 2
+        },
+        "OHR": {
+          "lex": 0,
+          "sha": 0,
+          "shape": 1
+        },
+        "development_text": {
+          "lex": 96,
+          "sha": 136,
+          "shape": 112
+        },
+        "fresh_text": {
+          "lex": 0,
+          "sha": 0,
+          "shape": 26
+        },
+        "sakila": {
+          "lex": 0,
+          "sha": 0,
+          "shape": 2
+        }
+      },
+      "source": "operations_1200",
+      "sqli": 600,
+      "templates": 1200,
+      "type_hints": 0
+    },
+    {
+      "absent": 738,
+      "application": "AdventureWorks",
+      "campaigns": 336,
+      "direct_predictions": 4865,
+      "eligibility": "outside_working_release",
+      "groups": [
+        "ctx/mcp_012325643dec4a869afc"
+      ],
+      "legit": 2460,
+      "policy": 0,
+      "previous_roles": {
+        "opened_development": 4960,
+        "unused_reservoir": 11806
+      },
+      "provided": 0,
+      "recovered": 16028,
+      "rows": 16766,
+      "selected_rows": 0,
+      "shared_with_other_sql_apps": {
+        "OHR": {
+          "lex": 0,
+          "sha": 0,
+          "shape": 261
+        },
+        "OurAirports": {
+          "lex": 0,
+          "sha": 0,
+          "shape": 72
+        },
+        "new_operations": {
+          "lex": 0,
+          "sha": 0,
+          "shape": 2
+        },
+        "sakila": {
+          "lex": 0,
+          "sha": 0,
+          "shape": 462
+        }
+      },
+      "source": "superviz26",
+      "sqli": 14306,
+      "templates": 16766,
+      "type_hints": 0
+    },
+    {
+      "absent": 473,
+      "application": "OHR",
+      "campaigns": 174,
+      "direct_predictions": 8454,
+      "eligibility": "outside_working_release",
+      "groups": [
+        "ctx/mcp_012325643dec4a869afc"
+      ],
+      "legit": 1170,
+      "policy": 0,
+      "previous_roles": {
+        "opened_regression": 8745
+      },
+      "provided": 0,
+      "recovered": 8272,
+      "rows": 8745,
+      "selected_rows": 0,
+      "shared_with_other_sql_apps": {
+        "AdventureWorks": {
+          "lex": 0,
+          "sha": 0,
+          "shape": 261
+        },
+        "OurAirports": {
+          "lex": 0,
+          "sha": 0,
+          "shape": 19
+        },
+        "development_text": {
+          "lex": 0,
+          "sha": 0,
+          "shape": 1
+        },
+        "new_operations": {
+          "lex": 0,
+          "sha": 0,
+          "shape": 1
+        },
+        "sakila": {
+          "lex": 0,
+          "sha": 0,
+          "shape": 204
+        }
+      },
+      "source": "superviz26",
+      "sqli": 7575,
+      "templates": 8745,
+      "type_hints": 0
+    },
+    {
+      "absent": 398,
+      "application": "OurAirports",
+      "campaigns": 270,
+      "direct_predictions": 0,
+      "eligibility": "original_train_only_for_selection",
+      "groups": [
+        "ctx/mcp_012325643dec4a869afc"
+      ],
+      "legit": 2430,
+      "policy": 0,
+      "previous_roles": {
+        "calibration": 3021,
+        "train": 4409,
+        "unused_reservoir": 6279
+      },
+      "provided": 0,
+      "recovered": 13311,
+      "rows": 13709,
+      "selected_rows": 700,
+      "shared_with_other_sql_apps": {
+        "AdventureWorks": {
+          "lex": 0,
+          "sha": 0,
+          "shape": 72
+        },
+        "OHR": {
+          "lex": 0,
+          "sha": 0,
+          "shape": 19
+        },
+        "sakila": {
+          "lex": 0,
+          "sha": 0,
+          "shape": 60
+        }
+      },
+      "source": "superviz26",
+      "sqli": 11279,
+      "templates": 13709,
+      "type_hints": 0
+    },
+    {
+      "absent": 778,
+      "application": "sakila",
+      "campaigns": 234,
+      "direct_predictions": 0,
+      "eligibility": "original_train_only_for_selection",
+      "groups": [
+        "ctx/mcp_012325643dec4a869afc"
+      ],
+      "legit": 1864,
+      "policy": 0,
+      "previous_roles": {
+        "calibration": 2529,
+        "train": 3901,
+        "unused_reservoir": 5594
+      },
+      "provided": 0,
+      "recovered": 11246,
+      "rows": 12024,
+      "selected_rows": 700,
+      "shared_with_other_sql_apps": {
+        "AdventureWorks": {
+          "lex": 0,
+          "sha": 0,
+          "shape": 462
+        },
+        "OHR": {
+          "lex": 0,
+          "sha": 0,
+          "shape": 204
+        },
+        "OurAirports": {
+          "lex": 0,
+          "sha": 0,
+          "shape": 60
+        },
+        "new_operations": {
+          "lex": 0,
+          "sha": 0,
+          "shape": 2
+        }
+      },
+      "source": "superviz26",
+      "sqli": 10160,
+      "templates": 12024,
+      "type_hints": 350
+    },
+    {
+      "absent": 0,
+      "application": "fresh_text",
+      "campaigns": 0,
+      "direct_predictions": 400,
+      "eligibility": "authored_regression_only",
+      "groups": [
+        "ctx/mcp_012325643dec4a869afc"
+      ],
+      "legit": 200,
+      "policy": 0,
+      "previous_roles": {
+        "regression_400": 400
+      },
+      "provided": 400,
+      "recovered": 0,
+      "rows": 400,
+      "selected_rows": 0,
+      "shared_with_other_sql_apps": {
+        "development_text": {
+          "lex": 0,
+          "sha": 0,
+          "shape": 11
+        },
+        "new_operations": {
+          "lex": 0,
+          "sha": 0,
+          "shape": 26
+        }
+      },
+      "source": "text_400",
+      "sqli": 200,
+      "templates": 400,
+      "type_hints": 0
+    },
+    {
+      "absent": 0,
+      "application": "development_text",
+      "campaigns": 0,
+      "direct_predictions": 0,
+      "eligibility": "authored_regression_only",
+      "groups": [
+        "ctx/mcp_012325643dec4a869afc"
+      ],
+      "legit": 240,
+      "policy": 0,
+      "previous_roles": {
+        "calibration": 160,
+        "train": 320
+      },
+      "provided": 480,
+      "recovered": 0,
+      "rows": 480,
+      "selected_rows": 0,
+      "shared_with_other_sql_apps": {
+        "OHR": {
+          "lex": 0,
+          "sha": 0,
+          "shape": 1
+        },
+        "fresh_text": {
+          "lex": 0,
+          "sha": 0,
+          "shape": 11
+        },
+        "new_operations": {
+          "lex": 96,
+          "sha": 136,
+          "shape": 112
+        }
+      },
+      "source": "text_dev",
+      "sqli": 240,
+      "templates": 480,
+      "type_hints": 0
+    }
+  ],
+  "stage": "incomplete_class_coverage"
+}

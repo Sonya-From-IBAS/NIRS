@@ -25,6 +25,7 @@ ADMISSION = ROOT / "results/mysql_admission"
 PILOT = ROOT / "results/mysql_external_pilot"
 OLD_VERSION = "mysql_90b8f1726c0ed14d01cc199c43e41a80fd3c35670c7a073936d5399bfc4b1280"
 VERSION = "mysql-joint-preparation-v1"
+CURRENT_VERSION = "mysql-superviz-context-v2"
 CONTROLLED = {"text_dev", "text_400", "operations_1200"}
 LABELS = ("legit", "sqli", "obfuscated", "privilege", "exfiltration")
 FLAGS = ("template", "params", "typed", "request", "policy", "actor", "technical_permission")
@@ -103,7 +104,7 @@ class GroupGraph:
         return {node:nodes[uf.find(i)] for node,i in idx.items()}
 
 
-def audit_groups(ledger):
+def audit_groups(ledger, *, selected_ids=None):
     graph=GroupGraph()
     members=[]
     pins=json.loads((CONTEXT/"manifest.json").read_bytes())
@@ -112,7 +113,10 @@ def audit_groups(ledger):
         node="old/"+r["component"]
         if int(r["component_seen"]):
             old_nodes.add(node)
-        admit = r["version"]==OLD_VERSION and r["source"] in CONTROLLED and r["status"]=="provided_sqli"
+        if selected_ids is None:
+            admit = r["version"]==OLD_VERSION and r["source"] in CONTROLLED and r["status"]=="provided_sqli"
+        else:
+            admit = r["id"] in selected_ids
         role = "train" if admit else None
         graph.attach(node,"id",r["id"],role)
         graph.attach(node,"application",r["application"],role)
@@ -313,21 +317,22 @@ def membership_bytes(members):
     return stream.getvalue()
 
 
-def create_members_table(c,members):
+def create_members_table(c,members,prepared=None):
     c.execute("""CREATE TEMP TABLE joint_selection (
         id text PRIMARY KEY, source_version text NOT NULL, role text NOT NULL,
-        label text NOT NULL, component text NOT NULL) ON COMMIT DROP""")
-    with c.cursor().copy("COPY joint_selection (id,source_version,role,label,component) FROM STDIN") as writer:
+        label text NOT NULL, component text NOT NULL, prepared jsonb) ON COMMIT DROP""")
+    with c.cursor().copy("COPY joint_selection (id,source_version,role,label,component,prepared) FROM STDIN") as writer:
         for r in members:
-            writer.write_row(tuple(r[k] for k in ("id","source_version","role","label","component")))
+            extra = None if prepared is None else Jsonb(prepared[r["id"]])
+            writer.write_row((r["id"], r["source_version"], r["role"], r["label"], r["component"], extra))
 
 
-def verify_db(c,members):
+def verify_db(c,members,version=VERSION,prepared=None):
     # Check every chosen slot against the original release, including input fields,
     # the complete annotation, context features and the trusted operation contract.
     rows=c.execute("""SELECT r.record_id AS id,r.data_role AS role,r.metadata->>'primary_class' AS label,
         r.metadata->>'component' AS component,r.metadata->>'source_version' AS source_version,
-        r.domain AS application,
+        r.domain AS application,r.metadata->'prepared' AS prepared,
         (r.sql_text=s.sql_text AND r.sql_sha256=s.sql_sha256 AND r.source_id=s.source_id AND r.family=s.family
          AND r.parameters IS NOT DISTINCT FROM s.parameters AND r.parameter_origin=s.parameter_origin
          AND r.target=s.target AND r.target_basis=s.target_basis
@@ -339,61 +344,67 @@ def verify_db(c,members):
         ON s.record_id=r.record_id AND s.release_id=r.metadata->>'source_version'
         LEFT JOIN nirs.mysql_operations op ON (op.release_id,op.operation_id)=(r.release_id,r.operation_id)
         LEFT JOIN nirs.mysql_operations src ON (src.release_id,src.operation_id)=(s.release_id,s.operation_id)
-        WHERE r.release_id=%s ORDER BY r.record_id COLLATE "C" """,(VERSION,))
+        WHERE r.release_id=%s ORDER BY r.record_id COLLATE "C" """,(version,))
     for original,actual in zip(members,rows,strict=True):
+        stored=actual.pop("prepared")
+        if prepared is not None and prepared[original["id"]]!=stored:
+            raise ValueError(f"Prepared inputs or features differ at {original['id']}")
         if actual.pop("restored") is not True or any(original[key]!=v for key,v in actual.items()):
             raise ValueError(f"Joint membership or source fields disagree at {original['id']}")
 
 
-def publish(store,members,evidence):
-    OUT.mkdir(parents=True,exist_ok=True)
+def publish(store,members,evidence,*,version=VERSION,output=OUT,prepared=None,code_file=None):
+    output.mkdir(parents=True,exist_ok=True)
     compressed=membership_bytes(members)
-    manifest_path=OUT/"members.csv.gz"
+    manifest_path=output/"members.csv.gz"
     if manifest_path.exists() and manifest_path.read_bytes()!=compressed:
         raise ValueError("Existing membership differs; create a new version")
     if not manifest_path.exists():
         manifest_path.write_bytes(compressed)
     membership_asset=store.register_artifact(manifest_path)
-    spec=dict(version=VERSION,status=evidence["stage"],eligible_for_closed_five_class_evaluation=evidence["stage"]=="complete",
+    spec=dict(version=version,status=evidence["stage"],eligible_for_closed_five_class_evaluation=evidence["stage"]=="complete",
               source_versions=[CONTEXT_VERSION,OLD_VERSION],membership_artifact=membership_asset,audit=evidence)
     with store.connect() as c:
-        known=c.execute("SELECT code_artifact FROM nirs.mysql_releases WHERE release_id=%s",(VERSION,)).fetchone()
-    code=known["code_artifact"] if known else store.register_artifact(ROOT/"src/prepare_mysql_joint_split.py")
+        known=c.execute("SELECT code_artifact FROM nirs.mysql_releases WHERE release_id=%s",(version,)).fetchone()
+    code=known["code_artifact"] if known else store.register_artifact(code_file or ROOT/"src/prepare_mysql_joint_split.py")
     with store.write() as c:
-        prior=c.execute("SELECT specification FROM nirs.mysql_releases WHERE release_id=%s",(VERSION,)).fetchone()
+        prior=c.execute("SELECT specification FROM nirs.mysql_releases WHERE release_id=%s",(version,)).fetchone()
         if prior and prior["specification"]!=spec:
             raise ValueError("Different snapshot with the same version")
         if not prior:
-            create_members_table(c,members)
+            create_members_table(c,members,prepared)
             c.execute("INSERT INTO nirs.mysql_releases(release_id,specification,code_artifact) VALUES(%s,%s,%s)",
-                      (VERSION,Jsonb(spec),code))
+                      (version,Jsonb(spec),code))
             c.execute("""INSERT INTO nirs.mysql_operations(release_id,operation_id,template_sql,parameter_types,provenance)
                 SELECT DISTINCT %s,o.release_id || '/' || o.operation_id,o.template_sql,o.parameter_types,o.provenance
                 FROM joint_selection m JOIN nirs.mysql_records s ON (s.release_id,s.record_id)=(m.source_version,m.id)
-                JOIN nirs.mysql_operations o USING(release_id,operation_id)""",(VERSION,))
+                JOIN nirs.mysql_operations o USING(release_id,operation_id)""",(version,))
             c.execute("""INSERT INTO nirs.mysql_records(release_id,record_id,source_id,domain,family,sql_text,
                 sql_sha256,operation_id,parameters,parameter_origin,target,target_basis,structure_reference,data_role,metadata)
                 SELECT %s,s.record_id,s.source_id,s.domain,s.family,s.sql_text,s.sql_sha256,s.release_id || '/' || s.operation_id,
                 s.parameters,s.parameter_origin,s.target,s.target_basis,s.structure_reference,m.role,
                 jsonb_build_object('primary_class',m.label,'supported_tags',COALESCE(s.metadata->'supported_tags',jsonb_build_array(m.label)),
                     'component',m.component,'source_version',s.release_id,'source_operation_id',s.operation_id,'source_metadata',s.metadata)
-                FROM joint_selection m JOIN nirs.mysql_records s ON (s.release_id,s.record_id)=(m.source_version,m.id)""",(VERSION,))
-        verify_db(c,members)
+                || CASE WHEN m.prepared IS NULL THEN '{}'::jsonb ELSE jsonb_build_object('prepared',m.prepared) END
+                FROM joint_selection m JOIN nirs.mysql_records s ON (s.release_id,s.record_id)=(m.source_version,m.id)""",(version,))
+        verify_db(c,members,version,prepared)
     with store.connect() as c:
-        verify_db(c,members)
+        verify_db(c,members,version,prepared)
     evidence_out=dict(evidence,db_verified_rows=len(members),membership_artifact=membership_asset)
-    (OUT/"audit.json").write_text(json.dumps(evidence_out,ensure_ascii=False,indent=2,sort_keys=True)+"\n",encoding="utf-8",newline="\n")
+    (output/"audit.json").write_text(json.dumps(evidence_out,ensure_ascii=False,indent=2,sort_keys=True)+"\n",encoding="utf-8",newline="\n")
     return evidence_out
 
 
-def load_partition(role="train",store=None):
+def load_partition(role="train",store=None,*,version=CURRENT_VERSION):
     """Return only the specified role; return labels/group outside the model inputs."""
     if role not in ROLES:
         raise ValueError("Unknown partition")
     with (store or Storage()).connect() as c:
+        if not c.execute("SELECT 1 FROM nirs.mysql_releases WHERE release_id=%s",(version,)).fetchone():
+            raise ValueError(f"Unknown joint release: {version}")
         rows=c.execute("""SELECT r.record_id,r.domain,r.sql_text,r.parameters,r.parameter_origin,r.metadata,o.template_sql,o.parameter_types
             FROM nirs.mysql_records r JOIN nirs.mysql_operations o USING(release_id,operation_id)
-            WHERE r.release_id=%s AND r.data_role=%s ORDER BY r.record_id COLLATE "C" """,(VERSION,role))
+            WHERE r.release_id=%s AND r.data_role=%s ORDER BY r.record_id COLLATE "C" """,(version,role))
         for r in rows:
             m=r["metadata"]
             original=m["source_metadata"].get("context",{})
@@ -411,8 +422,15 @@ def load_partition(role="train",store=None):
             data.setdefault("parameter_origin",r["parameter_origin"])
             for key in ("actor_role","policy","request","technical_permission","operation_version"):
                 data.setdefault(key,None)
-            yield dict(id=r["record_id"],input=data,group=m["component"],target=m["primary_class"],
-                       supported_tags=m["supported_tags"])
+            result=dict(id=r["record_id"],input=data,group=m["component"],target=m["primary_class"],
+                        supported_tags=m["supported_tags"])
+            if "prepared" in m:
+                details=m["prepared"]["bindings"]
+                data.update(values=details["values"],parameter_contract=details["parameter_contract"],
+                            parameter_origin=details["origin"],parameter_status=details["status"],
+                            parameter_slot_status=details["slot_status"],parameter_supplied=details["supplied"])
+                result["features"]=m["prepared"]["features"]
+            yield result
 
 
 if __name__=="__main__":
