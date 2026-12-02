@@ -1,0 +1,1170 @@
+{
+  "coverage": {
+    "train": {
+      "comparable_policy": 4192,
+      "rows": 5600,
+      "sql_fallback": 1408
+    },
+    "validation": {
+      "comparable_policy": 900,
+      "rows": 1200,
+      "sql_fallback": 300
+    }
+  },
+  "models": {
+    "LinearSVC": {
+      "artifact": "da051526b35806fe0385636b51c1113b6159480dfb300ca4b3784026cc55bda7",
+      "baseline": {
+        "acceptable_accuracy": 0.53,
+        "acceptable_recall": {
+          "exfiltration": 0.07333333333333333,
+          "legit": 0.6716666666666666,
+          "obfuscated": 0.32666666666666666,
+          "privilege": 0.20666666666666667,
+          "sqli": 0.9466666666666667
+        },
+        "accuracy": 0.5083333333333333,
+        "confusion": [
+          [
+            403,
+            0,
+            59,
+            87,
+            51
+          ],
+          [
+            8,
+            142,
+            0,
+            0,
+            0
+          ],
+          [
+            75,
+            0,
+            23,
+            25,
+            27
+          ],
+          [
+            89,
+            0,
+            17,
+            31,
+            13
+          ],
+          [
+            89,
+            0,
+            19,
+            31,
+            11
+          ]
+        ],
+        "gate": {
+          "attack_support": 600,
+          "benign_support": 600,
+          "f1": 0.596830985915493,
+          "false_alarms": 197,
+          "fpr": 0.3283333333333333,
+          "missed": 261,
+          "recall": 0.565
+        },
+        "labels": [
+          "legit",
+          "sqli",
+          "obfuscated",
+          "privilege",
+          "exfiltration"
+        ],
+        "macro_f1": 0.41211247412237,
+        "min_attack_recall": 0.07333333333333333,
+        "per_class": {
+          "exfiltration": {
+            "f1": 0.0873015873015873,
+            "fpr": 0.08666666666666667,
+            "gate_recall": 0.4066666666666667,
+            "precision": 0.10784313725490197,
+            "recall": 0.07333333333333333,
+            "support": 150,
+            "type_recall_given_true_attack": 0.26666666666666666
+          },
+          "legit": {
+            "f1": 0.6376582278481012,
+            "fpr": 0.435,
+            "precision": 0.6069277108433735,
+            "recall": 0.6716666666666666,
+            "support": 600
+          },
+          "obfuscated": {
+            "f1": 0.17164179104477612,
+            "fpr": 0.09047619047619047,
+            "gate_recall": 0.5,
+            "precision": 0.19491525423728814,
+            "recall": 0.15333333333333332,
+            "support": 150,
+            "type_recall_given_true_attack": 0.15333333333333332
+          },
+          "privilege": {
+            "f1": 0.19135802469135801,
+            "fpr": 0.1361904761904762,
+            "gate_recall": 0.4066666666666667,
+            "precision": 0.1781609195402299,
+            "recall": 0.20666666666666667,
+            "support": 150,
+            "type_recall_given_true_attack": 0.28
+          },
+          "sqli": {
+            "f1": 0.9726027397260274,
+            "fpr": 0.0,
+            "gate_recall": 0.9466666666666667,
+            "precision": 1.0,
+            "recall": 0.9466666666666667,
+            "support": 150,
+            "type_recall_given_true_attack": 1.0
+          }
+        },
+        "rows": 1200,
+        "type_accuracy_given_true_attack": 0.425
+      },
+      "baseline_artifact": "aa0db7d2fe34ad2ff2d0ba51bffa964024b086371e44d7743347588b52393ee1",
+      "joint_without_fallback": {
+        "acceptable_accuracy": 0.9275,
+        "acceptable_recall": {
+          "exfiltration": 0.86,
+          "legit": 1.0,
+          "obfuscated": 1.0,
+          "privilege": 0.5933333333333334,
+          "sqli": 0.9666666666666667
+        },
+        "accuracy": 0.8608333333333333,
+        "confusion": [
+          [
+            600,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            5,
+            145,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            70,
+            26,
+            54
+          ],
+          [
+            0,
+            0,
+            61,
+            89,
+            0
+          ],
+          [
+            0,
+            0,
+            21,
+            0,
+            129
+          ]
+        ],
+        "gate": {
+          "attack_support": 600,
+          "benign_support": 600,
+          "f1": 0.99581589958159,
+          "false_alarms": 0,
+          "fpr": 0.0,
+          "missed": 5,
+          "recall": 0.9916666666666667
+        },
+        "labels": [
+          "legit",
+          "sqli",
+          "obfuscated",
+          "privilege",
+          "exfiltration"
+        ],
+        "macro_f1": 0.7777901033573971,
+        "min_attack_recall": 0.4666666666666667,
+        "per_class": {
+          "exfiltration": {
+            "f1": 0.7747747747747747,
+            "fpr": 0.05142857142857143,
+            "gate_recall": 1.0,
+            "precision": 0.7049180327868853,
+            "recall": 0.86,
+            "support": 150,
+            "type_recall_given_true_attack": 0.86
+          },
+          "legit": {
+            "f1": 0.995850622406639,
+            "fpr": 0.008333333333333333,
+            "precision": 0.9917355371900827,
+            "recall": 1.0,
+            "support": 600
+          },
+          "obfuscated": {
+            "f1": 0.46357615894039733,
+            "fpr": 0.07809523809523809,
+            "gate_recall": 1.0,
+            "precision": 0.4605263157894737,
+            "recall": 0.4666666666666667,
+            "support": 150,
+            "type_recall_given_true_attack": 0.4666666666666667
+          },
+          "privilege": {
+            "f1": 0.6716981132075471,
+            "fpr": 0.024761904761904763,
+            "gate_recall": 1.0,
+            "precision": 0.7739130434782608,
+            "recall": 0.5933333333333334,
+            "support": 150,
+            "type_recall_given_true_attack": 0.5933333333333334
+          },
+          "sqli": {
+            "f1": 0.9830508474576272,
+            "fpr": 0.0,
+            "gate_recall": 0.9666666666666667,
+            "precision": 1.0,
+            "recall": 0.9666666666666667,
+            "support": 150,
+            "type_recall_given_true_attack": 1.0
+          }
+        },
+        "rows": 1200,
+        "type_accuracy_given_true_attack": 0.73
+      },
+      "validation": {
+        "acceptable_accuracy": 0.925,
+        "acceptable_recall": {
+          "exfiltration": 0.86,
+          "legit": 1.0,
+          "obfuscated": 1.0,
+          "privilege": 0.5933333333333334,
+          "sqli": 0.9466666666666667
+        },
+        "accuracy": 0.8583333333333333,
+        "confusion": [
+          [
+            600,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            8,
+            142,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            70,
+            26,
+            54
+          ],
+          [
+            0,
+            0,
+            61,
+            89,
+            0
+          ],
+          [
+            0,
+            0,
+            21,
+            0,
+            129
+          ]
+        ],
+        "gate": {
+          "attack_support": 600,
+          "benign_support": 600,
+          "f1": 0.9932885906040269,
+          "false_alarms": 0,
+          "fpr": 0.0,
+          "missed": 8,
+          "recall": 0.9866666666666667
+        },
+        "labels": [
+          "legit",
+          "sqli",
+          "obfuscated",
+          "privilege",
+          "exfiltration"
+        ],
+        "macro_f1": 0.775205854018491,
+        "min_attack_recall": 0.4666666666666667,
+        "per_class": {
+          "exfiltration": {
+            "f1": 0.7747747747747747,
+            "fpr": 0.05142857142857143,
+            "gate_recall": 1.0,
+            "precision": 0.7049180327868853,
+            "recall": 0.86,
+            "support": 150,
+            "type_recall_given_true_attack": 0.86
+          },
+          "legit": {
+            "f1": 0.9933774834437086,
+            "fpr": 0.013333333333333334,
+            "precision": 0.9868421052631579,
+            "recall": 1.0,
+            "support": 600
+          },
+          "obfuscated": {
+            "f1": 0.46357615894039733,
+            "fpr": 0.07809523809523809,
+            "gate_recall": 1.0,
+            "precision": 0.4605263157894737,
+            "recall": 0.4666666666666667,
+            "support": 150,
+            "type_recall_given_true_attack": 0.4666666666666667
+          },
+          "privilege": {
+            "f1": 0.6716981132075471,
+            "fpr": 0.024761904761904763,
+            "gate_recall": 1.0,
+            "precision": 0.7739130434782608,
+            "recall": 0.5933333333333334,
+            "support": 150,
+            "type_recall_given_true_attack": 0.5933333333333334
+          },
+          "sqli": {
+            "f1": 0.9726027397260274,
+            "fpr": 0.0,
+            "gate_recall": 0.9466666666666667,
+            "precision": 1.0,
+            "recall": 0.9466666666666667,
+            "support": 150,
+            "type_recall_given_true_attack": 1.0
+          }
+        },
+        "rows": 1200,
+        "type_accuracy_given_true_attack": 0.73
+      }
+    },
+    "LogisticRegression": {
+      "artifact": "5c38dbb6d5627480e3cece42c0b599e707158b2021cbf2334c0824c1417173f9",
+      "baseline": {
+        "acceptable_accuracy": 0.44083333333333335,
+        "acceptable_recall": {
+          "exfiltration": 0.07333333333333333,
+          "legit": 0.4583333333333333,
+          "obfuscated": 0.5933333333333334,
+          "privilege": 0.08,
+          "sqli": 0.9466666666666667
+        },
+        "accuracy": 0.4216666666666667,
+        "confusion": [
+          [
+            275,
+            0,
+            235,
+            49,
+            41
+          ],
+          [
+            8,
+            142,
+            0,
+            0,
+            0
+          ],
+          [
+            38,
+            0,
+            66,
+            25,
+            21
+          ],
+          [
+            43,
+            0,
+            86,
+            12,
+            9
+          ],
+          [
+            44,
+            0,
+            83,
+            12,
+            11
+          ]
+        ],
+        "gate": {
+          "attack_support": 600,
+          "benign_support": 600,
+          "f1": 0.6709770114942529,
+          "false_alarms": 325,
+          "fpr": 0.5416666666666666,
+          "missed": 133,
+          "recall": 0.7783333333333333
+        },
+        "labels": [
+          "legit",
+          "sqli",
+          "obfuscated",
+          "privilege",
+          "exfiltration"
+        ],
+        "macro_f1": 0.38454853318453663,
+        "min_attack_recall": 0.07333333333333333,
+        "per_class": {
+          "exfiltration": {
+            "f1": 0.09482758620689655,
+            "fpr": 0.06761904761904762,
+            "gate_recall": 0.7066666666666667,
+            "precision": 0.13414634146341464,
+            "recall": 0.07333333333333333,
+            "support": 150,
+            "type_recall_given_true_attack": 0.16
+          },
+          "legit": {
+            "f1": 0.5456349206349206,
+            "fpr": 0.22166666666666668,
+            "precision": 0.6740196078431373,
+            "recall": 0.4583333333333333,
+            "support": 600
+          },
+          "obfuscated": {
+            "f1": 0.2129032258064516,
+            "fpr": 0.38476190476190475,
+            "gate_recall": 0.7466666666666667,
+            "precision": 0.14042553191489363,
+            "recall": 0.44,
+            "support": 150,
+            "type_recall_given_true_attack": 0.5266666666666666
+          },
+          "privilege": {
+            "f1": 0.0967741935483871,
+            "fpr": 0.08190476190476191,
+            "gate_recall": 0.7133333333333334,
+            "precision": 0.12244897959183673,
+            "recall": 0.08,
+            "support": 150,
+            "type_recall_given_true_attack": 0.08
+          },
+          "sqli": {
+            "f1": 0.9726027397260274,
+            "fpr": 0.0,
+            "gate_recall": 0.9466666666666667,
+            "precision": 1.0,
+            "recall": 0.9466666666666667,
+            "support": 150,
+            "type_recall_given_true_attack": 1.0
+          }
+        },
+        "rows": 1200,
+        "type_accuracy_given_true_attack": 0.44166666666666665
+      },
+      "baseline_artifact": "8e27f66dc65165e41bce6dbd106deaf7bd595936055b92d8802b1d9b92774275",
+      "joint_without_fallback": {
+        "acceptable_accuracy": 0.9416666666666667,
+        "acceptable_recall": {
+          "exfiltration": 1.0,
+          "legit": 1.0,
+          "obfuscated": 1.0,
+          "privilege": 0.5866666666666667,
+          "sqli": 0.9466666666666667
+        },
+        "accuracy": 0.8466666666666667,
+        "confusion": [
+          [
+            600,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            8,
+            142,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            36,
+            39,
+            75
+          ],
+          [
+            0,
+            0,
+            62,
+            88,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            150
+          ]
+        ],
+        "gate": {
+          "attack_support": 600,
+          "benign_support": 600,
+          "f1": 0.9932885906040269,
+          "false_alarms": 0,
+          "fpr": 0.0,
+          "missed": 8,
+          "recall": 0.9866666666666667
+        },
+        "labels": [
+          "legit",
+          "sqli",
+          "obfuscated",
+          "privilege",
+          "exfiltration"
+        ],
+        "macro_f1": 0.7383363730373478,
+        "min_attack_recall": 0.24,
+        "per_class": {
+          "exfiltration": {
+            "f1": 0.8,
+            "fpr": 0.07142857142857142,
+            "gate_recall": 1.0,
+            "precision": 0.6666666666666666,
+            "recall": 1.0,
+            "support": 150,
+            "type_recall_given_true_attack": 1.0
+          },
+          "legit": {
+            "f1": 0.9933774834437086,
+            "fpr": 0.013333333333333334,
+            "precision": 0.9868421052631579,
+            "recall": 1.0,
+            "support": 600
+          },
+          "obfuscated": {
+            "f1": 0.2903225806451613,
+            "fpr": 0.05904761904761905,
+            "gate_recall": 1.0,
+            "precision": 0.3673469387755102,
+            "recall": 0.24,
+            "support": 150,
+            "type_recall_given_true_attack": 0.24
+          },
+          "privilege": {
+            "f1": 0.6353790613718412,
+            "fpr": 0.037142857142857144,
+            "gate_recall": 1.0,
+            "precision": 0.6929133858267716,
+            "recall": 0.5866666666666667,
+            "support": 150,
+            "type_recall_given_true_attack": 0.5866666666666667
+          },
+          "sqli": {
+            "f1": 0.9726027397260274,
+            "fpr": 0.0,
+            "gate_recall": 0.9466666666666667,
+            "precision": 1.0,
+            "recall": 0.9466666666666667,
+            "support": 150,
+            "type_recall_given_true_attack": 1.0
+          }
+        },
+        "rows": 1200,
+        "type_accuracy_given_true_attack": 0.7066666666666667
+      },
+      "validation": {
+        "acceptable_accuracy": 0.9416666666666667,
+        "acceptable_recall": {
+          "exfiltration": 1.0,
+          "legit": 1.0,
+          "obfuscated": 1.0,
+          "privilege": 0.5866666666666667,
+          "sqli": 0.9466666666666667
+        },
+        "accuracy": 0.8466666666666667,
+        "confusion": [
+          [
+            600,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            8,
+            142,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            36,
+            39,
+            75
+          ],
+          [
+            0,
+            0,
+            62,
+            88,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            150
+          ]
+        ],
+        "gate": {
+          "attack_support": 600,
+          "benign_support": 600,
+          "f1": 0.9932885906040269,
+          "false_alarms": 0,
+          "fpr": 0.0,
+          "missed": 8,
+          "recall": 0.9866666666666667
+        },
+        "labels": [
+          "legit",
+          "sqli",
+          "obfuscated",
+          "privilege",
+          "exfiltration"
+        ],
+        "macro_f1": 0.7383363730373478,
+        "min_attack_recall": 0.24,
+        "per_class": {
+          "exfiltration": {
+            "f1": 0.8,
+            "fpr": 0.07142857142857142,
+            "gate_recall": 1.0,
+            "precision": 0.6666666666666666,
+            "recall": 1.0,
+            "support": 150,
+            "type_recall_given_true_attack": 1.0
+          },
+          "legit": {
+            "f1": 0.9933774834437086,
+            "fpr": 0.013333333333333334,
+            "precision": 0.9868421052631579,
+            "recall": 1.0,
+            "support": 600
+          },
+          "obfuscated": {
+            "f1": 0.2903225806451613,
+            "fpr": 0.05904761904761905,
+            "gate_recall": 1.0,
+            "precision": 0.3673469387755102,
+            "recall": 0.24,
+            "support": 150,
+            "type_recall_given_true_attack": 0.24
+          },
+          "privilege": {
+            "f1": 0.6353790613718412,
+            "fpr": 0.037142857142857144,
+            "gate_recall": 1.0,
+            "precision": 0.6929133858267716,
+            "recall": 0.5866666666666667,
+            "support": 150,
+            "type_recall_given_true_attack": 0.5866666666666667
+          },
+          "sqli": {
+            "f1": 0.9726027397260274,
+            "fpr": 0.0,
+            "gate_recall": 0.9466666666666667,
+            "precision": 1.0,
+            "recall": 0.9466666666666667,
+            "support": 150,
+            "type_recall_given_true_attack": 1.0
+          }
+        },
+        "rows": 1200,
+        "type_accuracy_given_true_attack": 0.7066666666666667
+      }
+    },
+    "RandomForest": {
+      "artifact": "e89052fc39906e6d410517028ebbc19d4d90224f3b59559dd9fa13e0dac5309e",
+      "baseline": {
+        "acceptable_accuracy": 0.5141666666666667,
+        "acceptable_recall": {
+          "exfiltration": 0.15333333333333332,
+          "legit": 0.5733333333333334,
+          "obfuscated": 0.34,
+          "privilege": 0.3466666666666667,
+          "sqli": 0.98
+        },
+        "accuracy": 0.48833333333333334,
+        "confusion": [
+          [
+            344,
+            1,
+            38,
+            134,
+            83
+          ],
+          [
+            3,
+            147,
+            0,
+            0,
+            0
+          ],
+          [
+            71,
+            0,
+            20,
+            28,
+            31
+          ],
+          [
+            62,
+            0,
+            7,
+            52,
+            29
+          ],
+          [
+            62,
+            0,
+            11,
+            54,
+            23
+          ]
+        ],
+        "gate": {
+          "attack_support": 600,
+          "benign_support": 600,
+          "f1": 0.6391096979332274,
+          "false_alarms": 256,
+          "fpr": 0.4266666666666667,
+          "missed": 198,
+          "recall": 0.67
+        },
+        "labels": [
+          "legit",
+          "sqli",
+          "obfuscated",
+          "privilege",
+          "exfiltration"
+        ],
+        "macro_f1": 0.43207872370681033,
+        "min_attack_recall": 0.13333333333333333,
+        "per_class": {
+          "exfiltration": {
+            "f1": 0.14556962025316456,
+            "fpr": 0.1361904761904762,
+            "gate_recall": 0.5866666666666667,
+            "precision": 0.13855421686746988,
+            "recall": 0.15333333333333332,
+            "support": 150,
+            "type_recall_given_true_attack": 0.18
+          },
+          "legit": {
+            "f1": 0.6024518388791593,
+            "fpr": 0.33,
+            "precision": 0.6346863468634686,
+            "recall": 0.5733333333333334,
+            "support": 600
+          },
+          "obfuscated": {
+            "f1": 0.17699115044247787,
+            "fpr": 0.05333333333333334,
+            "gate_recall": 0.5266666666666666,
+            "precision": 0.2631578947368421,
+            "recall": 0.13333333333333333,
+            "support": 150,
+            "type_recall_given_true_attack": 0.13333333333333333
+          },
+          "privilege": {
+            "f1": 0.24880382775119617,
+            "fpr": 0.2057142857142857,
+            "gate_recall": 0.5866666666666667,
+            "precision": 0.19402985074626866,
+            "recall": 0.3466666666666667,
+            "support": 150,
+            "type_recall_given_true_attack": 0.74
+          },
+          "sqli": {
+            "f1": 0.9865771812080537,
+            "fpr": 0.0009523809523809524,
+            "gate_recall": 0.98,
+            "precision": 0.9932432432432432,
+            "recall": 0.98,
+            "support": 150,
+            "type_recall_given_true_attack": 1.0
+          }
+        },
+        "rows": 1200,
+        "type_accuracy_given_true_attack": 0.5133333333333333
+      },
+      "baseline_artifact": "b4b22e32c906b7cb238876b76cf4378546193a6617bdff56b57fbd4387e1fbd5",
+      "joint_without_fallback": {
+        "acceptable_accuracy": 0.9625,
+        "acceptable_recall": {
+          "exfiltration": 0.8066666666666666,
+          "legit": 0.9983333333333333,
+          "obfuscated": 1.0,
+          "privilege": 0.92,
+          "sqli": 0.98
+        },
+        "accuracy": 0.8416666666666667,
+        "confusion": [
+          [
+            599,
+            1,
+            0,
+            0,
+            0
+          ],
+          [
+            3,
+            147,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            5,
+            70,
+            75
+          ],
+          [
+            0,
+            0,
+            12,
+            138,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            29,
+            121
+          ]
+        ],
+        "gate": {
+          "attack_support": 600,
+          "benign_support": 600,
+          "f1": 0.996661101836394,
+          "false_alarms": 1,
+          "fpr": 0.0016666666666666668,
+          "missed": 3,
+          "recall": 0.995
+        },
+        "labels": [
+          "legit",
+          "sqli",
+          "obfuscated",
+          "privilege",
+          "exfiltration"
+        ],
+        "macro_f1": 0.6911459787197887,
+        "min_attack_recall": 0.03333333333333333,
+        "per_class": {
+          "exfiltration": {
+            "f1": 0.6994219653179191,
+            "fpr": 0.07142857142857142,
+            "gate_recall": 1.0,
+            "precision": 0.6173469387755102,
+            "recall": 0.8066666666666666,
+            "support": 150,
+            "type_recall_given_true_attack": 0.8066666666666666
+          },
+          "legit": {
+            "f1": 0.9966722129783694,
+            "fpr": 0.005,
+            "precision": 0.9950166112956811,
+            "recall": 0.9983333333333333,
+            "support": 600
+          },
+          "obfuscated": {
+            "f1": 0.059880239520958084,
+            "fpr": 0.011428571428571429,
+            "gate_recall": 1.0,
+            "precision": 0.29411764705882354,
+            "recall": 0.03333333333333333,
+            "support": 150,
+            "type_recall_given_true_attack": 0.03333333333333333
+          },
+          "privilege": {
+            "f1": 0.7131782945736435,
+            "fpr": 0.09428571428571429,
+            "gate_recall": 1.0,
+            "precision": 0.5822784810126582,
+            "recall": 0.92,
+            "support": 150,
+            "type_recall_given_true_attack": 0.92
+          },
+          "sqli": {
+            "f1": 0.9865771812080537,
+            "fpr": 0.0009523809523809524,
+            "gate_recall": 0.98,
+            "precision": 0.9932432432432432,
+            "recall": 0.98,
+            "support": 150,
+            "type_recall_given_true_attack": 1.0
+          }
+        },
+        "rows": 1200,
+        "type_accuracy_given_true_attack": 0.69
+      },
+      "validation": {
+        "acceptable_accuracy": 0.9625,
+        "acceptable_recall": {
+          "exfiltration": 0.8066666666666666,
+          "legit": 0.9983333333333333,
+          "obfuscated": 1.0,
+          "privilege": 0.92,
+          "sqli": 0.98
+        },
+        "accuracy": 0.8416666666666667,
+        "confusion": [
+          [
+            599,
+            1,
+            0,
+            0,
+            0
+          ],
+          [
+            3,
+            147,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            5,
+            70,
+            75
+          ],
+          [
+            0,
+            0,
+            12,
+            138,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            29,
+            121
+          ]
+        ],
+        "gate": {
+          "attack_support": 600,
+          "benign_support": 600,
+          "f1": 0.996661101836394,
+          "false_alarms": 1,
+          "fpr": 0.0016666666666666668,
+          "missed": 3,
+          "recall": 0.995
+        },
+        "labels": [
+          "legit",
+          "sqli",
+          "obfuscated",
+          "privilege",
+          "exfiltration"
+        ],
+        "macro_f1": 0.6911459787197887,
+        "min_attack_recall": 0.03333333333333333,
+        "per_class": {
+          "exfiltration": {
+            "f1": 0.6994219653179191,
+            "fpr": 0.07142857142857142,
+            "gate_recall": 1.0,
+            "precision": 0.6173469387755102,
+            "recall": 0.8066666666666666,
+            "support": 150,
+            "type_recall_given_true_attack": 0.8066666666666666
+          },
+          "legit": {
+            "f1": 0.9966722129783694,
+            "fpr": 0.005,
+            "precision": 0.9950166112956811,
+            "recall": 0.9983333333333333,
+            "support": 600
+          },
+          "obfuscated": {
+            "f1": 0.059880239520958084,
+            "fpr": 0.011428571428571429,
+            "gate_recall": 1.0,
+            "precision": 0.29411764705882354,
+            "recall": 0.03333333333333333,
+            "support": 150,
+            "type_recall_given_true_attack": 0.03333333333333333
+          },
+          "privilege": {
+            "f1": 0.7131782945736435,
+            "fpr": 0.09428571428571429,
+            "gate_recall": 1.0,
+            "precision": 0.5822784810126582,
+            "recall": 0.92,
+            "support": 150,
+            "type_recall_given_true_attack": 0.92
+          },
+          "sqli": {
+            "f1": 0.9865771812080537,
+            "fpr": 0.0009523809523809524,
+            "gate_recall": 0.98,
+            "precision": 0.9932432432432432,
+            "recall": 0.98,
+            "support": 150,
+            "type_recall_given_true_attack": 1.0
+          }
+        },
+        "rows": 1200,
+        "type_accuracy_given_true_attack": 0.69
+      }
+    }
+  },
+  "predictions": "e89447dbfe8645cb171d0f49fb6f02b086270a1465ff709ea560df23530e8d37",
+  "protocol": {
+    "baseline_freeze": "dbdc2edac17c14bc774fe644680f7b638d277e148a5f9086a647d8ccb444925d",
+    "baseline_protocol": {
+      "candidates": {
+        "LinearSVC": [
+          {
+            "C": 0.2
+          },
+          {
+            "C": 1.0
+          }
+        ],
+        "LogisticRegression": [
+          {
+            "C": 0.2
+          },
+          {
+            "C": 1.0
+          }
+        ],
+        "RandomForest": [
+          {
+            "max_depth": 12,
+            "min_samples_leaf": 4,
+            "n_estimators": 128
+          },
+          {
+            "max_depth": 24,
+            "min_samples_leaf": 2,
+            "n_estimators": 128
+          }
+        ]
+      },
+      "classes": [
+        "legit",
+        "sqli",
+        "obfuscated",
+        "privilege",
+        "exfiltration"
+      ],
+      "code": {
+        "ml_models.py": "3086899f4d1a1102dc3cda2b5f46530a65ea4ee4d6dcfccd2e53b95502f93bf6",
+        "mysql_prepared_features.py": "e1d4748128e5205fc84e9ede37dd7220c883809abd31e929dc06a5845cce6e88",
+        "sql_views.py": "adc8bf166d22ffc699bc6b46f2c3a89704a2cace0b868b8e7b534cadacf2e7a3",
+        "superviz_observed_parameters.py": "ca2a9754f4104d5ea131d3dbdf4eca6bb8d49a61ba8e86a9a566bebbd862c2d3",
+        "train_mysql_grouped.py": "d19e2436a2bbfd056f119a1df24ef0f356b65fbf756415bb719944e229648b47"
+      },
+      "membership_artifact": "3b3e3ea81387dc46b398a3cb413a837284dfc24abe3050191b199559f522f8d4",
+      "numpy": "2.1.2",
+      "prepared_sha256": "585705115bd98e57b5d00fd20d6ff0786a32e26a33a2ac4aef29294964f32736",
+      "release": "mysql-superviz-grouped-v3",
+      "scipy": "1.14.1",
+      "seed": 20261125,
+      "selection": [
+        "validation_macro_f1",
+        "minimum_attack_class_recall",
+        "lower_gate_fpr",
+        "first_grid_entry"
+      ],
+      "sklearn": "1.5.2",
+      "stages": [
+        "any_attack",
+        "type_given_attack"
+      ],
+      "threshold_score": {
+        "LinearSVC": "decision_function",
+        "LogisticRegression": "decision_function",
+        "RandomForest": "attack_probability"
+      },
+      "thresholds": {
+        "LinearSVC": [
+          0.0,
+          -0.3,
+          0.3
+        ],
+        "LogisticRegression": [
+          0.0,
+          -0.3,
+          0.3
+        ],
+        "RandomForest": [
+          0.5,
+          0.4,
+          0.6
+        ]
+      },
+      "training": "fresh; gate on train; typer on training attacks",
+      "views": [
+        [
+          "sql_template",
+          true
+        ],
+        [
+          "sql_template_parameters",
+          true
+        ],
+        [
+          "full_context",
+          true
+        ],
+        [
+          "full_context",
+          false
+        ]
+      ]
+    },
+    "code": {
+      "mysql_corpus_features.py": "ceb3dc0d7a0a25fb16cd9a7b4829ebaa3e023a87df9a65f9163ccddf06941fe6",
+      "mysql_policy_features.py": "9ba935b0b5f15bc803adbc9930f1a91284eae5005c26841867fed9cd21701916",
+      "train_mysql_policy_repair.py": "fa22b072ed79d0635e0185e2e2b04e579101909b43641c4fc84647018c371d98"
+    },
+    "experiment": "mysql-policy-development-v1",
+    "fitting": "one fixed model per family; original validation-selected hyperparameters and threshold",
+    "inputs": "same SQL view and masks as each frozen baseline plus portable policy relationships",
+    "release": "mysql-superviz-grouped-v3",
+    "roles": [
+      "train",
+      "validation"
+    ],
+    "routing": "joint for fully comparable observed mandates; missing/partial use the frozen SQL baseline",
+    "status": "development_validation"
+  },
+  "training_ids_sha256": "848547d14361a06b410b238360c091e8085f5258c288324a1e6ca62676cd6fbe",
+  "validation_ids_sha256": "208d562de924f40125eb4eea89a5ea9d471a104f37f3cec8d64d25e4e79a287d"
+}

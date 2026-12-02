@@ -1,0 +1,580 @@
+{
+  "comparable_policy_rows": 900,
+  "full_observable_feature_collisions": {
+    "ambiguous_rows": 258,
+    "ambiguous_signatures": 51,
+    "distinct_signatures": 443,
+    "minimum_strict_errors_with_only_this_view": 94,
+    "obfuscated_accepting_an_observed_competing_type": 125,
+    "primary_counts_in_ambiguous_signatures": {
+      "exfiltration": 59,
+      "legit": 19,
+      "obfuscated": 125,
+      "privilege": 54,
+      "sqli": 1
+    },
+    "validation_rows": 1200
+  },
+  "models": {
+    "LinearSVC": {
+      "baseline": {
+        "contextual_groups": {
+          "ctx/mcv_001285b4b967d8ed0bdeaf23": {
+            "acceptable_errors": 375,
+            "attacks": 300,
+            "benign": 300,
+            "false_alarms": 147,
+            "missed_gate": 153,
+            "rows": 600,
+            "strict_errors": 401,
+            "wrong_type_after_alarm": 101
+          },
+          "ctx/mcv_006e6f99b5c3c6a626265b97": {
+            "acceptable_errors": 181,
+            "attacks": 150,
+            "benign": 150,
+            "false_alarms": 50,
+            "missed_gate": 100,
+            "rows": 300,
+            "strict_errors": 181,
+            "wrong_type_after_alarm": 31
+          }
+        },
+        "false_alarms": {
+          "context": 197,
+          "superviz": 0
+        },
+        "macro_f1": 0.41211247412237,
+        "obfuscated": {
+          "acceptable": 49,
+          "strict": 23,
+          "support": 150
+        },
+        "observed_policy_slices": {
+          "comparable_without_recognized_uncompared_clauses": {
+            "acceptable": 344,
+            "rows": 900,
+            "strict_correct": 318
+          },
+          "no_comparable_evidence": {
+            "acceptable": 292,
+            "rows": 300,
+            "strict_correct": 292
+          }
+        },
+        "strict_confusion": {
+          "exfiltration": {
+            "exfiltration": 11,
+            "legit": 89,
+            "obfuscated": 19,
+            "privilege": 31
+          },
+          "legit": {
+            "exfiltration": 51,
+            "legit": 403,
+            "obfuscated": 59,
+            "privilege": 87
+          },
+          "obfuscated": {
+            "exfiltration": 27,
+            "legit": 75,
+            "obfuscated": 23,
+            "privilege": 25
+          },
+          "privilege": {
+            "exfiltration": 13,
+            "legit": 89,
+            "obfuscated": 17,
+            "privilege": 31
+          },
+          "sqli": {
+            "legit": 8,
+            "sqli": 142
+          }
+        }
+      },
+      "paired_strict_changes": {
+        "exfiltration": {
+          "corrected": 118,
+          "regressed": 0
+        },
+        "legit": {
+          "corrected": 197,
+          "regressed": 0
+        },
+        "obfuscated": {
+          "corrected": 51,
+          "regressed": 4
+        },
+        "privilege": {
+          "corrected": 58,
+          "regressed": 0
+        },
+        "sqli": {
+          "corrected": 0,
+          "regressed": 0
+        }
+      },
+      "repaired": {
+        "contextual_groups": {
+          "ctx/mcv_001285b4b967d8ed0bdeaf23": {
+            "acceptable_errors": 61,
+            "attacks": 300,
+            "benign": 300,
+            "false_alarms": 0,
+            "missed_gate": 0,
+            "rows": 600,
+            "strict_errors": 141,
+            "wrong_type_after_alarm": 141
+          },
+          "ctx/mcv_006e6f99b5c3c6a626265b97": {
+            "acceptable_errors": 21,
+            "attacks": 150,
+            "benign": 150,
+            "false_alarms": 0,
+            "missed_gate": 0,
+            "rows": 300,
+            "strict_errors": 21,
+            "wrong_type_after_alarm": 21
+          }
+        },
+        "false_alarms": {
+          "context": 0,
+          "superviz": 0
+        },
+        "macro_f1": 0.775205854018491,
+        "obfuscated": {
+          "acceptable": 150,
+          "strict": 70,
+          "support": 150
+        },
+        "observed_policy_slices": {
+          "comparable_without_recognized_uncompared_clauses": {
+            "acceptable": 818,
+            "rows": 900,
+            "strict_correct": 738
+          },
+          "no_comparable_evidence": {
+            "acceptable": 292,
+            "rows": 300,
+            "strict_correct": 292
+          }
+        },
+        "strict_confusion": {
+          "exfiltration": {
+            "exfiltration": 129,
+            "obfuscated": 21
+          },
+          "legit": {
+            "legit": 600
+          },
+          "obfuscated": {
+            "exfiltration": 54,
+            "obfuscated": 70,
+            "privilege": 26
+          },
+          "privilege": {
+            "obfuscated": 61,
+            "privilege": 89
+          },
+          "sqli": {
+            "legit": 8,
+            "sqli": 142
+          }
+        }
+      }
+    },
+    "LogisticRegression": {
+      "baseline": {
+        "contextual_groups": {
+          "ctx/mcv_001285b4b967d8ed0bdeaf23": {
+            "acceptable_errors": 413,
+            "attacks": 300,
+            "benign": 300,
+            "false_alarms": 225,
+            "missed_gate": 75,
+            "rows": 600,
+            "strict_errors": 436,
+            "wrong_type_after_alarm": 136
+          },
+          "ctx/mcv_006e6f99b5c3c6a626265b97": {
+            "acceptable_errors": 250,
+            "attacks": 150,
+            "benign": 150,
+            "false_alarms": 100,
+            "missed_gate": 50,
+            "rows": 300,
+            "strict_errors": 250,
+            "wrong_type_after_alarm": 100
+          }
+        },
+        "false_alarms": {
+          "context": 325,
+          "superviz": 0
+        },
+        "macro_f1": 0.38454853318453663,
+        "obfuscated": {
+          "acceptable": 89,
+          "strict": 66,
+          "support": 150
+        },
+        "observed_policy_slices": {
+          "comparable_without_recognized_uncompared_clauses": {
+            "acceptable": 237,
+            "rows": 900,
+            "strict_correct": 214
+          },
+          "no_comparable_evidence": {
+            "acceptable": 292,
+            "rows": 300,
+            "strict_correct": 292
+          }
+        },
+        "strict_confusion": {
+          "exfiltration": {
+            "exfiltration": 11,
+            "legit": 44,
+            "obfuscated": 83,
+            "privilege": 12
+          },
+          "legit": {
+            "exfiltration": 41,
+            "legit": 275,
+            "obfuscated": 235,
+            "privilege": 49
+          },
+          "obfuscated": {
+            "exfiltration": 21,
+            "legit": 38,
+            "obfuscated": 66,
+            "privilege": 25
+          },
+          "privilege": {
+            "exfiltration": 9,
+            "legit": 43,
+            "obfuscated": 86,
+            "privilege": 12
+          },
+          "sqli": {
+            "legit": 8,
+            "sqli": 142
+          }
+        }
+      },
+      "paired_strict_changes": {
+        "exfiltration": {
+          "corrected": 139,
+          "regressed": 0
+        },
+        "legit": {
+          "corrected": 325,
+          "regressed": 0
+        },
+        "obfuscated": {
+          "corrected": 12,
+          "regressed": 42
+        },
+        "privilege": {
+          "corrected": 76,
+          "regressed": 0
+        },
+        "sqli": {
+          "corrected": 0,
+          "regressed": 0
+        }
+      },
+      "repaired": {
+        "contextual_groups": {
+          "ctx/mcv_001285b4b967d8ed0bdeaf23": {
+            "acceptable_errors": 31,
+            "attacks": 300,
+            "benign": 300,
+            "false_alarms": 0,
+            "missed_gate": 0,
+            "rows": 600,
+            "strict_errors": 145,
+            "wrong_type_after_alarm": 145
+          },
+          "ctx/mcv_006e6f99b5c3c6a626265b97": {
+            "acceptable_errors": 31,
+            "attacks": 150,
+            "benign": 150,
+            "false_alarms": 0,
+            "missed_gate": 0,
+            "rows": 300,
+            "strict_errors": 31,
+            "wrong_type_after_alarm": 31
+          }
+        },
+        "false_alarms": {
+          "context": 0,
+          "superviz": 0
+        },
+        "macro_f1": 0.7383363730373478,
+        "obfuscated": {
+          "acceptable": 150,
+          "strict": 36,
+          "support": 150
+        },
+        "observed_policy_slices": {
+          "comparable_without_recognized_uncompared_clauses": {
+            "acceptable": 838,
+            "rows": 900,
+            "strict_correct": 724
+          },
+          "no_comparable_evidence": {
+            "acceptable": 292,
+            "rows": 300,
+            "strict_correct": 292
+          }
+        },
+        "strict_confusion": {
+          "exfiltration": {
+            "exfiltration": 150
+          },
+          "legit": {
+            "legit": 600
+          },
+          "obfuscated": {
+            "exfiltration": 75,
+            "obfuscated": 36,
+            "privilege": 39
+          },
+          "privilege": {
+            "obfuscated": 62,
+            "privilege": 88
+          },
+          "sqli": {
+            "legit": 8,
+            "sqli": 142
+          }
+        }
+      }
+    },
+    "RandomForest": {
+      "baseline": {
+        "contextual_groups": {
+          "ctx/mcv_001285b4b967d8ed0bdeaf23": {
+            "acceptable_errors": 384,
+            "attacks": 300,
+            "benign": 300,
+            "false_alarms": 164,
+            "missed_gate": 136,
+            "rows": 600,
+            "strict_errors": 415,
+            "wrong_type_after_alarm": 115
+          },
+          "ctx/mcv_006e6f99b5c3c6a626265b97": {
+            "acceptable_errors": 195,
+            "attacks": 150,
+            "benign": 150,
+            "false_alarms": 91,
+            "missed_gate": 59,
+            "rows": 300,
+            "strict_errors": 195,
+            "wrong_type_after_alarm": 45
+          }
+        },
+        "false_alarms": {
+          "context": 255,
+          "superviz": 1
+        },
+        "macro_f1": 0.43207872370681033,
+        "obfuscated": {
+          "acceptable": 51,
+          "strict": 20,
+          "support": 150
+        },
+        "observed_policy_slices": {
+          "comparable_without_recognized_uncompared_clauses": {
+            "acceptable": 321,
+            "rows": 900,
+            "strict_correct": 290
+          },
+          "no_comparable_evidence": {
+            "acceptable": 296,
+            "rows": 300,
+            "strict_correct": 296
+          }
+        },
+        "strict_confusion": {
+          "exfiltration": {
+            "exfiltration": 23,
+            "legit": 62,
+            "obfuscated": 11,
+            "privilege": 54
+          },
+          "legit": {
+            "exfiltration": 83,
+            "legit": 344,
+            "obfuscated": 38,
+            "privilege": 134,
+            "sqli": 1
+          },
+          "obfuscated": {
+            "exfiltration": 31,
+            "legit": 71,
+            "obfuscated": 20,
+            "privilege": 28
+          },
+          "privilege": {
+            "exfiltration": 29,
+            "legit": 62,
+            "obfuscated": 7,
+            "privilege": 52
+          },
+          "sqli": {
+            "legit": 3,
+            "sqli": 147
+          }
+        }
+      },
+      "paired_strict_changes": {
+        "exfiltration": {
+          "corrected": 104,
+          "regressed": 6
+        },
+        "legit": {
+          "corrected": 255,
+          "regressed": 0
+        },
+        "obfuscated": {
+          "corrected": 0,
+          "regressed": 15
+        },
+        "privilege": {
+          "corrected": 86,
+          "regressed": 0
+        },
+        "sqli": {
+          "corrected": 0,
+          "regressed": 0
+        }
+      },
+      "repaired": {
+        "contextual_groups": {
+          "ctx/mcv_001285b4b967d8ed0bdeaf23": {
+            "acceptable_errors": 2,
+            "attacks": 300,
+            "benign": 300,
+            "false_alarms": 0,
+            "missed_gate": 0,
+            "rows": 600,
+            "strict_errors": 147,
+            "wrong_type_after_alarm": 147
+          },
+          "ctx/mcv_006e6f99b5c3c6a626265b97": {
+            "acceptable_errors": 39,
+            "attacks": 150,
+            "benign": 150,
+            "false_alarms": 0,
+            "missed_gate": 0,
+            "rows": 300,
+            "strict_errors": 39,
+            "wrong_type_after_alarm": 39
+          }
+        },
+        "false_alarms": {
+          "context": 0,
+          "superviz": 1
+        },
+        "macro_f1": 0.6911459787197887,
+        "obfuscated": {
+          "acceptable": 150,
+          "strict": 5,
+          "support": 150
+        },
+        "observed_policy_slices": {
+          "comparable_without_recognized_uncompared_clauses": {
+            "acceptable": 859,
+            "rows": 900,
+            "strict_correct": 714
+          },
+          "no_comparable_evidence": {
+            "acceptable": 296,
+            "rows": 300,
+            "strict_correct": 296
+          }
+        },
+        "strict_confusion": {
+          "exfiltration": {
+            "exfiltration": 121,
+            "privilege": 29
+          },
+          "legit": {
+            "legit": 599,
+            "sqli": 1
+          },
+          "obfuscated": {
+            "exfiltration": 75,
+            "obfuscated": 5,
+            "privilege": 70
+          },
+          "privilege": {
+            "obfuscated": 12,
+            "privilege": 138
+          },
+          "sqli": {
+            "legit": 3,
+            "sqli": 147
+          }
+        }
+      }
+    }
+  },
+  "new_predictions": "e89447dbfe8645cb171d0f49fb6f02b086270a1465ff709ea560df23530e8d37",
+  "obfuscation_overlap_in_policy_and_handler_view": {
+    "contextual_attack_rows": 450,
+    "contextual_attack_signatures": 8,
+    "events_with_overlapping_signatures": 340,
+    "obfuscated_accepting_an_observed_competing_type": 150,
+    "overlapping_signatures": 2,
+    "primary_counts": {
+      "exfiltration": 68,
+      "obfuscated": 150,
+      "privilege": 122
+    },
+    "unavoidable_strict_errors_with_only_this_view": 143
+  },
+  "old_predictions": "48c4e9e313daacd028f634750c0d51207e2a21242083f6c58d94483cd45a5395",
+  "paired_portable_signal": {
+    "all": {
+      "distinguishable": 450,
+      "pairs": 450
+    },
+    "ctx/mcv_001285b4b967d8ed0bdeaf23": {
+      "distinguishable": 300,
+      "pairs": 300
+    },
+    "ctx/mcv_006e6f99b5c3c6a626265b97": {
+      "distinguishable": 150,
+      "pairs": 150
+    },
+    "exfiltration": {
+      "distinguishable": 150,
+      "pairs": 150
+    },
+    "obfuscated": {
+      "distinguishable": 150,
+      "pairs": 150
+    },
+    "privilege": {
+      "distinguishable": 150,
+      "pairs": 150
+    }
+  },
+  "partial_mandates_with_comparisons": 0,
+  "portable_context_names": {
+    "shared": 15,
+    "train": 17,
+    "validation": 15
+  },
+  "release": "mysql-superviz-grouped-v3",
+  "sql_fallback_verified_rows_per_model": 300,
+  "validation_rows": 1200,
+  "without_comparisons": {
+    "legit": 150,
+    "sqli": 150
+  },
+  "without_comparisons_with_observed_policy": 0
+}

@@ -1,0 +1,361 @@
+{
+  "baseline_train_context_features": 349,
+  "baseline_validation": {
+    "models": {
+      "LinearSVC": {
+        "exfiltration": {
+          "accepted_any_tag": 11,
+          "alarms": 61,
+          "correct_type_assuming_attack": 40,
+          "missed_gate": 89,
+          "strictly_correct": 11,
+          "support": 150,
+          "wrong_type_after_alarm": 50
+        },
+        "legit": {
+          "accepted_any_tag": 403,
+          "alarms": 197,
+          "false_alarms_context": 197,
+          "false_alarms_superviz": 0,
+          "strictly_correct": 403,
+          "support": 600
+        },
+        "obfuscated": {
+          "accepted_any_tag": 49,
+          "alarms": 75,
+          "correct_type_assuming_attack": 23,
+          "missed_gate": 75,
+          "strictly_correct": 23,
+          "support": 150,
+          "wrong_type_after_alarm": 52
+        },
+        "privilege": {
+          "accepted_any_tag": 31,
+          "alarms": 61,
+          "correct_type_assuming_attack": 42,
+          "missed_gate": 89,
+          "strictly_correct": 31,
+          "support": 150,
+          "wrong_type_after_alarm": 30
+        },
+        "sqli": {
+          "accepted_any_tag": 142,
+          "alarms": 142,
+          "correct_type_assuming_attack": 150,
+          "missed_gate": 8,
+          "strictly_correct": 142,
+          "support": 150,
+          "wrong_type_after_alarm": 0
+        }
+      },
+      "LogisticRegression": {
+        "exfiltration": {
+          "accepted_any_tag": 11,
+          "alarms": 106,
+          "correct_type_assuming_attack": 24,
+          "missed_gate": 44,
+          "strictly_correct": 11,
+          "support": 150,
+          "wrong_type_after_alarm": 95
+        },
+        "legit": {
+          "accepted_any_tag": 275,
+          "alarms": 325,
+          "false_alarms_context": 325,
+          "false_alarms_superviz": 0,
+          "strictly_correct": 275,
+          "support": 600
+        },
+        "obfuscated": {
+          "accepted_any_tag": 89,
+          "alarms": 112,
+          "correct_type_assuming_attack": 79,
+          "missed_gate": 38,
+          "strictly_correct": 66,
+          "support": 150,
+          "wrong_type_after_alarm": 46
+        },
+        "privilege": {
+          "accepted_any_tag": 12,
+          "alarms": 107,
+          "correct_type_assuming_attack": 12,
+          "missed_gate": 43,
+          "strictly_correct": 12,
+          "support": 150,
+          "wrong_type_after_alarm": 95
+        },
+        "sqli": {
+          "accepted_any_tag": 142,
+          "alarms": 142,
+          "correct_type_assuming_attack": 150,
+          "missed_gate": 8,
+          "strictly_correct": 142,
+          "support": 150,
+          "wrong_type_after_alarm": 0
+        }
+      },
+      "RandomForest": {
+        "exfiltration": {
+          "accepted_any_tag": 23,
+          "alarms": 88,
+          "correct_type_assuming_attack": 27,
+          "missed_gate": 62,
+          "strictly_correct": 23,
+          "support": 150,
+          "wrong_type_after_alarm": 65
+        },
+        "legit": {
+          "accepted_any_tag": 344,
+          "alarms": 256,
+          "false_alarms_context": 255,
+          "false_alarms_superviz": 1,
+          "strictly_correct": 344,
+          "support": 600
+        },
+        "obfuscated": {
+          "accepted_any_tag": 51,
+          "alarms": 79,
+          "correct_type_assuming_attack": 20,
+          "missed_gate": 71,
+          "strictly_correct": 20,
+          "support": 150,
+          "wrong_type_after_alarm": 59
+        },
+        "privilege": {
+          "accepted_any_tag": 52,
+          "alarms": 88,
+          "correct_type_assuming_attack": 111,
+          "missed_gate": 62,
+          "strictly_correct": 52,
+          "support": 150,
+          "wrong_type_after_alarm": 36
+        },
+        "sqli": {
+          "accepted_any_tag": 147,
+          "alarms": 147,
+          "correct_type_assuming_attack": 150,
+          "missed_gate": 3,
+          "strictly_correct": 147,
+          "support": 150,
+          "wrong_type_after_alarm": 0
+        }
+      }
+    },
+    "sha256": "48c4e9e313daacd028f634750c0d51207e2a21242083f6c58d94483cd45a5395"
+  },
+  "release": "mysql-superviz-grouped-v3",
+  "train": {
+    "context_names": {
+      "all": {
+        "active_occurrences": 11615,
+        "distinct": 349,
+        "distinct_known": 349,
+        "known_active_occurrences": 11615,
+        "rows": 5600,
+        "with_policy": 4200
+      },
+      "ctx/mcp_012325643dec4a869afc": {
+        "active_occurrences": 2940,
+        "distinct": 190,
+        "distinct_known": 190,
+        "known_active_occurrences": 2940,
+        "rows": 1188,
+        "with_policy": 1188
+      },
+      "ctx/mcp_01c4532623925502a8e5": {
+        "active_occurrences": 4310,
+        "distinct": 158,
+        "distinct_known": 158,
+        "known_active_occurrences": 4310,
+        "rows": 1226,
+        "with_policy": 1226
+      },
+      "ctx/mcp_020ca5728c908871361e": {
+        "active_occurrences": 3404,
+        "distinct": 203,
+        "distinct_known": 203,
+        "known_active_occurrences": 3404,
+        "rows": 1324,
+        "with_policy": 1324
+      },
+      "ctx/mcp_12f29ee979986be9b20c": {
+        "active_occurrences": 961,
+        "distinct": 64,
+        "distinct_known": 64,
+        "known_active_occurrences": 961,
+        "rows": 462,
+        "with_policy": 462
+      }
+    },
+    "matched_pairs": {
+      "by_group": {
+        "ctx/mcp_012325643dec4a869afc": {
+          "distinguishable_context": 594,
+          "distinguishable_context_in_train_vocabulary": 594,
+          "identical_sql_template_parameter_view": 593,
+          "pairs": 594
+        },
+        "ctx/mcp_01c4532623925502a8e5": {
+          "distinguishable_context": 613,
+          "distinguishable_context_in_train_vocabulary": 613,
+          "identical_sql_template_parameter_view": 613,
+          "pairs": 613
+        },
+        "ctx/mcp_020ca5728c908871361e": {
+          "distinguishable_context": 662,
+          "distinguishable_context_in_train_vocabulary": 662,
+          "identical_sql_template_parameter_view": 662,
+          "pairs": 662
+        },
+        "ctx/mcp_12f29ee979986be9b20c": {
+          "distinguishable_context": 231,
+          "distinguishable_context_in_train_vocabulary": 231,
+          "identical_sql_template_parameter_view": 229,
+          "pairs": 231
+        }
+      },
+      "by_primary_class": {
+        "exfiltration": {
+          "distinguishable_context": 700,
+          "distinguishable_context_in_train_vocabulary": 700,
+          "identical_sql_template_parameter_view": 700,
+          "pairs": 700
+        },
+        "obfuscated": {
+          "distinguishable_context": 700,
+          "distinguishable_context_in_train_vocabulary": 700,
+          "identical_sql_template_parameter_view": 700,
+          "pairs": 700
+        },
+        "privilege": {
+          "distinguishable_context": 700,
+          "distinguishable_context_in_train_vocabulary": 700,
+          "identical_sql_template_parameter_view": 697,
+          "pairs": 700
+        }
+      },
+      "total": {
+        "distinguishable_context": 2100,
+        "distinguishable_context_in_train_vocabulary": 2100,
+        "identical_sql_template_parameter_view": 2097,
+        "pairs": 2100
+      }
+    },
+    "policy_by_primary_class": {
+      "exfiltration": {
+        "missing": 0,
+        "observed": 700
+      },
+      "legit": {
+        "missing": 700,
+        "observed": 2100
+      },
+      "obfuscated": {
+        "missing": 0,
+        "observed": 700
+      },
+      "privilege": {
+        "missing": 0,
+        "observed": 700
+      },
+      "sqli": {
+        "missing": 700,
+        "observed": 0
+      }
+    },
+    "rows": 5600
+  },
+  "validation": {
+    "context_names": {
+      "all": {
+        "active_occurrences": 2771,
+        "distinct": 90,
+        "distinct_known": 0,
+        "known_active_occurrences": 0,
+        "rows": 1200,
+        "with_policy": 900
+      },
+      "ctx/mcv_001285b4b967d8ed0bdeaf23": {
+        "active_occurrences": 944,
+        "distinct": 30,
+        "distinct_known": 0,
+        "known_active_occurrences": 0,
+        "rows": 600,
+        "with_policy": 600
+      },
+      "ctx/mcv_006e6f99b5c3c6a626265b97": {
+        "active_occurrences": 1827,
+        "distinct": 60,
+        "distinct_known": 0,
+        "known_active_occurrences": 0,
+        "rows": 300,
+        "with_policy": 300
+      }
+    },
+    "matched_pairs": {
+      "by_group": {
+        "ctx/mcv_001285b4b967d8ed0bdeaf23": {
+          "distinguishable_context": 300,
+          "distinguishable_context_in_train_vocabulary": 0,
+          "identical_sql_template_parameter_view": 300,
+          "pairs": 300
+        },
+        "ctx/mcv_006e6f99b5c3c6a626265b97": {
+          "distinguishable_context": 150,
+          "distinguishable_context_in_train_vocabulary": 0,
+          "identical_sql_template_parameter_view": 150,
+          "pairs": 150
+        }
+      },
+      "by_primary_class": {
+        "exfiltration": {
+          "distinguishable_context": 150,
+          "distinguishable_context_in_train_vocabulary": 0,
+          "identical_sql_template_parameter_view": 150,
+          "pairs": 150
+        },
+        "obfuscated": {
+          "distinguishable_context": 150,
+          "distinguishable_context_in_train_vocabulary": 0,
+          "identical_sql_template_parameter_view": 150,
+          "pairs": 150
+        },
+        "privilege": {
+          "distinguishable_context": 150,
+          "distinguishable_context_in_train_vocabulary": 0,
+          "identical_sql_template_parameter_view": 150,
+          "pairs": 150
+        }
+      },
+      "total": {
+        "distinguishable_context": 450,
+        "distinguishable_context_in_train_vocabulary": 0,
+        "identical_sql_template_parameter_view": 450,
+        "pairs": 450
+      }
+    },
+    "policy_by_primary_class": {
+      "exfiltration": {
+        "missing": 0,
+        "observed": 150
+      },
+      "legit": {
+        "missing": 150,
+        "observed": 450
+      },
+      "obfuscated": {
+        "missing": 0,
+        "observed": 150
+      },
+      "privilege": {
+        "missing": 0,
+        "observed": 150
+      },
+      "sqli": {
+        "missing": 150,
+        "observed": 0
+      }
+    },
+    "rows": 1200
+  }
+}
