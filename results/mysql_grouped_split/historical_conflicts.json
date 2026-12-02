@@ -1,0 +1,53 @@
+{
+  "archive_bytes": 2378510564,
+  "cache_sha256": {
+    "OurAirports": "e946d53622fb9144315bd96194764a8185de6754f48dbdda9369f92c59716453",
+    "sakila": "db3b6a25c2be5c42648da35740021dff5f30ba2bebd16fe4f0d0bac5c6e0036b"
+  },
+  "candidate_ids": 25733,
+  "candidate_sql_digests": 25733,
+  "central_directory_tail_sha256": "d38fb09231d01f23b2c31f726e38eb090a89359057b8ffd4b481f5ddbb4995cd",
+  "conflicting_sql_sha256": [],
+  "doi": "10.5281/zenodo.21068333",
+  "ledger_sha256": "2b4fdecb5c3f0b1d9980dfa8246f5048b7730d978ecdd5a3e883f8711ff50457",
+  "members": {
+    "superviz26-cd/a.csv": {
+      "crc32": "3d80bc6f",
+      "rows_by_label": {
+        "0": 3169471,
+        "1": 333745
+      },
+      "uncompressed_bytes": 1033953511
+    },
+    "superviz26-cd/b.csv": {
+      "crc32": "a566dadc",
+      "rows_by_label": {
+        "0": 3184324,
+        "1": 336999
+      },
+      "uncompressed_bytes": 911224378
+    },
+    "superviz26-full/OurAirports.csv": {
+      "crc32": "bbb5eb81",
+      "rows_by_label": {
+        "0": 3352696,
+        "1": 336281
+      },
+      "uncompressed_bytes": 1058634599
+    },
+    "superviz26-full/sakila.csv": {
+      "crc32": "f47ca8ca",
+      "rows_by_label": {
+        "0": 10599527,
+        "1": 1068249
+      },
+      "uncompressed_bytes": 2894794212
+    }
+  },
+  "original_anchors_affected": {
+    "test": {},
+    "train": {},
+    "validation": {}
+  },
+  "prior_membership_sha256": "3163b0be5a86cb6b9dd3e5fca4d3aad03abf6eeff27ff135621e0f41db8ce554"
+}

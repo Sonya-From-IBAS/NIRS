@@ -26,6 +26,7 @@ PILOT = ROOT / "results/mysql_external_pilot"
 OLD_VERSION = "mysql_90b8f1726c0ed14d01cc199c43e41a80fd3c35670c7a073936d5399bfc4b1280"
 VERSION = "mysql-joint-preparation-v1"
 CURRENT_VERSION = "mysql-superviz-context-v2"
+GROUPED_VERSION = "mysql-superviz-grouped-v3"
 CONTROLLED = {"text_dev", "text_400", "operations_1200"}
 LABELS = ("legit", "sqli", "obfuscated", "privilege", "exfiltration")
 FLAGS = ("template", "params", "typed", "request", "policy", "actor", "technical_permission")
@@ -51,17 +52,19 @@ def signatures(text):
     return (sha(text), sha(lexical_template(text)), split_shape(text))
 
 
-def db_inventory(c, ledger):
+def db_inventory(c, ledger, *, asof_version=VERSION):
     # Include predictions in earlier deployments when the same ID and SQL survived.
     actual = c.execute("""WITH used AS (
             SELECT DISTINCT p.record_id,r.sql_sha256 FROM nirs.mysql_predictions p
-        JOIN nirs.mysql_records r USING(release_id,record_id))
+        JOIN nirs.mysql_records r USING(release_id,record_id)
+        JOIN nirs.mysql_checks h ON (h.release_id,h.check_id)=(p.release_id,p.check_id)
+        WHERE h.created_at <= COALESCE((SELECT created_at FROM nirs.mysql_releases WHERE release_id=%s),now()))
         SELECT r.record_id,r.domain,r.source_id,r.family,r.data_role,r.operation_id,r.target,r.sql_sha256,
           encode(sha256(convert_to(o.template_sql,'UTF8')),'hex') AS template_sha,
           r.parameter_origin,r.parameters IS NOT NULL AS supplied, COALESCE(o.parameter_types <> '{}'::jsonb,false) AS typed,
           r.metadata->>'campaign' AS campaign, used.record_id IS NOT NULL AS evaluated
         FROM nirs.mysql_records r LEFT JOIN nirs.mysql_operations o USING(release_id,operation_id)
-        LEFT JOIN used USING(record_id,sql_sha256) WHERE r.release_id=%s""",(OLD_VERSION,)).fetchall()
+        LEFT JOIN used USING(record_id,sql_sha256) WHERE r.release_id=%s""",(asof_version,OLD_VERSION)).fetchall()
     old = {r["id"]:r for r in ledger if r["version"]==OLD_VERSION}
     if {r["record_id"] for r in actual}!=set(old):
         raise ValueError("Database and historical ID registry differ")
@@ -254,17 +257,25 @@ def attempt_sources():
     return dict(archive_sha256=file_sha(archive),inspected=True,applications=result)
 
 
-def check_recorded_exposure(c,members,store):
+def check_recorded_exposure(c,members,store,*,asof_version=VERSION):
     closed={r["id"] for r in members if r["role"]!="train"}
     # Compare complete IDs, never a partial match to an annotated query body.
     found={}
     for table,col in (("mysql_predictions","record_id"),("predictions","observation_id"),
                       ("split_members","observation_id")):
-        ids=c.execute(f"SELECT DISTINCT {col} AS id FROM nirs.{table} WHERE {col}=ANY(%s)",(sorted(closed),))
+        query=f"SELECT DISTINCT {col} AS id FROM nirs.{table} WHERE {col}=ANY(%s)"
+        args=[sorted(closed)]
+        if table=="mysql_predictions":
+            # Later scoring of a frozen holdout must not retroactively mark it exposed.
+            query+=" AND check_id IN (SELECT check_id FROM nirs.mysql_checks WHERE created_at <= COALESCE((SELECT created_at FROM nirs.mysql_releases WHERE release_id=%s),now()))"
+            args.append(asof_version)
+        ids=c.execute(query,args)
         found[table]=len({r["id"] for r in ids})
     llm_ids=set()
-    pattern=re.compile(r"(?<![A-Za-z0-9_])(?:mcv|mcp)_[a-f0-9]+(?![A-Za-z0-9_])")
-    requests=c.execute("SELECT specification,request_artifact FROM nirs.llm_requests").fetchall()
+    pattern=re.compile(r"(?<![A-Za-z0-9_])(?:(?:mcv|mcp)_[a-f0-9]+|(?:sv26|sv26cd):[A-Za-z0-9_]+:[0-9]+)(?![A-Za-z0-9_])")
+    requests=c.execute("""SELECT specification,request_artifact FROM nirs.llm_requests
+        WHERE started_at<=COALESCE((SELECT created_at FROM nirs.mysql_releases WHERE release_id=%s),now())""",
+        (asof_version,)).fetchall()
     for request in requests:
         llm_ids.update(pattern.findall(canonical(request["specification"])))
     # The registered request body may include demonstrations missing from the spec.
@@ -353,7 +364,7 @@ def verify_db(c,members,version=VERSION,prepared=None):
             raise ValueError(f"Joint membership or source fields disagree at {original['id']}")
 
 
-def publish(store,members,evidence,*,version=VERSION,output=OUT,prepared=None,code_file=None):
+def publish(store,members,evidence,*,version=VERSION,output=OUT,prepared=None,code_file=None,source_versions=None):
     output.mkdir(parents=True,exist_ok=True)
     compressed=membership_bytes(members)
     manifest_path=output/"members.csv.gz"
@@ -363,7 +374,9 @@ def publish(store,members,evidence,*,version=VERSION,output=OUT,prepared=None,co
         manifest_path.write_bytes(compressed)
     membership_asset=store.register_artifact(manifest_path)
     spec=dict(version=version,status=evidence["stage"],eligible_for_closed_five_class_evaluation=evidence["stage"]=="complete",
-              source_versions=[CONTEXT_VERSION,OLD_VERSION],membership_artifact=membership_asset,audit=evidence)
+              source_versions=source_versions or [CONTEXT_VERSION,OLD_VERSION],membership_artifact=membership_asset,audit=evidence)
+    if version == GROUPED_VERSION:
+        spec["evaluation_scope"] = evidence["question"]
     with store.connect() as c:
         known=c.execute("SELECT code_artifact FROM nirs.mysql_releases WHERE release_id=%s",(version,)).fetchone()
     code=known["code_artifact"] if known else store.register_artifact(code_file or ROOT/"src/prepare_mysql_joint_split.py")
@@ -395,7 +408,7 @@ def publish(store,members,evidence,*,version=VERSION,output=OUT,prepared=None,co
     return evidence_out
 
 
-def load_partition(role="train",store=None,*,version=CURRENT_VERSION):
+def load_partition(role="train",store=None,*,version=GROUPED_VERSION):
     """Return only the specified role; return labels/group outside the model inputs."""
     if role not in ROLES:
         raise ValueError("Unknown partition")

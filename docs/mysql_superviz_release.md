@@ -1,5 +1,7 @@
 # Рабочий набор MySQL для пяти классов
 
+Здесь зафиксирован выпуск v2. Для воспроизведения указанных ниже чисел передайте `version="mysql-superviz-context-v2"` в `load_partition`. Текущий эксперимент трёх моделей использует [разбиение v3 с удержанием операций](mysql_grouped_experiment.md).
+
 В PostgreSQL зарегистрирован выпуск `mysql-superviz-context-v2`. Он содержит 6 000 ранее подготовленных контекстных наблюдений и 1 400 событий из журналов Superviz26. SQLi в рабочем наборе происходят исключительно из Superviz26. У прежних 2 080 контролируемых примеров теперь отдельное назначение — повтор регрессионных проверок. [Состав по ID](../results/mysql_superviz_split/members.csv.gz) · [Результаты сверки](../results/mysql_superviz_split/audit.json)
 
 | Часть | Штатные | SQLi | Повышение привилегий | Эксфильтрация | Обфусцированные атаки | Всего |
@@ -74,4 +76,4 @@
 .\.venv\Scripts\python.exe src/mysql_open_replays.py
 ```
 
-Для рабочего набора используется `prepare_mysql_joint_split.load_partition("train")`, с ролями `validation` и `test` для соответствующих частей. У каждой записи `mysql_prepared_features.model_features(record)` возвращает общие признаки SQL и шаблона. Дополнительные представления выбираются аргументом `view="sql_template_parameters"` или `view="full_context"`. Для исторических срезов используется `prepare_mysql_superviz_release.load_open_control` с именем `open_adventureworks`, `open_ohr` или `authored_regression`. [Сборка и чтение](../src/prepare_mysql_superviz_release.py)
+Для выпуска v2 используется `prepare_mysql_joint_split.load_partition("train", version="mysql-superviz-context-v2")`, с ролями `validation` и `test` для соответствующих частей. У каждой записи `mysql_prepared_features.model_features(record)` возвращает общие признаки SQL и шаблона. Дополнительные представления выбираются аргументом `view="sql_template_parameters"` или `view="full_context"`. Для исторических срезов используется `prepare_mysql_superviz_release.load_open_control` с именем `open_adventureworks`, `open_ohr` или `authored_regression`. [Сборка и чтение](../src/prepare_mysql_superviz_release.py)

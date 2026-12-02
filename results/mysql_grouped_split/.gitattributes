@@ -1,0 +1,2 @@
+# The source audit is pinned by file hash in the registered research release.
+*.json text eol=lf

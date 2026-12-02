@@ -1,0 +1,2 @@
+# The frozen model manifest is identified by its exact bytes in PostgreSQL.
+*.json text eol=lf

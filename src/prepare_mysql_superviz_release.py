@@ -68,12 +68,12 @@ def build(store):
     ledger = read_csv(ledger_path)
     with store.connect() as connection:
         connection.execute("SET TRANSACTION ISOLATION LEVEL REPEATABLE READ, READ ONLY")
-        db_inventory(connection, ledger)
+        db_inventory(connection, ledger, asof_version=CURRENT_VERSION)
         verify_context(connection)
         selected = select_training([r for r in ledger if r["version"] == OLD_VERSION])
         members, overlaps, mapping = audit_groups(ledger, selected_ids=selected)
         evidence = report(ledger, members, mapping, overlaps)
-        evidence["registered_exposure"] = check_recorded_exposure(connection, members, store)
+        evidence["registered_exposure"] = check_recorded_exposure(connection, members, store, asof_version=CURRENT_VERSION)
         prepared, evidence["bindings"] = prepare_inputs(connection, members)
     source_rows_selected = [r for r in ledger if r["id"] in selected]
     applications = Counter(r["application"] for r in source_rows_selected)
