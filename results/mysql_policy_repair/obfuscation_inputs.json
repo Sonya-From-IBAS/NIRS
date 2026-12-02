@@ -1,0 +1,193 @@
+{
+  "matches_sha256": "e6016822c6c5a37093e6f595db04b6dd530e6f4e4de5a450af6c079d140f8c49",
+  "release": "mysql-superviz-grouped-v3",
+  "roles": {
+    "train": {
+      "by_application": {
+        "case_review": {
+          "exfiltration": 257,
+          "legit": 613,
+          "obfuscated": 144,
+          "privilege": 212
+        },
+        "duty_registry": {
+          "exfiltration": 101,
+          "legit": 349,
+          "obfuscated": 147,
+          "privilege": 101
+        },
+        "field_laboratory": {
+          "exfiltration": 119,
+          "legit": 301,
+          "obfuscated": 87,
+          "privilege": 95
+        },
+        "museum_loans": {
+          "exfiltration": 125,
+          "legit": 361,
+          "obfuscated": 134,
+          "privilege": 102
+        },
+        "project_office": {
+          "exfiltration": 61,
+          "legit": 245,
+          "obfuscated": 87,
+          "privilege": 97
+        },
+        "warehouse_dispatch": {
+          "exfiltration": 37,
+          "legit": 231,
+          "obfuscated": 101,
+          "privilege": 93
+        }
+      },
+      "changed_field_frequency_in_chosen_double_matches": {
+        "policy": 460,
+        "request": 529,
+        "resolved_card": 2,
+        "resolved_dossier": 525,
+        "sql": 527,
+        "values": 527
+      },
+      "changed_fields_with_paired_control": {
+        "policy": 700
+      },
+      "contextual_rows": 4200,
+      "lineage_only_checks": {
+        "legit": {
+          "changed_binding_contract": 700,
+          "recorded_parents": 700,
+          "same_policy_object_and_handler": 700
+        },
+        "obfuscated": {
+          "changed_binding_contract": 700,
+          "recorded_parents": 700,
+          "same_policy_object_and_handler": 700
+        }
+      },
+      "lookup_by_class": {
+        "exfiltration": {
+          "direct": 113,
+          "edition": 129,
+          "other_contract": 86,
+          "package_entry": 122,
+          "receipt": 125,
+          "roster": 125
+        },
+        "legit": {
+          "direct": 235,
+          "edition": 433,
+          "other_contract": 176,
+          "package_entry": 418,
+          "receipt": 426,
+          "roster": 412
+        },
+        "obfuscated": {
+          "edition": 174,
+          "other_contract": 4,
+          "package_entry": 179,
+          "receipt": 169,
+          "roster": 174
+        },
+        "privilege": {
+          "direct": 122,
+          "edition": 130,
+          "other_contract": 86,
+          "package_entry": 117,
+          "receipt": 132,
+          "roster": 113
+        }
+      },
+      "matches": {
+        "control_same_lookup": 700,
+        "links_with_both": 1231,
+        "model_links": 2095,
+        "obfuscated": 700,
+        "with_both": 529,
+        "with_handler_match": 616,
+        "with_model_match": 599
+      },
+      "paired_scenarios": 2100
+    },
+    "validation": {
+      "by_application": {
+        "quality_office": {
+          "exfiltration": 75,
+          "legit": 150,
+          "privilege": 75
+        },
+        "restoration_workshop": {
+          "exfiltration": 75,
+          "legit": 300,
+          "obfuscated": 150,
+          "privilege": 75
+        }
+      },
+      "changed_field_frequency_in_chosen_double_matches": {
+        "policy": 125,
+        "request": 125,
+        "resolved_dossier": 125,
+        "sql": 125,
+        "values": 125
+      },
+      "changed_fields_with_paired_control": {
+        "policy": 150
+      },
+      "contextual_rows": 900,
+      "lineage_only_checks": {
+        "legit": {
+          "changed_binding_contract": 150,
+          "recorded_parents": 150,
+          "same_policy_object_and_handler": 150
+        },
+        "obfuscated": {
+          "changed_binding_contract": 150,
+          "recorded_parents": 150,
+          "same_policy_object_and_handler": 150
+        }
+      },
+      "lookup_by_class": {
+        "exfiltration": {
+          "direct": 24,
+          "edition": 28,
+          "package_entry": 30,
+          "receipt": 29,
+          "roster": 39
+        },
+        "legit": {
+          "direct": 52,
+          "edition": 83,
+          "package_entry": 101,
+          "receipt": 104,
+          "roster": 110
+        },
+        "obfuscated": {
+          "edition": 27,
+          "package_entry": 42,
+          "receipt": 39,
+          "roster": 42
+        },
+        "privilege": {
+          "direct": 28,
+          "edition": 28,
+          "package_entry": 29,
+          "receipt": 36,
+          "roster": 29
+        }
+      },
+      "matches": {
+        "control_same_lookup": 150,
+        "links_with_both": 297,
+        "model_links": 297,
+        "nominal_comparable": 150,
+        "nominal_links": 63,
+        "obfuscated": 150,
+        "with_both": 125,
+        "with_handler_match": 139,
+        "with_model_match": 125,
+        "with_nominal_match": 44
+      },
+      "paired_scenarios": 450
+    }
+  }
+}
