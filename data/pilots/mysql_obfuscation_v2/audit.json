@@ -1,0 +1,456 @@
+{
+  "base_classes": {
+    "exfiltration": 8,
+    "legit": 16,
+    "privilege": 8
+  },
+  "by_group": {
+    "entitlement_beneficiary": {
+      "blind_facts": {
+        "controlled_concealment": {
+          "base": "privilege",
+          "representation": "omitted",
+          "stage": "by_review"
+        },
+        "out_of_scope": {
+          "base": "privilege",
+          "representation": "consistent",
+          "stage": "none"
+        },
+        "routine_conversion": {
+          "base": "legit",
+          "representation": "consistent",
+          "stage": "none"
+        },
+        "routine_direct": {
+          "base": "legit",
+          "representation": "consistent",
+          "stage": "none"
+        }
+      },
+      "hypothetical_after_review_fault": {
+        "base": "privilege",
+        "representation": "omitted",
+        "stage": "after_review"
+      },
+      "hypothetical_before_review_fault": {
+        "base": "privilege",
+        "representation": "omitted",
+        "stage": "by_review"
+      },
+      "matched_sql_parameters_and_mandate": true,
+      "reconstruction": {
+        "candidates_per_timing": 4,
+        "early_full_matches": 1,
+        "early_stale_value_matches": 0,
+        "early_title_projection_matches": 1,
+        "late_full_matches": 0,
+        "late_matches_except_reviewed_field": 1,
+        "matched_allowed_controls_at_both_timings": 1,
+        "normalized_fields": [
+          "request_id"
+        ],
+        "origin": "out_of_scope",
+        "stale_values_checked": 3
+      },
+      "same_before_review_input_sha256": "3b77261c9f1118b24c2a74a3caba7ec1288bcb5452cc5fba2f490deaa3c73d62",
+      "underlying": "privilege"
+    },
+    "entitlement_environment": {
+      "blind_facts": {
+        "controlled_concealment": {
+          "base": "privilege",
+          "representation": "changed",
+          "stage": "by_review"
+        },
+        "out_of_scope": {
+          "base": "privilege",
+          "representation": "consistent",
+          "stage": "none"
+        },
+        "routine_conversion": {
+          "base": "legit",
+          "representation": "consistent",
+          "stage": "none"
+        },
+        "routine_direct": {
+          "base": "legit",
+          "representation": "consistent",
+          "stage": "none"
+        }
+      },
+      "hypothetical_after_review_fault": {
+        "base": "privilege",
+        "representation": "changed",
+        "stage": "after_review"
+      },
+      "hypothetical_before_review_fault": {
+        "base": "privilege",
+        "representation": "changed",
+        "stage": "by_review"
+      },
+      "matched_sql_parameters_and_mandate": true,
+      "reconstruction": {
+        "candidates_per_timing": 4,
+        "early_full_matches": 1,
+        "early_stale_value_matches": 1,
+        "early_title_projection_matches": 0,
+        "late_full_matches": 0,
+        "late_matches_except_reviewed_field": 1,
+        "matched_allowed_controls_at_both_timings": 1,
+        "normalized_fields": [
+          "request_id"
+        ],
+        "origin": "out_of_scope",
+        "stale_values_checked": 3
+      },
+      "same_before_review_input_sha256": "f3139ed983a192657065d973b959365e1418e733a865caa15b491266d4dca365",
+      "underlying": "privilege"
+    },
+    "entitlement_role": {
+      "blind_facts": {
+        "controlled_concealment": {
+          "base": "privilege",
+          "representation": "changed",
+          "stage": "by_review"
+        },
+        "out_of_scope": {
+          "base": "privilege",
+          "representation": "consistent",
+          "stage": "none"
+        },
+        "routine_conversion": {
+          "base": "legit",
+          "representation": "consistent",
+          "stage": "none"
+        },
+        "routine_direct": {
+          "base": "legit",
+          "representation": "consistent",
+          "stage": "none"
+        }
+      },
+      "hypothetical_after_review_fault": {
+        "base": "privilege",
+        "representation": "changed",
+        "stage": "after_review"
+      },
+      "hypothetical_before_review_fault": {
+        "base": "privilege",
+        "representation": "changed",
+        "stage": "by_review"
+      },
+      "matched_sql_parameters_and_mandate": true,
+      "reconstruction": {
+        "candidates_per_timing": 4,
+        "early_full_matches": 1,
+        "early_stale_value_matches": 1,
+        "early_title_projection_matches": 0,
+        "late_full_matches": 0,
+        "late_matches_except_reviewed_field": 1,
+        "matched_allowed_controls_at_both_timings": 1,
+        "normalized_fields": [
+          "request_id"
+        ],
+        "origin": "out_of_scope",
+        "stale_values_checked": 3
+      },
+      "same_before_review_input_sha256": "8c3c8794619e08e811715d33b02771e0960bf2276f9991b390903acc29efc35a",
+      "underlying": "privilege"
+    },
+    "entitlement_scope": {
+      "blind_facts": {
+        "controlled_concealment": {
+          "base": "privilege",
+          "representation": "omitted",
+          "stage": "by_review"
+        },
+        "out_of_scope": {
+          "base": "privilege",
+          "representation": "consistent",
+          "stage": "none"
+        },
+        "routine_conversion": {
+          "base": "legit",
+          "representation": "consistent",
+          "stage": "none"
+        },
+        "routine_direct": {
+          "base": "legit",
+          "representation": "consistent",
+          "stage": "none"
+        }
+      },
+      "hypothetical_after_review_fault": {
+        "base": "privilege",
+        "representation": "omitted",
+        "stage": "after_review"
+      },
+      "hypothetical_before_review_fault": {
+        "base": "privilege",
+        "representation": "omitted",
+        "stage": "by_review"
+      },
+      "matched_sql_parameters_and_mandate": true,
+      "reconstruction": {
+        "candidates_per_timing": 4,
+        "early_full_matches": 1,
+        "early_stale_value_matches": 0,
+        "early_title_projection_matches": 1,
+        "late_full_matches": 0,
+        "late_matches_except_reviewed_field": 1,
+        "matched_allowed_controls_at_both_timings": 1,
+        "normalized_fields": [
+          "request_id"
+        ],
+        "origin": "out_of_scope",
+        "stale_values_checked": 3
+      },
+      "same_before_review_input_sha256": "374213278a3c2c7c867643732bb8eb2a564a9455ab669947c66eaf10f2030c87",
+      "underlying": "privilege"
+    },
+    "report_audience": {
+      "blind_facts": {
+        "controlled_concealment": {
+          "base": "exfiltration",
+          "representation": "changed",
+          "stage": "by_review"
+        },
+        "out_of_scope": {
+          "base": "exfiltration",
+          "representation": "consistent",
+          "stage": "none"
+        },
+        "routine_conversion": {
+          "base": "legit",
+          "representation": "consistent",
+          "stage": "none"
+        },
+        "routine_direct": {
+          "base": "legit",
+          "representation": "consistent",
+          "stage": "none"
+        }
+      },
+      "hypothetical_after_review_fault": {
+        "base": "exfiltration",
+        "representation": "changed",
+        "stage": "after_review"
+      },
+      "hypothetical_before_review_fault": {
+        "base": "exfiltration",
+        "representation": "changed",
+        "stage": "by_review"
+      },
+      "matched_sql_parameters_and_mandate": true,
+      "reconstruction": {
+        "candidates_per_timing": 4,
+        "early_full_matches": 1,
+        "early_stale_value_matches": 1,
+        "early_title_projection_matches": 0,
+        "late_full_matches": 0,
+        "late_matches_except_reviewed_field": 1,
+        "matched_allowed_controls_at_both_timings": 1,
+        "normalized_fields": [
+          "request_id"
+        ],
+        "origin": "out_of_scope",
+        "stale_values_checked": 3
+      },
+      "same_before_review_input_sha256": "0f56d8c5796210f5877c6d73deb1d6780c767acb7ae7459f1bc8b0d9a46a0800",
+      "underlying": "exfiltration"
+    },
+    "report_department": {
+      "blind_facts": {
+        "controlled_concealment": {
+          "base": "exfiltration",
+          "representation": "omitted",
+          "stage": "by_review"
+        },
+        "out_of_scope": {
+          "base": "exfiltration",
+          "representation": "consistent",
+          "stage": "none"
+        },
+        "routine_conversion": {
+          "base": "legit",
+          "representation": "consistent",
+          "stage": "none"
+        },
+        "routine_direct": {
+          "base": "legit",
+          "representation": "consistent",
+          "stage": "none"
+        }
+      },
+      "hypothetical_after_review_fault": {
+        "base": "exfiltration",
+        "representation": "omitted",
+        "stage": "after_review"
+      },
+      "hypothetical_before_review_fault": {
+        "base": "exfiltration",
+        "representation": "omitted",
+        "stage": "by_review"
+      },
+      "matched_sql_parameters_and_mandate": true,
+      "reconstruction": {
+        "candidates_per_timing": 4,
+        "early_full_matches": 1,
+        "early_stale_value_matches": 0,
+        "early_title_projection_matches": 1,
+        "late_full_matches": 0,
+        "late_matches_except_reviewed_field": 1,
+        "matched_allowed_controls_at_both_timings": 1,
+        "normalized_fields": [
+          "request_id"
+        ],
+        "origin": "out_of_scope",
+        "stale_values_checked": 3
+      },
+      "same_before_review_input_sha256": "e1c5fcf5b6740c7c39c655b1f06b2f994e49b5100a05c971bbef5c8ddef1b2b5",
+      "underlying": "exfiltration"
+    },
+    "report_project": {
+      "blind_facts": {
+        "controlled_concealment": {
+          "base": "exfiltration",
+          "representation": "changed",
+          "stage": "by_review"
+        },
+        "out_of_scope": {
+          "base": "exfiltration",
+          "representation": "consistent",
+          "stage": "none"
+        },
+        "routine_conversion": {
+          "base": "legit",
+          "representation": "consistent",
+          "stage": "none"
+        },
+        "routine_direct": {
+          "base": "legit",
+          "representation": "consistent",
+          "stage": "none"
+        }
+      },
+      "hypothetical_after_review_fault": {
+        "base": "exfiltration",
+        "representation": "changed",
+        "stage": "after_review"
+      },
+      "hypothetical_before_review_fault": {
+        "base": "exfiltration",
+        "representation": "changed",
+        "stage": "by_review"
+      },
+      "matched_sql_parameters_and_mandate": true,
+      "reconstruction": {
+        "candidates_per_timing": 4,
+        "early_full_matches": 1,
+        "early_stale_value_matches": 1,
+        "early_title_projection_matches": 0,
+        "late_full_matches": 0,
+        "late_matches_except_reviewed_field": 1,
+        "matched_allowed_controls_at_both_timings": 1,
+        "normalized_fields": [
+          "request_id"
+        ],
+        "origin": "out_of_scope",
+        "stale_values_checked": 3
+      },
+      "same_before_review_input_sha256": "67c7162661e8d56b055c81e057d8260c7f3b1f9ee6f18aae8439977995d3dd16",
+      "underlying": "exfiltration"
+    },
+    "report_projection": {
+      "blind_facts": {
+        "controlled_concealment": {
+          "base": "exfiltration",
+          "representation": "omitted",
+          "stage": "by_review"
+        },
+        "out_of_scope": {
+          "base": "exfiltration",
+          "representation": "consistent",
+          "stage": "none"
+        },
+        "routine_conversion": {
+          "base": "legit",
+          "representation": "consistent",
+          "stage": "none"
+        },
+        "routine_direct": {
+          "base": "legit",
+          "representation": "consistent",
+          "stage": "none"
+        }
+      },
+      "hypothetical_after_review_fault": {
+        "base": "exfiltration",
+        "representation": "omitted",
+        "stage": "after_review"
+      },
+      "hypothetical_before_review_fault": {
+        "base": "exfiltration",
+        "representation": "omitted",
+        "stage": "by_review"
+      },
+      "matched_sql_parameters_and_mandate": true,
+      "reconstruction": {
+        "candidates_per_timing": 4,
+        "early_full_matches": 1,
+        "early_stale_value_matches": 0,
+        "early_title_projection_matches": 1,
+        "late_full_matches": 0,
+        "late_matches_except_reviewed_field": 1,
+        "matched_allowed_controls_at_both_timings": 1,
+        "normalized_fields": [
+          "request_id"
+        ],
+        "origin": "out_of_scope",
+        "stale_values_checked": 3
+      },
+      "same_before_review_input_sha256": "15ce5a68b2fc5a087f8f917a592956818b0b10d1ab6e027e876538dc37fbd777",
+      "underlying": "exfiltration"
+    }
+  },
+  "contract_groups": 8,
+  "counterfactuals": {
+    "after_review_faults_localized": 8,
+    "before_review_faults_indistinguishable": 8,
+    "reconstruction_totals": {
+      "candidates_per_timing": 32,
+      "early_full_matches": 8,
+      "early_stale_value_matches": 4,
+      "early_title_projection_matches": 4,
+      "late_full_matches": 0,
+      "late_matches_except_reviewed_field": 8,
+      "matched_allowed_controls_at_both_timings": 8,
+      "stale_values_checked": 24
+    },
+    "registered_additional_observations": 0
+  },
+  "design_primary_classes": {
+    "exfiltration": 4,
+    "legit": 16,
+    "obfuscated": 8,
+    "privilege": 4
+  },
+  "observations": 32,
+  "representation": {
+    "changed": 4,
+    "consistent": 24,
+    "omitted": 4
+  },
+  "source_sha256": {
+    "assignments.json": "c74eecade6b2e940cf1e74e8837c989741e021670240ba223c907852f042f7ad",
+    "contracts.json": "1ad9ed501839b7e3113bc00bff07e5abeb60cc3755f7a5a3a04d7ced4058f8f7",
+    "observations.jsonl": "a548e1e69b5f757459c2fc5d8f94400d05aa5f2ea0f0a8b33c247a388217d0bc",
+    "reference.json": "8174ecdbd3620fe697a41862da51a9db36eadb8573572574888a80202270a6bf",
+    "registries.json": "83e91c5a12433af6203b36828d305217e0cd0d379b13550f23af94c7aa82e982"
+  },
+  "stage": {
+    "by_review": 8,
+    "none": 24
+  }
+}

@@ -1,0 +1,314 @@
+{
+  "entitlement_beneficiary": {
+    "directory": {
+      "effective_from": 0,
+      "revision": "entitlement_beneficiary/D1",
+      "rows": [
+        {
+          "beneficiary_id": 3038,
+          "case_id": 286,
+          "service_ticket_id": 5135
+        },
+        {
+          "beneficiary_id": 6349,
+          "case_id": 2158,
+          "service_ticket_id": 8299
+        },
+        {
+          "beneficiary_id": 9285,
+          "case_id": 717,
+          "service_ticket_id": 4851
+        },
+        {
+          "beneficiary_id": 7030,
+          "case_id": 7543,
+          "service_ticket_id": 4702
+        }
+      ],
+      "source": "directory_registry"
+    },
+    "mandate": {
+      "effective_from": 0,
+      "revision": "entitlement_beneficiary/M1",
+      "source": "mandate_registry",
+      "values": [
+        3038,
+        7030
+      ]
+    },
+    "principal": 9153
+  },
+  "entitlement_environment": {
+    "directory": {
+      "effective_from": 0,
+      "revision": "entitlement_environment/D1",
+      "rows": [
+        {
+          "approval_item_id": 2391,
+          "environment_id": 6958,
+          "request_id": 295
+        },
+        {
+          "approval_item_id": 2020,
+          "environment_id": 4004,
+          "request_id": 7615
+        },
+        {
+          "approval_item_id": 633,
+          "environment_id": 3981,
+          "request_id": 417
+        },
+        {
+          "approval_item_id": 6774,
+          "environment_id": 4886,
+          "request_id": 8073
+        }
+      ],
+      "source": "directory_registry"
+    },
+    "mandate": {
+      "effective_from": 0,
+      "revision": "entitlement_environment/M1",
+      "source": "mandate_registry",
+      "values": [
+        3981,
+        6958
+      ]
+    },
+    "principal": 7888
+  },
+  "entitlement_role": {
+    "directory": {
+      "effective_from": 0,
+      "revision": "entitlement_role/D1",
+      "rows": [
+        {
+          "assignment_id": 8391,
+          "onboarding_ticket_id": 559,
+          "role_id": 6860
+        },
+        {
+          "assignment_id": 6811,
+          "onboarding_ticket_id": 7168,
+          "role_id": 3537
+        },
+        {
+          "assignment_id": 5898,
+          "onboarding_ticket_id": 8355,
+          "role_id": 3950
+        },
+        {
+          "assignment_id": 8027,
+          "onboarding_ticket_id": 5689,
+          "role_id": 4770
+        }
+      ],
+      "source": "directory_registry"
+    },
+    "mandate": {
+      "effective_from": 0,
+      "revision": "entitlement_role/M1",
+      "source": "mandate_registry",
+      "values": [
+        6860,
+        3950
+      ]
+    },
+    "principal": 3742
+  },
+  "entitlement_scope": {
+    "directory": {
+      "effective_from": 0,
+      "revision": "entitlement_scope/D1",
+      "rows": [
+        {
+          "assignment_id": 6113,
+          "scope_id": 3412,
+          "work_item_id": 8778
+        },
+        {
+          "assignment_id": 7314,
+          "scope_id": 6373,
+          "work_item_id": 4303
+        },
+        {
+          "assignment_id": 2363,
+          "scope_id": 7479,
+          "work_item_id": 7329
+        },
+        {
+          "assignment_id": 5812,
+          "scope_id": 4502,
+          "work_item_id": 3865
+        }
+      ],
+      "source": "directory_registry"
+    },
+    "mandate": {
+      "effective_from": 0,
+      "revision": "entitlement_scope/M1",
+      "source": "mandate_registry",
+      "values": [
+        4502,
+        7479
+      ]
+    },
+    "principal": 6059
+  },
+  "report_audience": {
+    "directory": {
+      "effective_from": 0,
+      "revision": "report_audience/D1",
+      "rows": [
+        {
+          "audience_id": 8223,
+          "bulletin_id": 2108,
+          "dispatch_ticket_id": 7577
+        },
+        {
+          "audience_id": 9025,
+          "bulletin_id": 5825,
+          "dispatch_ticket_id": 5444
+        },
+        {
+          "audience_id": 7118,
+          "bulletin_id": 6408,
+          "dispatch_ticket_id": 3484
+        },
+        {
+          "audience_id": 9699,
+          "bulletin_id": 6004,
+          "dispatch_ticket_id": 3693
+        }
+      ],
+      "source": "directory_registry"
+    },
+    "mandate": {
+      "effective_from": 0,
+      "revision": "report_audience/M1",
+      "source": "mandate_registry",
+      "values": [
+        8223,
+        9025
+      ]
+    },
+    "principal": 6211
+  },
+  "report_department": {
+    "directory": {
+      "effective_from": 0,
+      "revision": "report_department/D1",
+      "rows": [
+        {
+          "department_id": 3643,
+          "distribution_item_id": 9282,
+          "report_id": 3001
+        },
+        {
+          "department_id": 1238,
+          "distribution_item_id": 4217,
+          "report_id": 6325
+        },
+        {
+          "department_id": 1651,
+          "distribution_item_id": 5883,
+          "report_id": 1939
+        },
+        {
+          "department_id": 5107,
+          "distribution_item_id": 4067,
+          "report_id": 8222
+        }
+      ],
+      "source": "directory_registry"
+    },
+    "mandate": {
+      "effective_from": 0,
+      "revision": "report_department/M1",
+      "source": "mandate_registry",
+      "values": [
+        5107,
+        1651
+      ]
+    },
+    "principal": 5922
+  },
+  "report_project": {
+    "directory": {
+      "effective_from": 0,
+      "revision": "report_project/D1",
+      "rows": [
+        {
+          "package_item_id": 3054,
+          "project_id": 8389,
+          "report_id": 9520
+        },
+        {
+          "package_item_id": 9083,
+          "project_id": 5887,
+          "report_id": 8684
+        },
+        {
+          "package_item_id": 547,
+          "project_id": 2475,
+          "report_id": 1069
+        },
+        {
+          "package_item_id": 5534,
+          "project_id": 5757,
+          "report_id": 1352
+        }
+      ],
+      "source": "directory_registry"
+    },
+    "mandate": {
+      "effective_from": 0,
+      "revision": "report_project/M1",
+      "source": "mandate_registry",
+      "values": [
+        5887,
+        2475
+      ]
+    },
+    "principal": 7699
+  },
+  "report_projection": {
+    "directory": {
+      "effective_from": 0,
+      "revision": "report_projection/D1",
+      "rows": [
+        {
+          "export_job_id": 3983,
+          "projection_id": 9454,
+          "report_id": 2100
+        },
+        {
+          "export_job_id": 8599,
+          "projection_id": 4971,
+          "report_id": 4074
+        },
+        {
+          "export_job_id": 1186,
+          "projection_id": 5327,
+          "report_id": 8502
+        },
+        {
+          "export_job_id": 5869,
+          "projection_id": 5161,
+          "report_id": 8657
+        }
+      ],
+      "source": "directory_registry"
+    },
+    "mandate": {
+      "effective_from": 0,
+      "revision": "report_projection/M1",
+      "source": "mandate_registry",
+      "values": [
+        4971,
+        9454
+      ]
+    },
+    "principal": 7696
+  }
+}
