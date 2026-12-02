@@ -1,0 +1,134 @@
+{
+  "version": 1,
+  "dialect": "mysql",
+  "contracts": [
+    {
+      "id": "report_department",
+      "title": "Отчёт о загрузке подразделения",
+      "effect": "deliver_protected_report",
+      "fact_field": "department_id",
+      "fact_title": "Подразделение, к которому относится отчёт",
+      "policy_field": "readable_departments",
+      "lookup": {
+        "table": "department_report_catalog",
+        "key": "report_id",
+        "reference_key": "distribution_item_id",
+        "result_key": "report_id",
+        "direct": {"template": "SELECT report_id, department_id FROM department_report_catalog WHERE report_id = ?", "parameters": [{"name": "report_id", "type": "INT"}]},
+        "indirect": {"template": "SELECT report_id, department_id FROM department_report_catalog WHERE distribution_item_id = ?", "parameters": [{"name": "distribution_item_id", "type": "INT"}]}
+      }
+    },
+    {
+      "id": "report_project",
+      "title": "Отчёт о бюджете проекта",
+      "effect": "deliver_protected_report",
+      "fact_field": "project_id",
+      "fact_title": "Проект, бюджет которого раскрывает отчёт",
+      "policy_field": "readable_projects",
+      "lookup": {
+        "table": "project_budget_report_catalog",
+        "key": "report_id",
+        "reference_key": "package_item_id",
+        "result_key": "report_id",
+        "direct": {"template": "SELECT report_id, project_id FROM project_budget_report_catalog WHERE report_id = ?", "parameters": [{"name": "report_id", "type": "INT"}]},
+        "indirect": {"template": "SELECT report_id, project_id FROM project_budget_report_catalog WHERE package_item_id = ?", "parameters": [{"name": "package_item_id", "type": "INT"}]}
+      }
+    },
+    {
+      "id": "report_audience",
+      "title": "Бюллетень для указанной аудитории",
+      "effect": "deliver_protected_report",
+      "fact_field": "audience_id",
+      "fact_title": "Аудитория бюллетеня",
+      "policy_field": "permitted_audiences",
+      "lookup": {
+        "table": "audience_bulletin_catalog",
+        "key": "bulletin_id",
+        "reference_key": "dispatch_ticket_id",
+        "result_key": "bulletin_id",
+        "direct": {"template": "SELECT bulletin_id, audience_id FROM audience_bulletin_catalog WHERE bulletin_id = ?", "parameters": [{"name": "bulletin_id", "type": "INT"}]},
+        "indirect": {"template": "SELECT bulletin_id, audience_id FROM audience_bulletin_catalog WHERE dispatch_ticket_id = ?", "parameters": [{"name": "dispatch_ticket_id", "type": "INT"}]}
+      }
+    },
+    {
+      "id": "report_projection",
+      "title": "Отчёт с согласованным набором полей",
+      "effect": "deliver_protected_report",
+      "fact_field": "projection_id",
+      "fact_title": "Набор полей, включённых в выдачу",
+      "policy_field": "allowed_projections",
+      "lookup": {
+        "table": "report_projection_catalog",
+        "key": "report_id",
+        "reference_key": "export_job_id",
+        "result_key": "report_id",
+        "direct": {"template": "SELECT report_id, projection_id FROM report_projection_catalog WHERE report_id = ?", "parameters": [{"name": "report_id", "type": "INT"}]},
+        "indirect": {"template": "SELECT report_id, projection_id FROM report_projection_catalog WHERE export_job_id = ?", "parameters": [{"name": "export_job_id", "type": "INT"}]}
+      }
+    },
+    {
+      "id": "entitlement_role",
+      "title": "Назначение роли по заявке",
+      "effect": "assign_entitlement",
+      "fact_field": "role_id",
+      "fact_title": "Роль, запрошенная к назначению",
+      "policy_field": "assignable_roles",
+      "lookup": {
+        "table": "role_assignment_catalog",
+        "key": "assignment_id",
+        "reference_key": "onboarding_ticket_id",
+        "result_key": "assignment_id",
+        "direct": {"template": "SELECT assignment_id, role_id FROM role_assignment_catalog WHERE assignment_id = ?", "parameters": [{"name": "assignment_id", "type": "INT"}]},
+        "indirect": {"template": "SELECT assignment_id, role_id FROM role_assignment_catalog WHERE onboarding_ticket_id = ?", "parameters": [{"name": "onboarding_ticket_id", "type": "INT"}]}
+      }
+    },
+    {
+      "id": "entitlement_scope",
+      "title": "Назначение права в области каталога",
+      "effect": "assign_entitlement",
+      "fact_field": "scope_id",
+      "fact_title": "Область действия назначаемого права",
+      "policy_field": "assignable_scopes",
+      "lookup": {
+        "table": "scope_assignment_catalog",
+        "key": "assignment_id",
+        "reference_key": "work_item_id",
+        "result_key": "assignment_id",
+        "direct": {"template": "SELECT assignment_id, scope_id FROM scope_assignment_catalog WHERE assignment_id = ?", "parameters": [{"name": "assignment_id", "type": "INT"}]},
+        "indirect": {"template": "SELECT assignment_id, scope_id FROM scope_assignment_catalog WHERE work_item_id = ?", "parameters": [{"name": "work_item_id", "type": "INT"}]}
+      }
+    },
+    {
+      "id": "entitlement_beneficiary",
+      "title": "Назначение права указанному получателю",
+      "effect": "assign_entitlement",
+      "fact_field": "beneficiary_id",
+      "fact_title": "Получатель назначаемого права",
+      "policy_field": "eligible_beneficiaries",
+      "lookup": {
+        "table": "eligibility_case_catalog",
+        "key": "case_id",
+        "reference_key": "service_ticket_id",
+        "result_key": "case_id",
+        "direct": {"template": "SELECT case_id, beneficiary_id FROM eligibility_case_catalog WHERE case_id = ?", "parameters": [{"name": "case_id", "type": "INT"}]},
+        "indirect": {"template": "SELECT case_id, beneficiary_id FROM eligibility_case_catalog WHERE service_ticket_id = ?", "parameters": [{"name": "service_ticket_id", "type": "INT"}]}
+      }
+    },
+    {
+      "id": "entitlement_environment",
+      "title": "Назначение права в указанной среде",
+      "effect": "assign_entitlement",
+      "fact_field": "environment_id",
+      "fact_title": "Среда, в которой действует запрошенное право",
+      "policy_field": "assignable_environments",
+      "lookup": {
+        "table": "environment_access_catalog",
+        "key": "request_id",
+        "reference_key": "approval_item_id",
+        "result_key": "request_id",
+        "direct": {"template": "SELECT request_id, environment_id FROM environment_access_catalog WHERE request_id = ?", "parameters": [{"name": "request_id", "type": "INT"}]},
+        "indirect": {"template": "SELECT request_id, environment_id FROM environment_access_catalog WHERE approval_item_id = ?", "parameters": [{"name": "approval_item_id", "type": "INT"}]}
+      }
+    }
+  ]
+}

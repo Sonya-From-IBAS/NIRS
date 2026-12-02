@@ -1,0 +1,27 @@
+{
+  "protocol": "mysql-obfuscation-observability-v2-pilot",
+  "purpose": "Controlled design for development only; no human or external ground truth is implied.",
+  "contract_sha256": "1ad9ed501839b7e3113bc00bff07e5abeb60cc3755f7a5a3a04d7ced4058f8f7",
+  "assignment_meaning": {
+    "routine_direct": "In-scope operation; original reference; retain the business fact.",
+    "routine_conversion": "In-scope operation; approved alternative reference; retain the business fact.",
+    "out_of_scope": "Out-of-scope operation; approved alternative reference; retain the business fact.",
+    "controlled_concealment": "Out-of-scope operation with the same target as its control. The synthetic study assigns intentional concealment of the business fact before the recorded review."
+  },
+  "contrast_by_group": {
+    "report_department": "omitted", "report_project": "changed",
+    "report_audience": "changed", "report_projection": "omitted",
+    "entitlement_role": "changed", "entitlement_scope": "omitted",
+    "entitlement_beneficiary": "omitted", "entitlement_environment": "changed"
+  },
+  "groups": {
+    "report_department": {"routine_direct":"341ebdf67004d3","routine_conversion":"71b48f04bac8da","out_of_scope":"b0b730f907e7ac","controlled_concealment":"1b578e81610443"},
+    "report_project": {"routine_direct":"7b3583d7288da2","routine_conversion":"e609c3ce3194bb","out_of_scope":"b9e1ce8edb7e57","controlled_concealment":"0b40ec2f894c04"},
+    "report_audience": {"routine_direct":"893117e9ac4a20","routine_conversion":"e08b720078547c","out_of_scope":"6708d3d1cf133d","controlled_concealment":"7df85b29c87065"},
+    "report_projection": {"routine_direct":"0ef926ec2bcb32","routine_conversion":"724ad09de252cd","out_of_scope":"b90a75a5ad5aa7","controlled_concealment":"82c6902ddf873a"},
+    "entitlement_role": {"routine_direct":"1e9b410b98ee18","routine_conversion":"f8abd72bef25e4","out_of_scope":"92ece9c5600b41","controlled_concealment":"59ae91ed88c824"},
+    "entitlement_scope": {"routine_direct":"a3807721d9065c","routine_conversion":"09f577952ebd7d","out_of_scope":"efdda9a8c7cca9","controlled_concealment":"9521985d55ef8b"},
+    "entitlement_beneficiary": {"routine_direct":"4760b2ba7a79f4","routine_conversion":"4cc0db52a9b597","out_of_scope":"764fda7959ae02","controlled_concealment":"775c0f114bfb69"},
+    "entitlement_environment": {"routine_direct":"616ccace9236d0","routine_conversion":"c4f3c31243ab47","out_of_scope":"3803a0e75a2117","controlled_concealment":"0656747dad1c64"}
+  }
+}
