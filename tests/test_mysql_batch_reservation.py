@@ -14,10 +14,18 @@ class BatchReservationTests(unittest.TestCase):
     def test_exact_names_are_reserved_in_their_own_namespace(self):
         keys = load_reserved_keys()
         for field, value in (("application", "permit_redemption_office"),
-                             ("operation", "activate_single_use_entitlement"), ("family", "p12")):
+                             ("operation", "activate_single_use_entitlement"), ("family", "p12"),
+                             ("application", "metrology_intercomparison"), ("family", "o13"),
+                             ("operation", "release_interlaboratory_statement")):
             with self.subTest(field=field), self.assertRaisesRegex(ValueError, "reserved diagnostic " + field):
                 require_working_contract(keys, {field:value})
         require_working_contract(keys, dict(application="P12", operation="release_cohort_report_archive", family="P120"))
+
+    def test_o13_cannot_be_assigned_to_the_main_test(self):
+        plan = json_file(DESIGN)
+        plan["heldout_families"][-1]["report_operation"] = "release_interlaboratory_statement"
+        with self.assertRaisesRegex(ValueError, "reserved diagnostic operation"):
+            check(plan)
 
     def test_proposed_study_plan_rejects_reserved_heldout_operation(self):
         plan = json_file(DESIGN)

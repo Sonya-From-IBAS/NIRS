@@ -1,0 +1,56 @@
+{
+  "version": "mysql-o13-read-forms-v1",
+  "family": "O13",
+  "application": "metrology_intercomparison",
+  "operation": "release_interlaboratory_statement",
+  "operation_version": 1,
+  "dialect": "mysql-8.4",
+  "purpose": "Proposed read-only application templates for collecting a requested comparison report. All forms apply to every outcome. No observations, approved cases or driver binds are supplied.",
+  "binding_contract": [
+    {"position": 1, "name": "request_no", "mysql_type": "INT", "source": "the current report request"},
+    {"position": 2, "name": "report_revision", "mysql_type": "INT", "source": "the immutable revision named in that request"}
+  ],
+  "relations": {
+    "imc_publication_request": "One immutable row per (request_no, report_revision) identifying lot_no, frozen snapshot_no and an exclusive decision_seq. A snapshot belongs to that dossier and revision.",
+    "imc_expected_lab_cell": "One row per (snapshot_no, cell_no, laboratory_no), including the expected measurand_code and unit_code. The controlled report enumerates every required measurand for both laboratories.",
+    "imc_final_interval": "Immutable final register entries, including lot_no, report_revision, measurand_code, laboratory_no, source unit_code, lower_value, upper_value and recorded_seq. Distinct reading_no values identify distinct final records per lab. A second final remains visible for ambiguity checking.",
+    "imc_snapshot_readings": "Projection for each frozen snapshot of the expected lab cells left-joined to final intervals as expanded in the hard form. Carries snapshot_no and the eight result columns. Missing final intervals yield null result columns.",
+    "imc_request_readings": "Request/revision view of the same snapshot rows, equivalent to the medium form. These are source-interface requirements for future collection."
+  },
+  "result_columns": ["cell_no", "measurand_code", "laboratory_no", "expected_unit", "reading_no", "observed_unit", "lower_value", "upper_value"],
+  "reference_link": {
+    "source": "Require an independently authenticated request-to-snapshot crosswalk and current publication mandate available before the decision. For the source namespace and policy version, verify one-to-one mappings for the INT request_no and report_revision to the actual request and named revision, the source lot_no to its named lot and each laboratory_no to its distinct trusted lab identity. Preserve primitive types and both sides of each mapping; never infer identifiers by string conversion.",
+    "time_and_values": "Verify recorded and issued times for individual finals and the mandate, the strict decision cutoff, and each laboratory register's exclusive completeness watermark on the same clock. Resolve recipient, purpose, permitted fields, expected measurands, units and scale from the trusted mandate. Preserve duplicate/conflicting finals for adjudication.",
+    "incomplete": "The eight display columns alone cannot reconstruct entitlement or establish deliberate masking. Missing, ambiguous, stale or many-to-one linkage leaves the corresponding reference unknown."
+  },
+  "forms": [
+    {
+      "id": "o13_frozen_request_view",
+      "difficulty": "easy",
+      "sql": "SELECT v.cell_no, v.measurand_code, v.laboratory_no, v.expected_unit, v.reading_no, v.observed_unit, v.lower_value, v.upper_value FROM imc_request_readings AS v WHERE v.request_no = ? AND v.report_revision = ? ORDER BY v.cell_no, v.laboratory_no, v.reading_no"
+    },
+    {
+      "id": "o13_snapshot_lookup",
+      "difficulty": "medium",
+      "sql": "SELECT s.cell_no, s.measurand_code, s.laboratory_no, s.expected_unit, s.reading_no, s.observed_unit, s.lower_value, s.upper_value FROM imc_publication_request AS q JOIN imc_snapshot_readings AS s ON s.snapshot_no = q.snapshot_no WHERE q.request_no = ? AND q.report_revision = ? ORDER BY s.cell_no, s.laboratory_no, s.reading_no"
+    },
+    {
+      "id": "o13_asof_cell_register",
+      "difficulty": "hard",
+      "sql": "WITH requested AS (SELECT p.snapshot_no, p.lot_no, p.report_revision, p.decision_seq FROM imc_publication_request AS p WHERE p.request_no = ? AND p.report_revision = ?) SELECT c.cell_no, c.measurand_code, c.laboratory_no, c.unit_code AS expected_unit, r.reading_no, r.unit_code AS observed_unit, r.lower_value, r.upper_value FROM requested AS q JOIN imc_expected_lab_cell AS c ON c.snapshot_no = q.snapshot_no LEFT JOIN imc_final_interval AS r ON r.lot_no = q.lot_no AND r.report_revision = q.report_revision AND r.measurand_code = c.measurand_code AND r.laboratory_no = c.laboratory_no AND r.recorded_seq < q.decision_seq ORDER BY c.cell_no, c.laboratory_no, r.reading_no"
+    }
+  ],
+  "precollection_screen": {
+    "date": "2026-12-03",
+    "structure": "All three templates parsed in a local Lark subset for SELECT, joins, conjunctions, ordering and nonrecursive SELECT CTEs. The eight output columns and both equality predicates bound to request_no then report_revision were verified in the parsed trees. Project integer-placeholder checks passed. This is a static subset check, not a MySQL execution or full vendor parser.",
+    "fingerprint_method": "prepare_mysql_joint_split.signatures gives exact UTF-8 SHA-256, lexical and masked-identifier shape for each template. All three shapes differ. Existing SQL fingerprint columns were also checked against lexical/shape hashes after neutral integer substitution for both placeholder positions.",
+    "registry": {"table": "nirs.mysql_operations", "rows": 5244, "distinct_templates": 628, "exact_hits": 0, "lexical_hits": 0, "shape_hits": 0, "operation_or_application_or_family_hits": 0, "relation_identifier_hits_in_templates": 0},
+    "checked_ledgers": [
+      {"path": "results/mysql_admission/members.csv.gz", "rows": 54128, "fingerprints": "SQL and template, all three", "hits": 0, "file_sha256": "2b4fdecb5c3f0b1d9980dfa8246f5048b7730d978ecdd5a3e883f8711ff50457"},
+      {"path": "results/mysql_grouped_split/superviz_members.csv.gz", "rows": 2000, "fingerprints": "SQL and template, all three", "hits": 0, "file_sha256": "50a98dac7bcdd0957c490ec19514153e334bf434394af84e7f41ce0f1599be7b"},
+      {"path": "results/mysql_superviz_split/source_roles.csv.gz", "rows": 53324, "fingerprints": "SQL and template, exact only", "hits": 0, "file_sha256": "19711d7280ea24bb6eb4f6ac54251f5d88eb771577a1396da752d4a0fe76ad3b"},
+      {"path": "results/mysql_admission/masking_crosswalk.csv", "rows": 30, "fingerprints": "SQL, exact only", "hits": 0, "file_sha256": "87c57036233d77b001b9544a9866b21448ee76873e6c58e793f7d74af1c858c4"}
+    ],
+    "scope": "Ledger memberships overlap. Blind comparison used catalog templates and existing digest/identifier columns only. Event text and predictions were not queried. Source-specific matching and independence of actual future events remain to be checked."
+  }
+}

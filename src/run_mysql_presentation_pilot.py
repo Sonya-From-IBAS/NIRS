@@ -6,8 +6,10 @@ from collections import Counter, defaultdict
 from pathlib import Path
 
 from check_mysql_field_observability import historical_check
+from check_mysql_lab_change_orders import check_lab_orders
 from mysql_presentation_audit import EditorGrant, attribution, observe_transition
 from mysql_presentation_probe import evaluate_probe
+from report_mysql_supported_types import open_scores
 
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -121,16 +123,23 @@ def pilot_summary():
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--save", action="store_true", help="Write the reproducible pilot result")
+    parser.add_argument("--source-check", action="store_true",
+                        help="Check the original training source and recount saved open predictions without fitting")
     args = parser.parse_args()
-    summary = pilot_summary()
+    path = RESULT
+    if args.source_check:
+        path = RESULT.with_name("source_check.json")
+        summary = {"training_source": check_lab_orders(), "open_validation": open_scores()}
+    else:
+        summary = pilot_summary()
     if args.save:
-        RESULT.parent.mkdir(parents=True, exist_ok=True)
-        RESULT.write_text(json.dumps(summary, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
-        print(f"Saved {RESULT.relative_to(ROOT)}")
-    elif json.loads(RESULT.read_bytes()) != summary:
+        path.parent.mkdir(parents=True, exist_ok=True)
+        path.write_text(json.dumps(summary, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
+        print(f"Saved {path.relative_to(ROOT)}")
+    elif json.loads(path.read_bytes()) != summary:
         raise SystemExit("Fresh pilot result differs from the saved report")
     else:
-        print(f"Verified {RESULT.relative_to(ROOT)}")
+        print(f"Verified {path.relative_to(ROOT)}")
 
 
 if __name__ == "__main__":

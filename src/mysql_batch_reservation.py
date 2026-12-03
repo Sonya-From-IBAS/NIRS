@@ -8,9 +8,15 @@ FIELDS = ("application", "operation", "family")
 
 
 def load_reserved_keys(path=None):
-    contracts = json.loads((path or MANIFEST).read_bytes())["contracts"]
+    path = Path(path) if path is not None else MANIFEST
+    contracts = json.loads(path.read_bytes())["contracts"]
     if not isinstance(contracts, list) or not contracts:
         raise ValueError("Missing diagnostic batch contracts")
+    if path.resolve() == MANIFEST:
+        candidate = json.loads(MANIFEST.with_name("o13_candidate.json").read_bytes())
+        if candidate["intended_role"] != "diagnostic" or candidate["family"] != "O13":
+            raise ValueError("Invalid O13 diagnostic reservation")
+        contracts.append(candidate)
     keys = set()
     for contract in contracts:
         for field in FIELDS:

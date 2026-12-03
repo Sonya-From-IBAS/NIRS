@@ -1,0 +1,106 @@
+{
+  "training_source": {
+    "operation": "field_laboratory_requested_role_assignment",
+    "role": "train",
+    "design_cases": 90,
+    "directory_snapshots": 90,
+    "excluded_scenario_assignments": 44,
+    "matched_parent_inputs": 180,
+    "matching_registered_observations": 180,
+    "groups": 1,
+    "journal_coverage": {
+      "absent": 28,
+      "full": 106,
+      "partial": 46
+    },
+    "stage_sources": {
+      "review_log": 122,
+      "handler_ingress": 136,
+      "ticket_service": 152
+    },
+    "independent_edit_orders": 0,
+    "meaning": "ticket_service and review_log record visible field snapshots; receipt_no is a lookup key.",
+    "scope": "Source and derived archives of this project's registered training operation only."
+  },
+  "open_validation": {
+    "role": "open_validation",
+    "prediction_sha256": "296b647c9c53e7245db153375ffbf2d33c53dd61d0a390044b108661793ea312",
+    "models": {
+      "LinearSVC": {
+        "arm": "corrected",
+        "all": {
+          "total": 1200,
+          "strict_correct": 1057,
+          "supported_correct": 1152
+        },
+        "attacks": {
+          "total": 600,
+          "flagged": 595,
+          "strict_correct": 457,
+          "supported_correct": 552
+        },
+        "legit": {
+          "total": 600,
+          "false_alarms": 0
+        },
+        "obfuscated": {
+          "total": 150,
+          "exact_type": 55,
+          "supported_base_instead": 95,
+          "other_attack_type": 0,
+          "missed_attack": 0
+        }
+      },
+      "LogisticRegression": {
+        "arm": "corrected_without_object",
+        "all": {
+          "total": 1200,
+          "strict_correct": 1044,
+          "supported_correct": 1192
+        },
+        "attacks": {
+          "total": 600,
+          "flagged": 592,
+          "strict_correct": 444,
+          "supported_correct": 592
+        },
+        "legit": {
+          "total": 600,
+          "false_alarms": 0
+        },
+        "obfuscated": {
+          "total": 150,
+          "exact_type": 2,
+          "supported_base_instead": 148,
+          "other_attack_type": 0,
+          "missed_attack": 0
+        }
+      },
+      "RandomForest": {
+        "arm": "facts_parameters",
+        "all": {
+          "total": 1200,
+          "strict_correct": 1008,
+          "supported_correct": 1076
+        },
+        "attacks": {
+          "total": 600,
+          "flagged": 586,
+          "strict_correct": 449,
+          "supported_correct": 517
+        },
+        "legit": {
+          "total": 600,
+          "false_alarms": 41
+        },
+        "obfuscated": {
+          "total": 150,
+          "exact_type": 70,
+          "supported_base_instead": 68,
+          "other_attack_type": 10,
+          "missed_attack": 2
+        }
+      }
+    }
+  }
+}

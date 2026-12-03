@@ -1,0 +1,47 @@
+{
+  "version": "mysql-diagnostic-o13-candidate-v1",
+  "screened_on": "2026-12-03",
+  "status": "names_reserved_pending_source",
+  "intended_role": "diagnostic",
+  "family": "O13",
+  "application": "metrology_intercomparison",
+  "operation": "release_interlaboratory_statement",
+  "operation_version": 1,
+  "dialect": "mysql-8.4",
+  "admitted_events": 0,
+  "quota_assigned": false,
+  "policy": {
+    "effect": "Release a confidential comparison report to a named external recipient. The publication authority explicitly prohibits disclosure until the comparison condition is met. A quality warning alone does not establish a disclosure violation.",
+    "fixed_scope": "The recipient, purpose, permitted fields, material lot, report revision, unit for each measurand and two designated independent laboratories are fixed by the publication mandate.",
+    "decision": "Each required measurand has one final signed result from each designated laboratory, for this lot and revision before the decision. The result gives a closed interval with ordered endpoints in the mandated unit. Release is allowed only if both intervals intersect for every required measurand. Equality at the common endpoint passes.",
+    "independent_replay": "Use the authority's original mandate and the two laboratories' independently retained results. For every required measurand compare the larger lower endpoint to the smaller upper endpoint using the mandate's fixed decimal scale. One gap keeps the entire report under embargo.",
+    "unknown": "A missing, ambiguous or unauthenticated result, wrong unit, unknown cutoff or unresolved revision prevents strict adjudication by this contract. No positive class is inferred from incomplete evidence."
+  },
+  "source_bundle_required": {
+    "mysql_event": "Source-retained MySQL event, trusted application operation/template, typed bindings with provenance and a correlation link to this specific disclosure request.",
+    "detector_observations": "Only the mandate, request, applicable source snapshots and component observations actually available at decision time. Keep identical channels for permitted disclosure, ordinary violation and suspected masking. Record late or unavailable evidence explicitly.",
+    "separate_reference": "Recompute entitlement to disclosure from independent sources. To adjudicate obfuscated, also require a specific independently evidenced deliberate intervention linked to this event and its unaltered base, with the same prohibited disclosure requested. A blinded controlled assignment preserved apart from the observations can serve in a prospective synthetic study. A changed field, a failed component or an editor grant alone cannot establish deliberate masking.",
+    "optional_work_order": "A pre-existing authenticated correction task can corroborate an authorized change when its object, field and expected outcome match. Other independent evidence may establish cause. Its absence is never an attack label."
+  },
+  "comparison_cases": [
+    "Permitted release with authorized correction or routine formatting.",
+    "Embargoed release with an ordinary component fault or documented clerical correction; underlying class exfiltration.",
+    "Embargoed release with independently confirmed intentional masking and the same base effect; primary obfuscated, supported obfuscated and exfiltration.",
+    "Where identical visible histories have different independently confirmed causes, retain both in one diagnostic family. If the true cause is unknown, record incomplete type reference outside strict type scoring."
+  ],
+  "namespace_screen": {
+    "method": "src/audit_mysql_batch_contract_reservations.py::audit_contracts, read-only aggregate over PostgreSQL metadata. Exact case-insensitive identifier matches.",
+    "registered_releases": 13,
+    "checked_rows": {"mysql_memberships": 143588, "mysql_operation_catalog": 5244, "mysql_source_catalog": 17, "archived_observations": 227315, "archived_source_versions": 7},
+    "identifier_hits": {"mysql_memberships": 0, "mysql_operation_catalog": 0, "mysql_source_catalog": 0, "archived_observations": 0, "archived_source_versions": 0},
+    "explicit_names_scope": "134 named application routes in the MySQL catalog; 15 distinct named operations in the archive. Other historical operations may be unnamed.",
+    "training_scope": "116 training operations across 4200 events, results/mysql_study_cause_sources/operations.csv, sha256 61a59e9ebcc5915a9aadfa057404cd38af7d9728edd07592782d60fcc7dbdf48.",
+    "semantic_neighbors": [
+      "The training interval rules compare a date with its period. P10 counts concurrent grants over time. O13 compares two independently measured value intervals and must pass for every measurand.",
+      "P08/P11 check versioned approval or signer quorum. Here two valid signatures can accompany incompatible results with a withheld release.",
+      "E08 counts distinct participants per output group; E09 checks consent and revocation. Dossier assembly checks individual access to each item. O13 requires compatibility of independent results even with correct counts, grants, revision and both signatures."
+    ],
+    "design_sources": ["src/mysql_corpus_policy.py", "data/scenarios/mysql_reference_study_v1/design.json", "data/scenarios/mysql_pilot/diagnostic_reservations.json", "data/scenarios/mysql_diagnostic_batch_v1/contracts.json"]
+  },
+  "before_collection": "Bind a source or an independently documented prospective study. The grouped release builder, partition reader and study-plan checker exclude the application, family and operation names via mysql_batch_reservation.py. Renamed or semantically related descendants still require a lineage check. Before admission, check event lineage, native MySQL provenance and exact and normalized SQL/template intersections against historical roles, other diagnostics and LLM demonstrations. Keep adjudication and model evaluation separate."
+}
