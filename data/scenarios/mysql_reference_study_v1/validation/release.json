@@ -1,0 +1,160 @@
+{
+  "artifacts": {
+    "assignments.jsonl.gz": "33a688b9ed04f0698a13c5a2d3f873899d1cc552b5f4c25d1f9c4353e650f5ff",
+    "manifest.json": "2a454d54fad8ebd3028ec23fd9af73cd037780cb1121477e752f887675af6fea",
+    "observations.jsonl.gz": "5bd262dbef9a69e4338cf38df4dd55fe6737b8ab3f373687c88b0777581913fe",
+    "references.jsonl.gz": "810090c73d50f17574785a0554b865bd656213c178e4b363f6f8b8517d5efc2b",
+    "registry.jsonl.gz": "02ae1bd5ec04ab2b57a12822ffb15d531a04010770ed3e54addbab4cf586a0be"
+  },
+  "boundary": {
+    "catalog_checks": {
+      "historical_catalog_overlaps": {
+        "lex": 0,
+        "sha": 0,
+        "shape": 0
+      },
+      "historical_templates": 225,
+      "pilot_overlaps": {
+        "application": 0,
+        "lex": 0,
+        "operation": 0,
+        "sha": 0,
+        "shape": 0
+      },
+      "pilot_templates": 112
+    },
+    "contextual_rows_by_app": {
+      "edition_corrections": 300,
+      "parcel_handoff": 300,
+      "voucher_clearing": 300
+    },
+    "diagnostic_reservations": {
+      "all_source_matches": {
+        "diagnostic_reserved": 0,
+        "id_rows": 0,
+        "main_test_reserved": 0,
+        "reserved_contract_rows": 0,
+        "sql_or_template_exact_rows": 0
+      },
+      "evidence_sha256": {
+        "candidate_ids.csv": "06688a9a5fdb58d2cdf79581416eca26d470744a4317803e5e297e4daa524573",
+        "diagnostic_reservations.json": "9756613fe48a12f4ea87c3c1073dbcb033afb9e4f45df8400700c5d4fa8002e7",
+        "passports.json": "c87e88e4529c79e0665802072812686a8b5e21e3331fa2e7747d9d1775ce4d00"
+      },
+      "reserved_contracts": 3,
+      "reserved_id_sources": {
+        "sqlstateguard:wordpress": 50
+      },
+      "reserved_ids": 50,
+      "reserved_shapes": {
+        "diagnostic_reserved": 12,
+        "main_test_reserved": 12
+      },
+      "selected_matches": {
+        "diagnostic_reserved": 0,
+        "id_rows": 0,
+        "main_test_reserved": 0,
+        "reserved_contract_rows": 0,
+        "sql_or_template_exact_rows": 0
+      }
+    },
+    "external_pilot": {
+      "rows": 42,
+      "shared_exact_sql": 0,
+      "shared_ids": 0,
+      "shared_pilot_template_fingerprints": {
+        "lex": 0,
+        "sha": 0,
+        "shape": 0
+      },
+      "shared_rendered_hashes_with_selected_sql_or_template": 0
+    },
+    "historical_admission_rows": 54128,
+    "historical_v3_rows": 8000,
+    "new_context_admission_intersections": {
+      "application": 0,
+      "component": 0,
+      "lex": 0,
+      "lineage": 0,
+      "operation": 0,
+      "pair": 0,
+      "sha": 0,
+      "shape": 0
+    },
+    "new_context_v3_metadata_and_exact_intersections": {
+      "application": 0,
+      "component": 0,
+      "family": 0,
+      "lineage": 0,
+      "operation": 0,
+      "pair": 0,
+      "sha": 0
+    },
+    "new_context_v3_public_intersections": {
+      "campaign": 0,
+      "lex": 0,
+      "lineage": 0,
+      "operation": 0,
+      "sha": 0,
+      "shape": 0
+    },
+    "new_contextual_pairs": 450,
+    "new_contextual_rows": 900,
+    "public_vs_historical_train_intersections": {
+      "campaign": 0,
+      "lex": 0,
+      "lineage": 0,
+      "operation": 0,
+      "sha": 0,
+      "shape": 0
+    },
+    "reserved_final_applications": 3,
+    "retained_historical_validation_rows": 300,
+    "shared_public_applications": [
+      "ourairports",
+      "sakila"
+    ],
+    "source_conflicts": 0,
+    "train_plus_parents_intersections": {
+      "campaign": 0,
+      "component": 0,
+      "family": 0,
+      "lex": 0,
+      "lineage": 0,
+      "operation": 0,
+      "pair": 0,
+      "sha": 0,
+      "shape": 0,
+      "witness_group": 0
+    },
+    "training_lineage_parents": 1400,
+    "training_rows": 5600,
+    "validation_operations": 12,
+    "validation_rows": 1200,
+    "validation_scoped_campaigns": 20,
+    "validation_source_conflicts": 0,
+    "validation_vs_final_public_intersections": {
+      "campaign": 0,
+      "lex": 0,
+      "lineage": 0,
+      "operation": 0,
+      "sha": 0,
+      "shape": 0
+    }
+  },
+  "code": {
+    "check_mysql_study_validation_split.py": "25ccf5dffafb8bd3cab6d527bbb12058588186fb1fc444b027206ae0a93f71fc",
+    "mysql_study_validation_features.py": "98b7cb91a990cb088494a185809e3f8feed62e3623337279f1c1d3aa418618af",
+    "prepare_mysql_study_validation.py": "d0f1125858dfb4043c7fede0b65b215dcc53aa1d3a5be7989791c52e0657dd2b",
+    "register_mysql_study_validation.py": "b1a9fd8f897a9a9b12fafb6b6bf77ca8b7103dbfeb3ea1a26afe088e9dd3150f"
+  },
+  "dialect": "mysql",
+  "public_parent_release": "mysql-superviz-grouped-v3",
+  "release": "mysql-reference-study-validation-v1",
+  "roles": [
+    "validation"
+  ],
+  "row_sha256": "28c45e8de95a26f79e1acfdd3ac57592b71cf46bccc20ab031c585ebe3e6d7ed",
+  "rows": 1200,
+  "training_release": "mysql-reference-study-train-v1"
+}

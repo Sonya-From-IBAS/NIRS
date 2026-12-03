@@ -94,3 +94,7 @@
 .\.venv\Scripts\python.exe src/register_mysql_study_training.py
 .\.venv\Scripts\python.exe src/check_mysql_study_training_inputs.py
 ```
+
+## Валидация на новых семействах
+
+Шесть вариантов обучены на 5 600 событиях и проверены на одних и тех же 1 200. На 150 обфускациях трёх новых семейств ни один типизатор не назвал строгую метку. На 700 учебных обфускациях полнота с журналом составляла 85,9% у Logistic Regression, 94,3% у LinearSVC и 80,4% у Random Forest. Для закрытого пяти­классового теста ещё нужны независимые группы SQLi и парные штатные запросы. [Метрики пяти классов, ложные тревоги и ограничения Superviz26](mysql_reference_validation.md)

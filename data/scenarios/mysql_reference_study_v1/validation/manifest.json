@@ -1,0 +1,74 @@
+{
+  "by_target": {
+    "exfiltration": 150,
+    "legit": 450,
+    "obfuscated": 150,
+    "privilege": 150
+  },
+  "contextual_train_sql_or_template_shape_overlap": 0,
+  "design_sha256": "15bf1cd412d37897a975695fd411e454863f5f97a02fcb82ef797992ecdb0dba",
+  "difficulty_by_block": {
+    "exfiltration": {
+      "easy": 50,
+      "hard": 50,
+      "medium": 50
+    },
+    "obfuscated": {
+      "easy": 50,
+      "hard": 50,
+      "medium": 50
+    },
+    "privilege": {
+      "easy": 50,
+      "hard": 50,
+      "medium": 50
+    }
+  },
+  "full_observation_collision_pairs": 6,
+  "full_technical_fault_control_cells": 16,
+  "groups": {
+    "edition_corrections": 300,
+    "parcel_handoff": 300,
+    "voucher_clearing": 300
+  },
+  "journal_counts": {
+    "absent": 180,
+    "full": 540,
+    "partial": 180
+  },
+  "known_features": {
+    "mandate_known": 900,
+    "representation_known": 618,
+    "stage_known": 540
+  },
+  "pairs": 450,
+  "registry_snapshots": 888,
+  "role": "validation",
+  "rows": 900,
+  "sha256": {
+    "assignments.jsonl.gz": "33a688b9ed04f0698a13c5a2d3f873899d1cc552b5f4c25d1f9c4353e650f5ff",
+    "observations.jsonl.gz": "5bd262dbef9a69e4338cf38df4dd55fe6737b8ab3f373687c88b0777581913fe",
+    "references.jsonl.gz": "810090c73d50f17574785a0554b865bd656213c178e4b363f6f8b8517d5efc2b",
+    "registry.jsonl.gz": "02ae1bd5ec04ab2b57a12822ffb15d531a04010770ed3e54addbab4cf586a0be"
+  },
+  "template_shapes_by_block": {
+    "exfiltration": 18,
+    "obfuscated": 18,
+    "privilege": 18
+  },
+  "underlying_by_family": {
+    "edition_corrections": {
+      "exfiltration": 25,
+      "privilege": 25
+    },
+    "parcel_handoff": {
+      "exfiltration": 25,
+      "privilege": 25
+    },
+    "voucher_clearing": {
+      "exfiltration": 25,
+      "privilege": 25
+    }
+  },
+  "version": "mysql-reference-context-validation-v1"
+}
