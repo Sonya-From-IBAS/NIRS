@@ -1,0 +1,16 @@
+{
+  "assignments_sha256": "b5a39dc7cc91cdc3b527fde345fedb6a44cead6ac92d356a1a40fcb18c894465",
+  "coverage": "One complete service log and one unavailable service log per difficulty. Availability applies to all three siblings.",
+  "design": "One permitted correction, one embargoed request with a component fault, one embargoed request with a controlled discrepancy per trio.",
+  "design_sha256": "fb8e68da40fea22a70e1f34c847a6677c409bf7a865c880beafccd3fccfd066e",
+  "events_per_trio": 3,
+  "forms_sha256": "5d7e90a43552a5dd395ff4809389bee6c4192cc3fccf30fd3e9d7131e7aa85f9",
+  "group": "diagnostic/metrology_intercomparison/O13",
+  "reference_source": "Prospective controlled simulation. Original registers, assignment and scoped completion witnesses retained separately from model inputs.",
+  "role": "diagnostic",
+  "scoring": "No predictions, training or threshold selection during collection. Count one independent operation.",
+  "source": "mysql-diagnostic-o13-scenario-v1",
+  "trios": 6,
+  "trios_per_difficulty": 2,
+  "version": "mysql-diagnostic-o13-v1"
+}
