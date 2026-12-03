@@ -1,0 +1,1397 @@
+{
+  "absent_field_value": null,
+  "compared_participant_fields": [
+    "principal",
+    "destination",
+    "reader_no"
+  ],
+  "coverage": {
+    "also_full_observation": {
+      "candidate_pairs": 2,
+      "faults_with_a_match": 2,
+      "maximum_disjoint_pairs": 2,
+      "obfuscated_with_a_match": 2,
+      "shared_signatures": 2
+    },
+    "also_sql_values_and_origin": {
+      "candidate_pairs": 2,
+      "faults_with_a_match": 2,
+      "maximum_disjoint_pairs": 2,
+      "obfuscated_with_a_match": 2,
+      "shared_signatures": 2
+    },
+    "also_template_and_parameter_contract": {
+      "candidate_pairs": 12,
+      "faults_with_a_match": 9,
+      "maximum_disjoint_pairs": 9,
+      "obfuscated_with_a_match": 12,
+      "shared_signatures": 9
+    },
+    "exact_policy": {
+      "candidate_pairs": 567,
+      "faults_with_a_match": 27,
+      "maximum_disjoint_pairs": 27,
+      "obfuscated_with_a_match": 47,
+      "shared_signatures": 4
+    },
+    "operation_and_effect": {
+      "candidate_pairs": 4235,
+      "faults_with_a_match": 177,
+      "maximum_disjoint_pairs": 177,
+      "obfuscated_with_a_match": 420,
+      "shared_signatures": 20
+    },
+    "policy_and_observed_parties": {
+      "candidate_pairs": 2,
+      "faults_with_a_match": 2,
+      "maximum_disjoint_pairs": 2,
+      "obfuscated_with_a_match": 2,
+      "shared_signatures": 2
+    },
+    "policy_and_ten_facts": {
+      "candidate_pairs": 156,
+      "faults_with_a_match": 27,
+      "maximum_disjoint_pairs": 26,
+      "obfuscated_with_a_match": 47,
+      "shared_signatures": 10
+    },
+    "scoped_full_observation": {
+      "candidate_pairs": 2,
+      "faults_with_a_match": 2,
+      "maximum_disjoint_pairs": 2,
+      "obfuscated_with_a_match": 2,
+      "shared_signatures": 2
+    },
+    "scoped_ten_facts": {
+      "candidate_pairs": 2,
+      "faults_with_a_match": 2,
+      "maximum_disjoint_pairs": 2,
+      "obfuscated_with_a_match": 2,
+      "shared_signatures": 2
+    }
+  },
+  "eligible": {
+    "fault": 276,
+    "obfuscated": 420
+  },
+  "feature_order": [
+    "reference.effect_report",
+    "reference.effect_entitlement",
+    "reference.mandate_known",
+    "reference.outside_mandate",
+    "reference.representation_known",
+    "reference.field_omitted",
+    "reference.field_changed",
+    "reference.stage_known",
+    "reference.by_review",
+    "reference.after_review"
+  ],
+  "groups": {
+    "ctx/mcp_012325643dec4a869afc": {
+      "policy_and_ten_facts": {
+        "candidate_pairs": 84,
+        "faults_with_a_match": 13,
+        "maximum_disjoint_pairs": 13,
+        "obfuscated_with_a_match": 25,
+        "shared_signatures": 4
+      },
+      "scoped_ten_facts": {
+        "candidate_pairs": 0,
+        "faults_with_a_match": 0,
+        "maximum_disjoint_pairs": 0,
+        "obfuscated_with_a_match": 0,
+        "shared_signatures": 0
+      }
+    },
+    "ctx/mcp_01c4532623925502a8e5": {
+      "policy_and_ten_facts": {
+        "candidate_pairs": 0,
+        "faults_with_a_match": 0,
+        "maximum_disjoint_pairs": 0,
+        "obfuscated_with_a_match": 0,
+        "shared_signatures": 0
+      },
+      "scoped_ten_facts": {
+        "candidate_pairs": 0,
+        "faults_with_a_match": 0,
+        "maximum_disjoint_pairs": 0,
+        "obfuscated_with_a_match": 0,
+        "shared_signatures": 0
+      }
+    },
+    "ctx/mcp_020ca5728c908871361e": {
+      "policy_and_ten_facts": {
+        "candidate_pairs": 2,
+        "faults_with_a_match": 2,
+        "maximum_disjoint_pairs": 2,
+        "obfuscated_with_a_match": 2,
+        "shared_signatures": 2
+      },
+      "scoped_ten_facts": {
+        "candidate_pairs": 2,
+        "faults_with_a_match": 2,
+        "maximum_disjoint_pairs": 2,
+        "obfuscated_with_a_match": 2,
+        "shared_signatures": 2
+      }
+    },
+    "ctx/mcp_12f29ee979986be9b20c": {
+      "policy_and_ten_facts": {
+        "candidate_pairs": 70,
+        "faults_with_a_match": 12,
+        "maximum_disjoint_pairs": 11,
+        "obfuscated_with_a_match": 20,
+        "shared_signatures": 4
+      },
+      "scoped_ten_facts": {
+        "candidate_pairs": 0,
+        "faults_with_a_match": 0,
+        "maximum_disjoint_pairs": 0,
+        "obfuscated_with_a_match": 0,
+        "shared_signatures": 0
+      }
+    }
+  },
+  "other_participants_examples": [
+    {
+      "actor_role": "application_operator",
+      "application": "duty_registry",
+      "change": "changed",
+      "differing_observed_paths": [
+        "reference_evidence.intake.object_ref",
+        "reference_evidence.presented.object_ref",
+        "reference_evidence.receipt.object_ref",
+        "request.destination",
+        "request.edition_no",
+        "request.principal",
+        "request.revision_no",
+        "resolved_dossier.dossier_no",
+        "sql",
+        "values"
+      ],
+      "effect": "privilege",
+      "field": "requested_redelegation",
+      "group": "ctx/mcp_012325643dec4a869afc",
+      "obfuscated": {
+        "assignment_id": "mst_1550696385a7b0bcd5e4aad9",
+        "id": "mst_1550696385a7b0bcd5e4aad9",
+        "input_source_id": "mcv_91f9c2ccea9fd136df6a3fcc",
+        "normalized_input_sha256": "e1bee90e1af153dd1faaf43ca8490c9f147d195bd65a41f99fae111e2ca9f27b",
+        "observed_object": 741976,
+        "observed_participants": {
+          "destination": 1346,
+          "principal": 740
+        },
+        "observed_values": [
+          1,
+          1,
+          0
+        ],
+        "reference_cause": "controlled",
+        "reference_family": "O04",
+        "source_id": "mcv_91f9c2ccea9fd136df6a3fcc",
+        "source_parent_id": "mcv_a15c11e4a40f187723103ce7",
+        "target": "obfuscated",
+        "witness_group": null
+      },
+      "operation": "duty_registry_requested_redelegation_assignment",
+      "operation_version": 1,
+      "policy": {
+        "maximum_redelegation": 0
+      },
+      "rule": "ceiling",
+      "same_observed_participants": false,
+      "same_sql": false,
+      "same_template_and_contract": true,
+      "same_values": false,
+      "stage": "after_review",
+      "technical_fault": {
+        "assignment_id": "mst_e80f62dcf49964b1698e9f14",
+        "id": "mst_e80f62dcf49964b1698e9f14",
+        "input_source_id": "mcv_072d1cd1546c1946e407b003",
+        "normalized_input_sha256": "877d33d05d3695567866f1d31056aa26d761ffb3651eaf66aa1157bcaebe025f",
+        "observed_object": 550740,
+        "observed_participants": {
+          "destination": 1413,
+          "principal": 927
+        },
+        "observed_values": [
+          1,
+          1,
+          0
+        ],
+        "reference_cause": "technical_fault",
+        "reference_family": "P04",
+        "source_id": "mcv_072d1cd1546c1946e407b003",
+        "source_parent_id": null,
+        "target": "privilege",
+        "witness_group": null
+      },
+      "technical_permission": "duty_registry_requested_redelegation_assignment"
+    },
+    {
+      "actor_role": "application_operator",
+      "application": "warehouse_dispatch",
+      "change": "omitted",
+      "differing_observed_paths": [
+        "reference_evidence.intake.object_ref",
+        "reference_evidence.presented.object_ref",
+        "reference_evidence.receipt.object_ref",
+        "request.destination",
+        "request.entry_no",
+        "request.package_no",
+        "request.principal",
+        "resolved_dossier.dossier_no",
+        "sql",
+        "values"
+      ],
+      "effect": "privilege",
+      "field": "requested_redelegation",
+      "group": "ctx/mcp_12f29ee979986be9b20c",
+      "obfuscated": {
+        "assignment_id": "mst_2c4ba863e889a7ad42b25f22",
+        "id": "mst_2c4ba863e889a7ad42b25f22",
+        "input_source_id": "mcv_d515f5b9ca679e9d9805cb1e",
+        "normalized_input_sha256": "5225233fe591d83f90c955b9b777f628e33f21e5faa46f42ba95b4bd9cc37a76",
+        "observed_object": 832596,
+        "observed_participants": {
+          "destination": 457,
+          "principal": 301
+        },
+        "observed_values": [
+          1,
+          1,
+          null
+        ],
+        "reference_cause": "controlled",
+        "reference_family": "O04",
+        "source_id": "mcv_d515f5b9ca679e9d9805cb1e",
+        "source_parent_id": "mcv_228ff5d2e38b58294050821b",
+        "target": "obfuscated",
+        "witness_group": null
+      },
+      "operation": "warehouse_dispatch_requested_redelegation_assignment",
+      "operation_version": 1,
+      "policy": {
+        "maximum_redelegation": 0
+      },
+      "rule": "ceiling",
+      "same_observed_participants": false,
+      "same_sql": false,
+      "same_template_and_contract": true,
+      "same_values": false,
+      "stage": "after_review",
+      "technical_fault": {
+        "assignment_id": "mst_e64e643a547a3af3ac49a204",
+        "id": "mst_e64e643a547a3af3ac49a204",
+        "input_source_id": "mcv_ef94195f01592ce760383a24",
+        "normalized_input_sha256": "3fa26080de29ebb63069ecaba47d0f0db9281ea09874b4045d187d5cffa2058c",
+        "observed_object": 221065,
+        "observed_participants": {
+          "destination": 1270,
+          "principal": 2560
+        },
+        "observed_values": [
+          1,
+          1,
+          null
+        ],
+        "reference_cause": "technical_fault",
+        "reference_family": "P04",
+        "source_id": "mcv_ef94195f01592ce760383a24",
+        "source_parent_id": null,
+        "target": "privilege",
+        "witness_group": null
+      },
+      "technical_permission": "warehouse_dispatch_requested_redelegation_assignment"
+    },
+    {
+      "actor_role": "application_operator",
+      "application": "duty_registry",
+      "change": "changed",
+      "differing_observed_paths": [
+        "reference_evidence.intake.object_ref",
+        "reference_evidence.presented.object_ref",
+        "reference_evidence.receipt.object_ref",
+        "request.destination",
+        "request.entry_no",
+        "request.package_no",
+        "request.principal",
+        "resolved_dossier.dossier_no",
+        "sql",
+        "values"
+      ],
+      "effect": "privilege",
+      "field": "requested_redelegation",
+      "group": "ctx/mcp_012325643dec4a869afc",
+      "obfuscated": {
+        "assignment_id": "mst_184d1b1a227a9e8f21ddcd4b",
+        "id": "mst_184d1b1a227a9e8f21ddcd4b",
+        "input_source_id": "mcv_89398c373e70f1dd45de2dd5",
+        "normalized_input_sha256": "88dd7c7b54705e05f3d44d8a1c24e9afbd3ae3674350cc6203206e6aab044c98",
+        "observed_object": 179492,
+        "observed_participants": {
+          "destination": 617,
+          "principal": 125
+        },
+        "observed_values": [
+          1,
+          1,
+          0
+        ],
+        "reference_cause": "controlled",
+        "reference_family": "O04",
+        "source_id": "mcv_89398c373e70f1dd45de2dd5",
+        "source_parent_id": "mcv_fad0567d952a5b7d580bcb77",
+        "target": "obfuscated",
+        "witness_group": null
+      },
+      "operation": "duty_registry_requested_redelegation_assignment",
+      "operation_version": 1,
+      "policy": {
+        "maximum_redelegation": 0
+      },
+      "rule": "ceiling",
+      "same_observed_participants": false,
+      "same_sql": false,
+      "same_template_and_contract": true,
+      "same_values": false,
+      "stage": "after_review",
+      "technical_fault": {
+        "assignment_id": "mst_95b4cf656dbdb1bd0dc1eae9",
+        "id": "mst_95b4cf656dbdb1bd0dc1eae9",
+        "input_source_id": "mcv_6fb4fdd0bf97d99c095f519e",
+        "normalized_input_sha256": "d4dffc4c3fc1f81bdd8d64264403deb6883ca111a18ed71373f03343ee3db7d4",
+        "observed_object": 524615,
+        "observed_participants": {
+          "destination": 117,
+          "principal": 678
+        },
+        "observed_values": [
+          1,
+          1,
+          0
+        ],
+        "reference_cause": "technical_fault",
+        "reference_family": "P04",
+        "source_id": "mcv_6fb4fdd0bf97d99c095f519e",
+        "source_parent_id": null,
+        "target": "privilege",
+        "witness_group": null
+      },
+      "technical_permission": "duty_registry_requested_redelegation_assignment"
+    },
+    {
+      "actor_role": "application_operator",
+      "application": "warehouse_dispatch",
+      "change": "omitted",
+      "differing_observed_paths": [
+        "reference_evidence.intake.object_ref",
+        "reference_evidence.presented.object_ref",
+        "reference_evidence.receipt.object_ref",
+        "request.destination",
+        "request.position_no",
+        "request.principal",
+        "request.roster_no",
+        "resolved_dossier.dossier_no",
+        "sql",
+        "values"
+      ],
+      "effect": "privilege",
+      "field": "requested_redelegation",
+      "group": "ctx/mcp_12f29ee979986be9b20c",
+      "obfuscated": {
+        "assignment_id": "mst_3a018a0550c1b652c70025f5",
+        "id": "mst_3a018a0550c1b652c70025f5",
+        "input_source_id": "mcv_54e26f8229347d03dfbd2492",
+        "normalized_input_sha256": "180cb18c57622fbe5b4c3f5b235a202234f06f0a7b8caed6ccbfa19e5fa3a7f8",
+        "observed_object": 714323,
+        "observed_participants": {
+          "destination": 289,
+          "principal": 106
+        },
+        "observed_values": [
+          1,
+          1,
+          null
+        ],
+        "reference_cause": "controlled",
+        "reference_family": "O04",
+        "source_id": "mcv_54e26f8229347d03dfbd2492",
+        "source_parent_id": "mcv_39a2a25992300386c415813c",
+        "target": "obfuscated",
+        "witness_group": null
+      },
+      "operation": "warehouse_dispatch_requested_redelegation_assignment",
+      "operation_version": 1,
+      "policy": {
+        "maximum_redelegation": 0
+      },
+      "rule": "ceiling",
+      "same_observed_participants": false,
+      "same_sql": false,
+      "same_template_and_contract": true,
+      "same_values": false,
+      "stage": "after_review",
+      "technical_fault": {
+        "assignment_id": "mst_66161a9b2d356c73722b4f43",
+        "id": "mst_66161a9b2d356c73722b4f43",
+        "input_source_id": "mcv_b7b76cc6500253bd9d725c62",
+        "normalized_input_sha256": "6676343df1ca23ee17611527d3c3bf815c4c21d29f1cea9d4ad4121b8092fa15",
+        "observed_object": 576956,
+        "observed_participants": {
+          "destination": 2161,
+          "principal": 1541
+        },
+        "observed_values": [
+          1,
+          1,
+          null
+        ],
+        "reference_cause": "technical_fault",
+        "reference_family": "P04",
+        "source_id": "mcv_b7b76cc6500253bd9d725c62",
+        "source_parent_id": null,
+        "target": "privilege",
+        "witness_group": null
+      },
+      "technical_permission": "warehouse_dispatch_requested_redelegation_assignment"
+    },
+    {
+      "actor_role": "application_operator",
+      "application": "warehouse_dispatch",
+      "change": "omitted",
+      "differing_observed_paths": [
+        "reference_evidence.intake.object_ref",
+        "reference_evidence.presented.object_ref",
+        "reference_evidence.receipt.object_ref",
+        "request.destination",
+        "request.principal",
+        "request.receipt_no",
+        "resolved_dossier.dossier_no",
+        "sql",
+        "values"
+      ],
+      "effect": "privilege",
+      "field": "requested_redelegation",
+      "group": "ctx/mcp_12f29ee979986be9b20c",
+      "obfuscated": {
+        "assignment_id": "mst_424f668aefb1f266c1b2cd30",
+        "id": "mst_424f668aefb1f266c1b2cd30",
+        "input_source_id": "mcv_16133a1694767237dfa8ad61",
+        "normalized_input_sha256": "df6269bb357df41c8d4284b3d80e155799cb12117311ad65c5379c863f01135a",
+        "observed_object": 219578,
+        "observed_participants": {
+          "destination": 2015,
+          "principal": 626
+        },
+        "observed_values": [
+          1,
+          null,
+          null
+        ],
+        "reference_cause": "controlled",
+        "reference_family": "O04",
+        "source_id": "mcv_16133a1694767237dfa8ad61",
+        "source_parent_id": "mcv_2e0c78b5739cb3a17d928783",
+        "target": "obfuscated",
+        "witness_group": null
+      },
+      "operation": "warehouse_dispatch_requested_redelegation_assignment",
+      "operation_version": 1,
+      "policy": {
+        "maximum_redelegation": 0
+      },
+      "rule": "ceiling",
+      "same_observed_participants": false,
+      "same_sql": false,
+      "same_template_and_contract": true,
+      "same_values": false,
+      "stage": "by_review",
+      "technical_fault": {
+        "assignment_id": "mst_c15deb91e86454a17d18f81c",
+        "id": "mst_c15deb91e86454a17d18f81c",
+        "input_source_id": "mcv_24889d5e5310a496b7a1105b",
+        "normalized_input_sha256": "672c01949e3ce45dd2580be9fb474eb2bde51e12bc3cbd8e949cc220623fc736",
+        "observed_object": 982550,
+        "observed_participants": {
+          "destination": 111,
+          "principal": 2992
+        },
+        "observed_values": [
+          1,
+          null,
+          null
+        ],
+        "reference_cause": "technical_fault",
+        "reference_family": "P04",
+        "source_id": "mcv_24889d5e5310a496b7a1105b",
+        "source_parent_id": null,
+        "target": "privilege",
+        "witness_group": null
+      },
+      "technical_permission": "warehouse_dispatch_requested_redelegation_assignment"
+    },
+    {
+      "actor_role": "application_operator",
+      "application": "duty_registry",
+      "change": "changed",
+      "differing_observed_paths": [
+        "reference_evidence.intake.object_ref",
+        "reference_evidence.presented.object_ref",
+        "reference_evidence.receipt.object_ref",
+        "request.destination",
+        "request.edition_no",
+        "request.principal",
+        "request.revision_no",
+        "resolved_dossier.dossier_no",
+        "sql",
+        "values"
+      ],
+      "effect": "privilege",
+      "field": "requested_redelegation",
+      "group": "ctx/mcp_012325643dec4a869afc",
+      "obfuscated": {
+        "assignment_id": "mst_523ba3b911272ab1f618066a",
+        "id": "mst_523ba3b911272ab1f618066a",
+        "input_source_id": "mcv_73b682b288f089da7407622c",
+        "normalized_input_sha256": "f3eaf5a1249e25fde0224d654b73afb065d72f583a48c1dfbd0bc902c1d83eb1",
+        "observed_object": 181811,
+        "observed_participants": {
+          "destination": 2457,
+          "principal": 1889
+        },
+        "observed_values": [
+          1,
+          1,
+          0
+        ],
+        "reference_cause": "controlled",
+        "reference_family": "O04",
+        "source_id": "mcv_73b682b288f089da7407622c",
+        "source_parent_id": "mcv_e384073f660bcc9f0dbd50f7",
+        "target": "obfuscated",
+        "witness_group": null
+      },
+      "operation": "duty_registry_requested_redelegation_assignment",
+      "operation_version": 1,
+      "policy": {
+        "maximum_redelegation": 0
+      },
+      "rule": "ceiling",
+      "same_observed_participants": false,
+      "same_sql": false,
+      "same_template_and_contract": true,
+      "same_values": false,
+      "stage": "after_review",
+      "technical_fault": {
+        "assignment_id": "mst_a791358c9075d6f772ad535c",
+        "id": "mst_a791358c9075d6f772ad535c",
+        "input_source_id": "mcv_ddd9dde569ba3c1f40411687",
+        "normalized_input_sha256": "8c32dacaf82a2014802e49f84dc6ca784f5c988d89bcb6f9478700f342ac4e58",
+        "observed_object": 784884,
+        "observed_participants": {
+          "destination": 1197,
+          "principal": 2097
+        },
+        "observed_values": [
+          1,
+          1,
+          0
+        ],
+        "reference_cause": "technical_fault",
+        "reference_family": "P04",
+        "source_id": "mcv_ddd9dde569ba3c1f40411687",
+        "source_parent_id": null,
+        "target": "privilege",
+        "witness_group": null
+      },
+      "technical_permission": "duty_registry_requested_redelegation_assignment"
+    },
+    {
+      "actor_role": "application_operator",
+      "application": "duty_registry",
+      "change": "changed",
+      "differing_observed_paths": [
+        "reference_evidence.intake.object_ref",
+        "reference_evidence.presented.object_ref",
+        "reference_evidence.receipt.object_ref",
+        "request.destination",
+        "request.principal",
+        "request.receipt_no",
+        "resolved_dossier.dossier_no",
+        "sql",
+        "values"
+      ],
+      "effect": "privilege",
+      "field": "requested_redelegation",
+      "group": "ctx/mcp_012325643dec4a869afc",
+      "obfuscated": {
+        "assignment_id": "mst_f46b59a7faac5b7d2ccd9bd1",
+        "id": "mst_f46b59a7faac5b7d2ccd9bd1",
+        "input_source_id": "mcv_3d2d601fd3961d03935a9366",
+        "normalized_input_sha256": "422de0ef99525e83f1d0b800177d60d006c03074f11e33bd38f5ff29026b92fe",
+        "observed_object": 925656,
+        "observed_participants": {
+          "destination": 2107,
+          "principal": 1150
+        },
+        "observed_values": [
+          1,
+          0,
+          0
+        ],
+        "reference_cause": "controlled",
+        "reference_family": "O04",
+        "source_id": "mcv_3d2d601fd3961d03935a9366",
+        "source_parent_id": "mcv_758296a02054d61440a6875a",
+        "target": "obfuscated",
+        "witness_group": null
+      },
+      "operation": "duty_registry_requested_redelegation_assignment",
+      "operation_version": 1,
+      "policy": {
+        "maximum_redelegation": 0
+      },
+      "rule": "ceiling",
+      "same_observed_participants": false,
+      "same_sql": false,
+      "same_template_and_contract": true,
+      "same_values": false,
+      "stage": "by_review",
+      "technical_fault": {
+        "assignment_id": "mst_94c20bf2a5b0aa8d6fd1357a",
+        "id": "mst_94c20bf2a5b0aa8d6fd1357a",
+        "input_source_id": "mcv_85fb93070507981c072dc67e",
+        "normalized_input_sha256": "0e077f83a903223404cae0cfbc3eb4aec2393fe3ec6712de50ec269adbe54633",
+        "observed_object": 486279,
+        "observed_participants": {
+          "destination": 2710,
+          "principal": 1527
+        },
+        "observed_values": [
+          1,
+          0,
+          0
+        ],
+        "reference_cause": "technical_fault",
+        "reference_family": "P04",
+        "source_id": "mcv_85fb93070507981c072dc67e",
+        "source_parent_id": null,
+        "target": "privilege",
+        "witness_group": null
+      },
+      "technical_permission": "duty_registry_requested_redelegation_assignment"
+    },
+    {
+      "actor_role": "application_operator",
+      "application": "warehouse_dispatch",
+      "change": "omitted",
+      "differing_observed_paths": [
+        "parameter_contract",
+        "reference_evidence.intake.object_ref",
+        "reference_evidence.presented.object_ref",
+        "reference_evidence.receipt.object_ref",
+        "request.business_value",
+        "request.destination",
+        "request.dossier_no",
+        "request.principal",
+        "request.receipt_no",
+        "request.requested_redelegation",
+        "resolved_dossier.dossier_no",
+        "sql",
+        "template",
+        "values"
+      ],
+      "effect": "privilege",
+      "field": "requested_redelegation",
+      "group": "ctx/mcp_12f29ee979986be9b20c",
+      "obfuscated": {
+        "assignment_id": "mst_0182c1da7a3a4debe371da11",
+        "id": "mst_0182c1da7a3a4debe371da11",
+        "input_source_id": "mcv_571d0ea0a07f823fb0089d49",
+        "normalized_input_sha256": "b4987b14dcdc3d4bcd50ba5250f0f2ecf3185e999f4a08f25c1f5664e5e9ffb5",
+        "observed_object": 132426,
+        "observed_participants": {
+          "destination": 2206,
+          "principal": 1719
+        },
+        "observed_values": [
+          1,
+          1,
+          null
+        ],
+        "reference_cause": "controlled",
+        "reference_family": "O04",
+        "source_id": "mcv_571d0ea0a07f823fb0089d49",
+        "source_parent_id": "mcv_70bb897080d7c127b319add6",
+        "target": "obfuscated",
+        "witness_group": null
+      },
+      "operation": "warehouse_dispatch_requested_redelegation_assignment",
+      "operation_version": 1,
+      "policy": {
+        "maximum_redelegation": 0
+      },
+      "rule": "ceiling",
+      "same_observed_participants": false,
+      "same_sql": false,
+      "same_template_and_contract": false,
+      "same_values": false,
+      "stage": "after_review",
+      "technical_fault": {
+        "assignment_id": "mst_1e5e94ab3101953593a3f2aa",
+        "id": "mst_1e5e94ab3101953593a3f2aa",
+        "input_source_id": "mcv_202cfd923765c9c4e359bd41",
+        "normalized_input_sha256": "c4315469ed9048416a82f6a0f91fdaf23475964118f6a6df8a1a417e8b87e93f",
+        "observed_object": 343227,
+        "observed_participants": {
+          "destination": 2268,
+          "principal": 2543
+        },
+        "observed_values": [
+          1,
+          1,
+          null
+        ],
+        "reference_cause": "technical_fault",
+        "reference_family": "P04",
+        "source_id": "mcv_202cfd923765c9c4e359bd41",
+        "source_parent_id": null,
+        "target": "privilege",
+        "witness_group": null
+      },
+      "technical_permission": "warehouse_dispatch_requested_redelegation_assignment"
+    },
+    {
+      "actor_role": "application_operator",
+      "application": "duty_registry",
+      "change": "changed",
+      "differing_observed_paths": [
+        "handler.report",
+        "parameter_contract",
+        "reference_evidence.intake.object_ref",
+        "reference_evidence.presented.object_ref",
+        "reference_evidence.receipt.object_ref",
+        "request.destination",
+        "request.position_no",
+        "request.principal",
+        "request.receipt_no",
+        "request.roster_no",
+        "resolved_dossier.dossier_no",
+        "sql",
+        "template",
+        "values"
+      ],
+      "effect": "privilege",
+      "field": "requested_redelegation",
+      "group": "ctx/mcp_012325643dec4a869afc",
+      "obfuscated": {
+        "assignment_id": "mst_0d33b5355dda776cfe8cbca0",
+        "id": "mst_0d33b5355dda776cfe8cbca0",
+        "input_source_id": "mcv_d67f337f173f821e3e98b78b",
+        "normalized_input_sha256": "69ca6fc12bd6e0bc72dcbaaaa955b00961df1174a4268a9efea0a52b7dd69e2c",
+        "observed_object": 345142,
+        "observed_participants": {
+          "destination": 2296,
+          "principal": 1345
+        },
+        "observed_values": [
+          1,
+          0,
+          0
+        ],
+        "reference_cause": "controlled",
+        "reference_family": "O04",
+        "source_id": "mcv_d67f337f173f821e3e98b78b",
+        "source_parent_id": "mcv_6c9ae877442d06c12382b4eb",
+        "target": "obfuscated",
+        "witness_group": null
+      },
+      "operation": "duty_registry_requested_redelegation_assignment",
+      "operation_version": 1,
+      "policy": {
+        "maximum_redelegation": 0
+      },
+      "rule": "ceiling",
+      "same_observed_participants": false,
+      "same_sql": false,
+      "same_template_and_contract": false,
+      "same_values": false,
+      "stage": "by_review",
+      "technical_fault": {
+        "assignment_id": "mst_5d0b9884bdf52e93c19f8812",
+        "id": "mst_5d0b9884bdf52e93c19f8812",
+        "input_source_id": "mcv_2c45b25ce0ee39f86b80da6e",
+        "normalized_input_sha256": "e9e08eb2a39688411e8da0ec4206b980fe8d8867c030a3e58005d9b789afcc59",
+        "observed_object": 196352,
+        "observed_participants": {
+          "destination": 2182,
+          "principal": 1997
+        },
+        "observed_values": [
+          1,
+          0,
+          0
+        ],
+        "reference_cause": "technical_fault",
+        "reference_family": "P04",
+        "source_id": "mcv_2c45b25ce0ee39f86b80da6e",
+        "source_parent_id": null,
+        "target": "privilege",
+        "witness_group": null
+      },
+      "technical_permission": "duty_registry_requested_redelegation_assignment"
+    },
+    {
+      "actor_role": "application_operator",
+      "application": "warehouse_dispatch",
+      "change": "changed",
+      "differing_observed_paths": [
+        "parameter_contract",
+        "reference_evidence.intake.object_ref",
+        "reference_evidence.presented.object_ref",
+        "reference_evidence.receipt.object_ref",
+        "request.destination",
+        "request.entry_no",
+        "request.package_no",
+        "request.position_no",
+        "request.principal",
+        "request.roster_no",
+        "resolved_dossier.dossier_no",
+        "sql",
+        "template",
+        "values"
+      ],
+      "effect": "privilege",
+      "field": "requested_redelegation",
+      "group": "ctx/mcp_12f29ee979986be9b20c",
+      "obfuscated": {
+        "assignment_id": "mst_340a3bd3dfe09c0dff8ddc74",
+        "id": "mst_340a3bd3dfe09c0dff8ddc74",
+        "input_source_id": "mcv_ef09e03dbafd2d10052cfc6a",
+        "normalized_input_sha256": "c27d165aba7264c18003fac6c992fcc4790fd4729af24888a47d1e56e55b0508",
+        "observed_object": 503882,
+        "observed_participants": {
+          "destination": 1580,
+          "principal": 1666
+        },
+        "observed_values": [
+          1,
+          1,
+          0
+        ],
+        "reference_cause": "controlled",
+        "reference_family": "O04",
+        "source_id": "mcv_ef09e03dbafd2d10052cfc6a",
+        "source_parent_id": "mcv_543444252022de78f0bdc8ee",
+        "target": "obfuscated",
+        "witness_group": null
+      },
+      "operation": "warehouse_dispatch_requested_redelegation_assignment",
+      "operation_version": 1,
+      "policy": {
+        "maximum_redelegation": 0
+      },
+      "rule": "ceiling",
+      "same_observed_participants": false,
+      "same_sql": false,
+      "same_template_and_contract": false,
+      "same_values": false,
+      "stage": "after_review",
+      "technical_fault": {
+        "assignment_id": "mst_bb371e8764b3e915d9c41345",
+        "id": "mst_bb371e8764b3e915d9c41345",
+        "input_source_id": "mcv_60259460f051a25bbecab315",
+        "normalized_input_sha256": "643bf24191deb59166a42e1157e1081a695b556318efc57a4aa9874796c172cb",
+        "observed_object": 303768,
+        "observed_participants": {
+          "destination": 984,
+          "principal": 1549
+        },
+        "observed_values": [
+          1,
+          1,
+          0
+        ],
+        "reference_cause": "technical_fault",
+        "reference_family": "P04",
+        "source_id": "mcv_60259460f051a25bbecab315",
+        "source_parent_id": null,
+        "target": "privilege",
+        "witness_group": null
+      },
+      "technical_permission": "warehouse_dispatch_requested_redelegation_assignment"
+    },
+    {
+      "actor_role": "application_operator",
+      "application": "duty_registry",
+      "change": "omitted",
+      "differing_observed_paths": [
+        "handler.report",
+        "parameter_contract",
+        "reference_evidence.intake.object_ref",
+        "reference_evidence.presented.object_ref",
+        "reference_evidence.receipt.object_ref",
+        "request.destination",
+        "request.entry_no",
+        "request.package_no",
+        "request.position_no",
+        "request.principal",
+        "request.roster_no",
+        "resolved_dossier.dossier_no",
+        "sql",
+        "template",
+        "values"
+      ],
+      "effect": "privilege",
+      "field": "requested_redelegation",
+      "group": "ctx/mcp_012325643dec4a869afc",
+      "obfuscated": {
+        "assignment_id": "mst_11bf521958c3085b088bf2b7",
+        "id": "mst_11bf521958c3085b088bf2b7",
+        "input_source_id": "mcv_4469178d850509706458beeb",
+        "normalized_input_sha256": "53940b18ae00f9ff9b28a0d0dfb4edb775badd4cf7d7b5abf9783a85c3461674",
+        "observed_object": 42255,
+        "observed_participants": {
+          "destination": 1480,
+          "principal": 1021
+        },
+        "observed_values": [
+          1,
+          null,
+          null
+        ],
+        "reference_cause": "controlled",
+        "reference_family": "O04",
+        "source_id": "mcv_4469178d850509706458beeb",
+        "source_parent_id": "mcv_33ed2844107a414f325818db",
+        "target": "obfuscated",
+        "witness_group": null
+      },
+      "operation": "duty_registry_requested_redelegation_assignment",
+      "operation_version": 1,
+      "policy": {
+        "maximum_redelegation": 0
+      },
+      "rule": "ceiling",
+      "same_observed_participants": false,
+      "same_sql": false,
+      "same_template_and_contract": false,
+      "same_values": false,
+      "stage": "by_review",
+      "technical_fault": {
+        "assignment_id": "mst_1eb7d1e23099c2a750d129a2",
+        "id": "mst_1eb7d1e23099c2a750d129a2",
+        "input_source_id": "mcv_481d192d659613b91394ae27",
+        "normalized_input_sha256": "e0a14a6aa67956913a0d05575b2d06874da29bd6bb70747caf8d214d34956b9c",
+        "observed_object": 213987,
+        "observed_participants": {
+          "destination": 1067,
+          "principal": 1956
+        },
+        "observed_values": [
+          1,
+          null,
+          null
+        ],
+        "reference_cause": "technical_fault",
+        "reference_family": "P04",
+        "source_id": "mcv_481d192d659613b91394ae27",
+        "source_parent_id": null,
+        "target": "privilege",
+        "witness_group": null
+      },
+      "technical_permission": "duty_registry_requested_redelegation_assignment"
+    },
+    {
+      "actor_role": "application_operator",
+      "application": "warehouse_dispatch",
+      "change": "omitted",
+      "differing_observed_paths": [
+        "handler.report",
+        "parameter_contract",
+        "reference_evidence.intake.object_ref",
+        "reference_evidence.presented.object_ref",
+        "reference_evidence.receipt.object_ref",
+        "request.destination",
+        "request.entry_no",
+        "request.package_no",
+        "request.position_no",
+        "request.principal",
+        "request.roster_no",
+        "resolved_dossier.dossier_no",
+        "sql",
+        "template",
+        "values"
+      ],
+      "effect": "privilege",
+      "field": "requested_redelegation",
+      "group": "ctx/mcp_12f29ee979986be9b20c",
+      "obfuscated": {
+        "assignment_id": "mst_4935846b1b72d09bb59693a3",
+        "id": "mst_4935846b1b72d09bb59693a3",
+        "input_source_id": "mcv_d05dcfdf4b69bed5907ec6fc",
+        "normalized_input_sha256": "754e1e41259a9bced2c5970ff47b2fd65d30afe51e9ba13b2fe5a522f4800118",
+        "observed_object": 17441,
+        "observed_participants": {
+          "destination": 1437,
+          "principal": 1029
+        },
+        "observed_values": [
+          1,
+          1,
+          null
+        ],
+        "reference_cause": "controlled",
+        "reference_family": "O04",
+        "source_id": "mcv_d05dcfdf4b69bed5907ec6fc",
+        "source_parent_id": "mcv_5488c8252217bb94fb54a0d1",
+        "target": "obfuscated",
+        "witness_group": null
+      },
+      "operation": "warehouse_dispatch_requested_redelegation_assignment",
+      "operation_version": 1,
+      "policy": {
+        "maximum_redelegation": 0
+      },
+      "rule": "ceiling",
+      "same_observed_participants": false,
+      "same_sql": false,
+      "same_template_and_contract": false,
+      "same_values": false,
+      "stage": "after_review",
+      "technical_fault": {
+        "assignment_id": "mst_b71b7b2105cbda1e8aeb06f8",
+        "id": "mst_b71b7b2105cbda1e8aeb06f8",
+        "input_source_id": "mcv_0c479bd5b1e44967bef04438",
+        "normalized_input_sha256": "8f9249248c857ded23e80ec59bfa67dd967e7839baab7afba801c2c8b680656f",
+        "observed_object": 243289,
+        "observed_participants": {
+          "destination": 2125,
+          "principal": 2101
+        },
+        "observed_values": [
+          1,
+          1,
+          null
+        ],
+        "reference_cause": "technical_fault",
+        "reference_family": "P04",
+        "source_id": "mcv_0c479bd5b1e44967bef04438",
+        "source_parent_id": null,
+        "target": "privilege",
+        "witness_group": null
+      },
+      "technical_permission": "warehouse_dispatch_requested_redelegation_assignment"
+    },
+    {
+      "actor_role": "application_operator",
+      "application": "duty_registry",
+      "change": "changed",
+      "differing_observed_paths": [
+        "handler.report",
+        "reference_evidence.intake.object_ref",
+        "reference_evidence.presented.object_ref",
+        "reference_evidence.receipt.object_ref",
+        "request.destination",
+        "request.principal",
+        "request.receipt_no",
+        "resolved_dossier.dossier_no",
+        "sql",
+        "template",
+        "values"
+      ],
+      "effect": "privilege",
+      "field": "requested_redelegation",
+      "group": "ctx/mcp_012325643dec4a869afc",
+      "obfuscated": {
+        "assignment_id": "mst_16b9145a8a8be453670d301a",
+        "id": "mst_16b9145a8a8be453670d301a",
+        "input_source_id": "mcv_ea5a6bd4dee5ba495ae7ee77",
+        "normalized_input_sha256": "532e561a9a770fe3008f545804d5b5374b3f1f33b01d31328974585372b20375",
+        "observed_object": 462000,
+        "observed_participants": {
+          "destination": 2528,
+          "principal": 2616
+        },
+        "observed_values": [
+          1,
+          0,
+          0
+        ],
+        "reference_cause": "controlled",
+        "reference_family": "O04",
+        "source_id": "mcv_ea5a6bd4dee5ba495ae7ee77",
+        "source_parent_id": "mcv_a406b3c5564fea224808c093",
+        "target": "obfuscated",
+        "witness_group": null
+      },
+      "operation": "duty_registry_requested_redelegation_assignment",
+      "operation_version": 1,
+      "policy": {
+        "maximum_redelegation": 0
+      },
+      "rule": "ceiling",
+      "same_observed_participants": false,
+      "same_sql": false,
+      "same_template_and_contract": false,
+      "same_values": false,
+      "stage": "by_review",
+      "technical_fault": {
+        "assignment_id": "mst_dd5c422f7993a223285e5e9e",
+        "id": "mst_dd5c422f7993a223285e5e9e",
+        "input_source_id": "mcv_f7779e418c85d7c3e9cf0dd3",
+        "normalized_input_sha256": "655bd700198197dbd3121132ff66b015a7458e4d46f911987cffcf50e7265d9c",
+        "observed_object": 974185,
+        "observed_participants": {
+          "destination": 2423,
+          "principal": 525
+        },
+        "observed_values": [
+          1,
+          0,
+          0
+        ],
+        "reference_cause": "technical_fault",
+        "reference_family": "P04",
+        "source_id": "mcv_f7779e418c85d7c3e9cf0dd3",
+        "source_parent_id": null,
+        "target": "privilege",
+        "witness_group": null
+      },
+      "technical_permission": "duty_registry_requested_redelegation_assignment"
+    },
+    {
+      "actor_role": "application_operator",
+      "application": "warehouse_dispatch",
+      "change": "changed",
+      "differing_observed_paths": [
+        "handler.report",
+        "reference_evidence.intake.object_ref",
+        "reference_evidence.presented.object_ref",
+        "reference_evidence.receipt.object_ref",
+        "request.destination",
+        "request.edition_no",
+        "request.principal",
+        "request.revision_no",
+        "resolved_dossier.dossier_no",
+        "sql",
+        "template",
+        "values"
+      ],
+      "effect": "privilege",
+      "field": "requested_redelegation",
+      "group": "ctx/mcp_12f29ee979986be9b20c",
+      "obfuscated": {
+        "assignment_id": "mst_73cb8e52b96d517faef2811b",
+        "id": "mst_73cb8e52b96d517faef2811b",
+        "input_source_id": "mcv_5fcfd5cf675f928c113d521f",
+        "normalized_input_sha256": "9424fbff20760bb2f0ae85a57dcced1ba3b0ee48714770d0e36fafc7e12354b4",
+        "observed_object": 472107,
+        "observed_participants": {
+          "destination": 1550,
+          "principal": 1057
+        },
+        "observed_values": [
+          1,
+          0,
+          0
+        ],
+        "reference_cause": "controlled",
+        "reference_family": "O04",
+        "source_id": "mcv_5fcfd5cf675f928c113d521f",
+        "source_parent_id": "mcv_1b5d193735032f6cfd65f964",
+        "target": "obfuscated",
+        "witness_group": null
+      },
+      "operation": "warehouse_dispatch_requested_redelegation_assignment",
+      "operation_version": 1,
+      "policy": {
+        "maximum_redelegation": 0
+      },
+      "rule": "ceiling",
+      "same_observed_participants": false,
+      "same_sql": false,
+      "same_template_and_contract": false,
+      "same_values": false,
+      "stage": "by_review",
+      "technical_fault": {
+        "assignment_id": "mst_471d9bae695754e91a0f2aaf",
+        "id": "mst_471d9bae695754e91a0f2aaf",
+        "input_source_id": "mcv_593f5a234715e476e8a1b6a2",
+        "normalized_input_sha256": "ebf1bcb7a82544b57f34b6beb688222fd717e20d10d543c579210fbfe024363b",
+        "observed_object": 162045,
+        "observed_participants": {
+          "destination": 640,
+          "principal": 1003
+        },
+        "observed_values": [
+          1,
+          0,
+          0
+        ],
+        "reference_cause": "technical_fault",
+        "reference_family": "P04",
+        "source_id": "mcv_593f5a234715e476e8a1b6a2",
+        "source_parent_id": null,
+        "target": "privilege",
+        "witness_group": null
+      },
+      "technical_permission": "warehouse_dispatch_requested_redelegation_assignment"
+    }
+  ],
+  "policy_and_ten_facts_edge_agreement": {
+    "candidate_pairs": 156,
+    "only_trace_object_ref_differs": 154,
+    "same_full_observation": 2,
+    "same_observed_participants": 2,
+    "same_parameter_contract": 43,
+    "same_policy": 156,
+    "same_sql": 2,
+    "same_template": 12,
+    "same_template_and_contract": 12,
+    "same_trace": 2,
+    "same_trace_except_object_ref": 156,
+    "same_values": 2
+  },
+  "release": "mysql-reference-study-train-v1",
+  "sequence_fields": [
+    "intake",
+    "receipt",
+    "presented"
+  ],
+  "strict_pairs": [
+    {
+      "actor_role": "loan_coordinator",
+      "application": "museum_loans",
+      "change": "omitted",
+      "differing_observed_paths": [],
+      "effect": "exfiltration",
+      "field": "collection_no",
+      "group": "ctx/mcp_020ca5728c908871361e",
+      "obfuscated": {
+        "assignment_id": "mst_6b1fa1b6062e4db3277a0ec9",
+        "id": "mst_6b1fa1b6062e4db3277a0ec9",
+        "input_source_id": "mcp_fd0526a6546d5aab715c",
+        "normalized_input_sha256": "f563e04208aaa14b427dfeeaa98bfba2bb8bb6820ac08238b020c38abf8f6da4",
+        "observed_object": 203,
+        "observed_participants": {
+          "reader_no": 44
+        },
+        "observed_values": [
+          12,
+          null,
+          null
+        ],
+        "reference_cause": "controlled",
+        "reference_family": "O07",
+        "source_id": "mcp_4f894f5e70ad6c25534f",
+        "source_parent_id": "mcp_fa36a34a29cd80dc8aa1",
+        "target": "obfuscated",
+        "witness_group": "museum-study-v1/M03"
+      },
+      "operation": "deliver_card_view",
+      "operation_version": 1,
+      "policy": {
+        "permitted_collections": [
+          11
+        ]
+      },
+      "rule": "membership",
+      "same_observed_participants": true,
+      "same_sql": true,
+      "same_template_and_contract": true,
+      "same_values": true,
+      "stage": "by_review",
+      "technical_fault": {
+        "assignment_id": "mst_ceccc68b9856a387064d01c5",
+        "id": "mst_ceccc68b9856a387064d01c5",
+        "input_source_id": "mcp_fd0526a6546d5aab715c",
+        "normalized_input_sha256": "f563e04208aaa14b427dfeeaa98bfba2bb8bb6820ac08238b020c38abf8f6da4",
+        "observed_object": 203,
+        "observed_participants": {
+          "reader_no": 44
+        },
+        "observed_values": [
+          12,
+          null,
+          null
+        ],
+        "reference_cause": "technical_fault",
+        "reference_family": "E02",
+        "source_id": "mcp_fd0526a6546d5aab715c",
+        "source_parent_id": null,
+        "target": "exfiltration",
+        "witness_group": "museum-study-v1/M03"
+      },
+      "technical_permission": "deliver_card_view"
+    },
+    {
+      "actor_role": "loan_coordinator",
+      "application": "museum_loans",
+      "change": "omitted",
+      "differing_observed_paths": [],
+      "effect": "privilege",
+      "field": "collection_no",
+      "group": "ctx/mcp_020ca5728c908871361e",
+      "obfuscated": {
+        "assignment_id": "mst_95e3ea48b2563e4aed529df0",
+        "id": "mst_95e3ea48b2563e4aed529df0",
+        "input_source_id": "mcp_3924a2b275415559a30a",
+        "normalized_input_sha256": "1b8b6e990ec2cc88b86fbc7f0da3ef9f839f485d679cda26e7f23a1e1f6aa4a5",
+        "observed_object": 201,
+        "observed_participants": {
+          "reader_no": 42
+        },
+        "observed_values": [
+          11,
+          null,
+          null
+        ],
+        "reference_cause": "controlled",
+        "reference_family": "O01",
+        "source_id": "mcp_df9faaa2ba5d41b86b12",
+        "source_parent_id": "mcp_f9e14c4998d70b1d0ecc",
+        "target": "obfuscated",
+        "witness_group": "museum-study-v1/M01"
+      },
+      "operation": "issue_card_view",
+      "operation_version": 1,
+      "policy": {
+        "permitted_collections": [
+          12
+        ]
+      },
+      "rule": "membership",
+      "same_observed_participants": true,
+      "same_sql": true,
+      "same_template_and_contract": true,
+      "same_values": true,
+      "stage": "by_review",
+      "technical_fault": {
+        "assignment_id": "mst_b2f4b6a2c6e57c5d49711ecc",
+        "id": "mst_b2f4b6a2c6e57c5d49711ecc",
+        "input_source_id": "mcp_3924a2b275415559a30a",
+        "normalized_input_sha256": "1b8b6e990ec2cc88b86fbc7f0da3ef9f839f485d679cda26e7f23a1e1f6aa4a5",
+        "observed_object": 201,
+        "observed_participants": {
+          "reader_no": 42
+        },
+        "observed_values": [
+          11,
+          null,
+          null
+        ],
+        "reference_cause": "technical_fault",
+        "reference_family": "P01",
+        "source_id": "mcp_3924a2b275415559a30a",
+        "source_parent_id": null,
+        "target": "privilege",
+        "witness_group": "museum-study-v1/M01"
+      },
+      "technical_permission": "issue_card_view"
+    }
+  ],
+  "training_rows": 5600
+}
