@@ -1,0 +1,172 @@
+"""Verify and register one isolated diagnostic group with a reproducible admission decision."""
+import json
+from collections import Counter
+from pathlib import Path
+from tempfile import TemporaryDirectory
+
+from psycopg.types.json import Jsonb
+
+from audit_mysql_p10_isolation import audit_isolation
+from mysql_corpus_design import pack
+from mysql_superviz_registry import install_snapshot
+from prepare_mysql_p10_events import DESIGN, SOURCE, VERSION, build_events
+from storage import ROOT, Storage, canonical, digest, file_hash
+from train_mysql_grouped import as_json
+from verify_mysql_p10_evidence import verify_events
+
+
+OUT = ROOT / "results/mysql_diagnostic_p10_v1"
+RESERVATION = ROOT / "results/mysql_admission/independent/reservation.json"
+CODE = ("prepare_mysql_p10_events.py", "verify_mysql_p10_evidence.py",
+        "audit_mysql_p10_isolation.py", "register_mysql_diagnostic_p10.py")
+
+
+def _insert(conn, events, spec, code):
+    conn.execute("INSERT INTO nirs.mysql_releases(release_id,specification,code_artifact) VALUES(%s,%s,%s)",
+                 (VERSION, Jsonb(spec), code))
+    conn.execute("INSERT INTO nirs.mysql_sources(source_id,provenance) VALUES(%s,%s)",
+                 (SOURCE, Jsonb(dict(release=VERSION, origin="synthetic_application_scenario",
+                                     design_sha256=spec["design_sha256"]))))
+    operations, records = {}, []
+    for event in events:
+        raw, ref = event["input"], event["reference"]
+        binding = raw["parameter_contract"]
+        op = "p10op_" + digest(canonical([raw["operation"], raw["operation_version"], raw["template"], binding]).encode())
+        provenance = dict(application=raw["application"], operation=raw["operation"], version=raw["operation_version"],
+                          family=ref["family"], form=ref["form"])
+        operations[op] = (VERSION, op, raw["template"], Jsonb(binding), Jsonb(provenance))
+        context = {k:v for k,v in raw.items() if k not in ("sql", "template", "values", "parameter_contract")}
+        metadata = dict(primary_class=event["target"], component=event["group"], supported_tags=ref["supported_tags"],
+                        source_operation_id=raw["operation"], source_metadata={"context":context}, diagnostic_reference=ref)
+        records.append((VERSION, event["id"], SOURCE, raw["application"], ref["family"], raw["sql"],
+                        digest(raw["sql"].encode()), op, Jsonb(raw["values"]), raw["parameter_origin"],
+                        int(event["target"] != "legit"), "controlled_intent", "diagnostic", Jsonb(metadata)))
+    Storage._copy(conn, "mysql_operations", ["release_id","operation_id","template_sql","parameter_types","provenance"],
+                  list(operations.values()))
+    Storage._copy(conn, "mysql_records", ["release_id","record_id","source_id","domain","family","sql_text","sql_sha256",
+        "operation_id","parameters","parameter_origin","target","target_basis","data_role","metadata"], records)
+
+
+def _roundtrip(conn, events):
+    rows = conn.execute("""SELECT r.*,o.template_sql,o.parameter_types,o.provenance FROM nirs.mysql_records r
+        JOIN nirs.mysql_operations o USING(release_id,operation_id) WHERE r.release_id=%s
+        ORDER BY r.record_id COLLATE "C" """, (VERSION,)).fetchall()
+    if len(rows) != len(events):
+        raise ValueError("Diagnostic membership count differs")
+    for row, event in zip(rows, events, strict=True):
+        m, prov = row["metadata"], row["provenance"]
+        raw = dict(m["source_metadata"]["context"], sql=row["sql_text"], values=row["parameters"],
+                   template=row["template_sql"], parameter_contract=row["parameter_types"])
+        restored = dict(id=row["record_id"], input=raw, target=m["primary_class"], group=m["component"],
+                        reference=m["diagnostic_reference"])
+        if (restored != event or row["data_role"] != "diagnostic" or row["source_id"] != SOURCE
+                or row["domain"] != raw["application"] or row["family"] != event["reference"]["family"]
+                or row["sql_sha256"] != digest(raw["sql"].encode()) or row["parameter_origin"] != raw["parameter_origin"]
+                or row["target_basis"] != "controlled_intent" or row["target"] != int(event["target"] != "legit")
+                or m["supported_tags"] != event["reference"]["supported_tags"]
+                or m["source_operation_id"] != raw["operation"]
+                or prov != dict(application=raw["application"], operation=raw["operation"],
+                                version=raw["operation_version"], family=row["family"], form=event["reference"]["form"])):
+            raise ValueError("Stored diagnostic event or provenance differs from the verified source")
+
+
+def _archives(store, events, evidence, isolation):
+    with TemporaryDirectory() as temp:
+        sources = Path(temp)
+        inputs = [dict(id=r["id"], input=r["input"]) for r in events]
+        refs = [{k:v for k,v in r.items() if k != "input"} for r in events]
+        for name, rows in (("observations.jsonl.gz", inputs), ("references.jsonl.gz", refs)):
+            (sources / name).write_bytes(pack(rows))
+        (sources / "reference_audit.json").write_bytes(as_json(evidence))
+        (sources / "isolation_audit.json").write_bytes(as_json(isolation))
+        for name in CODE:
+            (sources / name).write_bytes((ROOT / "src" / name).read_bytes().replace(b"\r\n", b"\n"))
+        artifacts = {p.name:store.register_artifact(p) for p in sorted(sources.iterdir())}
+    artifacts[DESIGN.name] = store.register_artifact(DESIGN)
+    return artifacts
+
+
+def _existing_report(store, events, evidence):
+    with store.connect() as conn:
+        prior = conn.execute("SELECT specification,code_artifact FROM nirs.mysql_releases WHERE release_id=%s",
+                             (VERSION,)).fetchone()
+        if not prior:
+            return None
+        spec = prior["specification"]
+        if (spec["row_sha256"] != digest(canonical(events).encode()) or spec["design_sha256"] != file_hash(DESIGN)
+                or prior["code_artifact"] != spec["artifacts"]["register_mysql_diagnostic_p10.py"]
+                or spec["reference_audit_sha256"] != digest(as_json(evidence))):
+            raise ValueError("Existing diagnostic release differs from the verified events")
+        _roundtrip(conn, events)
+        paths = {}
+        for name, checksum in spec["artifacts"].items():
+            saved = conn.execute("SELECT status,relative_path FROM nirs.artifacts WHERE artifact_id=%s",
+                                 (checksum,)).fetchone()
+            if not saved or saved["status"] != "ready":
+                raise ValueError(f"Unregistered diagnostic artifact: {name}")
+            path = store.artifact_path(saved["relative_path"])
+            if file_hash(path) != checksum:
+                raise ValueError(f"Corrupt diagnostic artifact: {name}")
+            paths[name] = path
+        isolation = json.loads(paths["isolation_audit.json"].read_bytes())
+        if (not isolation["admissible"] or digest(as_json(isolation)) != spec["isolation_audit_sha256"]
+                or json.loads(paths["reference_audit.json"].read_bytes()) != evidence
+                or conn.execute("SELECT 1 FROM nirs.mysql_active_release WHERE release_id=%s", (VERSION,)).fetchone()):
+            raise ValueError("Invalid recorded admission decision or active release")
+    goals = json.loads(RESERVATION.read_bytes())["target_per_class"]
+    report = dict(status="admitted", admitted=len(events), spec=spec, evidence=evidence, isolation=isolation,
+                  release_contribution={label:spec["counts"].get(label, 0) for label in goals})
+    install_snapshot(OUT / "admission.json", as_json(report))
+    return report
+
+
+def publish(store=None):
+    store = store or Storage()
+    events = sorted(build_events(), key=lambda event:event["id"])
+    evidence = verify_events(events)
+    if not evidence["admissible"]:
+        raise ValueError("Reference verification failed")
+    OUT.mkdir(parents=True, exist_ok=True)
+    existing = _existing_report(store, events, evidence)
+    if existing is not None:
+        return existing
+    isolation = audit_isolation(events, store)
+    design_sha = file_hash(DESIGN)
+    if not isolation["admissible"]:
+        review = dict(status="held_for_review", admitted=0, release=VERSION, candidate_events=len(events),
+                      design_sha256=design_sha, evidence=evidence, isolation=isolation)
+        install_snapshot(OUT / "review.json", as_json(review))
+        return review
+    expected_counts = dict(Counter(r["target"] for r in events))
+    if expected_counts != {"legit":6, "privilege":6} or len({r["group"] for r in events}) != 1:
+        raise ValueError("Admission applies to one complete six-pair group")
+    artifacts = _archives(store, events, evidence, isolation)
+    fingerprint = digest(canonical(events).encode())
+    membership = "\n".join("\t".join((r["id"], r["group"], r["target"])) for r in events)
+    spec = dict(release=VERSION, purpose="independent_mysql_diagnostic", roles=["diagnostic"], dialect="mysql-8.4",
+                rows=len(events), groups=sorted({r["group"] for r in events}), counts=expected_counts,
+                design_sha256=design_sha, row_sha256=fingerprint, membership_sha256=digest(membership.encode()),
+                artifacts=artifacts,
+                reference_audit_sha256=digest(as_json(evidence)), isolation_audit_sha256=digest(as_json(isolation)))
+    with store.write() as conn:
+        others = conn.execute("SELECT release_id FROM nirs.mysql_releases WHERE release_id<>%s", (VERSION,)).fetchall()
+        if sorted(r["release_id"] for r in others) != sorted(isolation["release_ids"]):
+            raise ValueError("Release inventory changed during isolation audit; repeat the audit")
+        previous = conn.execute("SELECT specification,code_artifact FROM nirs.mysql_releases WHERE release_id=%s",
+                                (VERSION,)).fetchone()
+        code = artifacts["register_mysql_diagnostic_p10.py"]
+        if previous:
+            if previous["specification"] != spec or previous["code_artifact"] != code:
+                raise ValueError("Existing diagnostic release differs from the candidate")
+        else:
+            _insert(conn, events, spec, code)
+        _roundtrip(conn, events)
+        active = conn.execute("SELECT 1 FROM nirs.mysql_active_release WHERE release_id=%s", (VERSION,)).fetchone()
+        if active:
+            raise ValueError("Diagnostic release is active in the working detector")
+    return _existing_report(store, events, evidence)
+
+
+if __name__ == "__main__":
+    result = publish()
+    print(result["status"], result["admitted"])

@@ -1,4 +1,4 @@
-"""Reconcile evidence for the independent five-class MySQL diagnostic before admission."""
+"""Report current independent five-class MySQL diagnostic coverage from registered releases."""
 import argparse
 import csv
 import json
@@ -47,7 +47,7 @@ def historical_assignments(store):
                       "model fit. Prediction and LLM indices were checked by ID only.")
 
 
-def run(output=OUT):
+def run(output=None):
     store = Storage()
     public = public_inventory()
     reserve = reserve_inventory(store)
@@ -70,18 +70,24 @@ def run(output=OUT):
             superviz26_registered_events_after_historical_group_screen=
                 public["superviz26"]["remaining_after_historical_group_screen_by_class"].get(label, 0),
             observed_events_in_reserved_synthetic_groups=reserve["synthetic_candidate_events_per_class"][label])
-    summary = dict(purpose="Candidate inventory before diagnostic admission", target_by_difficulty_per_class=
+    admitted = sum(reserve["accepted_per_class"].values())
+    purpose = "Registered independent diagnostic coverage" if admitted else "Candidate inventory before diagnostic admission"
+    summary = dict(purpose=purpose, target_by_difficulty_per_class=
         plan["target_per_difficulty_per_class"], coverage=coverage, public_sources=public,
         context_reservations=reserve, sqlstateguard_historical_assignments=historic,
         current_training_cause_evidence=dict(path=str(CAUSE_AUDIT.relative_to(ROOT).as_posix()),
             sha256=file_hash(CAUSE_AUDIT), train_release=cause["train_release"], operations=cause["operations"],
             evidenced_cause_records=cause["independent_cause_records"], journal=cause["totals"]))
-    output.mkdir(parents=True, exist_ok=True)
-    install_snapshot(output / "inventory.json", as_json(summary))
+    if output is None and not admitted:
+        output = OUT
+    if output is not None:
+        output.mkdir(parents=True, exist_ok=True)
+        install_snapshot(output / "inventory.json", as_json(summary))
     return summary
 
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--output", type=Path, default=OUT)
+    parser.add_argument("--output", type=Path,
+                        help="Directory for a new immutable inventory.json snapshot. By default, print current coverage.")
     print(as_json(run(parser.parse_args().output)["coverage"]).decode())

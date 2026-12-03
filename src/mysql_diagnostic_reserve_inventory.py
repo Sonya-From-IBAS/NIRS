@@ -20,6 +20,7 @@ NON_DIAGNOSTIC_ROLES = {
     "train", "validation", "test", "calibration", "opened_development", "opened_regression",
     "regression_400", "regression_1200", "unused_reservoir", "fresh_public_event",
 }
+DIAGNOSTIC_PURPOSE = "independent_mysql_diagnostic"
 
 
 def _read(name):
@@ -32,19 +33,68 @@ def _table(name, delimiter):
 
 
 def _release_roles(connection):
-    members = connection.execute("""SELECT v.release_id,r.data_role,count(r.record_id) AS n
+    members = connection.execute("""SELECT v.release_id,r.data_role,v.specification->>'purpose' AS purpose,
+        count(r.record_id) AS n
         FROM nirs.mysql_releases v LEFT JOIN nirs.mysql_records r USING(release_id)
-        GROUP BY 1,2 ORDER BY 1,2""").fetchall()
+        GROUP BY 1,2,3 ORDER BY 1,2""").fetchall()
     counts = {}
     for r in members:
-        if r["data_role"] not in NON_DIAGNOSTIC_ROLES:
+        if ((r["data_role"] == "diagnostic") != (r["purpose"] == DIAGNOSTIC_PURPOSE)
+                or r["data_role"] not in NON_DIAGNOSTIC_ROLES | {"diagnostic"}):
             raise ValueError(f"Unreviewed release/role requires census: {r['release_id']} / {r['data_role']}")
         counts.setdefault(r["release_id"], {})[r["data_role"]] = r["n"]
     return counts
 
 
+def _check_manifest(spec, counts, membership, allowed_labels):
+    if (spec.get("roles") != ["diagnostic"] or spec.get("dialect") not in {"mysql", "mysql-8.4"}
+            or not counts or not set(counts) <= set(allowed_labels) or spec.get("counts") != counts
+            or spec.get("rows") != sum(counts.values()) or set(spec.get("groups", [])) != set(membership["groups"])
+            or not all(isinstance(g, str) and g for g in membership["groups"])
+            or len(spec["groups"]) != len(membership["groups"]) or not membership["identities_valid"]
+            or not spec.get("membership_sha256") or spec["membership_sha256"] != membership["seal"]):
+        raise ValueError("Registered diagnostic manifest and current memberships disagree")
+
+
+def _diagnostic_admissions(conn, role_counts, labels):
+    diagnostic = sorted(release for release, counts in role_counts.items() if "diagnostic" in counts)
+    if not diagnostic:
+        return {}, Counter()
+    conflicts = conn.execute("""WITH held AS (
+            SELECT record_id,metadata->>'component' AS component,release_id FROM nirs.mysql_records
+            WHERE release_id=ANY(%s))
+        SELECT EXISTS (SELECT FROM nirs.mysql_active_release WHERE release_id=ANY(%s))
+            OR EXISTS (SELECT FROM held h JOIN nirs.mysql_records r ON h.record_id=r.record_id
+                       AND h.release_id<>r.release_id)
+            OR EXISTS (SELECT FROM (SELECT DISTINCT release_id,component FROM held) h JOIN nirs.mysql_records r
+                       ON h.component=r.metadata->>'component' AND h.release_id<>r.release_id)
+            OR EXISTS (SELECT FROM held h JOIN nirs.dataset_members m ON m.observation_id=h.record_id)
+            AS found""", (diagnostic, diagnostic)).fetchone()["found"]
+    if conflicts:
+        raise ValueError("A diagnostic event, group or release is not isolated")
+    releases, total = {}, Counter()
+    for version in diagnostic:
+        spec = conn.execute("SELECT specification FROM nirs.mysql_releases WHERE release_id=%s",
+                            (version,)).fetchone()["specification"]
+        if spec.get("release") != version or spec.get("purpose") != DIAGNOSTIC_PURPOSE:
+            raise ValueError("Diagnostic manifest identifies a different release or purpose")
+        counts = {r["label"]: r["n"] for r in conn.execute("""SELECT metadata->>'primary_class' AS label,count(*) AS n
+            FROM nirs.mysql_records WHERE release_id=%s AND data_role='diagnostic' GROUP BY 1""", (version,))}
+        membership = conn.execute("""SELECT array_agg(DISTINCT metadata->>'component') AS groups,
+            bool_and(record_id <> '' AND record_id !~ '[[:cntrl:]]' AND metadata->>'component' IS NOT NULL
+                 AND metadata->>'component' !~ '[[:cntrl:]]' AND metadata->>'primary_class' IS NOT NULL
+                 AND target=(metadata->>'primary_class'<>'legit')::integer) AS identities_valid,
+            encode(sha256(convert_to(string_agg(record_id || chr(9) || (metadata->>'component') || chr(9) ||
+                (metadata->>'primary_class'), chr(10) ORDER BY record_id COLLATE "C"),'UTF8')),'hex') AS seal
+            FROM nirs.mysql_records WHERE release_id=%s AND data_role='diagnostic'""", (version,)).fetchone()
+        _check_manifest(spec, counts, membership, labels)
+        releases[version] = dict(counts=counts, groups=len(membership["groups"]), membership_sha256=membership["seal"])
+        total.update(counts)
+    return releases, total
+
+
 def reserve_inventory(store=None):
-    """Metadata-only census. A changed admission ledger or reserved membership requires review."""
+    """Reconcile the original reservation with independently published diagnostic groups."""
     plan = _read("reservation")
     contracts = _read("contracts")["applications"]
     passports = _read("passports")
@@ -75,13 +125,19 @@ def reserve_inventory(store=None):
     with (store or Storage()).connect() as conn:
         conn.execute("SET TRANSACTION ISOLATION LEVEL REPEATABLE READ, READ ONLY")
         role_counts = _release_roles(conn)
+        admitted, accepted = _diagnostic_admissions(conn, role_counts, plan["target_per_class"])
         # Source applications are available either as domains or operation provenance.
-        # Aggregate across all roles without fetching SQL, feature inputs, predictions or labels.
-        collisions = conn.execute("""SELECT r.release_id,r.data_role,count(*) AS records
+        # Return only grouped counts, keeping raw SQL, feature inputs and event labels in PostgreSQL.
+        matching = conn.execute("""SELECT r.release_id,r.data_role,r.metadata->>'primary_class' AS label,count(*) AS records
             FROM nirs.mysql_records r LEFT JOIN nirs.mysql_operations o USING(release_id,operation_id)
             WHERE r.domain=ANY(%s) OR o.provenance->>'application'=ANY(%s)
                 OR o.provenance->>'operation'=ANY(%s) OR r.family=ANY(%s)
-            GROUP BY 1,2 ORDER BY 1,2""", (apps, apps, contract_ops, sorted(families | form_ids))).fetchall()
+            GROUP BY 1,2,3 ORDER BY 1,2,3""", (apps, apps, contract_ops, sorted(families | form_ids))).fetchall()
+        collisions = [r for r in matching if r["release_id"] not in admitted]
+        reserved_events = Counter()
+        for r in matching:
+            if r["release_id"] in admitted:
+                reserved_events[r["label"]] += r["records"]
         reused_ops = conn.execute("""SELECT o.provenance->>'application' AS application,
                 o.provenance->>'operation' AS operation,r.data_role,count(DISTINCT r.record_id) AS distinct_record_ids
             FROM nirs.mysql_records r JOIN nirs.mysql_operations o USING(release_id,operation_id)
@@ -101,8 +157,8 @@ def reserve_inventory(store=None):
     if external["admitted_independent_diagnostic"] or external["admitted_obfuscated"]:
         raise ValueError("Reconcile new admissions in the external pilot")
     return dict(
-        accepted_per_class=plan["accepted_per_class"],
-        synthetic_candidate_events_per_class={k:0 for k in plan["target_per_class"]},
+        accepted_per_class={k:accepted[k] for k in plan["target_per_class"]},
+        synthetic_candidate_events_per_class={k:reserved_events[k] for k in plan["target_per_class"]},
         synthetic_candidate_scope="Materialized events of the named reserved applications, contracts or forms in registered MySQL releases.",
         reserved_contracts=contracts,
         reserved_forms=dict(families=sorted(form_ids), passports_by_direction=dict(sorted(passport_counts.items())),
@@ -118,7 +174,8 @@ def reserve_inventory(store=None):
             modsec_advlearn=dict(waf_input_pairs=external["modsec"]["pairs_with_content_evidence"],
                 original_http_waf_sql_overlap=external["original_http_waf_sql_overlap"],
                 admitted_obfuscated_mysql_events=external["admitted_obfuscated"])),
-        database=dict(release_role_counts=role_counts, historical_general_datasets=previews),
+        database=dict(release_role_counts=role_counts, historical_general_datasets=previews,
+                      **({"independent_diagnostic_releases":admitted} if admitted else {})),
         overlap=dict(reserved_application_contract_or_family=collisions, selector_operation_names_elsewhere=reused_ops,
                      structural_independence_of_future_events="pending actual event IDs, parentage and fingerprints"),
         inputs={name:dict(path=path, sha256=file_hash(ROOT / path)) for name,path in FILES.items()})

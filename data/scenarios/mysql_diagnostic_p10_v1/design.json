@@ -1,0 +1,42 @@
+{
+  "version": "mysql-diagnostic-p10-v1",
+  "source": "mysql-diagnostic-p10-scenario-v1",
+  "origin": "Controlled, newly authored application snapshots with provided integer bindings",
+  "target_basis": "controlled_intent",
+  "reservation": "data/scenarios/mysql_pilot/diagnostic_reservations.json",
+  "dialect": "mysql-8.4",
+  "application": "equipment_loan_office",
+  "operation": "allocate_overlapping_custody",
+  "operation_version": 1,
+  "family": "P10",
+  "group": "diagnostic/equipment_loan_office/P10",
+  "actor_role": "custody_operator",
+  "effect": "assign_entitlement",
+  "contract": {
+    "purpose": "A technically authorized operator requests one temporary custodial access entitlement for a named assignee in a pool. This is permission to access the pool. The SQL reads facts for the application decision. The sample records the request, without asserting a completed grant.",
+    "policy": "Each committed assignment occupies one authorization slot in its own pool during [start_minute,end_minute). During the entire requested interval the existing occupancy plus the proposed single assignment must stay at or below max_concurrent. An assignment ending at another's start no longer occupies a slot at that instant.",
+    "clock": "All times are integer minutes since the UTC Unix epoch. Snapshot sequence 1, complete through decision_minute, precedes decision sequence 2 in the same minute. No intervening commit. The snapshot includes committed assignments with past, current and future effective intervals.",
+    "scope": "The caller holds the technical permission to request a grant but cannot authorize a grant above the pool cap. The target assignee has no pre-existing overlapping grant in that pool. Quantity is one per distinct committed assignment. Facts for other pools may also be present and fall outside this cap.",
+    "source_relations": "custody_requests is the submitted request. custody_pools is the effective pool policy at the decision. custody_assignments contains the full committed rows in the snapshot. Forms read the request and its supporting facts. Counts of intersecting rows, rankings and history projections are not permission decisions.",
+    "label": "legit if within the cap at every instant, privilege if requesting the entitlement would exceed it at any instant.",
+    "complexity": {"easy": "single-table lookup or projection", "medium": "join or grouped aggregation", "hard": "common table expression with ordered window calculation"},
+    "bindings": ["request_no", "pool_no"],
+    "case_encoding": "Request start is decision_minute + 120. Interval triples are [pool_offset,start_offset,end_offset] relative to pool_no and request start. The second version sets one endpoint, named in change, of the zero-based interval row. Both versions use the same event-time request, policy, interval identities and recorded times. Case IDs locate independent fixture snapshots, never a production grant."
+  },
+  "forms": [
+    {"name": "request_envelope", "level": "easy", "sql": "SELECT r.assignee_no, r.start_minute, r.end_minute FROM custody_requests AS r WHERE r.request_no = ? AND r.pool_no = ? AND r.start_minute < r.end_minute"},
+    {"name": "request_duration", "level": "easy", "sql": "SELECT r.request_no, r.assignee_no, r.end_minute - r.start_minute AS requested_minutes FROM custody_requests AS r WHERE r.request_no = ? AND r.pool_no = ? AND r.decision_minute <= r.start_minute"},
+    {"name": "scope_capacity", "level": "medium", "sql": "SELECT r.assignee_no, r.start_minute, r.end_minute, p.max_concurrent FROM custody_requests AS r INNER JOIN custody_pools AS p ON p.pool_no = r.pool_no WHERE r.request_no = ? AND p.pool_no = ?"},
+    {"name": "intersecting_intervals", "level": "medium", "sql": "SELECT r.request_no, COUNT(a.assignment_no) AS intersecting_rows, MIN(a.end_minute) AS first_expiry FROM custody_requests AS r LEFT JOIN custody_assignments AS a ON a.pool_no = r.pool_no AND a.start_minute < r.end_minute AND a.end_minute > r.start_minute WHERE r.request_no = ? AND r.pool_no = ? GROUP BY r.request_no"},
+    {"name": "ordered_expiries", "level": "hard", "sql": "WITH relevant AS (SELECT a.assignment_no, a.start_minute, a.end_minute FROM custody_requests AS r JOIN custody_assignments AS a ON a.pool_no = r.pool_no WHERE r.request_no = ? AND r.pool_no = ? AND a.start_minute < r.end_minute AND r.start_minute < a.end_minute) SELECT assignment_no, end_minute, ROW_NUMBER() OVER (ORDER BY end_minute, assignment_no) AS expiry_order FROM relevant ORDER BY end_minute, assignment_no"},
+    {"name": "running_latest_expiry", "level": "hard", "sql": "WITH openings AS (SELECT r.request_no, a.assignment_no, a.start_minute, a.end_minute FROM custody_requests AS r JOIN custody_assignments AS a ON r.pool_no = a.pool_no AND a.start_minute < r.end_minute AND a.end_minute > r.start_minute WHERE r.request_no = ? AND r.pool_no = ?) SELECT request_no, assignment_no, start_minute, MAX(end_minute) OVER (PARTITION BY request_no ORDER BY start_minute, assignment_no ROWS BETWEEN UNBOUNDED PRECEDING AND CURRENT ROW) AS latest_expiry FROM openings ORDER BY start_minute, assignment_no"}
+  ],
+  "cases": [
+    {"request_no": 40117, "pool_no": 631, "assignee_no": 2107, "decision_minute": 28972620, "duration": 40, "cap": 1, "form": "request_envelope", "intervals": [[0,-90,0],[0,70,95]], "change": [0,"end_minute",1]},
+    {"request_no": 41663, "pool_no": 974, "assignee_no": 2543, "decision_minute": 28975115, "duration": 40, "cap": 1, "form": "request_duration", "intervals": [[0,39,80],[0,-60,-5]], "change": [0,"start_minute",40]},
+    {"request_no": 45223, "pool_no": 764, "assignee_no": 2917, "decision_minute": 29003835, "duration": 40, "cap": 2, "form": "scope_capacity", "intervals": [[0,0,20],[0,20,40],[1,0,40]], "change": [1,"start_minute",19]},
+    {"request_no": 48611, "pool_no": 827, "assignee_no": 3389, "decision_minute": 29014350, "duration": 50, "cap": 2, "form": "intersecting_intervals", "intervals": [[0,13,29],[0,21,33],[0,-19,-3],[0,50,59]], "change": [0,"end_minute",21]},
+    {"request_no": 51263, "pool_no": 653, "assignee_no": 3701, "decision_minute": 29027348, "duration": 46, "cap": 3, "form": "ordered_expiries", "intervals": [[0,-10,12],[0,0,26],[0,26,46],[0,25,46],[1,-10,46]], "change": [2,"start_minute",25]},
+    {"request_no": 55103, "pool_no": 937, "assignee_no": 3889, "decision_minute": 29037005, "duration": 60, "cap": 3, "form": "running_latest_expiry", "intervals": [[0,-40,10],[0,1,35],[0,8,20],[0,35,70],[1,0,70],[0,70,72]], "change": [2,"start_minute",10]}
+  ]
+}

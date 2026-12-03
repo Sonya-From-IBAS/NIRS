@@ -1,0 +1,569 @@
+{
+  "admitted": 12,
+  "evidence": {
+    "admissible": true,
+    "by_class": {
+      "legit": 6,
+      "privilege": 6
+    },
+    "by_difficulty": {
+      "easy": 4,
+      "hard": 4,
+      "medium": 4
+    },
+    "events": 12,
+    "evidence": "Occupancy independently recounted at request start and each in-scope assignment start.",
+    "independent_groups": 1,
+    "operations": 1,
+    "pairs": 6
+  },
+  "isolation": {
+    "admissible": true,
+    "archive": {
+      "distinct_explicit_context_templates_fingerprinted": 0,
+      "distinct_sql_fingerprinted": 7384,
+      "exact_or_id_hits": 0,
+      "lineage_or_operation_hits": 0,
+      "necessary_dot_tokens": 7,
+      "normalized_hits": {
+        "lex": 0,
+        "sha": 0,
+        "shape": 0
+      },
+      "rows": 227315,
+      "rows_with_template_group_id": 162222
+    },
+    "designs": {
+      "catalogs": {
+        "historical_catalog_overlaps": {
+          "lex": 0,
+          "sha": 0,
+          "shape": 0
+        },
+        "historical_templates": 225,
+        "pilot_overlaps": {
+          "application": 0,
+          "lex": 0,
+          "operation": 0,
+          "sha": 0,
+          "shape": 0
+        },
+        "pilot_templates": 112
+      },
+      "heldout_application_or_operation_hits": 0,
+      "input_sha256": {
+        "data/scenarios/mysql_pilot/diagnostic_reservations.json": "9756613fe48a12f4ea87c3c1073dbcb033afb9e4f45df8400700c5d4fa8002e7",
+        "data/scenarios/mysql_reference_study_v1/design.json": "15bf1cd412d37897a975695fd411e454863f5f97a02fcb82ef797992ecdb0dba",
+        "data/scenarios/mysql_split_plan/family_quotas.tsv": "1728fe9b522ea3a754911e35aa95b2f091473392578f6befbe5b258a475270e9",
+        "results/mysql_grouped_split/members.csv.gz": "3b3e3ea81387dc46b398a3cb413a837284dfc24abe3050191b199559f522f8d4"
+      },
+      "reference_study_heldout_contracts": 6,
+      "working_definition_or_family_hits": 0,
+      "working_rules": 23
+    },
+    "historical_usage": {
+      "llm_requests_with_ids": 0,
+      "regex_evaluations_with_ids": 0,
+      "registered_requests": 211
+    },
+    "mysql": {
+      "by_release_and_role": [
+        {
+          "contract_hits": 0,
+          "exact_hits": 0,
+          "lex_hits": 0,
+          "lineage_hits": 0,
+          "published_fingerprints": 0,
+          "release": "mysql-context-corpus-v1",
+          "role": "test",
+          "rows": 900,
+          "shape_hits": 0,
+          "unverified_normalization": 0,
+          "verified_integer_replay": 900
+        },
+        {
+          "contract_hits": 0,
+          "exact_hits": 0,
+          "lex_hits": 0,
+          "lineage_hits": 0,
+          "published_fingerprints": 288,
+          "release": "mysql-context-corpus-v1",
+          "role": "train",
+          "rows": 4200,
+          "shape_hits": 0,
+          "unverified_normalization": 0,
+          "verified_integer_replay": 3912
+        },
+        {
+          "contract_hits": 0,
+          "exact_hits": 0,
+          "lex_hits": 0,
+          "lineage_hits": 0,
+          "published_fingerprints": 0,
+          "release": "mysql-context-corpus-v1",
+          "role": "validation",
+          "rows": 900,
+          "shape_hits": 0,
+          "unverified_normalization": 0,
+          "verified_integer_replay": 900
+        },
+        {
+          "contract_hits": 0,
+          "exact_hits": 0,
+          "lex_hits": 0,
+          "lineage_hits": 0,
+          "published_fingerprints": 0,
+          "release": "mysql-joint-preparation-v1",
+          "role": "test",
+          "rows": 900,
+          "shape_hits": 0,
+          "unverified_normalization": 0,
+          "verified_integer_replay": 900
+        },
+        {
+          "contract_hits": 0,
+          "exact_hits": 0,
+          "lex_hits": 0,
+          "lineage_hits": 0,
+          "published_fingerprints": 2368,
+          "release": "mysql-joint-preparation-v1",
+          "role": "train",
+          "rows": 6280,
+          "shape_hits": 0,
+          "unverified_normalization": 0,
+          "verified_integer_replay": 3912
+        },
+        {
+          "contract_hits": 0,
+          "exact_hits": 0,
+          "lex_hits": 0,
+          "lineage_hits": 0,
+          "published_fingerprints": 0,
+          "release": "mysql-joint-preparation-v1",
+          "role": "validation",
+          "rows": 900,
+          "shape_hits": 0,
+          "unverified_normalization": 0,
+          "verified_integer_replay": 900
+        },
+        {
+          "contract_hits": 0,
+          "exact_hits": 0,
+          "lex_hits": 0,
+          "lineage_hits": 0,
+          "published_fingerprints": 0,
+          "release": "mysql-policy-coverage-pilot-v1",
+          "role": "train",
+          "rows": 48,
+          "shape_hits": 0,
+          "unverified_normalization": 0,
+          "verified_integer_replay": 48
+        },
+        {
+          "contract_hits": 0,
+          "exact_hits": 0,
+          "lex_hits": 0,
+          "lineage_hits": 0,
+          "published_fingerprints": 1688,
+          "release": "mysql-reference-study-train-v1",
+          "role": "train",
+          "rows": 5600,
+          "shape_hits": 0,
+          "unverified_normalization": 0,
+          "verified_integer_replay": 3912
+        },
+        {
+          "contract_hits": 0,
+          "exact_hits": 0,
+          "lex_hits": 0,
+          "lineage_hits": 0,
+          "published_fingerprints": 300,
+          "release": "mysql-reference-study-validation-v1",
+          "role": "validation",
+          "rows": 1200,
+          "shape_hits": 0,
+          "unverified_normalization": 0,
+          "verified_integer_replay": 900
+        },
+        {
+          "contract_hits": 0,
+          "exact_hits": 0,
+          "lex_hits": 0,
+          "lineage_hits": 0,
+          "published_fingerprints": 0,
+          "release": "mysql-superviz-context-v2",
+          "role": "test",
+          "rows": 900,
+          "shape_hits": 0,
+          "unverified_normalization": 0,
+          "verified_integer_replay": 900
+        },
+        {
+          "contract_hits": 0,
+          "exact_hits": 0,
+          "lex_hits": 0,
+          "lineage_hits": 0,
+          "published_fingerprints": 1688,
+          "release": "mysql-superviz-context-v2",
+          "role": "train",
+          "rows": 5600,
+          "shape_hits": 0,
+          "unverified_normalization": 0,
+          "verified_integer_replay": 3912
+        },
+        {
+          "contract_hits": 0,
+          "exact_hits": 0,
+          "lex_hits": 0,
+          "lineage_hits": 0,
+          "published_fingerprints": 0,
+          "release": "mysql-superviz-context-v2",
+          "role": "validation",
+          "rows": 900,
+          "shape_hits": 0,
+          "unverified_normalization": 0,
+          "verified_integer_replay": 900
+        },
+        {
+          "contract_hits": 0,
+          "exact_hits": 0,
+          "lex_hits": 0,
+          "lineage_hits": 0,
+          "published_fingerprints": 468,
+          "release": "mysql-superviz-grouped-source-v1",
+          "role": "fresh_public_event",
+          "rows": 468,
+          "shape_hits": 0,
+          "unverified_normalization": 0,
+          "verified_integer_replay": 0
+        },
+        {
+          "contract_hits": 0,
+          "exact_hits": 0,
+          "lex_hits": 0,
+          "lineage_hits": 0,
+          "published_fingerprints": 300,
+          "release": "mysql-superviz-grouped-v3",
+          "role": "test",
+          "rows": 1200,
+          "shape_hits": 0,
+          "unverified_normalization": 0,
+          "verified_integer_replay": 900
+        },
+        {
+          "contract_hits": 0,
+          "exact_hits": 0,
+          "lex_hits": 0,
+          "lineage_hits": 0,
+          "published_fingerprints": 1688,
+          "release": "mysql-superviz-grouped-v3",
+          "role": "train",
+          "rows": 5600,
+          "shape_hits": 0,
+          "unverified_normalization": 0,
+          "verified_integer_replay": 3912
+        },
+        {
+          "contract_hits": 0,
+          "exact_hits": 0,
+          "lex_hits": 0,
+          "lineage_hits": 0,
+          "published_fingerprints": 300,
+          "release": "mysql-superviz-grouped-v3",
+          "role": "validation",
+          "rows": 1200,
+          "shape_hits": 0,
+          "unverified_normalization": 0,
+          "verified_integer_replay": 900
+        },
+        {
+          "contract_hits": 0,
+          "exact_hits": 0,
+          "lex_hits": 0,
+          "lineage_hits": 0,
+          "published_fingerprints": 5710,
+          "release": "mysql_90b8f1726c0ed14d01cc199c43e41a80fd3c35670c7a073936d5399bfc4b1280",
+          "role": "calibration",
+          "rows": 5710,
+          "shape_hits": 0,
+          "unverified_normalization": 0,
+          "verified_integer_replay": 0
+        },
+        {
+          "contract_hits": 0,
+          "exact_hits": 0,
+          "lex_hits": 0,
+          "lineage_hits": 0,
+          "published_fingerprints": 4960,
+          "release": "mysql_90b8f1726c0ed14d01cc199c43e41a80fd3c35670c7a073936d5399bfc4b1280",
+          "role": "opened_development",
+          "rows": 4960,
+          "shape_hits": 0,
+          "unverified_normalization": 0,
+          "verified_integer_replay": 0
+        },
+        {
+          "contract_hits": 0,
+          "exact_hits": 0,
+          "lex_hits": 0,
+          "lineage_hits": 0,
+          "published_fingerprints": 8745,
+          "release": "mysql_90b8f1726c0ed14d01cc199c43e41a80fd3c35670c7a073936d5399bfc4b1280",
+          "role": "opened_regression",
+          "rows": 8745,
+          "shape_hits": 0,
+          "unverified_normalization": 0,
+          "verified_integer_replay": 0
+        },
+        {
+          "contract_hits": 0,
+          "exact_hits": 0,
+          "lex_hits": 0,
+          "lineage_hits": 0,
+          "published_fingerprints": 1200,
+          "release": "mysql_90b8f1726c0ed14d01cc199c43e41a80fd3c35670c7a073936d5399bfc4b1280",
+          "role": "regression_1200",
+          "rows": 1200,
+          "shape_hits": 0,
+          "unverified_normalization": 0,
+          "verified_integer_replay": 0
+        },
+        {
+          "contract_hits": 0,
+          "exact_hits": 0,
+          "lex_hits": 0,
+          "lineage_hits": 0,
+          "published_fingerprints": 400,
+          "release": "mysql_90b8f1726c0ed14d01cc199c43e41a80fd3c35670c7a073936d5399bfc4b1280",
+          "role": "regression_400",
+          "rows": 400,
+          "shape_hits": 0,
+          "unverified_normalization": 0,
+          "verified_integer_replay": 0
+        },
+        {
+          "contract_hits": 0,
+          "exact_hits": 0,
+          "lex_hits": 0,
+          "lineage_hits": 0,
+          "published_fingerprints": 8630,
+          "release": "mysql_90b8f1726c0ed14d01cc199c43e41a80fd3c35670c7a073936d5399bfc4b1280",
+          "role": "train",
+          "rows": 8630,
+          "shape_hits": 0,
+          "unverified_normalization": 0,
+          "verified_integer_replay": 0
+        },
+        {
+          "contract_hits": 0,
+          "exact_hits": 0,
+          "lex_hits": 0,
+          "lineage_hits": 0,
+          "published_fingerprints": 23679,
+          "release": "mysql_90b8f1726c0ed14d01cc199c43e41a80fd3c35670c7a073936d5399bfc4b1280",
+          "role": "unused_reservoir",
+          "rows": 23679,
+          "shape_hits": 0,
+          "unverified_normalization": 0,
+          "verified_integer_replay": 0
+        },
+        {
+          "contract_hits": 0,
+          "exact_hits": 0,
+          "lex_hits": 0,
+          "lineage_hits": 0,
+          "published_fingerprints": 5710,
+          "release": "mysql_a89b6703ca9264f2438bab1e60ddd8fbc16cb6c13fd92ad852bdc1660e60164a",
+          "role": "calibration",
+          "rows": 5710,
+          "shape_hits": 0,
+          "unverified_normalization": 0,
+          "verified_integer_replay": 0
+        },
+        {
+          "contract_hits": 0,
+          "exact_hits": 0,
+          "lex_hits": 0,
+          "lineage_hits": 0,
+          "published_fingerprints": 4960,
+          "release": "mysql_a89b6703ca9264f2438bab1e60ddd8fbc16cb6c13fd92ad852bdc1660e60164a",
+          "role": "opened_development",
+          "rows": 4960,
+          "shape_hits": 0,
+          "unverified_normalization": 0,
+          "verified_integer_replay": 0
+        },
+        {
+          "contract_hits": 0,
+          "exact_hits": 0,
+          "lex_hits": 0,
+          "lineage_hits": 0,
+          "published_fingerprints": 8745,
+          "release": "mysql_a89b6703ca9264f2438bab1e60ddd8fbc16cb6c13fd92ad852bdc1660e60164a",
+          "role": "opened_regression",
+          "rows": 8745,
+          "shape_hits": 0,
+          "unverified_normalization": 0,
+          "verified_integer_replay": 0
+        },
+        {
+          "contract_hits": 0,
+          "exact_hits": 0,
+          "lex_hits": 0,
+          "lineage_hits": 0,
+          "published_fingerprints": 1200,
+          "release": "mysql_a89b6703ca9264f2438bab1e60ddd8fbc16cb6c13fd92ad852bdc1660e60164a",
+          "role": "regression_1200",
+          "rows": 1200,
+          "shape_hits": 0,
+          "unverified_normalization": 0,
+          "verified_integer_replay": 0
+        },
+        {
+          "contract_hits": 0,
+          "exact_hits": 0,
+          "lex_hits": 0,
+          "lineage_hits": 0,
+          "published_fingerprints": 400,
+          "release": "mysql_a89b6703ca9264f2438bab1e60ddd8fbc16cb6c13fd92ad852bdc1660e60164a",
+          "role": "regression_400",
+          "rows": 400,
+          "shape_hits": 0,
+          "unverified_normalization": 0,
+          "verified_integer_replay": 0
+        },
+        {
+          "contract_hits": 0,
+          "exact_hits": 0,
+          "lex_hits": 0,
+          "lineage_hits": 0,
+          "published_fingerprints": 8630,
+          "release": "mysql_a89b6703ca9264f2438bab1e60ddd8fbc16cb6c13fd92ad852bdc1660e60164a",
+          "role": "train",
+          "rows": 8630,
+          "shape_hits": 0,
+          "unverified_normalization": 0,
+          "verified_integer_replay": 0
+        },
+        {
+          "contract_hits": 0,
+          "exact_hits": 0,
+          "lex_hits": 0,
+          "lineage_hits": 0,
+          "published_fingerprints": 23679,
+          "release": "mysql_a89b6703ca9264f2438bab1e60ddd8fbc16cb6c13fd92ad852bdc1660e60164a",
+          "role": "unused_reservoir",
+          "rows": 23679,
+          "shape_hits": 0,
+          "unverified_normalization": 0,
+          "verified_integer_replay": 0
+        }
+      ],
+      "template_hits": {
+        "lex": 0,
+        "sha": 0,
+        "shape": 0
+      },
+      "templates": 589
+    },
+    "open_pilot": {
+      "rows": 42,
+      "shared_exact_sql": 0,
+      "shared_ids": 0,
+      "shared_pilot_template_fingerprints": {
+        "lex": 0,
+        "sha": 0,
+        "shape": 0
+      },
+      "shared_rendered_hashes_with_selected_sql_or_template": 0
+    },
+    "published_ledgers": {
+      "results/mysql_admission/members.csv.gz": {
+        "rows": 54128,
+        "sha256": "2b4fdecb5c3f0b1d9980dfa8246f5048b7730d978ecdd5a3e883f8711ff50457",
+        "shared": {
+          "application": 0,
+          "campaign": 0,
+          "component": 0,
+          "family": 0,
+          "lex": 0,
+          "lineage": 0,
+          "operation": 0,
+          "pair": 0,
+          "sha": 0,
+          "shape": 0
+        }
+      },
+      "results/mysql_grouped_split/superviz_members.csv.gz": {
+        "rows": 2000,
+        "sha256": "50a98dac7bcdd0957c490ec19514153e334bf434394af84e7f41ce0f1599be7b",
+        "shared": {
+          "application": 0,
+          "campaign": 0,
+          "component": 0,
+          "family": 0,
+          "lex": 0,
+          "lineage": 0,
+          "operation": 0,
+          "pair": 0,
+          "sha": 0,
+          "shape": 0
+        }
+      }
+    },
+    "reasons": [],
+    "release_ids": [
+      "mysql-context-corpus-v1",
+      "mysql-joint-preparation-v1",
+      "mysql-policy-coverage-pilot-v1",
+      "mysql-reference-study-train-v1",
+      "mysql-reference-study-validation-v1",
+      "mysql-superviz-context-v2",
+      "mysql-superviz-grouped-source-v1",
+      "mysql-superviz-grouped-v3",
+      "mysql_90b8f1726c0ed14d01cc199c43e41a80fd3c35670c7a073936d5399bfc4b1280",
+      "mysql_a89b6703ca9264f2438bab1e60ddd8fbc16cb6c13fd92ad852bdc1660e60164a"
+    ],
+    "scope": "All local registered MySQL releases except this diagnostic release. Includes historical observations, recorded Regex evaluations and LLM input/demo IDs. Unregistered manual examples and undocumented use outside the project cannot be inventoried."
+  },
+  "release_contribution": {
+    "exfiltration": 0,
+    "legit": 6,
+    "obfuscated": 0,
+    "privilege": 6,
+    "sqli": 0
+  },
+  "spec": {
+    "artifacts": {
+      "audit_mysql_p10_isolation.py": "7a11920e6ab4708acb38025f519f5bf233e4881cf0da2cb18ff37b16b97f2093",
+      "design.json": "adb4f0b99b264af9723bc4945b4ee83046c7536f658bad7b9196c537186726b9",
+      "isolation_audit.json": "305dd38c3babba838501a3d24bb038d977a4fa31b612e532d56dc17a9fef217d",
+      "observations.jsonl.gz": "e40eeef451425051104f3e26ece2931c779546bf303bdc6c426d4ba752f69cb9",
+      "prepare_mysql_p10_events.py": "8b99da6ee8ac34688b4d445cd9592a68fc0b145334faef9ba7582fb07923b39a",
+      "reference_audit.json": "f1e444003de67926da9472a0a7b8797174f08ea7662136c2ecf823f303ddd66e",
+      "references.jsonl.gz": "b04fd3c63e5f7861f67a40ac93686af363ed4d3ba7e62645fc062001b6c52aac",
+      "register_mysql_diagnostic_p10.py": "fa6718d9e15d8d64ab5fb5d237c315710b63dd8dc535227d8b6efbba4ac7e7ab",
+      "verify_mysql_p10_evidence.py": "d72e08665c3752c01d3aa078ddbc41f2ce00155f5a39b8d6c5c02f9de0fb6d04"
+    },
+    "counts": {
+      "legit": 6,
+      "privilege": 6
+    },
+    "design_sha256": "adb4f0b99b264af9723bc4945b4ee83046c7536f658bad7b9196c537186726b9",
+    "dialect": "mysql-8.4",
+    "groups": [
+      "diagnostic/equipment_loan_office/P10"
+    ],
+    "isolation_audit_sha256": "305dd38c3babba838501a3d24bb038d977a4fa31b612e532d56dc17a9fef217d",
+    "membership_sha256": "db18dc8048d02cf6018297b46bfe09d449cdefe033e125886b479d7e19a0581a",
+    "purpose": "independent_mysql_diagnostic",
+    "reference_audit_sha256": "f1e444003de67926da9472a0a7b8797174f08ea7662136c2ecf823f303ddd66e",
+    "release": "mysql-diagnostic-p10-v1",
+    "roles": [
+      "diagnostic"
+    ],
+    "row_sha256": "c5ffb2df6b8369def0bb473fcb91bc0d0653cfa5ce712feab246629adfb21230",
+    "rows": 12
+  },
+  "status": "admitted"
+}
