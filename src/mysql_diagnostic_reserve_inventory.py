@@ -3,7 +3,7 @@ import csv
 import json
 from collections import Counter
 
-from mysql_batch_reservation import MANIFEST
+from mysql_batch_reservation import MANIFEST, load_reserved_contracts
 from storage import ROOT, Storage, file_hash
 
 
@@ -110,7 +110,7 @@ def reserve_inventory(store=None):
     if (contracts != plan["reserved_contracts"] or families != {r["family"] for r in quotas if r["role"] == "diagnostic"}
             or any(plan["accepted_per_class"].values())):
         raise ValueError("Reconcile the updated stage 4a admission ledger")
-    batch = json.loads(MANIFEST.read_bytes())["contracts"]
+    batch = load_reserved_contracts()
     families.update(r["family"] for r in batch)
     apps = sorted(set(apps) | {r["application"] for r in batch})
     contract_ops = sorted(set(contract_ops) | {r["operation"] for r in batch})
@@ -166,6 +166,7 @@ def reserve_inventory(store=None):
         synthetic_candidate_events_per_class={k:reserved_events[k] for k in plan["target_per_class"]},
         synthetic_candidate_scope="Materialized events of the named reserved applications, contracts or forms in registered MySQL releases.",
         reserved_contracts=contracts, batch_contracts_sha256=file_hash(MANIFEST),
+        **({"o13_contract_sha256":file_hash(MANIFEST.with_name("o13_candidate.json"))} if admitted else {}),
         reserved_forms=dict(families=sorted(form_ids), passports_by_direction=dict(sorted(passport_counts.items())),
             application_names=sorted({p["application"] for p in forms}),
             passports_with_development_operation_and_policy_dimension=sum(

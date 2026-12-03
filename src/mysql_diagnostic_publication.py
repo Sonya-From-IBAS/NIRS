@@ -21,6 +21,13 @@ class Allocation:
     source: str
     attack_class: str
     pairs: int
+    additional_classes: tuple[str, ...] = ()
+
+    def class_counts(self):
+        labels = ("legit", self.attack_class, *self.additional_classes)
+        if type(self.pairs) is not int or self.pairs < 1 or len(set(labels)) != len(labels):
+            raise ValueError("Invalid diagnostic allocation counts or repeated class")
+        return dict.fromkeys(labels, self.pairs)
 
 
 @dataclass(frozen=True)
@@ -165,6 +172,25 @@ def publish_group(group, events, verify_events, audit_isolation, store=None):
     return publish_verified(group, events, verify_events(events), audit_isolation, store)
 
 
+def _allocated_counts(allocations, events):
+    if {r["reference"]["family"] for r in events} != set(allocations):
+        raise ValueError("Admission does not cover the reserved families")
+    if len({r["group"] for r in events}) != len(allocations):
+        raise ValueError("Each reserved family must have its own diagnostic group")
+    if len({r["id"] for r in events}) != len(events):
+        raise ValueError("Duplicate diagnostic event ID")
+    counts = Counter()
+    for family, allocation in allocations.items():
+        subset = [r for r in events if r["reference"]["family"] == family]
+        family_counts = Counter(r["target"] for r in subset)
+        if (family_counts != allocation.class_counts()
+                or {r["reference"]["source"] for r in subset} != {allocation.source}
+                or len({r["group"] for r in subset}) != 1):
+            raise ValueError(f"Incomplete or inconsistent diagnostic allocation for {family}")
+        counts.update(family_counts)
+    return dict(counts)
+
+
 def publish_verified(group, events, evidence, audit_isolation, store=None, *, witnesses=()):
     store = store or Storage()
     events = sorted(events, key=lambda event:event["id"])
@@ -172,6 +198,7 @@ def publish_verified(group, events, evidence, audit_isolation, store=None, *, wi
         raise ValueError("Reference witnesses do not cover the same ordered membership")
     if not evidence["admissible"]:
         raise ValueError("Reference verification failed")
+    expected_counts = _allocated_counts(group.allocations, events)
     group.output.mkdir(parents=True, exist_ok=True)
     existing = _existing_report(group, store, events, evidence, witnesses)
     if existing is not None:
@@ -183,17 +210,6 @@ def publish_verified(group, events, evidence, audit_isolation, store=None, *, wi
                       design_sha256=design_sha, evidence=evidence, isolation=isolation)
         install_snapshot(group.output / "review.json", as_json(review))
         return review
-    expected_counts = dict(Counter(r["target"] for r in events))
-    if {r["reference"]["family"] for r in events} != set(group.allocations):
-        raise ValueError("Admission does not cover the reserved families")
-    if len({r["group"] for r in events}) != len(group.allocations):
-        raise ValueError("Each reserved family must have its own diagnostic group")
-    for family, allocation in group.allocations.items():
-        subset = [r for r in events if r["reference"]["family"] == family]
-        if (Counter(r["target"] for r in subset) != {"legit":allocation.pairs, allocation.attack_class:allocation.pairs}
-                or {r["reference"]["source"] for r in subset} != {allocation.source}
-                or len({r["group"] for r in subset}) != 1):
-            raise ValueError(f"Incomplete or inconsistent diagnostic allocation for {family}")
     artifacts = _archives(group, store, events, evidence, isolation, witnesses)
     fingerprint = digest(canonical(events).encode())
     membership = "\n".join("\t".join((r["id"], r["group"], r["target"])) for r in events)

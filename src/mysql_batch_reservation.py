@@ -7,7 +7,7 @@ MANIFEST = Path(__file__).resolve().parents[1] / "data/scenarios/mysql_diagnosti
 FIELDS = ("application", "operation", "family")
 
 
-def load_reserved_keys(path=None):
+def load_reserved_contracts(path=None):
     path = Path(path) if path is not None else MANIFEST
     contracts = json.loads(path.read_bytes())["contracts"]
     if not isinstance(contracts, list) or not contracts:
@@ -17,8 +17,12 @@ def load_reserved_keys(path=None):
         if candidate["intended_role"] != "diagnostic" or candidate["family"] != "O13":
             raise ValueError("Invalid O13 diagnostic reservation")
         contracts.append(candidate)
+    return contracts
+
+
+def load_reserved_keys(path=None):
     keys = set()
-    for contract in contracts:
+    for contract in load_reserved_contracts(path):
         for field in FIELDS:
             value = contract[field]
             if not isinstance(value, str) or not value.strip() or value != value.strip():

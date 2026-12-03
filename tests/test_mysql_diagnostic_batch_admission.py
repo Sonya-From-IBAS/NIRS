@@ -21,6 +21,24 @@ def member(family, number, field, value, pair):
 
 
 class BatchAdmissionTests(unittest.TestCase):
+    def test_reserved_trios_share_one_source_and_group(self):
+        allocation = publication.Allocation("study", "exfiltration", 6, additional_classes=("obfuscated",))
+        events = [dict(id=f"{label}-{n}", target=label, group="held",
+                       reference={"source": "study", "family": "O13"})
+                  for label in ("legit", "exfiltration", "obfuscated") for n in range(6)]
+        counts = publication._allocated_counts({"O13": allocation}, events)
+        self.assertEqual(counts, {"legit": 6, "exfiltration": 6, "obfuscated": 6})
+        for change in ({"target": "exfiltration"}, {"group": "other"}, {"id": events[0]["id"]},
+                       {"reference": {"source": "other", "family": "O13"}}):
+            with self.subTest(change=change), self.assertRaises(ValueError):
+                publication._allocated_counts({"O13": allocation}, events[:-1] + [dict(events[-1], **change)])
+
+    def test_old_pair_allocation_keeps_its_two_reserved_classes(self):
+        self.assertEqual(publication.Allocation("source", "privilege", 6).class_counts(),
+                         {"legit": 6, "privilege": 6})
+        with self.assertRaisesRegex(ValueError, "repeated class"):
+            publication.Allocation("source", "exfiltration", 6, ("exfiltration",)).class_counts()
+
     def test_exact_sql_used_by_a_different_family_is_detected(self):
         first = member("E08", 1, "field_cc", 47, "cohort")
         second = member("P12", 1, "field_cc", 47, "permit")
