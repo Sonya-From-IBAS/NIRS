@@ -1,0 +1,3274 @@
+{
+  "evaluated_ids_sha256": "579a6c0208712d8319af4b077c8b343ed495c620364eae726668d4027b662527",
+  "folds": {
+    "ctx/mcp_012325643dec4a869afc": {
+      "columns": {
+        "facts": 10,
+        "facts_sql": 2330,
+        "full": 2346
+      },
+      "fit_counts": {
+        "exfiltration": 538,
+        "obfuscated": 466,
+        "privilege": 502,
+        "sqli": 700
+      },
+      "fit_ids_sha256": "9252edcb655860ceb2346beea126bd821965bde42eee65d14af8a75e772480e8",
+      "held_counts": {
+        "exfiltration": 162,
+        "obfuscated": 234,
+        "privilege": 198
+      },
+      "held_ids_sha256": "f91822192be4d0678f45c7263ce3b93c29548ef7f660bdd3f8b460f2dafe3b9b",
+      "methods": {
+        "LinearSVC": {
+          "facts": {
+            "accuracy": 0.7457912457912458,
+            "classes": {
+              "exfiltration": {
+                "correct": 125,
+                "f1": 0.778816199376947,
+                "precision": 0.7861635220125787,
+                "predicted": 159,
+                "recall": 0.7716049382716049,
+                "support": 162
+              },
+              "obfuscated": {
+                "correct": 160,
+                "f1": 0.6794055201698513,
+                "precision": 0.6751054852320675,
+                "predicted": 237,
+                "recall": 0.6837606837606838,
+                "support": 234
+              },
+              "privilege": {
+                "correct": 158,
+                "f1": 0.797979797979798,
+                "precision": 0.797979797979798,
+                "predicted": 198,
+                "recall": 0.797979797979798,
+                "support": 198
+              },
+              "sqli": {
+                "correct": 0,
+                "f1": null,
+                "precision": null,
+                "predicted": 0,
+                "recall": null,
+                "support": 0
+              }
+            },
+            "confusion": [
+              [
+                0,
+                0,
+                0,
+                0
+              ],
+              [
+                0,
+                158,
+                0,
+                40
+              ],
+              [
+                0,
+                0,
+                125,
+                37
+              ],
+              [
+                0,
+                40,
+                34,
+                160
+              ]
+            ],
+            "obfuscated_acceptable": 234,
+            "ordinary_attacks": 360,
+            "ordinary_called_obfuscated": 77,
+            "ordinary_technical_faults": 86,
+            "rows": 594,
+            "technical_faults_called_obfuscated": 77
+          },
+          "facts_sql": {
+            "accuracy": 0.6531986531986532,
+            "classes": {
+              "exfiltration": {
+                "correct": 143,
+                "f1": 0.7447916666666666,
+                "precision": 0.6441441441441441,
+                "predicted": 222,
+                "recall": 0.8827160493827161,
+                "support": 162
+              },
+              "obfuscated": {
+                "correct": 79,
+                "f1": 0.4340659340659341,
+                "precision": 0.6076923076923076,
+                "predicted": 130,
+                "recall": 0.33760683760683763,
+                "support": 234
+              },
+              "privilege": {
+                "correct": 166,
+                "f1": 0.7545454545454545,
+                "precision": 0.6859504132231405,
+                "predicted": 242,
+                "recall": 0.8383838383838383,
+                "support": 198
+              },
+              "sqli": {
+                "correct": 0,
+                "f1": null,
+                "precision": null,
+                "predicted": 0,
+                "recall": null,
+                "support": 0
+              }
+            },
+            "confusion": [
+              [
+                0,
+                0,
+                0,
+                0
+              ],
+              [
+                0,
+                166,
+                0,
+                32
+              ],
+              [
+                0,
+                0,
+                143,
+                19
+              ],
+              [
+                0,
+                76,
+                79,
+                79
+              ]
+            ],
+            "obfuscated_acceptable": 234,
+            "ordinary_attacks": 360,
+            "ordinary_called_obfuscated": 51,
+            "ordinary_technical_faults": 86,
+            "rows": 594,
+            "technical_faults_called_obfuscated": 32
+          },
+          "full": {
+            "accuracy": 0.7239057239057239,
+            "classes": {
+              "exfiltration": {
+                "correct": 141,
+                "f1": 0.7560321715817694,
+                "precision": 0.6682464454976303,
+                "predicted": 211,
+                "recall": 0.8703703703703703,
+                "support": 162
+              },
+              "obfuscated": {
+                "correct": 131,
+                "f1": 0.6150234741784038,
+                "precision": 0.6822916666666666,
+                "predicted": 192,
+                "recall": 0.5598290598290598,
+                "support": 234
+              },
+              "privilege": {
+                "correct": 158,
+                "f1": 0.8123393316195373,
+                "precision": 0.8272251308900523,
+                "predicted": 191,
+                "recall": 0.797979797979798,
+                "support": 198
+              },
+              "sqli": {
+                "correct": 0,
+                "f1": null,
+                "precision": null,
+                "predicted": 0,
+                "recall": null,
+                "support": 0
+              }
+            },
+            "confusion": [
+              [
+                0,
+                0,
+                0,
+                0
+              ],
+              [
+                0,
+                158,
+                0,
+                40
+              ],
+              [
+                0,
+                0,
+                141,
+                21
+              ],
+              [
+                0,
+                33,
+                70,
+                131
+              ]
+            ],
+            "obfuscated_acceptable": 234,
+            "ordinary_attacks": 360,
+            "ordinary_called_obfuscated": 61,
+            "ordinary_technical_faults": 86,
+            "rows": 594,
+            "technical_faults_called_obfuscated": 40
+          }
+        },
+        "LogisticRegression": {
+          "facts": {
+            "accuracy": 0.7070707070707071,
+            "classes": {
+              "exfiltration": {
+                "correct": 144,
+                "f1": 0.7539267015706806,
+                "precision": 0.6545454545454545,
+                "predicted": 220,
+                "recall": 0.8888888888888888,
+                "support": 162
+              },
+              "obfuscated": {
+                "correct": 118,
+                "f1": 0.5756097560975609,
+                "precision": 0.6704545454545454,
+                "predicted": 176,
+                "recall": 0.5042735042735043,
+                "support": 234
+              },
+              "privilege": {
+                "correct": 158,
+                "f1": 0.797979797979798,
+                "precision": 0.797979797979798,
+                "predicted": 198,
+                "recall": 0.797979797979798,
+                "support": 198
+              },
+              "sqli": {
+                "correct": 0,
+                "f1": null,
+                "precision": null,
+                "predicted": 0,
+                "recall": null,
+                "support": 0
+              }
+            },
+            "confusion": [
+              [
+                0,
+                0,
+                0,
+                0
+              ],
+              [
+                0,
+                158,
+                0,
+                40
+              ],
+              [
+                0,
+                0,
+                144,
+                18
+              ],
+              [
+                0,
+                40,
+                76,
+                118
+              ]
+            ],
+            "obfuscated_acceptable": 234,
+            "ordinary_attacks": 360,
+            "ordinary_called_obfuscated": 58,
+            "ordinary_technical_faults": 86,
+            "rows": 594,
+            "technical_faults_called_obfuscated": 58
+          },
+          "facts_sql": {
+            "accuracy": 0.6313131313131313,
+            "classes": {
+              "exfiltration": {
+                "correct": 151,
+                "f1": 0.7312348668280871,
+                "precision": 0.601593625498008,
+                "predicted": 251,
+                "recall": 0.9320987654320988,
+                "support": 162
+              },
+              "obfuscated": {
+                "correct": 45,
+                "f1": 0.2912621359223301,
+                "precision": 0.6,
+                "predicted": 75,
+                "recall": 0.19230769230769232,
+                "support": 234
+              },
+              "privilege": {
+                "correct": 179,
+                "f1": 0.7682403433476395,
+                "precision": 0.667910447761194,
+                "predicted": 268,
+                "recall": 0.9040404040404041,
+                "support": 198
+              },
+              "sqli": {
+                "correct": 0,
+                "f1": null,
+                "precision": null,
+                "predicted": 0,
+                "recall": null,
+                "support": 0
+              }
+            },
+            "confusion": [
+              [
+                0,
+                0,
+                0,
+                0
+              ],
+              [
+                0,
+                179,
+                0,
+                19
+              ],
+              [
+                0,
+                0,
+                151,
+                11
+              ],
+              [
+                0,
+                89,
+                100,
+                45
+              ]
+            ],
+            "obfuscated_acceptable": 234,
+            "ordinary_attacks": 360,
+            "ordinary_called_obfuscated": 30,
+            "ordinary_technical_faults": 86,
+            "rows": 594,
+            "technical_faults_called_obfuscated": 23
+          },
+          "full": {
+            "accuracy": 0.7272727272727273,
+            "classes": {
+              "exfiltration": {
+                "correct": 142,
+                "f1": 0.773841961852861,
+                "precision": 0.6926829268292682,
+                "predicted": 205,
+                "recall": 0.8765432098765432,
+                "support": 162
+              },
+              "obfuscated": {
+                "correct": 121,
+                "f1": 0.599009900990099,
+                "precision": 0.711764705882353,
+                "predicted": 170,
+                "recall": 0.5170940170940171,
+                "support": 234
+              },
+              "privilege": {
+                "correct": 169,
+                "f1": 0.8105515587529976,
+                "precision": 0.771689497716895,
+                "predicted": 219,
+                "recall": 0.8535353535353535,
+                "support": 198
+              },
+              "sqli": {
+                "correct": 0,
+                "f1": null,
+                "precision": null,
+                "predicted": 0,
+                "recall": null,
+                "support": 0
+              }
+            },
+            "confusion": [
+              [
+                0,
+                0,
+                0,
+                0
+              ],
+              [
+                0,
+                169,
+                0,
+                29
+              ],
+              [
+                0,
+                0,
+                142,
+                20
+              ],
+              [
+                0,
+                50,
+                63,
+                121
+              ]
+            ],
+            "obfuscated_acceptable": 234,
+            "ordinary_attacks": 360,
+            "ordinary_called_obfuscated": 49,
+            "ordinary_technical_faults": 86,
+            "rows": 594,
+            "technical_faults_called_obfuscated": 38
+          }
+        },
+        "RandomForest": {
+          "facts": {
+            "accuracy": 0.7205387205387206,
+            "classes": {
+              "exfiltration": {
+                "correct": 133,
+                "f1": 0.7556818181818182,
+                "precision": 0.7,
+                "predicted": 190,
+                "recall": 0.8209876543209876,
+                "support": 162
+              },
+              "obfuscated": {
+                "correct": 137,
+                "f1": 0.6227272727272727,
+                "precision": 0.6650485436893204,
+                "predicted": 206,
+                "recall": 0.5854700854700855,
+                "support": 234
+              },
+              "privilege": {
+                "correct": 158,
+                "f1": 0.797979797979798,
+                "precision": 0.797979797979798,
+                "predicted": 198,
+                "recall": 0.797979797979798,
+                "support": 198
+              },
+              "sqli": {
+                "correct": 0,
+                "f1": null,
+                "precision": null,
+                "predicted": 0,
+                "recall": null,
+                "support": 0
+              }
+            },
+            "confusion": [
+              [
+                0,
+                0,
+                0,
+                0
+              ],
+              [
+                0,
+                158,
+                0,
+                40
+              ],
+              [
+                0,
+                0,
+                133,
+                29
+              ],
+              [
+                0,
+                40,
+                57,
+                137
+              ]
+            ],
+            "obfuscated_acceptable": 234,
+            "ordinary_attacks": 360,
+            "ordinary_called_obfuscated": 69,
+            "ordinary_technical_faults": 86,
+            "rows": 594,
+            "technical_faults_called_obfuscated": 69
+          },
+          "facts_sql": {
+            "accuracy": 0.6127946127946128,
+            "classes": {
+              "exfiltration": {
+                "correct": 157,
+                "f1": 0.728538283062645,
+                "precision": 0.5836431226765799,
+                "predicted": 269,
+                "recall": 0.9691358024691358,
+                "support": 162
+              },
+              "obfuscated": {
+                "correct": 18,
+                "f1": 0.13953488372093023,
+                "precision": 0.75,
+                "predicted": 24,
+                "recall": 0.07692307692307693,
+                "support": 234
+              },
+              "privilege": {
+                "correct": 189,
+                "f1": 0.7636363636363637,
+                "precision": 0.6363636363636364,
+                "predicted": 297,
+                "recall": 0.9545454545454546,
+                "support": 198
+              },
+              "sqli": {
+                "correct": 0,
+                "f1": 0.0,
+                "precision": 0.0,
+                "predicted": 4,
+                "recall": null,
+                "support": 0
+              }
+            },
+            "confusion": [
+              [
+                0,
+                0,
+                0,
+                0
+              ],
+              [
+                4,
+                189,
+                2,
+                3
+              ],
+              [
+                0,
+                2,
+                157,
+                3
+              ],
+              [
+                0,
+                106,
+                110,
+                18
+              ]
+            ],
+            "obfuscated_acceptable": 234,
+            "ordinary_attacks": 360,
+            "ordinary_called_obfuscated": 6,
+            "ordinary_technical_faults": 86,
+            "rows": 594,
+            "technical_faults_called_obfuscated": 6
+          },
+          "full": {
+            "accuracy": 0.5993265993265994,
+            "classes": {
+              "exfiltration": {
+                "correct": 159,
+                "f1": 0.724373576309795,
+                "precision": 0.5740072202166066,
+                "predicted": 277,
+                "recall": 0.9814814814814815,
+                "support": 162
+              },
+              "obfuscated": {
+                "correct": 6,
+                "f1": 0.04918032786885246,
+                "precision": 0.6,
+                "predicted": 10,
+                "recall": 0.02564102564102564,
+                "support": 234
+              },
+              "privilege": {
+                "correct": 191,
+                "f1": 0.7624750499001997,
+                "precision": 0.6303630363036303,
+                "predicted": 303,
+                "recall": 0.9646464646464646,
+                "support": 198
+              },
+              "sqli": {
+                "correct": 0,
+                "f1": 0.0,
+                "precision": 0.0,
+                "predicted": 4,
+                "recall": null,
+                "support": 0
+              }
+            },
+            "confusion": [
+              [
+                0,
+                0,
+                0,
+                0
+              ],
+              [
+                4,
+                191,
+                0,
+                3
+              ],
+              [
+                0,
+                2,
+                159,
+                1
+              ],
+              [
+                0,
+                110,
+                118,
+                6
+              ]
+            ],
+            "obfuscated_acceptable": 234,
+            "ordinary_attacks": 360,
+            "ordinary_called_obfuscated": 4,
+            "ordinary_technical_faults": 86,
+            "rows": 594,
+            "technical_faults_called_obfuscated": 4
+          }
+        }
+      }
+    },
+    "ctx/mcp_01c4532623925502a8e5": {
+      "columns": {
+        "facts": 10,
+        "facts_sql": 2256,
+        "full": 2272
+      },
+      "fit_counts": {
+        "exfiltration": 443,
+        "obfuscated": 556,
+        "privilege": 488,
+        "sqli": 700
+      },
+      "fit_ids_sha256": "fd5ace7ea4b265aad19957667696c135a14359570c44764f354c60db948a7b5a",
+      "held_counts": {
+        "exfiltration": 257,
+        "obfuscated": 144,
+        "privilege": 212
+      },
+      "held_ids_sha256": "d0c7a6da054bf3e3ca136950cdce8d2037505408e02e250dd5c483ecb9a6dd26",
+      "methods": {
+        "LinearSVC": {
+          "facts": {
+            "accuracy": 0.732463295269168,
+            "classes": {
+              "exfiltration": {
+                "correct": 186,
+                "f1": 0.7965738758029979,
+                "precision": 0.8857142857142857,
+                "predicted": 210,
+                "recall": 0.7237354085603113,
+                "support": 257
+              },
+              "obfuscated": {
+                "correct": 97,
+                "f1": 0.5418994413407822,
+                "precision": 0.4532710280373832,
+                "predicted": 214,
+                "recall": 0.6736111111111112,
+                "support": 144
+              },
+              "privilege": {
+                "correct": 166,
+                "f1": 0.827930174563591,
+                "precision": 0.8783068783068783,
+                "predicted": 189,
+                "recall": 0.7830188679245284,
+                "support": 212
+              },
+              "sqli": {
+                "correct": 0,
+                "f1": null,
+                "precision": null,
+                "predicted": 0,
+                "recall": null,
+                "support": 0
+              }
+            },
+            "confusion": [
+              [
+                0,
+                0,
+                0,
+                0
+              ],
+              [
+                0,
+                166,
+                0,
+                46
+              ],
+              [
+                0,
+                0,
+                186,
+                71
+              ],
+              [
+                0,
+                23,
+                24,
+                97
+              ]
+            ],
+            "obfuscated_acceptable": 144,
+            "ordinary_attacks": 469,
+            "ordinary_called_obfuscated": 117,
+            "ordinary_technical_faults": 132,
+            "rows": 613,
+            "technical_faults_called_obfuscated": 117
+          },
+          "facts_sql": {
+            "accuracy": 0.7292006525285482,
+            "classes": {
+              "exfiltration": {
+                "correct": 190,
+                "f1": 0.8,
+                "precision": 0.8715596330275229,
+                "predicted": 218,
+                "recall": 0.7392996108949417,
+                "support": 257
+              },
+              "obfuscated": {
+                "correct": 90,
+                "f1": 0.5202312138728323,
+                "precision": 0.44554455445544555,
+                "predicted": 202,
+                "recall": 0.625,
+                "support": 144
+              },
+              "privilege": {
+                "correct": 167,
+                "f1": 0.8246913580246914,
+                "precision": 0.8652849740932642,
+                "predicted": 193,
+                "recall": 0.7877358490566038,
+                "support": 212
+              },
+              "sqli": {
+                "correct": 0,
+                "f1": null,
+                "precision": null,
+                "predicted": 0,
+                "recall": null,
+                "support": 0
+              }
+            },
+            "confusion": [
+              [
+                0,
+                0,
+                0,
+                0
+              ],
+              [
+                0,
+                167,
+                0,
+                45
+              ],
+              [
+                0,
+                0,
+                190,
+                67
+              ],
+              [
+                0,
+                26,
+                28,
+                90
+              ]
+            ],
+            "obfuscated_acceptable": 144,
+            "ordinary_attacks": 469,
+            "ordinary_called_obfuscated": 112,
+            "ordinary_technical_faults": 132,
+            "rows": 613,
+            "technical_faults_called_obfuscated": 104
+          },
+          "full": {
+            "accuracy": 0.7601957585644372,
+            "classes": {
+              "exfiltration": {
+                "correct": 163,
+                "f1": 0.7581395348837209,
+                "precision": 0.9421965317919075,
+                "predicted": 173,
+                "recall": 0.6342412451361867,
+                "support": 257
+              },
+              "obfuscated": {
+                "correct": 134,
+                "f1": 0.7034120734908137,
+                "precision": 0.5654008438818565,
+                "predicted": 237,
+                "recall": 0.9305555555555556,
+                "support": 144
+              },
+              "privilege": {
+                "correct": 169,
+                "f1": 0.8144578313253013,
+                "precision": 0.8325123152709359,
+                "predicted": 203,
+                "recall": 0.7971698113207547,
+                "support": 212
+              },
+              "sqli": {
+                "correct": 0,
+                "f1": null,
+                "precision": null,
+                "predicted": 0,
+                "recall": null,
+                "support": 0
+              }
+            },
+            "confusion": [
+              [
+                0,
+                0,
+                0,
+                0
+              ],
+              [
+                0,
+                169,
+                0,
+                43
+              ],
+              [
+                0,
+                34,
+                163,
+                60
+              ],
+              [
+                0,
+                0,
+                10,
+                134
+              ]
+            ],
+            "obfuscated_acceptable": 144,
+            "ordinary_attacks": 469,
+            "ordinary_called_obfuscated": 103,
+            "ordinary_technical_faults": 132,
+            "rows": 613,
+            "technical_faults_called_obfuscated": 86
+          }
+        },
+        "LogisticRegression": {
+          "facts": {
+            "accuracy": 0.7373572593800979,
+            "classes": {
+              "exfiltration": {
+                "correct": 192,
+                "f1": 0.8067226890756303,
+                "precision": 0.8767123287671232,
+                "predicted": 219,
+                "recall": 0.7470817120622568,
+                "support": 257
+              },
+              "obfuscated": {
+                "correct": 94,
+                "f1": 0.5386819484240688,
+                "precision": 0.4585365853658537,
+                "predicted": 205,
+                "recall": 0.6527777777777778,
+                "support": 144
+              },
+              "privilege": {
+                "correct": 166,
+                "f1": 0.827930174563591,
+                "precision": 0.8783068783068783,
+                "predicted": 189,
+                "recall": 0.7830188679245284,
+                "support": 212
+              },
+              "sqli": {
+                "correct": 0,
+                "f1": null,
+                "precision": null,
+                "predicted": 0,
+                "recall": null,
+                "support": 0
+              }
+            },
+            "confusion": [
+              [
+                0,
+                0,
+                0,
+                0
+              ],
+              [
+                0,
+                166,
+                0,
+                46
+              ],
+              [
+                0,
+                0,
+                192,
+                65
+              ],
+              [
+                0,
+                23,
+                27,
+                94
+              ]
+            ],
+            "obfuscated_acceptable": 144,
+            "ordinary_attacks": 469,
+            "ordinary_called_obfuscated": 111,
+            "ordinary_technical_faults": 132,
+            "rows": 613,
+            "technical_faults_called_obfuscated": 111
+          },
+          "facts_sql": {
+            "accuracy": 0.7471451876019576,
+            "classes": {
+              "exfiltration": {
+                "correct": 213,
+                "f1": 0.83203125,
+                "precision": 0.8352941176470589,
+                "predicted": 255,
+                "recall": 0.8287937743190662,
+                "support": 257
+              },
+              "obfuscated": {
+                "correct": 56,
+                "f1": 0.41947565543071164,
+                "precision": 0.45528455284552843,
+                "predicted": 123,
+                "recall": 0.3888888888888889,
+                "support": 144
+              },
+              "privilege": {
+                "correct": 189,
+                "f1": 0.8456375838926175,
+                "precision": 0.8042553191489362,
+                "predicted": 235,
+                "recall": 0.8915094339622641,
+                "support": 212
+              },
+              "sqli": {
+                "correct": 0,
+                "f1": null,
+                "precision": null,
+                "predicted": 0,
+                "recall": null,
+                "support": 0
+              }
+            },
+            "confusion": [
+              [
+                0,
+                0,
+                0,
+                0
+              ],
+              [
+                0,
+                189,
+                0,
+                23
+              ],
+              [
+                0,
+                0,
+                213,
+                44
+              ],
+              [
+                0,
+                46,
+                42,
+                56
+              ]
+            ],
+            "obfuscated_acceptable": 144,
+            "ordinary_attacks": 469,
+            "ordinary_called_obfuscated": 67,
+            "ordinary_technical_faults": 132,
+            "rows": 613,
+            "technical_faults_called_obfuscated": 67
+          },
+          "full": {
+            "accuracy": 0.7308319738988581,
+            "classes": {
+              "exfiltration": {
+                "correct": 172,
+                "f1": 0.7445887445887446,
+                "precision": 0.8390243902439024,
+                "predicted": 205,
+                "recall": 0.669260700389105,
+                "support": 257
+              },
+              "obfuscated": {
+                "correct": 100,
+                "f1": 0.6153846153846154,
+                "precision": 0.5524861878453039,
+                "predicted": 181,
+                "recall": 0.6944444444444444,
+                "support": 144
+              },
+              "privilege": {
+                "correct": 176,
+                "f1": 0.8018223234624146,
+                "precision": 0.775330396475771,
+                "predicted": 227,
+                "recall": 0.8301886792452831,
+                "support": 212
+              },
+              "sqli": {
+                "correct": 0,
+                "f1": null,
+                "precision": null,
+                "predicted": 0,
+                "recall": null,
+                "support": 0
+              }
+            },
+            "confusion": [
+              [
+                0,
+                0,
+                0,
+                0
+              ],
+              [
+                0,
+                176,
+                0,
+                36
+              ],
+              [
+                0,
+                40,
+                172,
+                45
+              ],
+              [
+                0,
+                11,
+                33,
+                100
+              ]
+            ],
+            "obfuscated_acceptable": 144,
+            "ordinary_attacks": 469,
+            "ordinary_called_obfuscated": 81,
+            "ordinary_technical_faults": 132,
+            "rows": 613,
+            "technical_faults_called_obfuscated": 78
+          }
+        },
+        "RandomForest": {
+          "facts": {
+            "accuracy": 0.732463295269168,
+            "classes": {
+              "exfiltration": {
+                "correct": 186,
+                "f1": 0.7965738758029979,
+                "precision": 0.8857142857142857,
+                "predicted": 210,
+                "recall": 0.7237354085603113,
+                "support": 257
+              },
+              "obfuscated": {
+                "correct": 97,
+                "f1": 0.5418994413407822,
+                "precision": 0.4532710280373832,
+                "predicted": 214,
+                "recall": 0.6736111111111112,
+                "support": 144
+              },
+              "privilege": {
+                "correct": 166,
+                "f1": 0.827930174563591,
+                "precision": 0.8783068783068783,
+                "predicted": 189,
+                "recall": 0.7830188679245284,
+                "support": 212
+              },
+              "sqli": {
+                "correct": 0,
+                "f1": null,
+                "precision": null,
+                "predicted": 0,
+                "recall": null,
+                "support": 0
+              }
+            },
+            "confusion": [
+              [
+                0,
+                0,
+                0,
+                0
+              ],
+              [
+                0,
+                166,
+                0,
+                46
+              ],
+              [
+                0,
+                0,
+                186,
+                71
+              ],
+              [
+                0,
+                23,
+                24,
+                97
+              ]
+            ],
+            "obfuscated_acceptable": 144,
+            "ordinary_attacks": 469,
+            "ordinary_called_obfuscated": 117,
+            "ordinary_technical_faults": 132,
+            "rows": 613,
+            "technical_faults_called_obfuscated": 117
+          },
+          "facts_sql": {
+            "accuracy": 0.7438825448613376,
+            "classes": {
+              "exfiltration": {
+                "correct": 193,
+                "f1": 0.8092243186582809,
+                "precision": 0.8772727272727273,
+                "predicted": 220,
+                "recall": 0.7509727626459144,
+                "support": 257
+              },
+              "obfuscated": {
+                "correct": 81,
+                "f1": 0.5126582278481012,
+                "precision": 0.47093023255813954,
+                "predicted": 172,
+                "recall": 0.5625,
+                "support": 144
+              },
+              "privilege": {
+                "correct": 182,
+                "f1": 0.8406466512702079,
+                "precision": 0.8235294117647058,
+                "predicted": 221,
+                "recall": 0.8584905660377359,
+                "support": 212
+              },
+              "sqli": {
+                "correct": 0,
+                "f1": null,
+                "precision": null,
+                "predicted": 0,
+                "recall": null,
+                "support": 0
+              }
+            },
+            "confusion": [
+              [
+                0,
+                0,
+                0,
+                0
+              ],
+              [
+                0,
+                182,
+                0,
+                30
+              ],
+              [
+                0,
+                3,
+                193,
+                61
+              ],
+              [
+                0,
+                36,
+                27,
+                81
+              ]
+            ],
+            "obfuscated_acceptable": 144,
+            "ordinary_attacks": 469,
+            "ordinary_called_obfuscated": 91,
+            "ordinary_technical_faults": 132,
+            "rows": 613,
+            "technical_faults_called_obfuscated": 84
+          },
+          "full": {
+            "accuracy": 0.6835236541598695,
+            "classes": {
+              "exfiltration": {
+                "correct": 154,
+                "f1": 0.6859688195991092,
+                "precision": 0.8020833333333334,
+                "predicted": 192,
+                "recall": 0.5992217898832685,
+                "support": 257
+              },
+              "obfuscated": {
+                "correct": 86,
+                "f1": 0.5752508361204013,
+                "precision": 0.5548387096774193,
+                "predicted": 155,
+                "recall": 0.5972222222222222,
+                "support": 144
+              },
+              "privilege": {
+                "correct": 179,
+                "f1": 0.750524109014675,
+                "precision": 0.6754716981132075,
+                "predicted": 265,
+                "recall": 0.8443396226415094,
+                "support": 212
+              },
+              "sqli": {
+                "correct": 0,
+                "f1": 0.0,
+                "precision": 0.0,
+                "predicted": 1,
+                "recall": null,
+                "support": 0
+              }
+            },
+            "confusion": [
+              [
+                0,
+                0,
+                0,
+                0
+              ],
+              [
+                0,
+                179,
+                0,
+                33
+              ],
+              [
+                1,
+                66,
+                154,
+                36
+              ],
+              [
+                0,
+                20,
+                38,
+                86
+              ]
+            ],
+            "obfuscated_acceptable": 144,
+            "ordinary_attacks": 469,
+            "ordinary_called_obfuscated": 69,
+            "ordinary_technical_faults": 132,
+            "rows": 613,
+            "technical_faults_called_obfuscated": 66
+          }
+        }
+      }
+    },
+    "ctx/mcp_020ca5728c908871361e": {
+      "columns": {
+        "facts": 10,
+        "facts_sql": 2372,
+        "full": 2388
+      },
+      "fit_counts": {
+        "exfiltration": 456,
+        "obfuscated": 479,
+        "privilege": 503,
+        "sqli": 700
+      },
+      "fit_ids_sha256": "32bc832f0321cac419212898ccea7939bc9cacf4a636d31b40982d4e18650b06",
+      "held_counts": {
+        "exfiltration": 244,
+        "obfuscated": 221,
+        "privilege": 197
+      },
+      "held_ids_sha256": "582a9d77ddbbe89cf899136355fffeadd74adab09ae84040f3ae4236e379dd00",
+      "methods": {
+        "LinearSVC": {
+          "facts": {
+            "accuracy": 0.7447129909365559,
+            "classes": {
+              "exfiltration": {
+                "correct": 192,
+                "f1": 0.8016701461377871,
+                "precision": 0.8170212765957446,
+                "predicted": 235,
+                "recall": 0.7868852459016393,
+                "support": 244
+              },
+              "obfuscated": {
+                "correct": 150,
+                "f1": 0.6396588486140725,
+                "precision": 0.6048387096774194,
+                "predicted": 248,
+                "recall": 0.6787330316742082,
+                "support": 221
+              },
+              "privilege": {
+                "correct": 151,
+                "f1": 0.8031914893617021,
+                "precision": 0.8435754189944135,
+                "predicted": 179,
+                "recall": 0.766497461928934,
+                "support": 197
+              },
+              "sqli": {
+                "correct": 0,
+                "f1": null,
+                "precision": null,
+                "predicted": 0,
+                "recall": null,
+                "support": 0
+              }
+            },
+            "confusion": [
+              [
+                0,
+                0,
+                0,
+                0
+              ],
+              [
+                0,
+                151,
+                0,
+                46
+              ],
+              [
+                0,
+                0,
+                192,
+                52
+              ],
+              [
+                0,
+                28,
+                43,
+                150
+              ]
+            ],
+            "obfuscated_acceptable": 221,
+            "ordinary_attacks": 441,
+            "ordinary_called_obfuscated": 98,
+            "ordinary_technical_faults": 121,
+            "rows": 662,
+            "technical_faults_called_obfuscated": 98
+          },
+          "facts_sql": {
+            "accuracy": 0.6842900302114804,
+            "classes": {
+              "exfiltration": {
+                "correct": 165,
+                "f1": 0.7284768211920529,
+                "precision": 0.7894736842105263,
+                "predicted": 209,
+                "recall": 0.6762295081967213,
+                "support": 244
+              },
+              "obfuscated": {
+                "correct": 148,
+                "f1": 0.5861386138613861,
+                "precision": 0.5211267605633803,
+                "predicted": 284,
+                "recall": 0.669683257918552,
+                "support": 221
+              },
+              "privilege": {
+                "correct": 140,
+                "f1": 0.7650273224043715,
+                "precision": 0.8284023668639053,
+                "predicted": 169,
+                "recall": 0.7106598984771574,
+                "support": 197
+              },
+              "sqli": {
+                "correct": 0,
+                "f1": null,
+                "precision": null,
+                "predicted": 0,
+                "recall": null,
+                "support": 0
+              }
+            },
+            "confusion": [
+              [
+                0,
+                0,
+                0,
+                0
+              ],
+              [
+                0,
+                140,
+                0,
+                57
+              ],
+              [
+                0,
+                0,
+                165,
+                79
+              ],
+              [
+                0,
+                29,
+                44,
+                148
+              ]
+            ],
+            "obfuscated_acceptable": 221,
+            "ordinary_attacks": 441,
+            "ordinary_called_obfuscated": 136,
+            "ordinary_technical_faults": 121,
+            "rows": 662,
+            "technical_faults_called_obfuscated": 88
+          },
+          "full": {
+            "accuracy": 0.770392749244713,
+            "classes": {
+              "exfiltration": {
+                "correct": 176,
+                "f1": 0.7619047619047619,
+                "precision": 0.8073394495412844,
+                "predicted": 218,
+                "recall": 0.7213114754098361,
+                "support": 244
+              },
+              "obfuscated": {
+                "correct": 164,
+                "f1": 0.6833333333333333,
+                "precision": 0.6332046332046332,
+                "predicted": 259,
+                "recall": 0.7420814479638009,
+                "support": 221
+              },
+              "privilege": {
+                "correct": 170,
+                "f1": 0.8900523560209425,
+                "precision": 0.918918918918919,
+                "predicted": 185,
+                "recall": 0.8629441624365483,
+                "support": 197
+              },
+              "sqli": {
+                "correct": 0,
+                "f1": null,
+                "precision": null,
+                "predicted": 0,
+                "recall": null,
+                "support": 0
+              }
+            },
+            "confusion": [
+              [
+                0,
+                0,
+                0,
+                0
+              ],
+              [
+                0,
+                170,
+                0,
+                27
+              ],
+              [
+                0,
+                0,
+                176,
+                68
+              ],
+              [
+                0,
+                15,
+                42,
+                164
+              ]
+            ],
+            "obfuscated_acceptable": 221,
+            "ordinary_attacks": 441,
+            "ordinary_called_obfuscated": 95,
+            "ordinary_technical_faults": 121,
+            "rows": 662,
+            "technical_faults_called_obfuscated": 67
+          }
+        },
+        "LogisticRegression": {
+          "facts": {
+            "accuracy": 0.7250755287009063,
+            "classes": {
+              "exfiltration": {
+                "correct": 213,
+                "f1": 0.8022598870056498,
+                "precision": 0.7421602787456446,
+                "predicted": 287,
+                "recall": 0.8729508196721312,
+                "support": 244
+              },
+              "obfuscated": {
+                "correct": 113,
+                "f1": 0.553921568627451,
+                "precision": 0.6042780748663101,
+                "predicted": 187,
+                "recall": 0.5113122171945701,
+                "support": 221
+              },
+              "privilege": {
+                "correct": 154,
+                "f1": 0.8,
+                "precision": 0.8191489361702128,
+                "predicted": 188,
+                "recall": 0.7817258883248731,
+                "support": 197
+              },
+              "sqli": {
+                "correct": 0,
+                "f1": null,
+                "precision": null,
+                "predicted": 0,
+                "recall": null,
+                "support": 0
+              }
+            },
+            "confusion": [
+              [
+                0,
+                0,
+                0,
+                0
+              ],
+              [
+                0,
+                154,
+                0,
+                43
+              ],
+              [
+                0,
+                0,
+                213,
+                31
+              ],
+              [
+                0,
+                34,
+                74,
+                113
+              ]
+            ],
+            "obfuscated_acceptable": 221,
+            "ordinary_attacks": 441,
+            "ordinary_called_obfuscated": 74,
+            "ordinary_technical_faults": 121,
+            "rows": 662,
+            "technical_faults_called_obfuscated": 74
+          },
+          "facts_sql": {
+            "accuracy": 0.6903323262839879,
+            "classes": {
+              "exfiltration": {
+                "correct": 199,
+                "f1": 0.763915547024952,
+                "precision": 0.7184115523465704,
+                "predicted": 277,
+                "recall": 0.8155737704918032,
+                "support": 244
+              },
+              "obfuscated": {
+                "correct": 103,
+                "f1": 0.5012165450121655,
+                "precision": 0.5421052631578948,
+                "predicted": 190,
+                "recall": 0.4660633484162896,
+                "support": 221
+              },
+              "privilege": {
+                "correct": 155,
+                "f1": 0.7908163265306123,
+                "precision": 0.7948717948717948,
+                "predicted": 195,
+                "recall": 0.7868020304568528,
+                "support": 197
+              },
+              "sqli": {
+                "correct": 0,
+                "f1": null,
+                "precision": null,
+                "predicted": 0,
+                "recall": null,
+                "support": 0
+              }
+            },
+            "confusion": [
+              [
+                0,
+                0,
+                0,
+                0
+              ],
+              [
+                0,
+                155,
+                0,
+                42
+              ],
+              [
+                0,
+                0,
+                199,
+                45
+              ],
+              [
+                0,
+                40,
+                78,
+                103
+              ]
+            ],
+            "obfuscated_acceptable": 221,
+            "ordinary_attacks": 441,
+            "ordinary_called_obfuscated": 87,
+            "ordinary_technical_faults": 121,
+            "rows": 662,
+            "technical_faults_called_obfuscated": 60
+          },
+          "full": {
+            "accuracy": 0.7749244712990937,
+            "classes": {
+              "exfiltration": {
+                "correct": 178,
+                "f1": 0.7639484978540773,
+                "precision": 0.8018018018018018,
+                "predicted": 222,
+                "recall": 0.7295081967213115,
+                "support": 244
+              },
+              "obfuscated": {
+                "correct": 162,
+                "f1": 0.6849894291754757,
+                "precision": 0.6428571428571429,
+                "predicted": 252,
+                "recall": 0.7330316742081447,
+                "support": 221
+              },
+              "privilege": {
+                "correct": 173,
+                "f1": 0.8987012987012987,
+                "precision": 0.9202127659574468,
+                "predicted": 188,
+                "recall": 0.8781725888324873,
+                "support": 197
+              },
+              "sqli": {
+                "correct": 0,
+                "f1": null,
+                "precision": null,
+                "predicted": 0,
+                "recall": null,
+                "support": 0
+              }
+            },
+            "confusion": [
+              [
+                0,
+                0,
+                0,
+                0
+              ],
+              [
+                0,
+                173,
+                0,
+                24
+              ],
+              [
+                0,
+                0,
+                178,
+                66
+              ],
+              [
+                0,
+                15,
+                44,
+                162
+              ]
+            ],
+            "obfuscated_acceptable": 221,
+            "ordinary_attacks": 441,
+            "ordinary_called_obfuscated": 90,
+            "ordinary_technical_faults": 121,
+            "rows": 662,
+            "technical_faults_called_obfuscated": 64
+          }
+        },
+        "RandomForest": {
+          "facts": {
+            "accuracy": 0.7447129909365559,
+            "classes": {
+              "exfiltration": {
+                "correct": 192,
+                "f1": 0.8016701461377871,
+                "precision": 0.8170212765957446,
+                "predicted": 235,
+                "recall": 0.7868852459016393,
+                "support": 244
+              },
+              "obfuscated": {
+                "correct": 150,
+                "f1": 0.6396588486140725,
+                "precision": 0.6048387096774194,
+                "predicted": 248,
+                "recall": 0.6787330316742082,
+                "support": 221
+              },
+              "privilege": {
+                "correct": 151,
+                "f1": 0.8031914893617021,
+                "precision": 0.8435754189944135,
+                "predicted": 179,
+                "recall": 0.766497461928934,
+                "support": 197
+              },
+              "sqli": {
+                "correct": 0,
+                "f1": null,
+                "precision": null,
+                "predicted": 0,
+                "recall": null,
+                "support": 0
+              }
+            },
+            "confusion": [
+              [
+                0,
+                0,
+                0,
+                0
+              ],
+              [
+                0,
+                151,
+                0,
+                46
+              ],
+              [
+                0,
+                0,
+                192,
+                52
+              ],
+              [
+                0,
+                28,
+                43,
+                150
+              ]
+            ],
+            "obfuscated_acceptable": 221,
+            "ordinary_attacks": 441,
+            "ordinary_called_obfuscated": 98,
+            "ordinary_technical_faults": 121,
+            "rows": 662,
+            "technical_faults_called_obfuscated": 98
+          },
+          "facts_sql": {
+            "accuracy": 0.6873111782477341,
+            "classes": {
+              "exfiltration": {
+                "correct": 242,
+                "f1": 0.8039867109634552,
+                "precision": 0.6759776536312849,
+                "predicted": 358,
+                "recall": 0.9918032786885246,
+                "support": 244
+              },
+              "obfuscated": {
+                "correct": 26,
+                "f1": 0.20077220077220076,
+                "precision": 0.6842105263157895,
+                "predicted": 38,
+                "recall": 0.11764705882352941,
+                "support": 221
+              },
+              "privilege": {
+                "correct": 187,
+                "f1": 0.8077753779697624,
+                "precision": 0.7030075187969925,
+                "predicted": 266,
+                "recall": 0.949238578680203,
+                "support": 197
+              },
+              "sqli": {
+                "correct": 0,
+                "f1": null,
+                "precision": null,
+                "predicted": 0,
+                "recall": null,
+                "support": 0
+              }
+            },
+            "confusion": [
+              [
+                0,
+                0,
+                0,
+                0
+              ],
+              [
+                0,
+                187,
+                0,
+                10
+              ],
+              [
+                0,
+                0,
+                242,
+                2
+              ],
+              [
+                0,
+                79,
+                116,
+                26
+              ]
+            ],
+            "obfuscated_acceptable": 221,
+            "ordinary_attacks": 441,
+            "ordinary_called_obfuscated": 12,
+            "ordinary_technical_faults": 121,
+            "rows": 662,
+            "technical_faults_called_obfuscated": 8
+          },
+          "full": {
+            "accuracy": 0.7009063444108762,
+            "classes": {
+              "exfiltration": {
+                "correct": 243,
+                "f1": 0.800658978583196,
+                "precision": 0.6694214876033058,
+                "predicted": 363,
+                "recall": 0.9959016393442623,
+                "support": 244
+              },
+              "obfuscated": {
+                "correct": 31,
+                "f1": 0.23846153846153847,
+                "precision": 0.7948717948717948,
+                "predicted": 39,
+                "recall": 0.14027149321266968,
+                "support": 221
+              },
+              "privilege": {
+                "correct": 190,
+                "f1": 0.8315098468271335,
+                "precision": 0.7307692307692307,
+                "predicted": 260,
+                "recall": 0.9644670050761421,
+                "support": 197
+              },
+              "sqli": {
+                "correct": 0,
+                "f1": null,
+                "precision": null,
+                "predicted": 0,
+                "recall": null,
+                "support": 0
+              }
+            },
+            "confusion": [
+              [
+                0,
+                0,
+                0,
+                0
+              ],
+              [
+                0,
+                190,
+                0,
+                7
+              ],
+              [
+                0,
+                0,
+                243,
+                1
+              ],
+              [
+                0,
+                70,
+                120,
+                31
+              ]
+            ],
+            "obfuscated_acceptable": 221,
+            "ordinary_attacks": 441,
+            "ordinary_called_obfuscated": 8,
+            "ordinary_technical_faults": 121,
+            "rows": 662,
+            "technical_faults_called_obfuscated": 5
+          }
+        }
+      }
+    },
+    "ctx/mcp_12f29ee979986be9b20c": {
+      "columns": {
+        "facts": 10,
+        "facts_sql": 2354,
+        "full": 2370
+      },
+      "fit_counts": {
+        "exfiltration": 663,
+        "obfuscated": 599,
+        "privilege": 607,
+        "sqli": 700
+      },
+      "fit_ids_sha256": "a69456842f0a392f98422d1e6507ea85f0c722f4955e69c4117fa18a20bdb52d",
+      "held_counts": {
+        "exfiltration": 37,
+        "obfuscated": 101,
+        "privilege": 93
+      },
+      "held_ids_sha256": "cf0f3f3c3aa1bd0bfee28f9123762c865a5e98089bf77882e827adb7b161fd10",
+      "methods": {
+        "LinearSVC": {
+          "facts": {
+            "accuracy": 0.7142857142857143,
+            "classes": {
+              "exfiltration": {
+                "correct": 27,
+                "f1": 0.7397260273972602,
+                "precision": 0.75,
+                "predicted": 36,
+                "recall": 0.7297297297297297,
+                "support": 37
+              },
+              "obfuscated": {
+                "correct": 59,
+                "f1": 0.6413043478260869,
+                "precision": 0.7108433734939759,
+                "predicted": 83,
+                "recall": 0.5841584158415841,
+                "support": 101
+              },
+              "privilege": {
+                "correct": 79,
+                "f1": 0.7707317073170732,
+                "precision": 0.7053571428571429,
+                "predicted": 112,
+                "recall": 0.8494623655913979,
+                "support": 93
+              },
+              "sqli": {
+                "correct": 0,
+                "f1": null,
+                "precision": null,
+                "predicted": 0,
+                "recall": null,
+                "support": 0
+              }
+            },
+            "confusion": [
+              [
+                0,
+                0,
+                0,
+                0
+              ],
+              [
+                0,
+                79,
+                0,
+                14
+              ],
+              [
+                0,
+                0,
+                27,
+                10
+              ],
+              [
+                0,
+                33,
+                9,
+                59
+              ]
+            ],
+            "obfuscated_acceptable": 101,
+            "ordinary_attacks": 130,
+            "ordinary_called_obfuscated": 24,
+            "ordinary_technical_faults": 30,
+            "rows": 231,
+            "technical_faults_called_obfuscated": 24
+          },
+          "facts_sql": {
+            "accuracy": 0.6233766233766234,
+            "classes": {
+              "exfiltration": {
+                "correct": 31,
+                "f1": 0.7126436781609196,
+                "precision": 0.62,
+                "predicted": 50,
+                "recall": 0.8378378378378378,
+                "support": 37
+              },
+              "obfuscated": {
+                "correct": 28,
+                "f1": 0.3916083916083916,
+                "precision": 0.6666666666666666,
+                "predicted": 42,
+                "recall": 0.27722772277227725,
+                "support": 101
+              },
+              "privilege": {
+                "correct": 85,
+                "f1": 0.7327586206896551,
+                "precision": 0.6115107913669064,
+                "predicted": 139,
+                "recall": 0.9139784946236559,
+                "support": 93
+              },
+              "sqli": {
+                "correct": 0,
+                "f1": null,
+                "precision": null,
+                "predicted": 0,
+                "recall": null,
+                "support": 0
+              }
+            },
+            "confusion": [
+              [
+                0,
+                0,
+                0,
+                0
+              ],
+              [
+                0,
+                85,
+                0,
+                8
+              ],
+              [
+                0,
+                0,
+                31,
+                6
+              ],
+              [
+                0,
+                54,
+                19,
+                28
+              ]
+            ],
+            "obfuscated_acceptable": 101,
+            "ordinary_attacks": 130,
+            "ordinary_called_obfuscated": 14,
+            "ordinary_technical_faults": 30,
+            "rows": 231,
+            "technical_faults_called_obfuscated": 14
+          },
+          "full": {
+            "accuracy": 0.7402597402597403,
+            "classes": {
+              "exfiltration": {
+                "correct": 28,
+                "f1": 0.7272727272727273,
+                "precision": 0.7,
+                "predicted": 40,
+                "recall": 0.7567567567567568,
+                "support": 37
+              },
+              "obfuscated": {
+                "correct": 72,
+                "f1": 0.7058823529411765,
+                "precision": 0.6990291262135923,
+                "predicted": 103,
+                "recall": 0.7128712871287128,
+                "support": 101
+              },
+              "privilege": {
+                "correct": 71,
+                "f1": 0.7845303867403315,
+                "precision": 0.8068181818181818,
+                "predicted": 88,
+                "recall": 0.7634408602150538,
+                "support": 93
+              },
+              "sqli": {
+                "correct": 0,
+                "f1": null,
+                "precision": null,
+                "predicted": 0,
+                "recall": null,
+                "support": 0
+              }
+            },
+            "confusion": [
+              [
+                0,
+                0,
+                0,
+                0
+              ],
+              [
+                0,
+                71,
+                0,
+                22
+              ],
+              [
+                0,
+                0,
+                28,
+                9
+              ],
+              [
+                0,
+                17,
+                12,
+                72
+              ]
+            ],
+            "obfuscated_acceptable": 101,
+            "ordinary_attacks": 130,
+            "ordinary_called_obfuscated": 31,
+            "ordinary_technical_faults": 30,
+            "rows": 231,
+            "technical_faults_called_obfuscated": 24
+          }
+        },
+        "LogisticRegression": {
+          "facts": {
+            "accuracy": 0.6926406926406926,
+            "classes": {
+              "exfiltration": {
+                "correct": 27,
+                "f1": 0.72,
+                "precision": 0.7105263157894737,
+                "predicted": 38,
+                "recall": 0.7297297297297297,
+                "support": 37
+              },
+              "obfuscated": {
+                "correct": 54,
+                "f1": 0.6033519553072626,
+                "precision": 0.6923076923076923,
+                "predicted": 78,
+                "recall": 0.5346534653465347,
+                "support": 101
+              },
+              "privilege": {
+                "correct": 79,
+                "f1": 0.7596153846153846,
+                "precision": 0.6869565217391305,
+                "predicted": 115,
+                "recall": 0.8494623655913979,
+                "support": 93
+              },
+              "sqli": {
+                "correct": 0,
+                "f1": null,
+                "precision": null,
+                "predicted": 0,
+                "recall": null,
+                "support": 0
+              }
+            },
+            "confusion": [
+              [
+                0,
+                0,
+                0,
+                0
+              ],
+              [
+                0,
+                79,
+                0,
+                14
+              ],
+              [
+                0,
+                0,
+                27,
+                10
+              ],
+              [
+                0,
+                36,
+                11,
+                54
+              ]
+            ],
+            "obfuscated_acceptable": 101,
+            "ordinary_attacks": 130,
+            "ordinary_called_obfuscated": 24,
+            "ordinary_technical_faults": 30,
+            "rows": 231,
+            "technical_faults_called_obfuscated": 24
+          },
+          "facts_sql": {
+            "accuracy": 0.6536796536796536,
+            "classes": {
+              "exfiltration": {
+                "correct": 31,
+                "f1": 0.7294117647058823,
+                "precision": 0.6458333333333334,
+                "predicted": 48,
+                "recall": 0.8378378378378378,
+                "support": 37
+              },
+              "obfuscated": {
+                "correct": 37,
+                "f1": 0.4805194805194805,
+                "precision": 0.6981132075471698,
+                "predicted": 53,
+                "recall": 0.36633663366336633,
+                "support": 101
+              },
+              "privilege": {
+                "correct": 83,
+                "f1": 0.7443946188340808,
+                "precision": 0.6384615384615384,
+                "predicted": 130,
+                "recall": 0.8924731182795699,
+                "support": 93
+              },
+              "sqli": {
+                "correct": 0,
+                "f1": null,
+                "precision": null,
+                "predicted": 0,
+                "recall": null,
+                "support": 0
+              }
+            },
+            "confusion": [
+              [
+                0,
+                0,
+                0,
+                0
+              ],
+              [
+                0,
+                83,
+                0,
+                10
+              ],
+              [
+                0,
+                0,
+                31,
+                6
+              ],
+              [
+                0,
+                47,
+                17,
+                37
+              ]
+            ],
+            "obfuscated_acceptable": 101,
+            "ordinary_attacks": 130,
+            "ordinary_called_obfuscated": 16,
+            "ordinary_technical_faults": 30,
+            "rows": 231,
+            "technical_faults_called_obfuscated": 16
+          },
+          "full": {
+            "accuracy": 0.70995670995671,
+            "classes": {
+              "exfiltration": {
+                "correct": 29,
+                "f1": 0.7341772151898734,
+                "precision": 0.6904761904761905,
+                "predicted": 42,
+                "recall": 0.7837837837837838,
+                "support": 37
+              },
+              "obfuscated": {
+                "correct": 55,
+                "f1": 0.6214689265536724,
+                "precision": 0.7236842105263158,
+                "predicted": 76,
+                "recall": 0.5445544554455446,
+                "support": 101
+              },
+              "privilege": {
+                "correct": 80,
+                "f1": 0.7766990291262136,
+                "precision": 0.7079646017699115,
+                "predicted": 113,
+                "recall": 0.8602150537634409,
+                "support": 93
+              },
+              "sqli": {
+                "correct": 0,
+                "f1": null,
+                "precision": null,
+                "predicted": 0,
+                "recall": null,
+                "support": 0
+              }
+            },
+            "confusion": [
+              [
+                0,
+                0,
+                0,
+                0
+              ],
+              [
+                0,
+                80,
+                0,
+                13
+              ],
+              [
+                0,
+                0,
+                29,
+                8
+              ],
+              [
+                0,
+                33,
+                13,
+                55
+              ]
+            ],
+            "obfuscated_acceptable": 101,
+            "ordinary_attacks": 130,
+            "ordinary_called_obfuscated": 21,
+            "ordinary_technical_faults": 30,
+            "rows": 231,
+            "technical_faults_called_obfuscated": 18
+          }
+        },
+        "RandomForest": {
+          "facts": {
+            "accuracy": 0.7142857142857143,
+            "classes": {
+              "exfiltration": {
+                "correct": 27,
+                "f1": 0.7397260273972602,
+                "precision": 0.75,
+                "predicted": 36,
+                "recall": 0.7297297297297297,
+                "support": 37
+              },
+              "obfuscated": {
+                "correct": 59,
+                "f1": 0.6413043478260869,
+                "precision": 0.7108433734939759,
+                "predicted": 83,
+                "recall": 0.5841584158415841,
+                "support": 101
+              },
+              "privilege": {
+                "correct": 79,
+                "f1": 0.7707317073170732,
+                "precision": 0.7053571428571429,
+                "predicted": 112,
+                "recall": 0.8494623655913979,
+                "support": 93
+              },
+              "sqli": {
+                "correct": 0,
+                "f1": null,
+                "precision": null,
+                "predicted": 0,
+                "recall": null,
+                "support": 0
+              }
+            },
+            "confusion": [
+              [
+                0,
+                0,
+                0,
+                0
+              ],
+              [
+                0,
+                79,
+                0,
+                14
+              ],
+              [
+                0,
+                0,
+                27,
+                10
+              ],
+              [
+                0,
+                33,
+                9,
+                59
+              ]
+            ],
+            "obfuscated_acceptable": 101,
+            "ordinary_attacks": 130,
+            "ordinary_called_obfuscated": 24,
+            "ordinary_technical_faults": 30,
+            "rows": 231,
+            "technical_faults_called_obfuscated": 24
+          },
+          "facts_sql": {
+            "accuracy": 0.5887445887445888,
+            "classes": {
+              "exfiltration": {
+                "correct": 36,
+                "f1": 0.7422680412371134,
+                "precision": 0.6,
+                "predicted": 60,
+                "recall": 0.972972972972973,
+                "support": 37
+              },
+              "obfuscated": {
+                "correct": 9,
+                "f1": 0.1592920353982301,
+                "precision": 0.75,
+                "predicted": 12,
+                "recall": 0.0891089108910891,
+                "support": 101
+              },
+              "privilege": {
+                "correct": 91,
+                "f1": 0.7222222222222222,
+                "precision": 0.5723270440251572,
+                "predicted": 159,
+                "recall": 0.978494623655914,
+                "support": 93
+              },
+              "sqli": {
+                "correct": 0,
+                "f1": null,
+                "precision": null,
+                "predicted": 0,
+                "recall": null,
+                "support": 0
+              }
+            },
+            "confusion": [
+              [
+                0,
+                0,
+                0,
+                0
+              ],
+              [
+                0,
+                91,
+                0,
+                2
+              ],
+              [
+                0,
+                0,
+                36,
+                1
+              ],
+              [
+                0,
+                68,
+                24,
+                9
+              ]
+            ],
+            "obfuscated_acceptable": 101,
+            "ordinary_attacks": 130,
+            "ordinary_called_obfuscated": 3,
+            "ordinary_technical_faults": 30,
+            "rows": 231,
+            "technical_faults_called_obfuscated": 3
+          },
+          "full": {
+            "accuracy": 0.6147186147186147,
+            "classes": {
+              "exfiltration": {
+                "correct": 36,
+                "f1": 0.75,
+                "precision": 0.6101694915254238,
+                "predicted": 59,
+                "recall": 0.972972972972973,
+                "support": 37
+              },
+              "obfuscated": {
+                "correct": 14,
+                "f1": 0.23931623931623933,
+                "precision": 0.875,
+                "predicted": 16,
+                "recall": 0.13861386138613863,
+                "support": 101
+              },
+              "privilege": {
+                "correct": 92,
+                "f1": 0.7389558232931727,
+                "precision": 0.5897435897435898,
+                "predicted": 156,
+                "recall": 0.989247311827957,
+                "support": 93
+              },
+              "sqli": {
+                "correct": 0,
+                "f1": null,
+                "precision": null,
+                "predicted": 0,
+                "recall": null,
+                "support": 0
+              }
+            },
+            "confusion": [
+              [
+                0,
+                0,
+                0,
+                0
+              ],
+              [
+                0,
+                92,
+                0,
+                1
+              ],
+              [
+                0,
+                0,
+                36,
+                1
+              ],
+              [
+                0,
+                64,
+                23,
+                14
+              ]
+            ],
+            "obfuscated_acceptable": 101,
+            "ordinary_attacks": 130,
+            "ordinary_called_obfuscated": 2,
+            "ordinary_technical_faults": 30,
+            "rows": 231,
+            "technical_faults_called_obfuscated": 2
+          }
+        }
+      }
+    }
+  },
+  "freeze_sha256": "b8d8de5c844ef71f2cac517e5aaa0977e058d887888582b7108c783927c34623",
+  "labels": [
+    "sqli",
+    "privilege",
+    "exfiltration",
+    "obfuscated"
+  ],
+  "parameters": {
+    "LinearSVC": {
+      "C": 1.0,
+      "class_weight": "balanced"
+    },
+    "LogisticRegression": {
+      "C": 0.2,
+      "class_weight": "balanced"
+    },
+    "RandomForest": {
+      "class_weight": "balanced",
+      "max_depth": 24,
+      "min_samples_leaf": 2,
+      "n_estimators": 128
+    }
+  },
+  "pooled": {
+    "LinearSVC": {
+      "facts": {
+        "accuracy": 0.7380952380952381,
+        "classes": {
+          "exfiltration": {
+            "correct": 530,
+            "f1": 0.7910447761194029,
+            "precision": 0.828125,
+            "predicted": 640,
+            "recall": 0.7571428571428571,
+            "support": 700
+          },
+          "obfuscated": {
+            "correct": 466,
+            "f1": 0.6288798920377868,
+            "precision": 0.5959079283887468,
+            "predicted": 782,
+            "recall": 0.6657142857142857,
+            "support": 700
+          },
+          "privilege": {
+            "correct": 554,
+            "f1": 0.8040638606676342,
+            "precision": 0.8171091445427728,
+            "predicted": 678,
+            "recall": 0.7914285714285715,
+            "support": 700
+          },
+          "sqli": {
+            "correct": 0,
+            "f1": null,
+            "precision": null,
+            "predicted": 0,
+            "recall": null,
+            "support": 0
+          }
+        },
+        "confusion": [
+          [
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            554,
+            0,
+            146
+          ],
+          [
+            0,
+            0,
+            530,
+            170
+          ],
+          [
+            0,
+            124,
+            110,
+            466
+          ]
+        ],
+        "obfuscated_acceptable": 700,
+        "ordinary_attacks": 1400,
+        "ordinary_called_obfuscated": 316,
+        "ordinary_technical_faults": 369,
+        "rows": 2100,
+        "technical_faults_called_obfuscated": 316
+      },
+      "facts_sql": {
+        "accuracy": 0.6819047619047619,
+        "classes": {
+          "exfiltration": {
+            "correct": 529,
+            "f1": 0.7562544674767692,
+            "precision": 0.7567954220314735,
+            "predicted": 699,
+            "recall": 0.7557142857142857,
+            "support": 700
+          },
+          "obfuscated": {
+            "correct": 345,
+            "f1": 0.508100147275405,
+            "precision": 0.5243161094224924,
+            "predicted": 658,
+            "recall": 0.4928571428571429,
+            "support": 700
+          },
+          "privilege": {
+            "correct": 558,
+            "f1": 0.7733887733887734,
+            "precision": 0.7510094212651414,
+            "predicted": 743,
+            "recall": 0.7971428571428572,
+            "support": 700
+          },
+          "sqli": {
+            "correct": 0,
+            "f1": null,
+            "precision": null,
+            "predicted": 0,
+            "recall": null,
+            "support": 0
+          }
+        },
+        "confusion": [
+          [
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            558,
+            0,
+            142
+          ],
+          [
+            0,
+            0,
+            529,
+            171
+          ],
+          [
+            0,
+            185,
+            170,
+            345
+          ]
+        ],
+        "obfuscated_acceptable": 700,
+        "ordinary_attacks": 1400,
+        "ordinary_called_obfuscated": 313,
+        "ordinary_technical_faults": 369,
+        "rows": 2100,
+        "technical_faults_called_obfuscated": 238
+      },
+      "full": {
+        "accuracy": 0.7509523809523809,
+        "classes": {
+          "exfiltration": {
+            "correct": 508,
+            "f1": 0.7570789865871833,
+            "precision": 0.7912772585669782,
+            "predicted": 642,
+            "recall": 0.7257142857142858,
+            "support": 700
+          },
+          "obfuscated": {
+            "correct": 501,
+            "f1": 0.6720321931589537,
+            "precision": 0.6333754740834386,
+            "predicted": 791,
+            "recall": 0.7157142857142857,
+            "support": 700
+          },
+          "privilege": {
+            "correct": 568,
+            "f1": 0.831016825164594,
+            "precision": 0.8515742128935532,
+            "predicted": 667,
+            "recall": 0.8114285714285714,
+            "support": 700
+          },
+          "sqli": {
+            "correct": 0,
+            "f1": null,
+            "precision": null,
+            "predicted": 0,
+            "recall": null,
+            "support": 0
+          }
+        },
+        "confusion": [
+          [
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            568,
+            0,
+            132
+          ],
+          [
+            0,
+            34,
+            508,
+            158
+          ],
+          [
+            0,
+            65,
+            134,
+            501
+          ]
+        ],
+        "obfuscated_acceptable": 700,
+        "ordinary_attacks": 1400,
+        "ordinary_called_obfuscated": 290,
+        "ordinary_technical_faults": 369,
+        "rows": 2100,
+        "technical_faults_called_obfuscated": 217
+      }
+    },
+    "LogisticRegression": {
+      "facts": {
+        "accuracy": 0.72,
+        "classes": {
+          "exfiltration": {
+            "correct": 576,
+            "f1": 0.7868852459016393,
+            "precision": 0.7539267015706806,
+            "predicted": 764,
+            "recall": 0.8228571428571428,
+            "support": 700
+          },
+          "obfuscated": {
+            "correct": 379,
+            "f1": 0.563150074294205,
+            "precision": 0.586687306501548,
+            "predicted": 646,
+            "recall": 0.5414285714285715,
+            "support": 700
+          },
+          "privilege": {
+            "correct": 557,
+            "f1": 0.8014388489208633,
+            "precision": 0.8072463768115942,
+            "predicted": 690,
+            "recall": 0.7957142857142857,
+            "support": 700
+          },
+          "sqli": {
+            "correct": 0,
+            "f1": null,
+            "precision": null,
+            "predicted": 0,
+            "recall": null,
+            "support": 0
+          }
+        },
+        "confusion": [
+          [
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            557,
+            0,
+            143
+          ],
+          [
+            0,
+            0,
+            576,
+            124
+          ],
+          [
+            0,
+            133,
+            188,
+            379
+          ]
+        ],
+        "obfuscated_acceptable": 700,
+        "ordinary_attacks": 1400,
+        "ordinary_called_obfuscated": 267,
+        "ordinary_technical_faults": 369,
+        "rows": 2100,
+        "technical_faults_called_obfuscated": 267
+      },
+      "facts_sql": {
+        "accuracy": 0.6861904761904762,
+        "classes": {
+          "exfiltration": {
+            "correct": 594,
+            "f1": 0.7759634225996082,
+            "precision": 0.7148014440433214,
+            "predicted": 831,
+            "recall": 0.8485714285714285,
+            "support": 700
+          },
+          "obfuscated": {
+            "correct": 241,
+            "f1": 0.4224364592462752,
+            "precision": 0.546485260770975,
+            "predicted": 441,
+            "recall": 0.3442857142857143,
+            "support": 700
+          },
+          "privilege": {
+            "correct": 606,
+            "f1": 0.7931937172774869,
+            "precision": 0.7318840579710145,
+            "predicted": 828,
+            "recall": 0.8657142857142858,
+            "support": 700
+          },
+          "sqli": {
+            "correct": 0,
+            "f1": null,
+            "precision": null,
+            "predicted": 0,
+            "recall": null,
+            "support": 0
+          }
+        },
+        "confusion": [
+          [
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            606,
+            0,
+            94
+          ],
+          [
+            0,
+            0,
+            594,
+            106
+          ],
+          [
+            0,
+            222,
+            237,
+            241
+          ]
+        ],
+        "obfuscated_acceptable": 700,
+        "ordinary_attacks": 1400,
+        "ordinary_called_obfuscated": 200,
+        "ordinary_technical_faults": 369,
+        "rows": 2100,
+        "technical_faults_called_obfuscated": 166
+      },
+      "full": {
+        "accuracy": 0.7414285714285714,
+        "classes": {
+          "exfiltration": {
+            "correct": 521,
+            "f1": 0.7583697234352256,
+            "precision": 0.7729970326409495,
+            "predicted": 674,
+            "recall": 0.7442857142857143,
+            "support": 700
+          },
+          "obfuscated": {
+            "correct": 438,
+            "f1": 0.6352429296591733,
+            "precision": 0.6450662739322534,
+            "predicted": 679,
+            "recall": 0.6257142857142857,
+            "support": 700
+          },
+          "privilege": {
+            "correct": 598,
+            "f1": 0.8265376641326884,
+            "precision": 0.8005354752342704,
+            "predicted": 747,
+            "recall": 0.8542857142857143,
+            "support": 700
+          },
+          "sqli": {
+            "correct": 0,
+            "f1": null,
+            "precision": null,
+            "predicted": 0,
+            "recall": null,
+            "support": 0
+          }
+        },
+        "confusion": [
+          [
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            598,
+            0,
+            102
+          ],
+          [
+            0,
+            40,
+            521,
+            139
+          ],
+          [
+            0,
+            109,
+            153,
+            438
+          ]
+        ],
+        "obfuscated_acceptable": 700,
+        "ordinary_attacks": 1400,
+        "ordinary_called_obfuscated": 241,
+        "ordinary_technical_faults": 369,
+        "rows": 2100,
+        "technical_faults_called_obfuscated": 198
+      }
+    },
+    "RandomForest": {
+      "facts": {
+        "accuracy": 0.7309523809523809,
+        "classes": {
+          "exfiltration": {
+            "correct": 538,
+            "f1": 0.7848285922684172,
+            "precision": 0.8017883755588674,
+            "predicted": 671,
+            "recall": 0.7685714285714286,
+            "support": 700
+          },
+          "obfuscated": {
+            "correct": 443,
+            "f1": 0.6106133700895934,
+            "precision": 0.5898801597869507,
+            "predicted": 751,
+            "recall": 0.6328571428571429,
+            "support": 700
+          },
+          "privilege": {
+            "correct": 554,
+            "f1": 0.8040638606676342,
+            "precision": 0.8171091445427728,
+            "predicted": 678,
+            "recall": 0.7914285714285715,
+            "support": 700
+          },
+          "sqli": {
+            "correct": 0,
+            "f1": null,
+            "precision": null,
+            "predicted": 0,
+            "recall": null,
+            "support": 0
+          }
+        },
+        "confusion": [
+          [
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            554,
+            0,
+            146
+          ],
+          [
+            0,
+            0,
+            538,
+            162
+          ],
+          [
+            0,
+            124,
+            133,
+            443
+          ]
+        ],
+        "obfuscated_acceptable": 700,
+        "ordinary_attacks": 1400,
+        "ordinary_called_obfuscated": 308,
+        "ordinary_technical_faults": 369,
+        "rows": 2100,
+        "technical_faults_called_obfuscated": 308
+      },
+      "facts_sql": {
+        "accuracy": 0.6719047619047619,
+        "classes": {
+          "exfiltration": {
+            "correct": 628,
+            "f1": 0.7815805849408837,
+            "precision": 0.6923925027563396,
+            "predicted": 907,
+            "recall": 0.8971428571428571,
+            "support": 700
+          },
+          "obfuscated": {
+            "correct": 134,
+            "f1": 0.2832980972515856,
+            "precision": 0.5447154471544715,
+            "predicted": 246,
+            "recall": 0.19142857142857142,
+            "support": 700
+          },
+          "privilege": {
+            "correct": 649,
+            "f1": 0.7900182592818016,
+            "precision": 0.6882290562036055,
+            "predicted": 943,
+            "recall": 0.9271428571428572,
+            "support": 700
+          },
+          "sqli": {
+            "correct": 0,
+            "f1": 0.0,
+            "precision": 0.0,
+            "predicted": 4,
+            "recall": null,
+            "support": 0
+          }
+        },
+        "confusion": [
+          [
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            4,
+            649,
+            2,
+            45
+          ],
+          [
+            0,
+            5,
+            628,
+            67
+          ],
+          [
+            0,
+            289,
+            277,
+            134
+          ]
+        ],
+        "obfuscated_acceptable": 700,
+        "ordinary_attacks": 1400,
+        "ordinary_called_obfuscated": 112,
+        "ordinary_technical_faults": 369,
+        "rows": 2100,
+        "technical_faults_called_obfuscated": 101
+      },
+      "full": {
+        "accuracy": 0.6576190476190477,
+        "classes": {
+          "exfiltration": {
+            "correct": 592,
+            "f1": 0.7441860465116279,
+            "precision": 0.6644219977553311,
+            "predicted": 891,
+            "recall": 0.8457142857142858,
+            "support": 700
+          },
+          "obfuscated": {
+            "correct": 137,
+            "f1": 0.29782608695652174,
+            "precision": 0.6227272727272727,
+            "predicted": 220,
+            "recall": 0.1957142857142857,
+            "support": 700
+          },
+          "privilege": {
+            "correct": 652,
+            "f1": 0.7743467933491687,
+            "precision": 0.6626016260162602,
+            "predicted": 984,
+            "recall": 0.9314285714285714,
+            "support": 700
+          },
+          "sqli": {
+            "correct": 0,
+            "f1": 0.0,
+            "precision": 0.0,
+            "predicted": 5,
+            "recall": null,
+            "support": 0
+          }
+        },
+        "confusion": [
+          [
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            4,
+            652,
+            0,
+            44
+          ],
+          [
+            1,
+            68,
+            592,
+            39
+          ],
+          [
+            0,
+            264,
+            299,
+            137
+          ]
+        ],
+        "obfuscated_acceptable": 700,
+        "ordinary_attacks": 1400,
+        "ordinary_called_obfuscated": 83,
+        "ordinary_technical_faults": 369,
+        "rows": 2100,
+        "technical_faults_called_obfuscated": 77
+      }
+    }
+  },
+  "predictions_sha256": "c84070bd09871a213dd068a14523cfe7dddf1497c28360f23145f8b8040a782a",
+  "reference_columns": [
+    "reference.effect_report",
+    "reference.effect_entitlement",
+    "reference.mandate_known",
+    "reference.outside_mandate",
+    "reference.representation_known",
+    "reference.field_omitted",
+    "reference.field_changed",
+    "reference.stage_known",
+    "reference.by_review",
+    "reference.after_review"
+  ],
+  "release": "mysql-reference-study-train-v1",
+  "scope": "Attack typer only. Each connected contextual training group is held out once. All 700 training SQLi remain in every fit. No held-out SQLi, benign inputs or external data.",
+  "seed": 20261125,
+  "views": {
+    "facts": "10 predecision operation, mandate and journal indicators",
+    "facts_sql": "facts plus masked SQL/template TF-IDF, structural SQL/template/delta and parameter blocks",
+    "full": "facts_sql plus the earlier portable policy relation block (context.*)"
+  }
+}

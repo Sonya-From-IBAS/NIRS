@@ -1,0 +1,33 @@
+{
+  "experiment": "mysql-study-type-candidates-v1",
+  "stage": "open development, fixed before running the new candidates",
+  "baseline": "legacy_full",
+  "arm": "with_journal",
+  "candidates": {
+    "LogisticRegression": ["corrected_without_object", "corrected"],
+    "LinearSVC": ["corrected_without_object", "corrected"],
+    "RandomForest": ["corrected_without_object", "corrected", "facts", "facts_structure", "facts_tfidf", "facts_parameters"]
+  },
+  "tie_order": ["corrected_without_object", "corrected", "facts", "facts_structure", "facts_tfidf", "facts_parameters"],
+  "prior_oof_sha256": "9ada2eb0a73153c6a6a689c2ad1023b9317c6199253ec5c81d069cddfc6b59f1",
+  "prior_oof_predictions_sha256": "c84070bd09871a213dd068a14523cfe7dddf1497c28360f23145f8b8040a782a",
+  "freeze_sha256": "b8d8de5c844ef71f2cac517e5aaa0977e058d887888582b7108c783927c34623",
+  "prior_validation_predictions_sha256": "598bfc08b30bb435b64413a0196115e14e8827dded467c27f7b73058e0bf2cc1",
+  "train_source": "Registered mysql-reference-study-train-v1. Hold out each of the same four connected context groups in turn. Only other-group confirmed attacks in estimator/encoder fit, including all 700 train SQLi. Keep original configurations, seed and class weights.",
+  "baseline_inputs": "Full type input of the published with-journal experiment. For each family retain its own previous binary gate, threshold and SQLi decision in both directions. OOF SQLi routing comes only from fold-local full predictions. Use the best of privilege, exfiltration and obfuscated by the candidate estimator scores on all remaining records. No routing by true target or source.",
+  "corrected_inputs": "Keep common input, replace historically conditional found-object flag by actual predecision availability of one resolved object. Retain the distinct contractual mandate-known feature, explicitly encode legacy comparison availability, and remove the old direct-business-field flag in both matched candidates. Minus-object removes only the independent object flag from corrected.",
+  "rf_inputs": "Ten shared policy/effect/journal facts alone versus those same ten plus exactly one block: SQL/template structure and differences, masked SQL/template TF-IDF, or numeric binding characteristics. A fold-local shared encoder supports the ablations.",
+  "selection": {
+    "stage": "one nominee per model family chosen from candidates on pooled OOF before loading the open validation data",
+    "obfuscated": 700,
+    "ordinary_faults": 369,
+    "ordinary_attacks": 1400,
+    "eligible": "TP >= old.TP and FP_fault <= old.FP_fault and FP_all <= old.FP_all, with at least one strict improvement in TP or FP_fault",
+    "eligible_rank": ["higher TP", "lower FP_fault", "lower FP_all", "tie_order"],
+    "fallback_rank": ["higher 369*TP - 700*FP_fault", "lower FP_all", "higher TP", "tie_order"],
+    "fallback_status": "research challenger only if no candidate qualifies; no automatic replacement",
+    "oof_sqli_or_benign_denominators": false
+  },
+  "open_validation": "Compare only the preselected nominee and original by ID, using frozen binary scores and thresholds. Report type-only and end-to-end confusion, strict obfuscation TP, ordinary technical faults misclassified as obfuscation, overall five-class macro-F1 and benign FPR. Include three applications (900 context), Superviz26 (300), and total (1200). The open validation has been used before. Closed test and external diagnostic data stay outside this experiment.",
+  "persistence": "Store the three chosen fitted models as research artifacts and record hashes before evaluating on open validation. Keep active models unchanged."
+}
