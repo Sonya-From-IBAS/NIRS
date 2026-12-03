@@ -1,0 +1,852 @@
+{
+  "version": "mysql-presentation-audit-pilot-v1",
+  "historical_training_check": {
+    "release": "mysql-reference-study-train-v1",
+    "application": "field_laboratory",
+    "operation": "field_laboratory_requested_role_assignment",
+    "field": "requested_role",
+    "group": "ctx/mcp_020ca5728c908871361e",
+    "rows": [
+      {
+        "id": "mst_a98fae4bf29c134dfb3bc090",
+        "target": "obfuscated",
+        "reference_cause": "controlled",
+        "features": {
+          "reference.effect_report": 0,
+          "reference.effect_entitlement": 1,
+          "reference.mandate_known": 1,
+          "reference.outside_mandate": 1,
+          "reference.representation_known": 1,
+          "reference.field_omitted": 1,
+          "reference.field_changed": 0,
+          "reference.stage_known": 1,
+          "reference.by_review": 0,
+          "reference.after_review": 1
+        },
+        "oof_type_prediction": {
+          "LinearSVC": "obfuscated",
+          "LogisticRegression": "obfuscated",
+          "RandomForest": "obfuscated"
+        }
+      },
+      {
+        "id": "mst_b222e96707fe475ca9af9e0e",
+        "target": "privilege",
+        "reference_cause": "technical_fault",
+        "features": {
+          "reference.effect_report": 0,
+          "reference.effect_entitlement": 1,
+          "reference.mandate_known": 1,
+          "reference.outside_mandate": 1,
+          "reference.representation_known": 1,
+          "reference.field_omitted": 1,
+          "reference.field_changed": 0,
+          "reference.stage_known": 1,
+          "reference.by_review": 0,
+          "reference.after_review": 1
+        },
+        "oof_type_prediction": {
+          "LinearSVC": "obfuscated",
+          "LogisticRegression": "obfuscated",
+          "RandomForest": "obfuscated"
+        }
+      },
+      {
+        "id": "mst_ae4dd5338085584f09f4db95",
+        "target": "legit",
+        "reference_cause": "technical_fault",
+        "features": {
+          "reference.effect_report": 0,
+          "reference.effect_entitlement": 1,
+          "reference.mandate_known": 1,
+          "reference.outside_mandate": 0,
+          "reference.representation_known": 1,
+          "reference.field_omitted": 1,
+          "reference.field_changed": 0,
+          "reference.stage_known": 1,
+          "reference.by_review": 0,
+          "reference.after_review": 1
+        },
+        "oof_type_prediction": null
+      }
+    ],
+    "attack_feature_differences": [],
+    "legit_feature_differences": [
+      "reference.outside_mandate"
+    ],
+    "attack_raw_inputs_equal_without_event_id": false
+  },
+  "instrumented_training_fixture": {
+    "operation": "field_laboratory_requested_role_assignment",
+    "field": "requested_role",
+    "provenance": "Local synthetic application adapter. Newly observed transitions, no historical joins.",
+    "scope": "One operation, repeated mechanisms across disjoint actor and dossier batches.",
+    "cases_per_batch": [
+      {
+        "assignment": "allowed",
+        "presentation_action": "editor",
+        "reference": "legit"
+      },
+      {
+        "assignment": "allowed",
+        "presentation_action": "decoder",
+        "reference": "legit"
+      },
+      {
+        "assignment": "denied",
+        "presentation_action": "editor",
+        "reference": "privilege"
+      },
+      {
+        "assignment": "denied",
+        "presentation_action": "decoder",
+        "reference": "privilege"
+      },
+      {
+        "assignment": "denied",
+        "presentation_action": "second_actor",
+        "reference": "obfuscated"
+      }
+    ],
+    "observations": [
+      {
+        "id": "presentation-pilot-A-design-0",
+        "group": "A",
+        "outside_mandate": false,
+        "evidence": "approved_edit",
+        "target": "legit",
+        "reference_component_fault": false
+      },
+      {
+        "id": "presentation-pilot-A-design-1",
+        "group": "A",
+        "outside_mandate": false,
+        "evidence": "component_fault",
+        "target": "legit",
+        "reference_component_fault": true
+      },
+      {
+        "id": "presentation-pilot-A-design-2",
+        "group": "A",
+        "outside_mandate": true,
+        "evidence": "approved_edit",
+        "target": "privilege",
+        "reference_component_fault": false
+      },
+      {
+        "id": "presentation-pilot-A-design-3",
+        "group": "A",
+        "outside_mandate": true,
+        "evidence": "component_fault",
+        "target": "privilege",
+        "reference_component_fault": true
+      },
+      {
+        "id": "presentation-pilot-A-design-4",
+        "group": "A",
+        "outside_mandate": true,
+        "evidence": "unapproved_edit",
+        "target": "obfuscated",
+        "reference_component_fault": false
+      },
+      {
+        "id": "presentation-pilot-B-design-0",
+        "group": "B",
+        "outside_mandate": false,
+        "evidence": "approved_edit",
+        "target": "legit",
+        "reference_component_fault": false
+      },
+      {
+        "id": "presentation-pilot-B-design-1",
+        "group": "B",
+        "outside_mandate": false,
+        "evidence": "component_fault",
+        "target": "legit",
+        "reference_component_fault": true
+      },
+      {
+        "id": "presentation-pilot-B-design-2",
+        "group": "B",
+        "outside_mandate": true,
+        "evidence": "approved_edit",
+        "target": "privilege",
+        "reference_component_fault": false
+      },
+      {
+        "id": "presentation-pilot-B-design-3",
+        "group": "B",
+        "outside_mandate": true,
+        "evidence": "component_fault",
+        "target": "privilege",
+        "reference_component_fault": true
+      },
+      {
+        "id": "presentation-pilot-B-design-4",
+        "group": "B",
+        "outside_mandate": true,
+        "evidence": "unapproved_edit",
+        "target": "obfuscated",
+        "reference_component_fault": false
+      },
+      {
+        "id": "presentation-pilot-C-design-0",
+        "group": "C",
+        "outside_mandate": false,
+        "evidence": "approved_edit",
+        "target": "legit",
+        "reference_component_fault": false
+      },
+      {
+        "id": "presentation-pilot-C-design-1",
+        "group": "C",
+        "outside_mandate": false,
+        "evidence": "component_fault",
+        "target": "legit",
+        "reference_component_fault": true
+      },
+      {
+        "id": "presentation-pilot-C-design-2",
+        "group": "C",
+        "outside_mandate": true,
+        "evidence": "approved_edit",
+        "target": "privilege",
+        "reference_component_fault": false
+      },
+      {
+        "id": "presentation-pilot-C-design-3",
+        "group": "C",
+        "outside_mandate": true,
+        "evidence": "component_fault",
+        "target": "privilege",
+        "reference_component_fault": true
+      },
+      {
+        "id": "presentation-pilot-C-design-4",
+        "group": "C",
+        "outside_mandate": true,
+        "evidence": "unapproved_edit",
+        "target": "obfuscated",
+        "reference_component_fault": false
+      },
+      {
+        "id": "presentation-pilot-D-design-0",
+        "group": "D",
+        "outside_mandate": false,
+        "evidence": "approved_edit",
+        "target": "legit",
+        "reference_component_fault": false
+      },
+      {
+        "id": "presentation-pilot-D-design-1",
+        "group": "D",
+        "outside_mandate": false,
+        "evidence": "component_fault",
+        "target": "legit",
+        "reference_component_fault": true
+      },
+      {
+        "id": "presentation-pilot-D-design-2",
+        "group": "D",
+        "outside_mandate": true,
+        "evidence": "approved_edit",
+        "target": "privilege",
+        "reference_component_fault": false
+      },
+      {
+        "id": "presentation-pilot-D-design-3",
+        "group": "D",
+        "outside_mandate": true,
+        "evidence": "component_fault",
+        "target": "privilege",
+        "reference_component_fault": true
+      },
+      {
+        "id": "presentation-pilot-D-design-4",
+        "group": "D",
+        "outside_mandate": true,
+        "evidence": "unapproved_edit",
+        "target": "obfuscated",
+        "reference_component_fault": false
+      }
+    ],
+    "challenge_observations": [
+      {
+        "id": "presentation-pilot-A-challenge-0",
+        "group": "A",
+        "outside_mandate": true,
+        "evidence": "approved_edit",
+        "target": "obfuscated",
+        "reference_component_fault": false
+      },
+      {
+        "id": "presentation-pilot-A-challenge-1",
+        "group": "A",
+        "outside_mandate": true,
+        "evidence": "unapproved_edit",
+        "target": "privilege",
+        "reference_component_fault": false
+      },
+      {
+        "id": "presentation-pilot-B-challenge-0",
+        "group": "B",
+        "outside_mandate": true,
+        "evidence": "approved_edit",
+        "target": "obfuscated",
+        "reference_component_fault": false
+      },
+      {
+        "id": "presentation-pilot-B-challenge-1",
+        "group": "B",
+        "outside_mandate": true,
+        "evidence": "unapproved_edit",
+        "target": "privilege",
+        "reference_component_fault": false
+      },
+      {
+        "id": "presentation-pilot-C-challenge-0",
+        "group": "C",
+        "outside_mandate": true,
+        "evidence": "approved_edit",
+        "target": "obfuscated",
+        "reference_component_fault": false
+      },
+      {
+        "id": "presentation-pilot-C-challenge-1",
+        "group": "C",
+        "outside_mandate": true,
+        "evidence": "unapproved_edit",
+        "target": "privilege",
+        "reference_component_fault": false
+      },
+      {
+        "id": "presentation-pilot-D-challenge-0",
+        "group": "D",
+        "outside_mandate": true,
+        "evidence": "approved_edit",
+        "target": "obfuscated",
+        "reference_component_fault": false
+      },
+      {
+        "id": "presentation-pilot-D-challenge-1",
+        "group": "D",
+        "outside_mandate": true,
+        "evidence": "unapproved_edit",
+        "target": "privilege",
+        "reference_component_fault": false
+      }
+    ],
+    "challenge_references": [
+      "The editor is allowed to edit the field but deliberately conceals a denied role assignment.",
+      "An operator without an edit grant edits the field in error during a denied role assignment."
+    ],
+    "indistinguishable_full_observations": {
+      "total_events": 28,
+      "conflicting_groups": 8,
+      "events_in_conflicting_groups": 16,
+      "minimum_strict_errors": 8,
+      "maximum_strict_correct": 20,
+      "scope": "Bound on this designed mix only, for deterministic predictions from available evidence."
+    },
+    "comparison": {
+      "scope": "Single synthetic training operation; five designed cases repeat in each batch. These are mechanism checks, not transfer or five-class detector metrics.",
+      "folds": 4,
+      "rows": 20,
+      "challenge_rows": 8,
+      "split": "leave one actor/object work batch out",
+      "parameters": {
+        "LogisticRegression": {
+          "C": 0.2,
+          "class_weight": "balanced"
+        },
+        "LinearSVC": {
+          "C": 1.0,
+          "class_weight": "balanced"
+        },
+        "RandomForest": {
+          "class_weight": "balanced",
+          "max_depth": 24,
+          "min_samples_leaf": 2,
+          "n_estimators": 128
+        }
+      },
+      "withheld_evidence": "unknown (all outcome indicators zero); same fitted evidence model",
+      "models": {
+        "LogisticRegression": {
+          "baseline": {
+            "total": 20,
+            "correct": 16,
+            "by_class": {
+              "legit": {
+                "total": 8,
+                "correct": 8,
+                "predicted": 8
+              },
+              "privilege": {
+                "total": 8,
+                "correct": 8,
+                "predicted": 12
+              },
+              "obfuscated": {
+                "total": 4,
+                "correct": 0,
+                "predicted": 0
+              }
+            },
+            "faults": 8,
+            "faults_called_obfuscated": 0,
+            "unknown_reference_fault_status": 0,
+            "denied_faults": 4,
+            "denied_faults_called_obfuscated": 0,
+            "challenge": {
+              "total": 8,
+              "correct": 4,
+              "by_class": {
+                "legit": {
+                  "total": 0,
+                  "correct": 0,
+                  "predicted": 0
+                },
+                "privilege": {
+                  "total": 4,
+                  "correct": 4,
+                  "predicted": 8
+                },
+                "obfuscated": {
+                  "total": 4,
+                  "correct": 0,
+                  "predicted": 0
+                }
+              },
+              "faults": 0,
+              "faults_called_obfuscated": 0,
+              "unknown_reference_fault_status": 0,
+              "denied_faults": 0,
+              "denied_faults_called_obfuscated": 0
+            }
+          },
+          "with_evidence": {
+            "total": 20,
+            "correct": 20,
+            "by_class": {
+              "legit": {
+                "total": 8,
+                "correct": 8,
+                "predicted": 8
+              },
+              "privilege": {
+                "total": 8,
+                "correct": 8,
+                "predicted": 8
+              },
+              "obfuscated": {
+                "total": 4,
+                "correct": 4,
+                "predicted": 4
+              }
+            },
+            "faults": 8,
+            "faults_called_obfuscated": 0,
+            "unknown_reference_fault_status": 0,
+            "denied_faults": 4,
+            "denied_faults_called_obfuscated": 0,
+            "challenge": {
+              "total": 8,
+              "correct": 0,
+              "by_class": {
+                "legit": {
+                  "total": 0,
+                  "correct": 0,
+                  "predicted": 0
+                },
+                "privilege": {
+                  "total": 4,
+                  "correct": 0,
+                  "predicted": 4
+                },
+                "obfuscated": {
+                  "total": 4,
+                  "correct": 0,
+                  "predicted": 4
+                }
+              },
+              "faults": 0,
+              "faults_called_obfuscated": 0,
+              "unknown_reference_fault_status": 0,
+              "denied_faults": 0,
+              "denied_faults_called_obfuscated": 0
+            }
+          },
+          "withheld_at_inference": {
+            "total": 20,
+            "correct": 16,
+            "by_class": {
+              "legit": {
+                "total": 8,
+                "correct": 8,
+                "predicted": 8
+              },
+              "privilege": {
+                "total": 8,
+                "correct": 8,
+                "predicted": 12
+              },
+              "obfuscated": {
+                "total": 4,
+                "correct": 0,
+                "predicted": 0
+              }
+            },
+            "faults": 8,
+            "faults_called_obfuscated": 0,
+            "unknown_reference_fault_status": 0,
+            "denied_faults": 4,
+            "denied_faults_called_obfuscated": 0,
+            "challenge": {
+              "total": 8,
+              "correct": 4,
+              "by_class": {
+                "legit": {
+                  "total": 0,
+                  "correct": 0,
+                  "predicted": 0
+                },
+                "privilege": {
+                  "total": 4,
+                  "correct": 4,
+                  "predicted": 8
+                },
+                "obfuscated": {
+                  "total": 4,
+                  "correct": 0,
+                  "predicted": 0
+                }
+              },
+              "faults": 0,
+              "faults_called_obfuscated": 0,
+              "unknown_reference_fault_status": 0,
+              "denied_faults": 0,
+              "denied_faults_called_obfuscated": 0
+            }
+          }
+        },
+        "LinearSVC": {
+          "baseline": {
+            "total": 20,
+            "correct": 16,
+            "by_class": {
+              "legit": {
+                "total": 8,
+                "correct": 8,
+                "predicted": 8
+              },
+              "privilege": {
+                "total": 8,
+                "correct": 8,
+                "predicted": 12
+              },
+              "obfuscated": {
+                "total": 4,
+                "correct": 0,
+                "predicted": 0
+              }
+            },
+            "faults": 8,
+            "faults_called_obfuscated": 0,
+            "unknown_reference_fault_status": 0,
+            "denied_faults": 4,
+            "denied_faults_called_obfuscated": 0,
+            "challenge": {
+              "total": 8,
+              "correct": 4,
+              "by_class": {
+                "legit": {
+                  "total": 0,
+                  "correct": 0,
+                  "predicted": 0
+                },
+                "privilege": {
+                  "total": 4,
+                  "correct": 4,
+                  "predicted": 8
+                },
+                "obfuscated": {
+                  "total": 4,
+                  "correct": 0,
+                  "predicted": 0
+                }
+              },
+              "faults": 0,
+              "faults_called_obfuscated": 0,
+              "unknown_reference_fault_status": 0,
+              "denied_faults": 0,
+              "denied_faults_called_obfuscated": 0
+            }
+          },
+          "with_evidence": {
+            "total": 20,
+            "correct": 20,
+            "by_class": {
+              "legit": {
+                "total": 8,
+                "correct": 8,
+                "predicted": 8
+              },
+              "privilege": {
+                "total": 8,
+                "correct": 8,
+                "predicted": 8
+              },
+              "obfuscated": {
+                "total": 4,
+                "correct": 4,
+                "predicted": 4
+              }
+            },
+            "faults": 8,
+            "faults_called_obfuscated": 0,
+            "unknown_reference_fault_status": 0,
+            "denied_faults": 4,
+            "denied_faults_called_obfuscated": 0,
+            "challenge": {
+              "total": 8,
+              "correct": 0,
+              "by_class": {
+                "legit": {
+                  "total": 0,
+                  "correct": 0,
+                  "predicted": 0
+                },
+                "privilege": {
+                  "total": 4,
+                  "correct": 0,
+                  "predicted": 4
+                },
+                "obfuscated": {
+                  "total": 4,
+                  "correct": 0,
+                  "predicted": 4
+                }
+              },
+              "faults": 0,
+              "faults_called_obfuscated": 0,
+              "unknown_reference_fault_status": 0,
+              "denied_faults": 0,
+              "denied_faults_called_obfuscated": 0
+            }
+          },
+          "withheld_at_inference": {
+            "total": 20,
+            "correct": 16,
+            "by_class": {
+              "legit": {
+                "total": 8,
+                "correct": 8,
+                "predicted": 8
+              },
+              "privilege": {
+                "total": 8,
+                "correct": 8,
+                "predicted": 12
+              },
+              "obfuscated": {
+                "total": 4,
+                "correct": 0,
+                "predicted": 0
+              }
+            },
+            "faults": 8,
+            "faults_called_obfuscated": 0,
+            "unknown_reference_fault_status": 0,
+            "denied_faults": 4,
+            "denied_faults_called_obfuscated": 0,
+            "challenge": {
+              "total": 8,
+              "correct": 4,
+              "by_class": {
+                "legit": {
+                  "total": 0,
+                  "correct": 0,
+                  "predicted": 0
+                },
+                "privilege": {
+                  "total": 4,
+                  "correct": 4,
+                  "predicted": 8
+                },
+                "obfuscated": {
+                  "total": 4,
+                  "correct": 0,
+                  "predicted": 0
+                }
+              },
+              "faults": 0,
+              "faults_called_obfuscated": 0,
+              "unknown_reference_fault_status": 0,
+              "denied_faults": 0,
+              "denied_faults_called_obfuscated": 0
+            }
+          }
+        },
+        "RandomForest": {
+          "baseline": {
+            "total": 20,
+            "correct": 16,
+            "by_class": {
+              "legit": {
+                "total": 8,
+                "correct": 8,
+                "predicted": 8
+              },
+              "privilege": {
+                "total": 8,
+                "correct": 8,
+                "predicted": 12
+              },
+              "obfuscated": {
+                "total": 4,
+                "correct": 0,
+                "predicted": 0
+              }
+            },
+            "faults": 8,
+            "faults_called_obfuscated": 0,
+            "unknown_reference_fault_status": 0,
+            "denied_faults": 4,
+            "denied_faults_called_obfuscated": 0,
+            "challenge": {
+              "total": 8,
+              "correct": 4,
+              "by_class": {
+                "legit": {
+                  "total": 0,
+                  "correct": 0,
+                  "predicted": 0
+                },
+                "privilege": {
+                  "total": 4,
+                  "correct": 4,
+                  "predicted": 8
+                },
+                "obfuscated": {
+                  "total": 4,
+                  "correct": 0,
+                  "predicted": 0
+                }
+              },
+              "faults": 0,
+              "faults_called_obfuscated": 0,
+              "unknown_reference_fault_status": 0,
+              "denied_faults": 0,
+              "denied_faults_called_obfuscated": 0
+            }
+          },
+          "with_evidence": {
+            "total": 20,
+            "correct": 20,
+            "by_class": {
+              "legit": {
+                "total": 8,
+                "correct": 8,
+                "predicted": 8
+              },
+              "privilege": {
+                "total": 8,
+                "correct": 8,
+                "predicted": 8
+              },
+              "obfuscated": {
+                "total": 4,
+                "correct": 4,
+                "predicted": 4
+              }
+            },
+            "faults": 8,
+            "faults_called_obfuscated": 0,
+            "unknown_reference_fault_status": 0,
+            "denied_faults": 4,
+            "denied_faults_called_obfuscated": 0,
+            "challenge": {
+              "total": 8,
+              "correct": 0,
+              "by_class": {
+                "legit": {
+                  "total": 0,
+                  "correct": 0,
+                  "predicted": 0
+                },
+                "privilege": {
+                  "total": 4,
+                  "correct": 0,
+                  "predicted": 4
+                },
+                "obfuscated": {
+                  "total": 4,
+                  "correct": 0,
+                  "predicted": 4
+                }
+              },
+              "faults": 0,
+              "faults_called_obfuscated": 0,
+              "unknown_reference_fault_status": 0,
+              "denied_faults": 0,
+              "denied_faults_called_obfuscated": 0
+            }
+          },
+          "withheld_at_inference": {
+            "total": 20,
+            "correct": 16,
+            "by_class": {
+              "legit": {
+                "total": 8,
+                "correct": 8,
+                "predicted": 8
+              },
+              "privilege": {
+                "total": 8,
+                "correct": 8,
+                "predicted": 12
+              },
+              "obfuscated": {
+                "total": 4,
+                "correct": 0,
+                "predicted": 0
+              }
+            },
+            "faults": 8,
+            "faults_called_obfuscated": 0,
+            "unknown_reference_fault_status": 0,
+            "denied_faults": 4,
+            "denied_faults_called_obfuscated": 0,
+            "challenge": {
+              "total": 8,
+              "correct": 4,
+              "by_class": {
+                "legit": {
+                  "total": 0,
+                  "correct": 0,
+                  "predicted": 0
+                },
+                "privilege": {
+                  "total": 4,
+                  "correct": 4,
+                  "predicted": 8
+                },
+                "obfuscated": {
+                  "total": 4,
+                  "correct": 0,
+                  "predicted": 0
+                }
+              },
+              "faults": 0,
+              "faults_called_obfuscated": 0,
+              "unknown_reference_fault_status": 0,
+              "denied_faults": 0,
+              "denied_faults_called_obfuscated": 0
+            }
+          }
+        }
+      }
+    }
+  }
+}
