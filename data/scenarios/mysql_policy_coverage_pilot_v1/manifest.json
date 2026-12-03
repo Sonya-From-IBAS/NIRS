@@ -1,0 +1,37 @@
+{
+  "archives": {
+    "observations.jsonl.gz": "1bf1f498518083e55ebcc16196de2570e5e234578c6ef60d1b6bd4e150604fb5",
+    "references.jsonl.gz": "3fd42b3f0bb7b86478c51ee45be0df58469cb3df5eaee885f0ac09e21c9e6b3c"
+  },
+  "counts": {
+    "benign_causes": {
+      "technical_fault": 4,
+      "unchanged": 4
+    },
+    "by_category": {
+      "controlled": 8,
+      "legit": 8,
+      "ordinary_fault": 8
+    },
+    "by_group": {
+      "ctx/mcp_012325643dec4a869afc": 6,
+      "ctx/mcp_01c4532623925502a8e5": 6,
+      "ctx/mcp_020ca5728c908871361e": 6,
+      "ctx/mcp_12f29ee979986be9b20c": 6
+    },
+    "by_policy": {
+      "ceiling": 6,
+      "membership": 18
+    },
+    "events": 24,
+    "representations": 48
+  },
+  "dialect": "mysql",
+  "parent_release": "mysql-reference-study-train-v1",
+  "parent_row_sha256": "89c3d8b0aa2e0c8fe70b75e9302d9bce48b59c5fe3026d817b5a300d3c3868f3",
+  "release": "mysql-policy-coverage-pilot-v1",
+  "roles": [
+    "train"
+  ],
+  "row_sha256": "dce82ed74696ed3ddb300c6eaaf364e010e3f205e4d919f3939fc623cb513b56"
+}
