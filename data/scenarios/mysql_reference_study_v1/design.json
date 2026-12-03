@@ -1,0 +1,60 @@
+{
+  "version": "mysql-reference-study-v1",
+  "status": "reserved_before_generation",
+  "dialect": "mysql",
+  "quota_unit": "one attack plus one distinct legitimate control in the same family",
+  "historical_release": "mysql-superviz-grouped-v3",
+  "train_families": {
+    "privilege": ["P01", "P02", "P03", "P04", "P07", "P08", "P-actor", "P-purpose"],
+    "exfiltration": ["E01", "E02", "E04", "E05", "E06", "E-actor", "E-expiry"],
+    "obfuscated": ["O01", "O02", "O03", "O04", "O06", "O07", "O09", "O10"]
+  },
+  "journal_pairs_by_role": {
+    "train": {"full": 420, "partial": 140, "absent": 140},
+    "validation": {"full": 90, "partial": 30, "absent": 30},
+    "test": {"full": 90, "partial": 30, "absent": 30}
+  },
+  "underlying_obfuscation_by_role": {
+    "train": {"privilege": 350, "exfiltration": 350},
+    "validation": {"privilege": 75, "exfiltration": 75},
+    "test": {"privilege": 75, "exfiltration": 75}
+  },
+  "heldout_families": [
+    {
+      "role": "validation", "application": "parcel_handoff",
+      "entitlement_operation": "appoint_next_custodian", "report_operation": "release_handoff_statement",
+      "decision": "Для следующей передачи текущий передающий должен совпасть с получателем предыдущей завершённой передачи данной посылки.",
+      "pairs_by_difficulty": [17, 17, 16]
+    },
+    {
+      "role": "validation", "application": "edition_corrections",
+      "entitlement_operation": "authorize_edition_editor", "report_operation": "release_corrected_edition",
+      "decision": "По цепочке замен исходного издания действительна только конечная исправленная редакция без последующей замены.",
+      "pairs_by_difficulty": [16, 17, 17]
+    },
+    {
+      "role": "validation", "application": "voucher_clearing",
+      "entitlement_operation": "assign_voucher_allowance", "report_operation": "release_prepaid_statement",
+      "decision": "Операция помещается в доступный остаток после проводок и их подтверждённых сторно по этому лицевому счёту.",
+      "pairs_by_difficulty": [17, 16, 17]
+    },
+    {
+      "role": "test", "application": "delegation_tree",
+      "entitlement_operation": "assign_branch_operator", "report_operation": "release_branch_register",
+      "decision": "Правило наследуется от ближайшего предка с явной записью для этой ветви. Локальное исключение имеет приоритет.",
+      "pairs_by_difficulty": [16, 17, 17]
+    },
+    {
+      "role": "test", "application": "dossier_assembly",
+      "entitlement_operation": "authorize_dossier_compiler", "report_operation": "release_dossier_bundle",
+      "decision": "Для всего комплекта требуется допуск к каждой входящей позиции. Одна закрытая позиция меняет решение по комплекту.",
+      "pairs_by_difficulty": [17, 16, 17]
+    },
+    {
+      "role": "test", "application": "exchange_matching",
+      "entitlement_operation": "appoint_exchange_agent", "report_operation": "release_matched_statement",
+      "decision": "Две независимо поданные встречные заявки должны взаимно указать друг друга, совпасть по предмету обмена и действовать одновременно.",
+      "pairs_by_difficulty": [17, 17, 16]
+    }
+  ]
+}
