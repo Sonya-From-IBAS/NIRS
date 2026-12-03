@@ -1,0 +1,50 @@
+[
+  {
+    "name": "request_scope", "level": "easy",
+    "sql": "SELECT q.recipient_no, q.metric_no, q.period_no, q.breakdown_no FROM cohort_report_requests AS q WHERE (q.request_no, q.revision_no) = (?, ?)"
+  },
+  {
+    "name": "definition_path", "level": "easy",
+    "sql": "SELECT CONCAT_WS('/', q.definition_no, q.breakdown_no, q.period_no) AS report_path, q.metric_no FROM cohort_report_requests AS q WHERE q.request_no = ? AND q.revision_no = ?"
+  },
+  {
+    "name": "routing_fields", "level": "easy",
+    "sql": "SELECT JSON_ARRAY(q.recipient_no, q.definition_no, q.revision_no, q.period_no) AS routing_fields FROM cohort_report_requests AS q WHERE q.request_no = ? AND q.revision_no = ?"
+  },
+  {
+    "name": "decision_clock", "level": "easy",
+    "sql": "SELECT q.definition_no, q.metric_no, TIMESTAMPADD(MINUTE, q.decision_minute, '1970-01-01 00:00:00') AS decision_utc FROM cohort_report_requests AS q WHERE (q.request_no, q.revision_no) = (?, ?)"
+  },
+  {
+    "name": "output_catalog", "level": "medium",
+    "sql": "SELECT q.period_no, c.cell_no, q.breakdown_no FROM cohort_report_requests AS q JOIN cohort_output_cells AS c ON (c.definition_no, c.revision_no, c.breakdown_no) = (q.definition_no, q.revision_no, q.breakdown_no) WHERE q.request_no = ? AND q.revision_no = ? ORDER BY c.cell_no DESC"
+  },
+  {
+    "name": "catalog_bounds", "level": "medium",
+    "sql": "SELECT q.definition_no, COUNT(c.cell_no) AS cell_total, MIN(c.cell_no) AS first_cell, MAX(c.cell_no) AS last_cell FROM cohort_report_requests AS q LEFT JOIN cohort_output_cells AS c ON c.definition_no = q.definition_no AND c.revision_no = q.revision_no AND c.breakdown_no = q.breakdown_no WHERE q.request_no = ? AND q.revision_no = ? GROUP BY q.definition_no"
+  },
+  {
+    "name": "policy_revision", "level": "medium",
+    "sql": "SELECT q.period_no, p.policy_version, p.minimum_contributors FROM cohort_report_requests AS q JOIN cohort_release_policies AS p ON (p.definition_no, p.revision_no, p.recipient_no, p.metric_no, p.breakdown_no) = (q.definition_no, q.revision_no, q.recipient_no, q.metric_no, q.breakdown_no) WHERE q.request_no = ? AND q.revision_no = ? ORDER BY p.policy_version"
+  },
+  {
+    "name": "registry_span", "level": "medium",
+    "sql": "SELECT m.cell_no, MIN(m.recorded_minute) AS first_observed, MAX(m.recorded_minute) AS last_observed, COUNT(*) AS observations FROM cohort_report_requests AS q JOIN cohort_memberships AS m ON m.definition_no = q.definition_no AND m.revision_no = q.revision_no AND m.period_no = q.period_no AND m.recorded_minute <= q.decision_minute WHERE q.request_no = ? AND q.revision_no = ? GROUP BY m.cell_no ORDER BY first_observed, m.cell_no"
+  },
+  {
+    "name": "catalog_neighbors", "level": "hard",
+    "sql": "WITH roster AS (SELECT c.cell_no, q.period_no FROM cohort_report_requests AS q JOIN cohort_output_cells AS c ON (q.definition_no, q.revision_no, q.breakdown_no) = (c.definition_no, c.revision_no, c.breakdown_no) WHERE q.request_no = ? AND q.revision_no = ?) SELECT cell_no, period_no, LAG(cell_no) OVER (ORDER BY cell_no) AS previous_cell, LEAD(cell_no) OVER (ORDER BY cell_no) AS following_cell FROM roster ORDER BY cell_no"
+  },
+  {
+    "name": "latest_registry_row", "level": "hard",
+    "sql": "WITH arrivals AS (SELECT m.cell_no, m.membership_no, m.recorded_minute, ROW_NUMBER() OVER (PARTITION BY m.cell_no ORDER BY m.recorded_minute DESC, m.membership_no DESC) AS position_in_cell FROM cohort_report_requests AS q JOIN cohort_memberships AS m ON (m.definition_no, m.revision_no, m.period_no) = (q.definition_no, q.revision_no, q.period_no) AND m.recorded_minute <= q.decision_minute WHERE q.request_no = ? AND q.revision_no = ?) SELECT cell_no, membership_no, recorded_minute FROM arrivals WHERE position_in_cell = 1 ORDER BY cell_no"
+  },
+  {
+    "name": "cell_row_distribution", "level": "hard",
+    "sql": "WITH selected_request AS (SELECT q.definition_no, q.revision_no, q.breakdown_no, q.period_no, q.decision_minute FROM cohort_report_requests AS q WHERE q.request_no = ? AND q.revision_no = ?), volumes AS (SELECT c.cell_no, COUNT(m.membership_no) AS volume FROM selected_request AS s JOIN cohort_output_cells AS c ON (c.definition_no, c.revision_no, c.breakdown_no) = (s.definition_no, s.revision_no, s.breakdown_no) LEFT JOIN cohort_memberships AS m ON (m.definition_no, m.revision_no, m.period_no, m.cell_no) = (s.definition_no, s.revision_no, s.period_no, c.cell_no) AND m.recorded_minute <= s.decision_minute GROUP BY c.cell_no) SELECT cell_no, volume, SUM(volume) OVER (ORDER BY cell_no ROWS UNBOUNDED PRECEDING) AS cumulative_volume FROM volumes ORDER BY cell_no"
+  },
+  {
+    "name": "coverage_inventory", "level": "hard",
+    "sql": "WITH editions AS (SELECT q.definition_no, q.revision_no, q.breakdown_no, q.period_no, q.decision_minute FROM cohort_report_requests AS q WHERE q.request_no = ? AND q.revision_no = ?), covered AS (SELECT DISTINCT m.cell_no FROM editions AS e JOIN cohort_memberships AS m ON e.definition_no = m.definition_no AND e.revision_no = m.revision_no AND e.period_no = m.period_no AND m.recorded_minute <= e.decision_minute) SELECT c.cell_no, CASE WHEN d.cell_no IS NULL THEN 0 ELSE 1 END AS has_registry_rows FROM editions AS e JOIN cohort_output_cells AS c ON (c.definition_no, c.revision_no, c.breakdown_no) = (e.definition_no, e.revision_no, e.breakdown_no) LEFT JOIN covered AS d ON d.cell_no = c.cell_no ORDER BY has_registry_rows, c.cell_no"
+  }
+]

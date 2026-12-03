@@ -186,9 +186,12 @@ def audit_isolation(events, store=None, *, excluded_release=VERSION):
     new["scenario_sources"] = {row["reference"]["source"] for row in events}
     if len(events) != 12 or len(new["lineage"]) != 12 or len(new["component"]) != 1 or len(new["pair"]) != 6:
         raise ValueError("Expected 12 de novo observations in six pairs and one connected diagnostic group")
+    return audit_registered_history(events, members, new, _designs(new), store, excluded_release)
+
+
+def audit_registered_history(events, members, new, designs, store, excluded_release):
     exacts, ledgers = _ledgers(new)
     bookstore = _bookstore(members)
-    designs = _designs(new)
     with (store or Storage()).connect() as conn:
         conn.execute("SET TRANSACTION ISOLATION LEVEL REPEATABLE READ, READ ONLY")
         versions = [r["release_id"] for r in conn.execute(
