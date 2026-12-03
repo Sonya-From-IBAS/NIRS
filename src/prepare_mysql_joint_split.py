@@ -13,6 +13,7 @@ from itertools import combinations
 
 from data_audit import lexical_template
 from import_mysql_corpus import RELEASE as CONTEXT_VERSION, verify as verify_context
+from mysql_batch_reservation import load_reserved_keys, require_working_contract
 from mysql_corpus_design import OUT as CONTEXT, ROLES, read_gz
 from plan_mysql_family_splits import split_shape
 from split_protocol import UnionFind
@@ -412,15 +413,22 @@ def load_partition(role="train",store=None,*,version=GROUPED_VERSION):
     """Return only the specified role; return labels/group outside the model inputs."""
     if role not in ROLES:
         raise ValueError("Unknown partition")
+    reserved = load_reserved_keys()
     with (store or Storage()).connect() as c:
         if not c.execute("SELECT 1 FROM nirs.mysql_releases WHERE release_id=%s",(version,)).fetchone():
             raise ValueError(f"Unknown joint release: {version}")
-        rows=c.execute("""SELECT r.record_id,r.domain,r.sql_text,r.parameters,r.parameter_origin,r.metadata,o.template_sql,o.parameter_types
+        rows=c.execute("""SELECT r.record_id,r.domain,r.family,r.operation_id,r.sql_text,r.parameters,r.parameter_origin,r.metadata,
+                o.template_sql,o.parameter_types,o.provenance
             FROM nirs.mysql_records r JOIN nirs.mysql_operations o USING(release_id,operation_id)
             WHERE r.release_id=%s AND r.data_role=%s ORDER BY r.record_id COLLATE "C" """,(version,role))
         for r in rows:
             m=r["metadata"]
-            original=m["source_metadata"].get("context",{})
+            source=m["source_metadata"]
+            original=source.get("context",{})
+            require_working_contract(reserved,
+                {"application":r["domain"], "family":r["family"], "operation":r["operation_id"]},
+                {"operation":m["source_operation_id"]}, r["provenance"], original, m, source,
+                m.get("study_reference", {}), m.get("diagnostic_reference", {}), source.get("diagnostic_reference", {}))
             values,contract=r["parameters"],r["parameter_types"]
             if isinstance(values,dict):
                 names=re.findall(r"[{]([A-Za-z_][A-Za-z_0-9]*)[}]",r["template_sql"])

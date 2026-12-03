@@ -18,6 +18,7 @@ from prepare_mysql_joint_split import (
     HASH_TYPES, LABELS, OLD_VERSION, PILOT, ROOT, Storage, canonical, check_recorded_exposure,
     db_inventory, file_sha, publish, read_csv, sha, signatures, verify_context, verify_db,
 )
+from mysql_batch_reservation import load_reserved_keys, require_working_contract
 from prepare_mysql_superviz_release import prepare_inputs
 from superviz_grouped_sampling import select_grouped
 from superviz_grouped_replacements import fresh_operation_events
@@ -140,8 +141,10 @@ def publish_new_events(store, replacements, anchors, source_info):
 
 
 def audit_boundaries(members, public):
+    reserved = load_reserved_keys()
     keys = {p:defaultdict(set) for p in ROLES}
     for r in members:
+        require_working_contract(reserved, r)
         side=keys[r["role"]]
         side["id"].add(r["id"])
         side["component"].add(r["component"])
@@ -149,6 +152,7 @@ def audit_boundaries(members, public):
         k = keys[part]
         for table in ("observations", "parents"):
             for r in read_gz(CONTEXT / part / (table+".jsonl.gz")):
+                require_working_contract(reserved, r, r["input"], r["reference"])
                 k["id"].add(r["id"])
                 if r["reference"].get("parent_id"):
                     k["id"].add(r["reference"]["parent_id"])
@@ -158,6 +162,7 @@ def audit_boundaries(members, public):
                     for kind,value in zip(HASH_TYPES,signatures(r["input"][field])):
                         k[kind].add(value)
     for r in public:
+        require_working_contract(reserved, r)
         k=keys[r["role"]]
         k["operation"].add((r["application"],r["operation"]))
         if r["campaign"]:

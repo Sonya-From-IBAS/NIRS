@@ -4,6 +4,7 @@ import json
 from collections import Counter
 from pathlib import Path
 
+from mysql_batch_reservation import load_reserved_keys, require_working_contract
 from mysql_corpus_policy import axis
 
 
@@ -73,6 +74,7 @@ def check(design):
             ("mysql-reference-study-v1", "mysql", "mysql-superviz-grouped-v3", "reserved_before_generation"),
             "Unexpected study version, SQL dialect, historical release or design status")
     roles, counts, parents, old_apps, old_operations = historical_design()
+    reserved = load_reserved_keys()
     train = design["train_families"]
     require(set(train) == set(BLOCKS.values()), "Expected three context blocks")
     levels = {}
@@ -81,6 +83,8 @@ def check(design):
         families = train[block]
         require(isinstance(families, list) and len(families) == len(expected) and set(families) == expected,
                 f"Training families differ from the historical training allocation for {block}")
+        for family in families:
+            require_working_contract(reserved, {"family":family})
         totals = [sum(counts[f][level] for f in families) for level in LEVELS]
         require(totals == [233, 234, 233], f"Wrong training difficulty counts for {block}")
         levels[block] = totals
@@ -101,6 +105,8 @@ def check(design):
             require(isinstance(name, str) and name and name == name.strip() and name.casefold() not in names,
                     f"Missing or reused {field}: {name!r}")
             names.add(name.casefold())
+        require_working_contract(reserved, family, {"operation":family["entitlement_operation"]},
+                                 {"operation":family["report_operation"]})
         allocation = family["pairs_by_difficulty"]
         require(isinstance(allocation, list) and len(allocation) == 3 and
                 all(type(n) is int and n > 0 for n in allocation) and sum(allocation) == 50,
