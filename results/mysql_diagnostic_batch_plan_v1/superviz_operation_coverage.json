@@ -1,0 +1,78 @@
+{
+  "by_domain": {
+    "AdventureWorks": {
+      "legit_operations": 62,
+      "registered_operations": 62,
+      "retained_strata": 398,
+      "source_operations": 62,
+      "source_rows": 14388606,
+      "sqli_operations": 56,
+      "unregistered_legit_operations": 0,
+      "unregistered_operations": 0,
+      "unregistered_sqli_operations": 0
+    },
+    "OHR": {
+      "legit_operations": 32,
+      "registered_operations": 32,
+      "retained_strata": 206,
+      "source_operations": 32,
+      "source_rows": 4168678,
+      "sqli_operations": 29,
+      "unregistered_legit_operations": 0,
+      "unregistered_operations": 0,
+      "unregistered_sqli_operations": 0
+    },
+    "OurAirports": {
+      "legit_operations": 51,
+      "registered_operations": 51,
+      "retained_strata": 321,
+      "source_operations": 51,
+      "source_rows": 3688977,
+      "sqli_operations": 45,
+      "unregistered_legit_operations": 0,
+      "unregistered_operations": 0,
+      "unregistered_sqli_operations": 0
+    },
+    "sakila": {
+      "legit_operations": 43,
+      "registered_operations": 43,
+      "retained_strata": 277,
+      "source_operations": 43,
+      "source_rows": 11667776,
+      "sqli_operations": 39,
+      "unregistered_legit_operations": 0,
+      "unregistered_operations": 0,
+      "unregistered_sqli_operations": 0
+    }
+  },
+  "input_sha256": {
+    ".local/superviz26/AdventureWorks.json": "2bc1b7d0939e2e78e14cb665adff183e4a4b9f3e1939d273a903b395ee9c360f",
+    ".local/superviz26/OHR.json": "9d236373e7931ad85fc9fe5731affe83a84fcf90064a3e2367a63b04f2a1dc32",
+    ".local/superviz26/OurAirports.json": "e946d53622fb9144315bd96194764a8185de6754f48dbdda9369f92c59716453",
+    ".local/superviz26/sakila.json": "db3b6a25c2be5c42648da35740021dff5f30ba2bebd16fe4f0d0bac5c6e0036b",
+    ".local/superviz26/zip-tail.bin": "d38fb09231d01f23b2c31f726e38eb090a89359057b8ffd4b481f5ddbb4995cd",
+    "results/mysql_admission/members.csv.gz": "2b4fdecb5c3f0b1d9980dfa8246f5048b7730d978ecdd5a3e883f8711ff50457",
+    "results/mysql_grouped_split/superviz_members.csv.gz": "50a98dac7bcdd0957c490ec19514153e334bf434394af84e7f41ce0f1599be7b",
+    "results/superviz26_pilot/data_audit.json": "878cb853d899168b7c0e50b9d7a92b211320d3f5c4972be171bfa4042b8dfab1"
+  },
+  "interpretation": "A previously recorded operation shares the project's operation grouping. Coverage of operations does not establish that each source event was seen. This recount uses scan metadata and does not compare all source SQL bodies.",
+  "registered_by_class": {
+    "legit": 8117,
+    "sqli": 43595
+  },
+  "registered_components": 99,
+  "registered_components_without_exposure": 0,
+  "scope": "All original domains. The historical scan kept at least one row per eligible (label, query_template_id, technique) stratum. Eligible rows have label 0 or 1, nonempty SQL, and exclude insider technique and admin statements. Operations are domain-scoped template IDs.",
+  "source_doi": "10.5281/zenodo.21068333",
+  "totals": {
+    "legit_operations": 188,
+    "registered_operations": 188,
+    "retained_strata": 1202,
+    "source_operations": 188,
+    "source_rows": 33914037,
+    "sqli_operations": 169,
+    "unregistered_legit_operations": 0,
+    "unregistered_operations": 0,
+    "unregistered_sqli_operations": 0
+  }
+}
