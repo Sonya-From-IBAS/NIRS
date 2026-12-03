@@ -1,0 +1,134 @@
+{
+  "attack_rows": 2800,
+  "availability_only_attack_majority_correct": 1197,
+  "contextual_template_shapes": {
+    "exfiltration": {
+      "distinct": 99,
+      "max_pairs_per_shape": 61
+    },
+    "obfuscated": {
+      "distinct": 37,
+      "max_pairs_per_shape": 57
+    },
+    "privilege": {
+      "distinct": 98,
+      "max_pairs_per_shape": 50
+    }
+  },
+  "coverage_by_target": {
+    "exfiltration": {
+      "absent": 140,
+      "full": 420,
+      "mandate_known": 700,
+      "original_id": 140,
+      "partial": 140,
+      "representation_changed_or_omitted": 173,
+      "representation_known": 492,
+      "rows": 700,
+      "stage_known": 420
+    },
+    "legit": {
+      "absent": 1120,
+      "full": 1260,
+      "mandate_known": 2100,
+      "original_id": 1120,
+      "partial": 420,
+      "representation_changed_or_omitted": 449,
+      "representation_known": 1469,
+      "rows": 2800,
+      "stage_known": 1260
+    },
+    "obfuscated": {
+      "absent": 140,
+      "full": 420,
+      "mandate_known": 700,
+      "original_id": 0,
+      "partial": 140,
+      "representation_changed_or_omitted": 480,
+      "representation_known": 480,
+      "rows": 700,
+      "stage_known": 420
+    },
+    "privilege": {
+      "absent": 140,
+      "full": 420,
+      "mandate_known": 700,
+      "original_id": 140,
+      "partial": 140,
+      "representation_changed_or_omitted": 146,
+      "representation_known": 497,
+      "rows": 700,
+      "stage_known": 420
+    },
+    "sqli": {
+      "absent": 700,
+      "mandate_known": 0,
+      "original_id": 700,
+      "representation_changed_or_omitted": 0,
+      "representation_known": 0,
+      "rows": 700,
+      "stage_known": 0
+    }
+  },
+  "gate": {
+    "extended_width": 2441,
+    "identical_shared_rows": 5600,
+    "rows": 5600,
+    "shared_width": 2435,
+    "verified_witness_pairs": 2
+  },
+  "journal_columns": [
+    "reference.representation_known",
+    "reference.field_omitted",
+    "reference.field_changed",
+    "reference.stage_known",
+    "reference.by_review",
+    "reference.after_review"
+  ],
+  "policy_columns": [
+    "reference.effect_report",
+    "reference.effect_entitlement",
+    "reference.mandate_known",
+    "reference.outside_mandate"
+  ],
+  "rows": 5600,
+  "training_ids_sha256": "4facc688b4bad53f65ef516632fb96e75e62ca176e6f229c976c70743e1cea75",
+  "typer": {
+    "extended_width": 2408,
+    "identical_shared_rows": 2800,
+    "rows": 2800,
+    "shared_width": 2402,
+    "strict_collisions_with_journal": {
+      "mixed_groups": 130,
+      "rows_in_mixed_groups": 334,
+      "unavoidable_errors": 141
+    },
+    "strict_collisions_without_journal": {
+      "mixed_groups": 232,
+      "rows_in_mixed_groups": 1277,
+      "unavoidable_errors": 479
+    },
+    "verified_witness_pairs": 2
+  },
+  "visible_coverage_by_target": {
+    "representation_only": {
+      "exfiltration": 72,
+      "legit": 209,
+      "obfuscated": 60,
+      "privilege": 77
+    },
+    "stage_known": {
+      "exfiltration": 420,
+      "legit": 1260,
+      "obfuscated": 420,
+      "privilege": 420
+    },
+    "unknown": {
+      "exfiltration": 208,
+      "legit": 1331,
+      "obfuscated": 220,
+      "privilege": 203,
+      "sqli": 700
+    }
+  }
+}

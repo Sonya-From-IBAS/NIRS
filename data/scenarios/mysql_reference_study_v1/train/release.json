@@ -1,0 +1,21 @@
+{
+  "artifacts": {
+    "assignments.jsonl.gz": "8be39ed042d4f7c817bb8444213bff43a4bc86ec2e986b10a0eb3ceff743a4b0",
+    "manifest.json": "dfe9068b6f76003ac7217e0a58dc86b02d24b173190ddb9eb58fbcf19ac77fad",
+    "observations.jsonl.gz": "4046ea6a888228ce838f2b87e26a76490bf1fb6090748a273f97b006bd673e17",
+    "references.jsonl.gz": "dd248654904b453aaa24cdb4a8a0654a1a995d21b96d1c75bc8ec0493b5c85c3"
+  },
+  "code": {
+    "mysql_study_training_features.py": "e84604451dc0bdd0aa8caac410629c15d9d87ed6d1cbeff5d1b423975d86539a",
+    "prepare_mysql_study_training.py": "fc7b7e26dffdebc7a2032e3c02c3fc362707be4ebfd5370b4c0dd71e383c4fa0",
+    "register_mysql_study_training.py": "f79af4c6bf07ca39c39dacfd43584c127697d259104b0dba4bc52f9142e90193"
+  },
+  "dialect": "mysql",
+  "parent_release": "mysql-superviz-grouped-v3",
+  "release": "mysql-reference-study-train-v1",
+  "roles": [
+    "train"
+  ],
+  "row_sha256": "89c3d8b0aa2e0c8fe70b75e9302d9bce48b59c5fe3026d817b5a300d3c3868f3",
+  "rows": 5600
+}

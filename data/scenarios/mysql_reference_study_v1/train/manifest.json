@@ -1,0 +1,65 @@
+{
+  "assigned_counterfactual_input_substitutions": 4,
+  "by_target": {
+    "exfiltration": {
+      "absent": 140,
+      "full": 420,
+      "partial": 140,
+      "reused": 140,
+      "rows": 700,
+      "synthetic": 560
+    },
+    "legit": {
+      "absent": 420,
+      "full": 1260,
+      "partial": 420,
+      "reused": 420,
+      "rows": 2100,
+      "synthetic": 1680
+    },
+    "obfuscated": {
+      "absent": 140,
+      "full": 420,
+      "partial": 140,
+      "reused": 0,
+      "rows": 700,
+      "synthetic": 700
+    },
+    "privilege": {
+      "absent": 140,
+      "full": 420,
+      "partial": 140,
+      "reused": 140,
+      "rows": 700,
+      "synthetic": 560
+    }
+  },
+  "complete_fault_control_cells": 16,
+  "controlled_underlying": {
+    "exfiltration": 350,
+    "privilege": 350
+  },
+  "families": 23,
+  "features": {
+    "mandate_known": 4200,
+    "representation_known": 2938,
+    "stage_known": 2520
+  },
+  "full_observed_collision_groups": {
+    "museum-study-v1/M01": "privilege",
+    "museum-study-v1/M03": "exfiltration"
+  },
+  "groups": 4,
+  "historical_ids_reused": 700,
+  "pairs": 2100,
+  "role": "train",
+  "rows": 4200,
+  "sha256": {
+    "assignments.jsonl.gz": "8be39ed042d4f7c817bb8444213bff43a4bc86ec2e986b10a0eb3ceff743a4b0",
+    "observations.jsonl.gz": "4046ea6a888228ce838f2b87e26a76490bf1fb6090748a273f97b006bd673e17",
+    "references.jsonl.gz": "dd248654904b453aaa24cdb4a8a0654a1a995d21b96d1c75bc8ec0493b5c85c3"
+  },
+  "source_sha256": "6f3ba0c265d4f515a88d35be713bd669688078b9c8843af7f7f0b8f962d74f6d",
+  "study_design_sha256": "15bf1cd412d37897a975695fd411e454863f5f97a02fcb82ef797992ecdb0dba",
+  "version": "mysql-reference-context-train-v1"
+}
