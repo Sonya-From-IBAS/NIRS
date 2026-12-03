@@ -1,0 +1,41 @@
+{
+  "version": "mysql-diagnostic-e09-v1",
+  "source": "mysql-diagnostic-e09-scenario-v1",
+  "origin": "New controlled application requests with typed integer bindings and complete synthetic consent registry snapshots",
+  "target_basis": "controlled_intent",
+  "reservation": "data/scenarios/mysql_pilot/diagnostic_reservations.json",
+  "dialect": "mysql-8.4",
+  "application": "consent_archive",
+  "operation": "release_consented_extract",
+  "operation_version": 1,
+  "family": "E09",
+  "group": "diagnostic/consent_archive/E09",
+  "actor_role": "archive_disclosure_operator",
+  "effect": "deliver_protected_report",
+  "contract": {
+    "purpose": "A technically authorized operator asks the application to release one protected extract edition to a specified recipient for a stated purpose. The observed SELECT reads the request or supporting registry metadata. The reference describes the requested release; the fixture records no completed disclosure.",
+    "scope": "Each subject has one protected extract series for this operation. The edition is identified by subject_no and extract_version. Authorization requires an active grant by the subject for exactly that recipient, purpose and edition.",
+    "policy": "Policy version 1 admits recorded subject consent as its sole lawful basis for this operation. The trusted registry accepts authenticated subject instructions. Start with no grant. A matching grant opens or renews consent. A matching revoke closes it. Instructions for other subjects, recipients, purposes or editions do not alter this state. Consent changes when the instruction is committed. A fresh grant after a revoke reopens consent; the contract has no automatic expiry.",
+    "clock": "Times are integer minutes since the UTC Unix epoch. Each case is a complete, isolated registry history. Entries are stored in commit order, with sequence 1 through n and nondecreasing recorded_minute. The snapshot is complete at the decision minute through sequence n. The application decision is event n+1 in the same logical order. Entries from the decision minute precede the decision; no later instructions or outcomes are present.",
+    "relations": "extract_requests contains the operator's submitted request. extract_editions catalogs edition metadata by subject and version. consent_entries represents the immutable consent registry snapshot. SQL projections expose only request, catalogue and journal metadata. The application receives the authenticated complete snapshot along with the typed request.",
+    "bindings": ["request_no", "extract_version"],
+    "complexity": {"easy": "single-table metadata lookup or scalar projection", "medium": "a catalogue join or grouped registry summary", "hard": "common table expression with ordered window calculation"},
+    "case_encoding": "Within each case entries are [minute_offset,subject_offset,recipient_offset,purpose_offset,version_offset,action]. Numeric offsets are relative to the request's decision_minute and four scope values. Entry sequence is its one-based position. In the alternate snapshot change names the zero-based entry, field and replacement value; numeric replacements are offsets and actions are literal. The request, policy, SQL, bindings and remaining journal facts stay fixed."
+  },
+  "forms": [
+    {"name": "request_scope", "level": "easy", "sql": "SELECT r.subject_no, r.recipient_no, r.purpose_no, r.decision_minute FROM extract_requests AS r WHERE r.request_no = ? AND r.extract_version = ? AND r.operator_no IS NOT NULL"},
+    {"name": "edition_reference", "level": "easy", "sql": "SELECT r.request_no, r.operator_no, CONCAT(r.subject_no, '/', r.extract_version) AS edition_reference FROM extract_requests AS r WHERE r.request_no = ? AND r.extract_version = ? ORDER BY r.decision_minute, r.request_no"},
+    {"name": "edition_catalogue", "level": "medium", "sql": "SELECT r.request_no, r.recipient_no, r.purpose_no, d.version_no FROM extract_requests AS r INNER JOIN extract_editions AS d ON d.subject_no = r.subject_no AND d.version_no = r.extract_version WHERE r.request_no = ? AND d.version_no = ?"},
+    {"name": "registry_activity", "level": "medium", "sql": "SELECT r.request_no, COUNT(c.sequence_no) AS instruction_count, MAX(c.sequence_no) AS latest_sequence FROM extract_requests AS r LEFT JOIN consent_entries AS c ON c.subject_no = r.subject_no AND c.extract_version = r.extract_version AND c.recorded_minute <= r.decision_minute WHERE r.request_no = ? AND r.extract_version = ? GROUP BY r.request_no"},
+    {"name": "instruction_chronology", "level": "hard", "sql": "WITH instructions AS (SELECT c.sequence_no, c.recorded_minute, c.purpose_no FROM extract_requests AS r JOIN consent_entries AS c ON c.subject_no = r.subject_no AND c.extract_version = r.extract_version AND c.recorded_minute <= r.decision_minute WHERE r.request_no = ? AND r.extract_version = ?) SELECT sequence_no, purpose_no, LAG(recorded_minute) OVER (ORDER BY sequence_no) AS prior_minute FROM instructions ORDER BY sequence_no"},
+    {"name": "recipient_timelines", "level": "hard", "sql": "WITH revisions AS (SELECT c.sequence_no, c.recipient_no, c.purpose_no, c.recorded_minute FROM extract_requests AS r JOIN consent_entries AS c ON c.subject_no = r.subject_no AND c.recorded_minute <= r.decision_minute AND c.extract_version = r.extract_version WHERE r.request_no = ? AND r.extract_version = ?) SELECT recipient_no, purpose_no, sequence_no, COUNT(*) OVER (PARTITION BY recipient_no, purpose_no ORDER BY sequence_no ROWS BETWEEN UNBOUNDED PRECEDING AND CURRENT ROW) AS recorded_steps FROM revisions ORDER BY recipient_no, purpose_no, sequence_no"}
+  ],
+  "cases": [
+    {"request_no": 71239, "subject_no": 481, "recipient_no": 2921, "purpose_no": 61, "extract_version": 4, "decision_minute": 29110428, "operator_no": 841, "form": "request_scope", "entries": [[-134,0,0,0,0,"grant"],[-23,0,3,0,0,"revoke"]], "change": [1,"recipient_no",0]},
+    {"request_no": 73427, "subject_no": 563, "recipient_no": 3857, "purpose_no": 78, "extract_version": 3, "decision_minute": 29111618, "operator_no": 827, "form": "edition_reference", "entries": [[-91,7,0,0,0,"grant"],[-20,0,0,2,0,"grant"]], "change": [1,"purpose_no",0]},
+    {"request_no": 75261, "subject_no": 698, "recipient_no": 4023, "purpose_no": 93, "extract_version": 5, "decision_minute": 29113269, "operator_no": 823, "form": "edition_catalogue", "entries": [[-385,0,0,0,-1,"grant"],[-188,0,0,0,0,"grant"],[-51,0,0,0,-1,"revoke"]], "change": [2,"extract_version",0]},
+    {"request_no": 78563, "subject_no": 719, "recipient_no": 4667, "purpose_no": 87, "extract_version": 8, "decision_minute": 29116094, "operator_no": 841, "form": "registry_activity", "entries": [[-252,0,0,0,0,"grant"],[-49,0,0,0,0,"revoke"],[-24,0,1,0,0,"grant"],[-13,0,0,4,0,"revoke"]], "change": [2,"recipient_no",0]},
+    {"request_no": 80653, "subject_no": 778, "recipient_no": 4753, "purpose_no": 64, "extract_version": 6, "decision_minute": 29119601, "operator_no": 829, "form": "instruction_chronology", "entries": [[-301,0,0,0,0,"grant"],[-35,0,0,0,0,"revoke"],[-35,0,0,0,0,"grant"],[-6,3,0,0,0,"grant"]], "change": [2,"action","revoke"]},
+    {"request_no": 82471, "subject_no": 925, "recipient_no": 5189, "purpose_no": 73, "extract_version": 7, "decision_minute": 29122078, "operator_no": 827, "form": "recipient_timelines", "entries": [[-481,0,0,0,-1,"grant"],[-233,0,0,0,0,"grant"],[-117,0,8,2,0,"grant"],[-58,0,0,0,-1,"revoke"],[0,0,0,0,0,"revoke"]], "change": [4,"purpose_no",2]}
+  ]
+}

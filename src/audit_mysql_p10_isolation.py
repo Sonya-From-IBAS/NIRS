@@ -80,13 +80,13 @@ def _ledgers(new):
     return exacts, reports
 
 
-def _mysql(conn, keys, ledger_exacts):
+def _mysql(conn, keys, ledger_exacts, excluded_release):
     # Catalog text is the declared operation template. No observed SQL, bindings, policy,
     # label, or prediction is fetched. Include a rule baseline where ? is bound to an integer.
     templates = {}
     hits = Counter()
     for item in conn.execute("""SELECT DISTINCT template_sql FROM nirs.mysql_operations WHERE release_id<>%s""",
-                             (VERSION,)):
+                             (excluded_release,)):
         template = item["template_sql"]
         sig = signatures(template)
         hits.update(_signature_hits(sig, keys))
@@ -114,12 +114,14 @@ def _mysql(conn, keys, ledger_exacts):
            r.metadata#>>'{source_metadata,observation,reference,parent_id}',r.metadata#>>'{study_reference,id}',
            r.metadata#>>'{study_reference,pair}',r.metadata#>>'{study_reference,group}',
            r.metadata#>>'{study_reference,source_id}',r.metadata#>>'{study_reference,input_source_id}',
-           r.metadata#>>'{study_reference,source_parent_id}',r.metadata#>>'{policy_pilot,parent_id}'] && %s AS lineage_hit,
+           r.metadata#>>'{study_reference,source_parent_id}',r.metadata#>>'{policy_pilot,parent_id}',
+           r.metadata#>>'{diagnostic_reference,parent_id}',r.metadata#>>'{diagnostic_reference,pair}'] && %s AS lineage_hit,
         (lower(r.domain)=ANY(%s) OR lower(o.provenance->>'application')=ANY(%s)
            OR r.family=ANY(%s) OR r.metadata#>>'{study_reference,family}'=ANY(%s)
-           OR lower(o.provenance->>'operation')=ANY(%s)) AS contract_hit
+           OR lower(o.provenance->>'operation')=ANY(%s) OR r.source_id=ANY(%s)) AS contract_hit
         FROM nirs.mysql_records r LEFT JOIN nirs.mysql_operations o USING(release_id,operation_id)
-        WHERE r.release_id<>%s""", (identities,apps,apps,families,families,ops,VERSION))
+        WHERE r.release_id<>%s""", (identities,apps,apps,families,families,ops,sorted(keys["scenario_sources"]),
+                                   excluded_release))
     roles = defaultdict(Counter)
     for row in rows:
         if not row["verified_sql"]:
@@ -178,9 +180,10 @@ def _archive(conn, events, keys):
                 distinct_explicit_context_templates_fingerprinted=explicit_n, necessary_dot_tokens=min_dots)
 
 
-def audit_isolation(events, store=None):
+def audit_isolation(events, store=None, *, excluded_release=VERSION):
     members = [_record(row,row["reference"]) for row in events]
     new = _keys(members)
+    new["scenario_sources"] = {row["reference"]["source"] for row in events}
     if len(events) != 12 or len(new["lineage"]) != 12 or len(new["component"]) != 1 or len(new["pair"]) != 6:
         raise ValueError("Expected 12 de novo observations in six pairs and one connected diagnostic group")
     exacts, ledgers = _ledgers(new)
@@ -190,8 +193,8 @@ def audit_isolation(events, store=None):
         conn.execute("SET TRANSACTION ISOLATION LEVEL REPEATABLE READ, READ ONLY")
         versions = [r["release_id"] for r in conn.execute(
             "SELECT release_id FROM nirs.mysql_releases WHERE release_id<>%s ORDER BY release_id COLLATE \"C\"",
-            (VERSION,))]
-        mysql = _mysql(conn, new, exacts)
+            (excluded_release,))]
+        mysql = _mysql(conn, new, exacts, excluded_release)
         archive = _archive(conn, events, new)
         ids = sorted(new["lineage"])
         usage = conn.execute("""SELECT count(*) AS registered_requests,
