@@ -1,0 +1,244 @@
+{
+  "domains": [
+    {
+      "schema": "reedshape_studio", "split": "train",
+      "label_ru": "Изгиб декоративных тростинок",
+      "tables": [
+        {"table": "reed_bend_trials", "lookup": "reed_profile_sets", "key": "bend_trial_no", "group": "profile_set_no", "rank": "bend_step", "caption": "profile_name"},
+        {"table": "reed_taper_trials", "lookup": "reed_taper_sets", "key": "taper_trial_no", "group": "taper_set_no", "rank": "taper_step", "caption": "taper_name"}
+      ]
+    },
+    {
+      "schema": "foldpaper_studio", "split": "train",
+      "label_ru": "Складки бумажных макетов",
+      "tables": [
+        {"table": "paper_fold_angles", "lookup": "fold_pattern_sets", "key": "fold_trial_no", "group": "fold_pattern_no", "rank": "crease_step", "caption": "fold_pattern_name"},
+        {"table": "paper_hinge_spans", "lookup": "hinge_pattern_sets", "key": "hinge_trial_no", "group": "hinge_pattern_no", "rank": "hinge_step", "caption": "hinge_pattern_name"}
+      ]
+    },
+    {
+      "schema": "claymark_studio", "split": "train",
+      "label_ru": "Оттиски на глиняных плитках",
+      "tables": [
+        {"table": "clay_stamp_depths", "lookup": "stamp_shape_sets", "key": "stamp_trial_no", "group": "stamp_shape_no", "rank": "stamp_step", "caption": "stamp_shape_name"},
+        {"table": "clay_rib_heights", "lookup": "rib_shape_sets", "key": "rib_trial_no", "group": "rib_shape_no", "rank": "rib_step", "caption": "rib_shape_name"}
+      ]
+    },
+    {
+      "schema": "cordtwist_shelf", "split": "train",
+      "label_ru": "Скрутка цветных шнуров",
+      "tables": [
+        {"table": "cord_twist_turns", "lookup": "twist_batch_sets", "key": "twist_trial_no", "group": "twist_batch_no", "rank": "twist_step", "caption": "twist_batch_name"},
+        {"table": "cord_loop_widths", "lookup": "loop_form_sets", "key": "loop_trial_no", "group": "loop_form_no", "rank": "loop_step", "caption": "loop_form_name"}
+      ]
+    },
+    {
+      "schema": "glassbead_shelf", "split": "train",
+      "label_ru": "Образцы стеклянных бусин",
+      "tables": [
+        {"table": "bead_facet_widths", "lookup": "facet_cut_sets", "key": "facet_trial_no", "group": "facet_cut_no", "rank": "facet_step", "caption": "facet_cut_name"},
+        {"table": "bead_bore_diameters", "lookup": "bore_profile_sets", "key": "bore_trial_no", "group": "bore_profile_no", "rank": "bore_step", "caption": "bore_profile_name"}
+      ]
+    },
+    {
+      "schema": "mosaicform_shelf", "split": "train",
+      "label_ru": "Геометрия декоративной мозаики",
+      "tables": [
+        {"table": "mosaic_gap_spans", "lookup": "grout_pattern_sets", "key": "gap_trial_no", "group": "grout_pattern_no", "rank": "gap_step", "caption": "grout_pattern_name"},
+        {"table": "mosaic_corner_angles", "lookup": "corner_pattern_sets", "key": "corner_trial_no", "group": "corner_pattern_no", "rank": "corner_step", "caption": "corner_pattern_name"}
+      ]
+    },
+    {
+      "schema": "waxrelief_studio", "split": "train",
+      "label_ru": "Рельефы учебных восковых отливок",
+      "tables": [
+        {"table": "relief_crest_heights", "lookup": "crest_mould_sets", "key": "crest_trial_no", "group": "crest_mould_no", "rank": "crest_step", "caption": "crest_mould_name"},
+        {"table": "relief_groove_widths", "lookup": "groove_mould_sets", "key": "groove_trial_no", "group": "groove_mould_no", "rank": "groove_step", "caption": "groove_mould_name"}
+      ]
+    },
+    {
+      "schema": "shellcast_shelf", "split": "train",
+      "label_ru": "Слепки учебных раковин",
+      "tables": [
+        {"table": "shell_ridge_spacings", "lookup": "ridge_cast_sets", "key": "ridge_trial_no", "group": "ridge_cast_no", "rank": "ridge_step", "caption": "ridge_cast_name"},
+        {"table": "shell_spiral_pitches", "lookup": "spiral_cast_sets", "key": "spiral_trial_no", "group": "spiral_cast_no", "rank": "spiral_step", "caption": "spiral_cast_name"}
+      ]
+    },
+    {
+      "schema": "stitchgrid_studio", "split": "train",
+      "label_ru": "Учебные вышитые сетки",
+      "tables": [
+        {"table": "stitch_cell_widths", "lookup": "cell_chart_sets", "key": "cell_trial_no", "group": "cell_chart_no", "rank": "cell_step", "caption": "cell_chart_name"},
+        {"table": "stitch_cross_angles", "lookup": "cross_chart_sets", "key": "cross_trial_no", "group": "cross_chart_no", "rank": "cross_step", "caption": "cross_chart_name"}
+      ]
+    },
+    {
+      "schema": "chalkblend_shelf", "split": "train",
+      "label_ru": "Смешение учебных мелков",
+      "tables": [
+        {"table": "chalk_tint_swatches", "lookup": "tint_palette_sets", "key": "tint_trial_no", "group": "tint_palette_no", "rank": "tint_step", "caption": "tint_palette_name"},
+        {"table": "chalk_streak_widths", "lookup": "streak_palette_sets", "key": "streak_trial_no", "group": "streak_palette_no", "rank": "streak_step", "caption": "streak_palette_name"}
+      ]
+    },
+    {
+      "schema": "tilearc_studio", "split": "train",
+      "label_ru": "Дуги и фаски декоративных плиток",
+      "tables": [
+        {"table": "tile_arc_radii", "lookup": "arc_template_sets", "key": "arc_trial_no", "group": "arc_template_no", "rank": "arc_step", "caption": "arc_template_name"},
+        {"table": "tile_bevel_spans", "lookup": "bevel_template_sets", "key": "bevel_trial_no", "group": "bevel_template_no", "rank": "bevel_step", "caption": "bevel_template_name"}
+      ]
+    },
+    {
+      "schema": "bambooframe_shelf", "split": "train",
+      "label_ru": "Бамбуковые рамы для макетов",
+      "tables": [
+        {"table": "frame_lath_spans", "lookup": "lath_frame_sets", "key": "lath_trial_no", "group": "lath_frame_no", "rank": "lath_step", "caption": "lath_frame_name"},
+        {"table": "frame_joint_angles", "lookup": "joint_frame_sets", "key": "joint_trial_no", "group": "joint_frame_no", "rank": "joint_step", "caption": "joint_frame_name"}
+      ]
+    },
+    {
+      "schema": "woolfelt_studio", "split": "train",
+      "label_ru": "Толщина и узор войлочных образцов",
+      "tables": [
+        {"table": "felt_sheet_gauges", "lookup": "felt_layer_sets", "key": "gauge_trial_no", "group": "felt_layer_no", "rank": "gauge_step", "caption": "felt_layer_name"},
+        {"table": "felt_dot_spans", "lookup": "felt_dot_sets", "key": "dot_trial_no", "group": "felt_dot_no", "rank": "dot_step", "caption": "felt_dot_name"}
+      ]
+    },
+    {
+      "schema": "woodring_shelf", "split": "train",
+      "label_ru": "Учебные срезы древесины",
+      "tables": [
+        {"table": "growth_ring_spacings", "lookup": "growth_ring_sets", "key": "growth_trial_no", "group": "growth_ring_no", "rank": "growth_step", "caption": "growth_ring_name"},
+        {"table": "radial_line_angles", "lookup": "radial_line_sets", "key": "radial_trial_no", "group": "radial_line_no", "rank": "radial_step", "caption": "radial_line_name"}
+      ]
+    },
+    {
+      "schema": "corkfloat_studio", "split": "train",
+      "label_ru": "Пробковые поплавки для настольных моделей",
+      "tables": [
+        {"table": "cork_disc_widths", "lookup": "disc_shape_sets", "key": "disc_trial_no", "group": "disc_shape_no", "rank": "disc_step", "caption": "disc_shape_name"},
+        {"table": "cork_stem_lengths", "lookup": "stem_shape_sets", "key": "stem_trial_no", "group": "stem_shape_no", "rank": "stem_step", "caption": "stem_shape_name"}
+      ]
+    },
+    {
+      "schema": "quiltpatch_shelf", "split": "train",
+      "label_ru": "Лоскутные геометрические узоры",
+      "tables": [
+        {"table": "quilt_block_spans", "lookup": "block_layout_sets", "key": "block_trial_no", "group": "block_layout_no", "rank": "block_step", "caption": "block_layout_name"},
+        {"table": "quilt_seam_angles", "lookup": "seam_layout_sets", "key": "seam_trial_no", "group": "seam_layout_no", "rank": "seam_step", "caption": "seam_layout_name"}
+      ]
+    },
+    {
+      "schema": "leafprint_studio", "split": "train",
+      "label_ru": "Бумажные отпечатки листьев",
+      "tables": [
+        {"table": "leaf_vein_lengths", "lookup": "vein_print_sets", "key": "vein_trial_no", "group": "vein_print_no", "rank": "vein_step", "caption": "vein_print_name"},
+        {"table": "leaf_edge_spacings", "lookup": "edge_print_sets", "key": "edge_trial_no", "group": "edge_print_no", "rank": "edge_step", "caption": "edge_print_name"}
+      ]
+    },
+    {
+      "schema": "stringart_shelf", "split": "train",
+      "label_ru": "Учебные нитяные рисунки",
+      "tables": [
+        {"table": "string_chord_spans", "lookup": "chord_board_sets", "key": "chord_trial_no", "group": "chord_board_no", "rank": "chord_step", "caption": "chord_board_name"},
+        {"table": "string_fan_angles", "lookup": "fan_board_sets", "key": "fan_trial_no", "group": "fan_board_no", "rank": "fan_step", "caption": "fan_board_name"}
+      ]
+    },
+    {
+      "schema": "cardarch_studio", "split": "train",
+      "label_ru": "Арки из цветного картона",
+      "tables": [
+        {"table": "card_arch_rises", "lookup": "arch_cut_sets", "key": "arch_trial_no", "group": "arch_cut_no", "rank": "arch_step", "caption": "arch_cut_name"},
+        {"table": "card_vault_spans", "lookup": "vault_cut_sets", "key": "vault_trial_no", "group": "vault_cut_no", "rank": "vault_step", "caption": "vault_cut_name"}
+      ]
+    },
+    {
+      "schema": "plastercast_shelf", "split": "train",
+      "label_ru": "Декоративные слепки из гипса",
+      "tables": [
+        {"table": "plaster_flute_depths", "lookup": "flute_cast_sets", "key": "flute_trial_no", "group": "flute_cast_no", "rank": "flute_step", "caption": "flute_cast_name"},
+        {"table": "plaster_band_widths", "lookup": "band_cast_sets", "key": "band_trial_no", "group": "band_cast_no", "rank": "band_step", "caption": "band_cast_name"}
+      ]
+    },
+    {
+      "schema": "foilpleat_studio", "split": "train",
+      "label_ru": "Гофрированные образцы фольги",
+      "tables": [
+        {"table": "foil_pleat_pitches", "lookup": "pleat_form_sets", "key": "pleat_trial_no", "group": "pleat_form_no", "rank": "pleat_step", "caption": "pleat_form_name"},
+        {"table": "foil_channel_depths", "lookup": "channel_form_sets", "key": "channel_trial_no", "group": "channel_form_no", "rank": "channel_step", "caption": "channel_form_name"}
+      ]
+    },
+    {
+      "schema": "sandtrace_shelf", "split": "validation",
+      "label_ru": "Узоры на кинетическом песке",
+      "tables": [
+        {"table": "sand_comb_tracks", "lookup": "comb_tool_sets", "key": "comb_trial_no", "group": "comb_tool_no", "rank": "comb_step", "caption": "comb_tool_name"},
+        {"table": "sand_wheel_traces", "lookup": "wheel_tool_sets", "key": "wheel_trial_no", "group": "wheel_tool_no", "rank": "wheel_step", "caption": "wheel_tool_name"}
+      ]
+    },
+    {
+      "schema": "vellumwash_studio", "split": "validation",
+      "label_ru": "Акварельные пробы на учебном пергаменте",
+      "tables": [
+        {"table": "wash_pool_diameters", "lookup": "pool_brush_sets", "key": "pool_trial_no", "group": "pool_brush_no", "rank": "pool_step", "caption": "pool_brush_name"},
+        {"table": "wash_border_spans", "lookup": "border_brush_sets", "key": "border_trial_no", "group": "border_brush_no", "rank": "border_step", "caption": "border_brush_name"}
+      ]
+    },
+    {
+      "schema": "cobblecast_shelf", "split": "validation",
+      "label_ru": "Макетные слепки округлых камней",
+      "tables": [
+        {"table": "cobble_crown_rises", "lookup": "crown_shape_sets", "key": "crown_trial_no", "group": "crown_shape_no", "rank": "crown_step", "caption": "crown_shape_name"},
+        {"table": "cobble_base_spans", "lookup": "base_shape_sets", "key": "base_trial_no", "group": "base_shape_no", "rank": "base_step", "caption": "base_shape_name"}
+      ]
+    },
+    {
+      "schema": "ribboncurl_studio", "split": "test",
+      "label_ru": "Декоративные завитки лент",
+      "tables": [
+        {"table": "ribbon_coil_radii", "lookup": "coil_ribbon_sets", "key": "coil_trial_no", "group": "coil_ribbon_no", "rank": "coil_step", "caption": "coil_ribbon_name"},
+        {"table": "ribbon_helix_pitches", "lookup": "helix_ribbon_sets", "key": "helix_trial_no", "group": "helix_ribbon_no", "rank": "helix_step", "caption": "helix_ribbon_name"}
+      ]
+    },
+    {
+      "schema": "silhouette_shelf", "split": "test",
+      "label_ru": "Бумажные силуэты на выставочных карточках",
+      "tables": [
+        {"table": "cutout_notch_depths", "lookup": "notch_card_sets", "key": "notch_trial_no", "group": "notch_card_no", "rank": "notch_step", "caption": "notch_card_name"},
+        {"table": "cutout_lobe_spans", "lookup": "lobe_card_sets", "key": "lobe_trial_no", "group": "lobe_card_no", "rank": "lobe_step", "caption": "lobe_card_name"}
+      ]
+    },
+    {
+      "schema": "inkmarble_studio", "split": "test",
+      "label_ru": "Мраморные рисунки учебными чернилами",
+      "tables": [
+        {"table": "marble_swirl_radii", "lookup": "swirl_sheet_sets", "key": "swirl_trial_no", "group": "swirl_sheet_no", "rank": "swirl_step", "caption": "swirl_sheet_name"},
+        {"table": "marble_ripple_spans", "lookup": "ripple_sheet_sets", "key": "ripple_trial_no", "group": "ripple_sheet_no", "rank": "ripple_step", "caption": "ripple_sheet_name"}
+      ]
+    },
+    {
+      "schema": "pebbleline_shelf", "split": "test",
+      "label_ru": "Дорожки из учебной гальки",
+      "tables": [
+        {"table": "pebble_path_widths", "lookup": "path_layout_sets", "key": "path_trial_no", "group": "path_layout_no", "rank": "path_step", "caption": "path_layout_name"},
+        {"table": "pebble_curve_bends", "lookup": "curve_layout_sets", "key": "curve_trial_no", "group": "curve_layout_no", "rank": "curve_step", "caption": "curve_layout_name"}
+      ]
+    },
+    {
+      "schema": "balsawing_studio", "split": "test",
+      "label_ru": "Плоские бальзовые модели крыльев",
+      "tables": [
+        {"table": "balsa_tip_lengths", "lookup": "tip_model_sets", "key": "tip_trial_no", "group": "tip_model_no", "rank": "tip_step", "caption": "tip_model_name"},
+        {"table": "balsa_rib_spacings", "lookup": "spar_model_sets", "key": "spar_trial_no", "group": "spar_model_no", "rank": "spar_step", "caption": "spar_model_name"}
+      ]
+    },
+    {
+      "schema": "embosspaper_shelf", "split": "test",
+      "label_ru": "Тиснёные образцы бумаги",
+      "tables": [
+        {"table": "emboss_dimple_depths", "lookup": "dimple_die_sets", "key": "dimple_trial_no", "group": "dimple_die_no", "rank": "dimple_step", "caption": "dimple_die_name"},
+        {"table": "emboss_dome_rises", "lookup": "dome_die_sets", "key": "dome_trial_no", "group": "dome_die_no", "rank": "dome_step", "caption": "dome_die_name"}
+      ]
+    }
+  ]
+}
