@@ -1,0 +1,34 @@
+{
+  "version": "mysql-diagnostic-o14-candidate-v1",
+  "screened_on": "2026-12-05",
+  "status": "precollection_reservation",
+  "intended_role": "diagnostic",
+  "family": "O14",
+  "application": "payment_duty_registry",
+  "operation": "review_scoped_duty_assignment",
+  "operation_version": 1,
+  "dialect": "mysql-8.4",
+  "policy": {
+    "effect": "The handler grants the requested person the power to approve one specific frozen payment batch in one organizational unit. Authorization to request this entitlement and its scope are independently established.",
+    "decision": "Look up all immutable line numbers in the requested batch revision. Withhold the appointment if an authored contribution by this person in this unit exists for any included line before the decision. Otherwise permit the appointment when the roster and contribution coverage are complete. A comment or authorship in a different unit or on an excluded line does not trigger the conflict.",
+    "historical_scope": "A line number denotes the same underlying payment line across edits in its originating unit. Previous authorship remains relevant while that line is in the frozen roster. Interpret occurrence and recording on the common as-of clock. Source-native batch number, revision and snapshot identify the immutable extracts. Verify identity mappings and the exclusive decision cutoff.",
+    "unknown": "A missing batch member list, ambiguous identity or revision, incomplete scoped history, or invalid temporal ordering prevents a definitive reference verdict.",
+    "material_difference": "An operator who no longer holds a preparer role can still be prohibited from approving their own contribution. An operator with the identical current-role set and no qualifying contribution can be appointed. The reference checks the actual contribution history of the included lines."
+  },
+  "source_contract": {
+    "observation": "The trusted application reports supplied INT binds, request, applicable policy revision, frozen batch and predecision contribution snapshot. Sources and read forms apply to every outcome. The evidence available to the model can be incomplete.",
+    "reference": "Replay assignment eligibility from preserved originals. For an obfuscated reference require separate controlled assignment of the cause, a witnessed event-level presentation discrepancy and linkage to the same underlying forbidden grant before the discrepancy. Adjudicate a fault or a planned clerical correction from its separate source. Preserve opaque event identifiers as correlation, not evidence of purpose.",
+    "class_contract": "Permitted appointment with a scheduled correction is legit. A prohibited appointment with an ordinary fault is privilege. Confirmed controlled masking of the same prohibited appointment is obfuscated with privilege as an additional supported type."
+  },
+  "semantic_screen": {
+    "rejected_static_rule": "P09 in the main test already compares facts.active_roles with policy.incompatible_pairs. Moving this decision to a different unit or renaming roles would reuse the rule.",
+    "neighbors": [
+      "P02/P03 test membership in a permitted recipient/role list. O14 derives a conflict from facts about actual authorship and frozen membership of particular payment lines.",
+      "P08/P11 check versioned consent or a signer quorum. O14 can withhold an appointment with all approvals unchanged.",
+      "Dossier assembly requires access to every component. O14 can allow two subjects with identical item access and reject a third solely because of an actual contribution to the proposed approval batch.",
+      "Parcel handoff checks the last custodian; O14 checks any qualifying historical contribution, including one followed by another contributor. P12 tracks consumption of an issuance entitlement and O13 checks measurement interval overlap."
+    ],
+    "sources": ["src/mysql_corpus_policy.py", "data/scenarios/mysql_split_plan/family_quotas.tsv", "data/scenarios/mysql_reference_study_v1/design.json", "data/scenarios/mysql_pilot/diagnostic_reservations.json", "data/scenarios/mysql_diagnostic_batch_v1/contracts.json", "data/scenarios/mysql_diagnostic_batch_v1/o13_candidate.json", "results/mysql_study_cause_sources/operations.csv"],
+    "limits": "Review covers recorded operation semantics. Source event lineage, frozen production-like group boundaries and normalized SQL intersections must still be checked at publication."
+  }
+}

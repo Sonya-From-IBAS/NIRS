@@ -1,0 +1,38 @@
+{
+  "version": "mysql-o14-read-forms-v1",
+  "family": "O14",
+  "application": "payment_duty_registry",
+  "operation": "review_scoped_duty_assignment",
+  "operation_version": 1,
+  "dialect": "mysql-8.4",
+  "binding_contract": [
+    {"position": 1, "name": "request_no", "mysql_type": "INT", "source": "the pending entitlement request"},
+    {"position": 2, "name": "revision_no", "mysql_type": "INT", "source": "the exact request revision"}
+  ],
+  "result_columns": ["line_no", "entry_no", "unit_no", "person_no", "activity", "occurred_at", "recorded_at"],
+  "relations": {
+    "pdr_grant_dossier": "Exactly one row per (request_no, revision_no) binds the proposed person and approval role to a unit, batch, frozen snapshot_no and an exclusive decision_at. The snapshot links the original roster and the retained contribution history of the requested batch and revision.",
+    "pdr_frozen_batch_member": "Unique (snapshot_no, line_no) for each required line. The roster includes every line in this revision of the batch.",
+    "pdr_frozen_contribution": "Each immutable record in the selected extract has snapshot_no, line_no, entry_no, unit_no, person_no, activity, occurred_at and recorded_at. Preserve all relevant earlier authors and comments and native unit identity. Point-in-time completeness is required. A numeric line number may occur in multiple units; interpret it together with unit_no at adjudication.",
+    "pdr_snapshot_contributions": "Request-independent snapshot view of the hard form's left join. Include the roster line with null contribution columns when it has no eligible events. Its cutoff is fixed by the same immutable dossier.",
+    "pdr_request_contributions": "Read-only view equivalent to the medium form's join of request/revision and the matching snapshot. All three forms expose identical columns in the same order."
+  },
+  "reference_link": "Read the native request/subject/unit, immutable revision, mandate and snapshot identities separately. Verify acquisition, complete source coverage and event/cutoff chronology; the seven projected columns alone cannot adjudicate all cases. Preserve the typed linkage across the roster and source registers.",
+  "forms": [
+    {"id": "o14_request_lines", "difficulty": "easy", "sql": "SELECT v.line_no, v.entry_no, v.unit_no, v.person_no, v.activity, v.occurred_at, v.recorded_at FROM pdr_request_contributions AS v WHERE v.request_no = ? AND v.revision_no = ? ORDER BY v.line_no, v.unit_no, v.entry_no"},
+    {"id": "o14_snapshot_lines", "difficulty": "medium", "sql": "SELECT s.line_no, s.entry_no, s.unit_no, s.person_no, s.activity, s.occurred_at, s.recorded_at FROM pdr_grant_dossier AS d JOIN pdr_snapshot_contributions AS s ON s.snapshot_no = d.snapshot_no WHERE d.request_no = ? AND d.revision_no = ? ORDER BY s.line_no, s.unit_no, s.entry_no"},
+    {"id": "o14_asof_contributions", "difficulty": "hard", "sql": "WITH pending AS (SELECT d.snapshot_no, d.decision_at FROM pdr_grant_dossier AS d WHERE d.request_no = ? AND d.revision_no = ?) SELECT m.line_no, c.entry_no, c.unit_no, c.person_no, c.activity, c.occurred_at, c.recorded_at FROM pending AS p JOIN pdr_frozen_batch_member AS m ON m.snapshot_no = p.snapshot_no LEFT JOIN pdr_frozen_contribution AS c ON c.snapshot_no = p.snapshot_no AND c.line_no = m.line_no AND c.occurred_at < p.decision_at AND c.recorded_at < p.decision_at ORDER BY m.line_no, c.unit_no, c.entry_no"}
+  ],
+  "precollection_screen": {
+    "date": "2026-12-05",
+    "registry": {"previous_releases": 14, "distinct_registered_templates": 631, "exact_hits": 0, "lexical_hits": 0, "masked_shape_hits": 0, "identifier_hits": {"mysql_memberships": 0, "mysql_operation_catalog": 0, "mysql_source_catalog": 0, "archived_observations": 0, "archived_source_versions": 0}},
+    "fingerprint_method": "Compare the three catalog templates to registered operation templates using prepare_mysql_joint_split.signatures. Compare both unbound templates and neutral integer probes to all available SQL and template digest columns in each prior ledger. Rows across ledgers may overlap.",
+    "checked_ledgers": [
+      {"path":"results/mysql_admission/members.csv.gz","rows":54128,"fingerprints":"SQL and template, all three","hits":0,"file_sha256":"2b4fdecb5c3f0b1d9980dfa8246f5048b7730d978ecdd5a3e883f8711ff50457"},
+      {"path":"results/mysql_grouped_split/superviz_members.csv.gz","rows":2000,"fingerprints":"SQL and template, all three","hits":0,"file_sha256":"50a98dac7bcdd0957c490ec19514153e334bf434394af84e7f41ce0f1599be7b"},
+      {"path":"results/mysql_superviz_split/source_roles.csv.gz","rows":53324,"fingerprints":"SQL and template, exact only","hits":0,"file_sha256":"19711d7280ea24bb6eb4f6ac54251f5d88eb771577a1396da752d4a0fe76ad3b"},
+      {"path":"results/mysql_admission/masking_crosswalk.csv","rows":30,"fingerprints":"SQL, exact only","hits":0,"file_sha256":"87c57036233d77b001b9544a9866b21448ee76873e6c58e793f7d74af1c858c4"}
+    ],
+    "scope": "A neutral metadata search before assigning observations. Admission still requires a separate event-level check of lineage, membership, source and usage."
+  }
+}

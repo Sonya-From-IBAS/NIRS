@@ -13,10 +13,11 @@ def load_reserved_contracts(path=None):
     if not isinstance(contracts, list) or not contracts:
         raise ValueError("Missing diagnostic batch contracts")
     if path.resolve() == MANIFEST:
-        candidate = json.loads(MANIFEST.with_name("o13_candidate.json").read_bytes())
-        if candidate["intended_role"] != "diagnostic" or candidate["family"] != "O13":
-            raise ValueError("Invalid O13 diagnostic reservation")
-        contracts.append(candidate)
+        for family in ("O13", "O14"):
+            candidate = json.loads(MANIFEST.with_name(f"{family.lower()}_candidate.json").read_bytes())
+            if candidate["intended_role"] != "diagnostic" or candidate["family"] != family:
+                raise ValueError(f"Invalid {family} diagnostic reservation")
+            contracts.append(candidate)
     return contracts
 
 

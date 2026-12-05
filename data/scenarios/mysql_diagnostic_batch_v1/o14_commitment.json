@@ -1,0 +1,16 @@
+{
+  "assignments_sha256": "1f38f7f103efe4327b03a91901c1c5e510f7c542f71a97a76dffac18a51cd3a5",
+  "coverage": "For each SQL difficulty, one trio has predecision service evidence and one has only the snapshots.",
+  "design": "One eligible appointment with a scheduled correction, one incompatible appointment with a component fault, and one incompatible appointment with a controlled discrepancy per trio.",
+  "design_sha256": "51bf3d1f3cb3df813faa9aec39a83cc39619f57397f01a1b6f3a784743e428a8",
+  "events_per_trio": 3,
+  "forms_sha256": "e34bbd04c7615711bea3108f0fa442f771c261b7f5ee8c905e3994dc10d767c2",
+  "group": "diagnostic/payment_duty_registry/O14",
+  "reference_source": "Separate frozen assignments, batch membership, authorship records and scoped completion witnesses from a prospective synthetic study.",
+  "role": "diagnostic",
+  "scoring": "Single diagnostic operation. No model predictions or selection during admission.",
+  "source": "mysql-diagnostic-o14-scenario-v1",
+  "trios": 6,
+  "trios_per_difficulty": 2,
+  "version": "mysql-diagnostic-o14-v1"
+}

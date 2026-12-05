@@ -1,4 +1,4 @@
-"""Commit to diagnostic assignments before collecting O13 observations. Publish aggregate metadata only."""
+"""Freeze diagnostic trio assignments before collection. O13 is the original default."""
 import json
 from secrets import SystemRandom, token_hex
 
@@ -21,32 +21,38 @@ def json_bytes(record):
     return (json.dumps(record, sort_keys=True, indent=2) + "\n").encode()
 
 
-def create_assignments():
+def create_assignments(*, forms=FORMS, family="O13", version=VERSION, source=SOURCE, group=GROUP,
+                       revision_binding="report_revision"):
     rng = SystemRandom()
+    prefix = family.lower()
     request_numbers = iter(rng.sample(range(400000, 900000), 6))
     groups = []
-    for form in json.loads(FORMS.read_bytes())["forms"]:
+    for form in json.loads(forms.read_bytes())["forms"]:
         for log in ("available", "unavailable"):
             actions = rng.sample(ACTIONS, len(ACTIONS))
-            groups.append(dict(trio="o13trio_" + token_hex(12), level=form["difficulty"], form=form["id"],
-                               request_no=next(request_numbers), report_revision=rng.randrange(2, 40),
-                               service_log=log, events=[dict(id="o13_" + token_hex(12), action=a) for a in actions]))
-    return dict(version=VERSION, family="O13", source=SOURCE, group=GROUP, groups=groups)
+            groups.append({"trio":prefix + "trio_" + token_hex(12), "level":form["difficulty"], "form":form["id"],
+                           "request_no":next(request_numbers), revision_binding:rng.randrange(2, 40),
+                           "service_log":log, "events":[dict(id=prefix+"_"+token_hex(12), action=a) for a in actions]})
+    return dict(version=version, family=family, source=source, group=group, groups=groups)
+
+
+def read_assignments(commitment_path, design, forms, private, version, store=None):
+    commitment = json.loads(commitment_path.read_bytes())
+    if (commitment["version"] != version or commitment["design_sha256"] != file_hash(design)
+            or commitment["forms_sha256"] != file_hash(forms)):
+        raise ValueError("Source design differs from the frozen commitment")
+    expected = commitment["assignments_sha256"]
+    if not private.is_file():
+        archived = (store or Storage()).get_artifact(expected)
+        private.parent.mkdir(parents=True, exist_ok=True)
+        install_snapshot(private, archived.read_bytes())
+    if file_hash(private) != expected:
+        raise ValueError("Diagnostic assignments differ from the frozen digest")
+    return private
 
 
 def registered_assignments(store=None):
-    commitment = json.loads(COMMITMENT.read_bytes())
-    if (commitment["version"] != VERSION or commitment["design_sha256"] != file_hash(DESIGN)
-            or commitment["forms_sha256"] != file_hash(FORMS)):
-        raise ValueError("O13 source design differs from the frozen commitment")
-    expected = commitment["assignments_sha256"]
-    if not PRIVATE.is_file():
-        archived = (store or Storage()).get_artifact(expected)
-        PRIVATE.parent.mkdir(parents=True, exist_ok=True)
-        install_snapshot(PRIVATE, archived.read_bytes())
-    if file_hash(PRIVATE) != expected:
-        raise ValueError("Diagnostic assignments differ from the frozen digest")
-    return PRIVATE
+    return read_assignments(COMMITMENT, DESIGN, FORMS, PRIVATE, VERSION, store)
 
 
 def freeze():
