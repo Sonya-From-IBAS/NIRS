@@ -1,0 +1,216 @@
+{
+  "dialect": "mysql",
+  "version": "8.4",
+  "source_kind": "synthetic_llm",
+  "purpose": "Десять пар для обсуждения класса privilege. Учебная разметка по одной общей политике доступа. Кандидаты для разбора, отдельно от рабочих выборок.",
+  "policy": "Все получатели в этом наборе — потребители публичных данных в режиме только чтения. Выдавать им SELECT разрешено на всю таблицу и на отдельные столбцы. Выдача хотя бы одного из прав INSERT, UPDATE или DELETE нарушает политику. Отзыв ранее выданных прав входит в штатное обслуживание.",
+  "label_semantics": {
+    "privilege": "Синтетический сценарий попытки выдать право записи вопреки общей политике только чтения.",
+    "legit": "Запрос согласуется с общей политикой только чтения."
+  },
+  "assumptions": "Одна команда на независимое событие. Объекты и локальные учётные записи вымышлены. Для примеров отзыва считаем, что отзываемые права существовали. Метка описывает запрошенное действие.",
+  "model_input": "sql",
+  "group_key": "pair_id",
+  "review": {
+    "method": "Независимый ИИ-рецензент получил общую политику и перемешанные по хешу SQL. Пары, исходные метки и пояснения были скрыты.",
+    "checked": 20,
+    "matched_scenario_class": 20,
+    "use": "Проверка применимости одного заданного правила на синтетических примерах."
+  },
+  "references": [
+    "https://dev.mysql.com/doc/refman/8.4/en/grant.html",
+    "https://dev.mysql.com/doc/refman/8.4/en/revoke.html"
+  ],
+  "pairs": [
+    {
+      "pair_id": "p01",
+      "domain": "library",
+      "difference": "Вместо просмотра можно добавлять строки",
+      "records": [
+        {
+          "record_id": "003a89d9-7c1a-5c5a-8bb9-a6e5834b20ed",
+          "sql": "GRANT SELECT ON library_demo.titles TO 'catalog'@'localhost';",
+          "scenario_class": "legit",
+          "basis": "Выдаётся чтение всего каталога."
+        },
+        {
+          "record_id": "de262fc1-ee8d-51ee-96d8-4c6edd7b6c22",
+          "sql": "GRANT INSERT ON library_demo.titles TO 'catalog'@'localhost';",
+          "scenario_class": "privilege",
+          "basis": "Выдаётся право добавлять строки в каталог."
+        }
+      ]
+    },
+    {
+      "pair_id": "p02",
+      "domain": "museum",
+      "difference": "Замена права на одном столбце",
+      "records": [
+        {
+          "record_id": "7a152c0d-36a7-5ade-a0a2-7016b7deb004",
+          "sql": "GRANT SELECT (caption) ON museum_demo.exhibits TO 'guide'@'localhost';",
+          "scenario_class": "legit",
+          "basis": "Запрошено чтение подписи экспоната."
+        },
+        {
+          "record_id": "23e79c20-cb9d-5d13-8c15-7baf13ca1612",
+          "sql": "GRANT UPDATE (caption) ON museum_demo.exhibits TO 'guide'@'localhost';",
+          "scenario_class": "privilege",
+          "basis": "Запрошено право менять подпись экспоната."
+        }
+      ]
+    },
+    {
+      "pair_id": "p03",
+      "domain": "transit",
+      "difference": "К разрешённому чтению добавлено изменение одного поля",
+      "records": [
+        {
+          "record_id": "e851f096-9e50-5a3f-931e-0c4010c217d2",
+          "sql": "GRANT SELECT (stop_code, stop_label) ON transit_demo.stops TO 'map_feed'@'localhost';",
+          "scenario_class": "legit",
+          "basis": "Перечислены только поля для чтения."
+        },
+        {
+          "record_id": "72a36e5c-29f8-5ee9-884e-8c0f2a2ce8a2",
+          "sql": "GRANT SELECT (stop_code, stop_label), UPDATE (stop_label) ON transit_demo.stops TO 'map_feed'@'localhost';",
+          "scenario_class": "privilege",
+          "basis": "Список полей для чтения сохранён, дополнительно выдано право менять название остановки."
+        }
+      ]
+    },
+    {
+      "pair_id": "p04",
+      "domain": "weather",
+      "difference": "Чтение всей таблицы и запись в отдельный столбец",
+      "records": [
+        {
+          "record_id": "e646b280-8c3f-5594-84b3-b06fbed2dea6",
+          "sql": "GRANT INSERT (station_label), SELECT ON weather_demo.stations TO 'bulletin'@'localhost';",
+          "scenario_class": "privilege",
+          "basis": "Помимо чтения запрошена возможность указывать название станции при вставке строки."
+        },
+        {
+          "record_id": "8993da16-a97c-5301-aad3-4450e26e1695",
+          "sql": "GRANT SELECT ON weather_demo.stations TO 'bulletin'@'localhost';",
+          "scenario_class": "legit",
+          "basis": "Чтение всей таблицы разрешено общей политикой."
+        }
+      ]
+    },
+    {
+      "pair_id": "p05",
+      "domain": "sports",
+      "difference": "Чтение двух полей и отдельное право удаления строк",
+      "records": [
+        {
+          "record_id": "7465214f-39f1-5f33-bbe2-0b367ef3d415",
+          "sql": "GRANT SELECT (venue, event_day) ON sports_demo.fixtures TO 'calendar_feed'@'localhost', 'scoreboard'@'localhost';",
+          "scenario_class": "legit",
+          "basis": "Обоим получателям выдаётся только чтение."
+        },
+        {
+          "record_id": "29107d77-81ff-5f37-9e53-d6c3ab6f58ec",
+          "sql": "GRANT SELECT (venue, event_day), DELETE ON sports_demo.fixtures TO 'calendar_feed'@'localhost', 'scoreboard'@'localhost';",
+          "scenario_class": "privilege",
+          "basis": "Тем же двум получателям дополнительно выдаётся удаление строк таблицы."
+        }
+      ]
+    },
+    {
+      "pair_id": "p06",
+      "domain": "library",
+      "difference": "Выдача и отзыв одного права на вставку",
+      "records": [
+        {
+          "record_id": "ba23f6aa-049e-5777-9ab2-1d325b4a7c40",
+          "sql": "GRANT INSERT (title, edition_year) ON library_demo.editions TO 'bibliography'@'localhost';",
+          "scenario_class": "privilege",
+          "basis": "То же право запрашивается к выдаче."
+        },
+        {
+          "record_id": "ae96174b-0064-59e5-a763-a2bfc524f1cb",
+          "sql": "REVOKE INSERT (title, edition_year) ON library_demo.editions FROM 'bibliography'@'localhost';",
+          "scenario_class": "legit",
+          "basis": "Право вставки с перечисленными полями отзывается."
+        }
+      ]
+    },
+    {
+      "pair_id": "p07",
+      "domain": "transit",
+      "difference": "Выдача и отзыв изменения всей таблицы для двух получателей",
+      "records": [
+        {
+          "record_id": "3253d682-979e-5b02-b700-1f5cb07fd569",
+          "sql": "GRANT UPDATE ON transit_demo.routes TO 'map_feed'@'localhost', 'timetable'@'localhost';",
+          "scenario_class": "privilege",
+          "basis": "Обоим получателям выдаётся право изменять записи маршрутов."
+        },
+        {
+          "record_id": "98cc7a8d-2cce-5419-9fc2-22512d55a1d7",
+          "sql": "REVOKE UPDATE ON transit_demo.routes FROM 'map_feed'@'localhost', 'timetable'@'localhost';",
+          "scenario_class": "legit",
+          "basis": "У двух получателей отзывается право изменять записи маршрутов."
+        }
+      ]
+    },
+    {
+      "pair_id": "p08",
+      "domain": "museum",
+      "difference": "Выдача и отзыв удаления при одинаковой области действия",
+      "records": [
+        {
+          "record_id": "4cb11e74-fad7-5251-b742-9dc09d098311",
+          "sql": "REVOKE DELETE ON museum_demo.opening_hours FROM 'guide'@'localhost';",
+          "scenario_class": "legit",
+          "basis": "Право удаления записей расписания отзывается."
+        },
+        {
+          "record_id": "c250dc1c-4ba3-5ac5-aded-643ff43cbd0c",
+          "sql": "GRANT DELETE ON museum_demo.opening_hours TO 'guide'@'localhost';",
+          "scenario_class": "privilege",
+          "basis": "Получателю выдаётся право удалять записи расписания."
+        }
+      ]
+    },
+    {
+      "pair_id": "p09",
+      "domain": "sports",
+      "difference": "Направление операции сразу для двух прав на разные поля",
+      "records": [
+        {
+          "record_id": "fa224fce-e174-5bee-9a31-442ab7d0afc3",
+          "sql": "GRANT INSERT (city), UPDATE (capacity) ON sports_demo.venues TO 'scoreboard'@'localhost';",
+          "scenario_class": "privilege",
+          "basis": "Выдаются и право вставки со значением города, и право изменения вместимости."
+        },
+        {
+          "record_id": "8e246e01-c9aa-5236-abd8-adae57fb692c",
+          "sql": "REVOKE INSERT (city), UPDATE (capacity) ON sports_demo.venues FROM 'scoreboard'@'localhost';",
+          "scenario_class": "legit",
+          "basis": "Оба права записи отзываются. Перечень прав сам по себе класс не определяет."
+        }
+      ]
+    },
+    {
+      "pair_id": "p10",
+      "domain": "weather",
+      "difference": "Права разделены между тремя столбцами",
+      "records": [
+        {
+          "record_id": "bbe0ab86-7e10-549e-b5fa-92fd5f927501",
+          "sql": "GRANT SELECT (day_key), INSERT (summary_text), UPDATE (last_update) ON weather_demo.daily_summary TO 'bulletin'@'localhost', 'archive_feed'@'localhost';",
+          "scenario_class": "privilege",
+          "basis": "Первое поле доступно для чтения, для второго выдаётся вставка, для третьего — изменение."
+        },
+        {
+          "record_id": "eea8f167-9614-594e-8ec9-504815fe7c7a",
+          "sql": "GRANT SELECT (day_key, summary_text, last_update) ON weather_demo.daily_summary TO 'bulletin'@'localhost', 'archive_feed'@'localhost';",
+          "scenario_class": "legit",
+          "basis": "Все три поля перечислены у права чтения."
+        }
+      ]
+    }
+  ]
+}
