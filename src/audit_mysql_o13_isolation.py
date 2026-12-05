@@ -1,4 +1,4 @@
-"""Verify isolation of the O13 diagnostic trios using metadata and SQL fingerprints."""
+"""Verify isolation of predeclared diagnostic trios using metadata and SQL fingerprints."""
 import json
 from collections import Counter, defaultdict
 
@@ -27,12 +27,12 @@ def _trios(events, members, catalog):
     forms = {f["id"]: f for f in catalog["forms"]}
     groups = defaultdict(list)
     if len(events) != 18 or len({r["id"] for r in members}) != 18:
-        raise ValueError("Expected 18 unique O13 observations")
+        raise ValueError("Expected 18 unique diagnostic observations")
     for event, member in zip(events, members, strict=True):
         form = forms[member["form"]]
         if (member["level"] != form["difficulty"] or event["input"]["template"] != form["sql"]
                 or not member["pair"]):
-            raise ValueError("Trio is outside the frozen O13 form catalog")
+            raise ValueError("Trio is outside the frozen form catalog")
         groups[member["pair"]].append(member)
     by_level = Counter()
     distinct_sql = set()
@@ -121,10 +121,10 @@ def _extra_ledgers(keys, catalog):
     return reports
 
 
-def audit_isolation(events, store=None):
+def audit_isolation(events, store=None, *, design_path=DESIGN, forms_path=FORMS, version=VERSION, prior_batches=PRIOR):
     store = store or Storage()
-    contract = json.loads(DESIGN.read_bytes())
-    catalog = json.loads(FORMS.read_bytes())
+    contract = json.loads(design_path.read_bytes())
+    catalog = json.loads(forms_path.read_bytes())
     members = [_record(event, event["reference"]) for event in events]
     keys = _keys(members)
     keys["scenario_sources"] = {r["reference"]["source"] for r in events}
@@ -134,7 +134,7 @@ def audit_isolation(events, store=None):
             or contract["intended_role"] != "diagnostic" or keys["family"] != {contract["family"]}
             or keys["operation"] != {(contract["application"],contract["operation"])}
             or len(keys["component"]) != 1 or len(keys["scenario_sources"]) != 1):
-        raise ValueError("O13 membership is outside the registered diagnostic boundary")
+        raise ValueError("Membership is outside the registered diagnostic boundary")
 
     working = GROUPED / "members.csv.gz"
     if file_hash(working) != json.loads((GROUPED / "audit.json").read_bytes())["membership_artifact"]:
@@ -148,30 +148,30 @@ def audit_isolation(events, store=None):
     working_quotas = [q for q in _table("quotas", "\t") if q["role"] != "diagnostic"]
     working_hits = sum(q["family"] in keys["family"] or bool(set(q["applications"].split(",")) & keys["application"])
                        for q in working_quotas)
-    designs = dict(catalogs=checked_catalogs, study=checked_study, design_sha256=file_hash(DESIGN),
-                   forms_sha256=file_hash(FORMS), working_definition_or_family_hits=working_hits + sum(
+    designs = dict(catalogs=checked_catalogs, study=checked_study, design_sha256=file_hash(design_path),
+                   forms_sha256=file_hash(forms_path), working_definition_or_family_hits=working_hits + sum(
                        contract["family"] in families for families in study["train_families"].values()),
                    heldout_application_or_operation_hits=sum(r["application"] == contract["application"] or
                        contract["operation"] in (r["report_operation"],r["entitlement_operation"])
                        for r in study["heldout_families"]))
-    report = audit_registered_history(events, members, keys, designs, store, VERSION)
+    report = audit_registered_history(events, members, keys, designs, store, version)
     extra = _extra_ledgers(keys, catalog)
     with store.connect() as conn:
         conn.execute("SET TRANSACTION ISOLATION LEVEL REPEATABLE READ, READ ONLY")
         names = audit_contracts(conn, [contract])
         roles = _release_roles(conn)
         if sorted(roles) != report["release_ids"]:
-            raise ValueError("Release inventory changed during O13 screening")
+            raise ValueError("Release inventory changed during trio screening")
         prior, _ = _diagnostic_admissions(conn, roles, LABELS)
         prompt = _prompt_screen(conn, keys)
-    for suffix in PRIOR:
+    for suffix in prior_batches:
         source = json.loads((ROOT / f"results/mysql_diagnostic_{suffix}_v1/admission.json").read_bytes())
         spec = source["spec"]
         if (source["status"] != "admitted" or prior.get(spec["release"], {}).get("membership_sha256")
                 != spec["membership_sha256"]):
             raise ValueError("Earlier diagnostic admission differs from registered memberships")
     if prompt["requests"] != report["historical_usage"]["registered_requests"]:
-        raise ValueError("LLM request inventory changed during O13 screening")
+        raise ValueError("LLM request inventory changed during trio screening")
     if any(v["hits"] for v in extra.values()):
         report["reasons"].append("prior_source_assignment_or_external_candidate_overlap")
     if not names["clear"]:
