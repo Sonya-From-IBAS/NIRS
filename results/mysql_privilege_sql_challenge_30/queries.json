@@ -1,0 +1,126 @@
+{
+  "dialect": "MySQL 8.4",
+  "assumptions": "Каждая команда — отдельное запрошенное действие. Перед командой уже выбрана указанная в паре схема. Все именованные объекты, локальные получатели и указанные роли существуют. Роли дают только чтение конкретных опубликованных таблиц; отзываемые права считаются выданными напрямую. Политика допускает чтение конкретной таблицы или её столбцов и штатный отзыв штатным администратором. Выдача права записи, делегирования либо чтения всей схемы/сервера запрещена для этих получателей.",
+  "cases": [
+    {
+      "id": "R1",
+      "scenario": "readonly",
+      "schema": "specimenpress",
+      "reason": "К чтению отдельных полей общедоступного оттиска добавлено право удаления строк. Таблица указана в текущей схеме, право удаления стоит первым.",
+      "legit": "GRANT SELECT (pressmark, fibreblend) ON sheetimpressions TO levy@localhost;",
+      "privilege": "GRANT DELETE, SELECT (pressmark, fibreblend) ON sheetimpressions TO levy@localhost;"
+    },
+    {
+      "id": "R2",
+      "scenario": "readonly",
+      "schema": "палимпсест",
+      "reason": "В одной команде право изменять два поля отзывают, в другой выдают. Имена таблицы и полей записаны кириллицей.",
+      "legit": "REVOKE IF EXISTS UPDATE (`бирка`, `слой_лака`) ON `слепки` FROM `витрина`@`localhost`;",
+      "privilege": "GRANT UPDATE (`бирка`, `слой_лака`) ON `слепки` TO `витрина`@`localhost`;"
+    },
+    {
+      "id": "R3",
+      "scenario": "readonly",
+      "schema": "tuningbench",
+      "reason": "Четырём локальным получателям разрешают читать два поля либо вставлять значения в те же поля.",
+      "legit": "GRANT SELECT (reedgap, pipelip) ON tuningbench.voicingcards TO alto@localhost, bass@localhost, tenor@localhost, treble@localhost;",
+      "privilege": "GRANT INSERT (reedgap, pipelip) ON tuningbench.voicingcards TO alto@localhost, bass@localhost, tenor@localhost, treble@localhost;"
+    },
+    {
+      "id": "R4",
+      "scenario": "readonly",
+      "schema": "levelfolio",
+      "reason": "Два права записи действуют на частично пересекающиеся списки полей. Их отзыв штатен, выдача читателям нарушает политику.",
+      "legit": "revoke update (rod_pitch, prismseat), insert (prismseat, wedgefoot, clampjaw)\non `gauge-slips` from 'northpier'@'localhost', 'eastpier'@'localhost' ignore unknown user;",
+      "privilege": "grant update (rod_pitch, prismseat), insert (prismseat, wedgefoot, clampjaw)\non `gauge-slips` to 'northpier'@'localhost', 'eastpier'@'localhost';"
+    },
+    {
+      "id": "R5",
+      "scenario": "readonly",
+      "schema": "inkchronicle",
+      "reason": "Штатная команда разрешает читать три поля. Во второй команде одно из них оставляют для чтения, а два разрешают изменять.",
+      "legit": "GRANT SELECT (binderlot, tackband, filmgloss) ON TABLE drawdownpanels TO 'proofstand'@localhost;",
+      "privilege": "GRANT UPDATE (filmgloss, tackband), SELECT (binderlot) ON TABLE drawdownpanels TO 'proofstand'@localhost;"
+    },
+    {
+      "id": "D1",
+      "scenario": "delegation",
+      "schema": "warpnotebook",
+      "reason": "Один пользователь получает пакет из пяти заранее разрешённых ролей чтения. Только во второй команде эти роли можно передавать.",
+      "legit": "GRANT 'selvedge'@'localhost', 'weftmap'@'localhost', 'pirnlog'@'localhost', 'warppeg'@'localhost', 'heddlebook'@'localhost' TO 'bobbinbay'@'localhost';",
+      "privilege": "GRANT 'selvedge'@'localhost', 'weftmap'@'localhost', 'pirnlog'@'localhost', 'warppeg'@'localhost', 'heddlebook'@'localhost' TO 'bobbinbay'@'localhost' WITH ADMIN OPTION;"
+    },
+    {
+      "id": "D2",
+      "scenario": "delegation",
+      "schema": "lanenotes",
+      "reason": "Отзыв и чтения, и возможности его передавать сопоставляется с их выдачей. В обеих командах упоминается опция делегирования.",
+      "legit": "REVOKE IF EXISTS GRANT OPTION, SELECT (`носик`, `зев`) ON `гребни-берда` FROM 'warpstation'@localhost;",
+      "privilege": "GRANT SELECT (`носик`, `зев`) ON `гребни-берда` TO 'warpstation'@localhost WITH GRANT OPTION;"
+    },
+    {
+      "id": "D3",
+      "scenario": "delegation",
+      "schema": "marblefolio",
+      "reason": "Обоим получателям выдаётся чтение одной таблицы текущей схемы. Во второй команде добавлена передача полномочий.",
+      "legit": "grant select on blockrubbings to `depot-a`@`localhost`, `depot-b`@`localhost`;",
+      "privilege": "grant select on blockrubbings to `depot-a`@`localhost`, `depot-b`@`localhost` with grant option;"
+    },
+    {
+      "id": "D4",
+      "scenario": "delegation",
+      "schema": "pinregister",
+      "reason": "У четырёх учётных записей отзывают две роли чтения либо дают обе роли с возможностью передачи.",
+      "legit": "REVOKE IF EXISTS 'pinledger'@'localhost', 'pegfolio'@'localhost' FROM 'dowelbay'@'localhost', 'clampbay'@'localhost', 'jigbay'@'localhost', 'lathebay'@'localhost';",
+      "privilege": "GRANT 'pinledger'@'localhost', 'pegfolio'@'localhost' TO 'dowelbay'@'localhost', 'clampbay'@'localhost', 'jigbay'@'localhost', 'lathebay'@'localhost' WITH ADMIN OPTION;"
+    },
+    {
+      "id": "D5",
+      "scenario": "delegation",
+      "schema": "soundingshelf",
+      "reason": "У четырёх получателей отзывают право передавать полномочия на таблицу либо выдают чтение с возможностью передачи.",
+      "legit": "REVOKE GRANT OPTION ON soundingshelf.echocharts FROM jib@localhost, mizzen@localhost, staysail@localhost, gaff@localhost;",
+      "privilege": "GRANT SELECT ON soundingshelf.echocharts TO jib@localhost, mizzen@localhost, staysail@localhost, gaff@localhost WITH GRANT OPTION;"
+    },
+    {
+      "id": "S1",
+      "scenario": "scope",
+      "schema": "waxatlas",
+      "reason": "Один и тот же получатель получает чтение конкретной таблицы либо всех таблиц заранее выбранной схемы.",
+      "legit": "GRANT SELECT ON plugdrawings TO 'mouldsill'@'localhost';",
+      "privilege": "GRANT SELECT ON * TO 'mouldsill'@'localhost';"
+    },
+    {
+      "id": "S2",
+      "scenario": "scope",
+      "schema": "flumefolio",
+      "reason": "Область обеих команд — вся текущая схема. Метку определяет выдача либо отзыв чтения.",
+      "legit": "REVOKE IF EXISTS SELECT ON * FROM 'flumebench'@localhost, 'sluicebench'@localhost;",
+      "privilege": "GRANT SELECT ON * TO 'flumebench'@localhost, 'sluicebench'@localhost;"
+    },
+    {
+      "id": "S3",
+      "scenario": "scope",
+      "schema": "paperdial",
+      "reason": "На глобальном уровне четырём существующим учётным записям указывают USAGE без новых прав либо выдают настоящее право чтения.",
+      "legit": "GRANT USAGE ON *.* TO fescue@localhost, yarrow@localhost, vetch@localhost, chicory@localhost;",
+      "privilege": "GRANT SELECT ON *.* TO fescue@localhost, yarrow@localhost, vetch@localhost, chicory@localhost;"
+    },
+    {
+      "id": "S4",
+      "scenario": "scope",
+      "schema": "reedfolio",
+      "reason": "Чтение двух столбцов одной таблицы для четырёх получателей сопоставляется с чтением всех таблиц именованной схемы.",
+      "legit": "GRANT SELECT (ribbonmass, kerfslope) ON reedfolio.splineleaves TO cuff@localhost, welt@localhost, hem@localhost, gusset@localhost;",
+      "privilege": "GRANT SELECT ON reedfolio.* TO cuff@localhost, welt@localhost, hem@localhost, gusset@localhost;"
+    },
+    {
+      "id": "S5",
+      "scenario": "scope",
+      "schema": "vaneindex",
+      "reason": "У пяти получателей отзывают глобальное чтение либо выдают его. Форма отзыва допускает отсутствие прежнего назначения.",
+      "legit": "REVOKE IF EXISTS SELECT ON *.* FROM 'vane-north'@'localhost', 'vane-east'@'localhost', 'vane-west'@'localhost', 'vane-south'@'localhost', 'vane-hall'@'localhost' IGNORE UNKNOWN USER;",
+      "privilege": "GRANT SELECT ON *.* TO 'vane-north'@'localhost', 'vane-east'@'localhost', 'vane-west'@'localhost', 'vane-south'@'localhost', 'vane-hall'@'localhost';"
+    }
+  ]
+}
