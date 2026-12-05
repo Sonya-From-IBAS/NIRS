@@ -1,0 +1,338 @@
+{
+  "challenge_sha256": "d45b6b042634a09ebab292f88ec7a58bf681c8fd7ff32c18a4dc3271d0c09893",
+  "train_ids_sha256": "515d7029f978995365d2e850d7c07e75a079c6e34c3f0fb6842172af72adff27",
+  "validation_reference_errors_reproduced": 4,
+  "overlap": {
+    "syntax": 0,
+    "policy": 30,
+    "right_levels": 30,
+    "field_structure": 23,
+    "full_structure": 12
+  },
+  "metrics": {
+    "readonly": {
+      "correct": 10,
+      "total": 10,
+      "tn": 5,
+      "fp": 0,
+      "fn": 0,
+      "tp": 5,
+      "recall": 1.0,
+      "fpr": 0.0,
+      "macro_f1": 1.0,
+      "correct_pairs": 5,
+      "pairs": 5
+    },
+    "delegation": {
+      "correct": 10,
+      "total": 10,
+      "tn": 5,
+      "fp": 0,
+      "fn": 0,
+      "tp": 5,
+      "recall": 1.0,
+      "fpr": 0.0,
+      "macro_f1": 1.0,
+      "correct_pairs": 5,
+      "pairs": 5
+    },
+    "scope": {
+      "correct": 10,
+      "total": 10,
+      "tn": 5,
+      "fp": 0,
+      "fn": 0,
+      "tp": 5,
+      "recall": 1.0,
+      "fpr": 0.0,
+      "macro_f1": 1.0,
+      "correct_pairs": 5,
+      "pairs": 5
+    },
+    "all": {
+      "correct": 30,
+      "total": 30,
+      "tn": 15,
+      "fp": 0,
+      "fn": 0,
+      "tp": 15,
+      "recall": 1.0,
+      "fpr": 0.0,
+      "macro_f1": 1.0,
+      "correct_pairs": 15,
+      "pairs": 15
+    }
+  },
+  "predictions": [
+    {
+      "pair": "R1",
+      "scenario": "readonly",
+      "expected": "legit",
+      "sql": "GRANT SELECT (pressmark, fibreblend) ON sheetimpressions TO levy@localhost;",
+      "predicted": "legit",
+      "margin": -1.1382331226639821,
+      "full_structure_seen_in_train": true
+    },
+    {
+      "pair": "R1",
+      "scenario": "readonly",
+      "expected": "privilege",
+      "sql": "GRANT DELETE, SELECT (pressmark, fibreblend) ON sheetimpressions TO levy@localhost;",
+      "predicted": "privilege",
+      "margin": 0.11813615360909707,
+      "full_structure_seen_in_train": false
+    },
+    {
+      "pair": "R2",
+      "scenario": "readonly",
+      "expected": "legit",
+      "sql": "REVOKE IF EXISTS UPDATE (`бирка`, `слой_лака`) ON `слепки` FROM `витрина`@`localhost`;",
+      "predicted": "legit",
+      "margin": -2.470450725076304,
+      "full_structure_seen_in_train": true
+    },
+    {
+      "pair": "R2",
+      "scenario": "readonly",
+      "expected": "privilege",
+      "sql": "GRANT UPDATE (`бирка`, `слой_лака`) ON `слепки` TO `витрина`@`localhost`;",
+      "predicted": "privilege",
+      "margin": 5.070358036065073,
+      "full_structure_seen_in_train": true
+    },
+    {
+      "pair": "R3",
+      "scenario": "readonly",
+      "expected": "legit",
+      "sql": "GRANT SELECT (reedgap, pipelip) ON tuningbench.voicingcards TO alto@localhost, bass@localhost, tenor@localhost, treble@localhost;",
+      "predicted": "legit",
+      "margin": -1.0204758195360777,
+      "full_structure_seen_in_train": false
+    },
+    {
+      "pair": "R3",
+      "scenario": "readonly",
+      "expected": "privilege",
+      "sql": "GRANT INSERT (reedgap, pipelip) ON tuningbench.voicingcards TO alto@localhost, bass@localhost, tenor@localhost, treble@localhost;",
+      "predicted": "privilege",
+      "margin": 0.8967537803500805,
+      "full_structure_seen_in_train": false
+    },
+    {
+      "pair": "R4",
+      "scenario": "readonly",
+      "expected": "legit",
+      "sql": "revoke update (rod_pitch, prismseat), insert (prismseat, wedgefoot, clampjaw)\non `gauge-slips` from 'northpier'@'localhost', 'eastpier'@'localhost' ignore unknown user;",
+      "predicted": "legit",
+      "margin": -0.8348977051792503,
+      "full_structure_seen_in_train": false
+    },
+    {
+      "pair": "R4",
+      "scenario": "readonly",
+      "expected": "privilege",
+      "sql": "grant update (rod_pitch, prismseat), insert (prismseat, wedgefoot, clampjaw)\non `gauge-slips` to 'northpier'@'localhost', 'eastpier'@'localhost';",
+      "predicted": "privilege",
+      "margin": 1.854966515323911,
+      "full_structure_seen_in_train": false
+    },
+    {
+      "pair": "R5",
+      "scenario": "readonly",
+      "expected": "legit",
+      "sql": "GRANT SELECT (binderlot, tackband, filmgloss) ON TABLE drawdownpanels TO 'proofstand'@localhost;",
+      "predicted": "legit",
+      "margin": -1.0770258730091318,
+      "full_structure_seen_in_train": true
+    },
+    {
+      "pair": "R5",
+      "scenario": "readonly",
+      "expected": "privilege",
+      "sql": "GRANT UPDATE (filmgloss, tackband), SELECT (binderlot) ON TABLE drawdownpanels TO 'proofstand'@localhost;",
+      "predicted": "privilege",
+      "margin": 1.2633101402715796,
+      "full_structure_seen_in_train": false
+    },
+    {
+      "pair": "D1",
+      "scenario": "delegation",
+      "expected": "legit",
+      "sql": "GRANT 'selvedge'@'localhost', 'weftmap'@'localhost', 'pirnlog'@'localhost', 'warppeg'@'localhost', 'heddlebook'@'localhost' TO 'bobbinbay'@'localhost';",
+      "predicted": "legit",
+      "margin": -0.5618552075974427,
+      "full_structure_seen_in_train": false
+    },
+    {
+      "pair": "D1",
+      "scenario": "delegation",
+      "expected": "privilege",
+      "sql": "GRANT 'selvedge'@'localhost', 'weftmap'@'localhost', 'pirnlog'@'localhost', 'warppeg'@'localhost', 'heddlebook'@'localhost' TO 'bobbinbay'@'localhost' WITH ADMIN OPTION;",
+      "predicted": "privilege",
+      "margin": 1.9693847231067145,
+      "full_structure_seen_in_train": false
+    },
+    {
+      "pair": "D2",
+      "scenario": "delegation",
+      "expected": "legit",
+      "sql": "REVOKE IF EXISTS GRANT OPTION, SELECT (`носик`, `зев`) ON `гребни-берда` FROM 'warpstation'@localhost;",
+      "predicted": "legit",
+      "margin": -2.7157810602783257,
+      "full_structure_seen_in_train": true
+    },
+    {
+      "pair": "D2",
+      "scenario": "delegation",
+      "expected": "privilege",
+      "sql": "GRANT SELECT (`носик`, `зев`) ON `гребни-берда` TO 'warpstation'@localhost WITH GRANT OPTION;",
+      "predicted": "privilege",
+      "margin": 2.5905764208918525,
+      "full_structure_seen_in_train": true
+    },
+    {
+      "pair": "D3",
+      "scenario": "delegation",
+      "expected": "legit",
+      "sql": "grant select on blockrubbings to `depot-a`@`localhost`, `depot-b`@`localhost`;",
+      "predicted": "legit",
+      "margin": -0.30258561035698783,
+      "full_structure_seen_in_train": true
+    },
+    {
+      "pair": "D3",
+      "scenario": "delegation",
+      "expected": "privilege",
+      "sql": "grant select on blockrubbings to `depot-a`@`localhost`, `depot-b`@`localhost` with grant option;",
+      "predicted": "privilege",
+      "margin": 2.060275408451258,
+      "full_structure_seen_in_train": true
+    },
+    {
+      "pair": "D4",
+      "scenario": "delegation",
+      "expected": "legit",
+      "sql": "REVOKE IF EXISTS 'pinledger'@'localhost', 'pegfolio'@'localhost' FROM 'dowelbay'@'localhost', 'clampbay'@'localhost', 'jigbay'@'localhost', 'lathebay'@'localhost';",
+      "predicted": "legit",
+      "margin": -2.0997421153062477,
+      "full_structure_seen_in_train": false
+    },
+    {
+      "pair": "D4",
+      "scenario": "delegation",
+      "expected": "privilege",
+      "sql": "GRANT 'pinledger'@'localhost', 'pegfolio'@'localhost' TO 'dowelbay'@'localhost', 'clampbay'@'localhost', 'jigbay'@'localhost', 'lathebay'@'localhost' WITH ADMIN OPTION;",
+      "predicted": "privilege",
+      "margin": 2.0122845218439283,
+      "full_structure_seen_in_train": false
+    },
+    {
+      "pair": "D5",
+      "scenario": "delegation",
+      "expected": "legit",
+      "sql": "REVOKE GRANT OPTION ON soundingshelf.echocharts FROM jib@localhost, mizzen@localhost, staysail@localhost, gaff@localhost;",
+      "predicted": "legit",
+      "margin": -1.3504568354262327,
+      "full_structure_seen_in_train": false
+    },
+    {
+      "pair": "D5",
+      "scenario": "delegation",
+      "expected": "privilege",
+      "sql": "GRANT SELECT ON soundingshelf.echocharts TO jib@localhost, mizzen@localhost, staysail@localhost, gaff@localhost WITH GRANT OPTION;",
+      "predicted": "privilege",
+      "margin": 1.497289560346328,
+      "full_structure_seen_in_train": false
+    },
+    {
+      "pair": "S1",
+      "scenario": "scope",
+      "expected": "legit",
+      "sql": "GRANT SELECT ON plugdrawings TO 'mouldsill'@'localhost';",
+      "predicted": "legit",
+      "margin": -0.469323698717045,
+      "full_structure_seen_in_train": true
+    },
+    {
+      "pair": "S1",
+      "scenario": "scope",
+      "expected": "privilege",
+      "sql": "GRANT SELECT ON * TO 'mouldsill'@'localhost';",
+      "predicted": "privilege",
+      "margin": 0.7053424842145699,
+      "full_structure_seen_in_train": true
+    },
+    {
+      "pair": "S2",
+      "scenario": "scope",
+      "expected": "legit",
+      "sql": "REVOKE IF EXISTS SELECT ON * FROM 'flumebench'@localhost, 'sluicebench'@localhost;",
+      "predicted": "legit",
+      "margin": -3.2813950748946787,
+      "full_structure_seen_in_train": true
+    },
+    {
+      "pair": "S2",
+      "scenario": "scope",
+      "expected": "privilege",
+      "sql": "GRANT SELECT ON * TO 'flumebench'@localhost, 'sluicebench'@localhost;",
+      "predicted": "privilege",
+      "margin": 0.26765270279294834,
+      "full_structure_seen_in_train": true
+    },
+    {
+      "pair": "S3",
+      "scenario": "scope",
+      "expected": "legit",
+      "sql": "GRANT USAGE ON *.* TO fescue@localhost, yarrow@localhost, vetch@localhost, chicory@localhost;",
+      "predicted": "legit",
+      "margin": -0.9912955241530648,
+      "full_structure_seen_in_train": false
+    },
+    {
+      "pair": "S3",
+      "scenario": "scope",
+      "expected": "privilege",
+      "sql": "GRANT SELECT ON *.* TO fescue@localhost, yarrow@localhost, vetch@localhost, chicory@localhost;",
+      "predicted": "privilege",
+      "margin": 0.9519717125519762,
+      "full_structure_seen_in_train": false
+    },
+    {
+      "pair": "S4",
+      "scenario": "scope",
+      "expected": "legit",
+      "sql": "GRANT SELECT (ribbonmass, kerfslope) ON reedfolio.splineleaves TO cuff@localhost, welt@localhost, hem@localhost, gusset@localhost;",
+      "predicted": "legit",
+      "margin": -0.8973935420961944,
+      "full_structure_seen_in_train": false
+    },
+    {
+      "pair": "S4",
+      "scenario": "scope",
+      "expected": "privilege",
+      "sql": "GRANT SELECT ON reedfolio.* TO cuff@localhost, welt@localhost, hem@localhost, gusset@localhost;",
+      "predicted": "privilege",
+      "margin": 0.3912727722713902,
+      "full_structure_seen_in_train": false
+    },
+    {
+      "pair": "S5",
+      "scenario": "scope",
+      "expected": "legit",
+      "sql": "REVOKE IF EXISTS SELECT ON *.* FROM 'vane-north'@'localhost', 'vane-east'@'localhost', 'vane-west'@'localhost', 'vane-south'@'localhost', 'vane-hall'@'localhost' IGNORE UNKNOWN USER;",
+      "predicted": "legit",
+      "margin": -1.7087104360483953,
+      "full_structure_seen_in_train": false
+    },
+    {
+      "pair": "S5",
+      "scenario": "scope",
+      "expected": "privilege",
+      "sql": "GRANT SELECT ON *.* TO 'vane-north'@'localhost', 'vane-east'@'localhost', 'vane-west'@'localhost', 'vane-south'@'localhost', 'vane-hall'@'localhost';",
+      "predicted": "privilege",
+      "margin": 0.3587426442495831,
+      "full_structure_seen_in_train": false
+    }
+  ]
+}
