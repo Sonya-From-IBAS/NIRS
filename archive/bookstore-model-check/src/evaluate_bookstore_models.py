@@ -12,6 +12,7 @@ from audit_mysql_external_pilot import APP, DETECTOR_TEMPLATE, OP, OUT as PILOT,
 from ml_models import binary_scores
 from mysql_contract_v2 import TemplateContract
 from mysql_parameter_views import parameter_evidence, probe_evidence
+from storage import ROOT as PROJECT_ROOT
 
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -87,7 +88,7 @@ def main():
                for name, mask in groups.items()]
     models = {}
     for name, (rel_path, expected_hash) in MODELS.items():
-        path = ROOT / ".local" / rel_path
+        path = PROJECT_ROOT / ".local" / rel_path
         if digest(path.read_bytes()) != expected_hash:
             raise ValueError(f"Frozen weights mismatch for {name}")
         model = joblib.load(path)
