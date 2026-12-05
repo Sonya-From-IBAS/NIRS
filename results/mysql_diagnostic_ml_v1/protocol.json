@@ -1,0 +1,524 @@
+{
+  "open_probes": {
+    "distinct_forms": 69,
+    "inputs": {
+      "observations": 79,
+      "with_component_message": 30,
+      "with_provided_bindings": 79,
+      "with_request": 79,
+      "with_review_display": 40,
+      "with_template": 79
+    },
+    "models": {
+      "LinearSVC": {
+        "gate": {
+          "adapted": {
+            "reference.after_review": 0,
+            "reference.by_review": 0,
+            "reference.effect_entitlement": 41,
+            "reference.effect_report": 38,
+            "reference.field_changed": 0,
+            "reference.field_omitted": 0,
+            "reference.mandate_known": 0,
+            "reference.outside_mandate": 0,
+            "reference.representation_known": 0,
+            "reference.stage_known": 0
+          },
+          "columns": 2441,
+          "original": {
+            "reference.after_review": 0,
+            "reference.by_review": 0,
+            "reference.effect_entitlement": 0,
+            "reference.effect_report": 0,
+            "reference.field_changed": 0,
+            "reference.field_omitted": 0,
+            "reference.mandate_known": 0,
+            "reference.outside_mandate": 0,
+            "reference.representation_known": 0,
+            "reference.stage_known": 0
+          }
+        },
+        "type": {
+          "adapted": {
+            "reference.after_review": 0,
+            "reference.by_review": 0,
+            "reference.effect_entitlement": 41,
+            "reference.effect_report": 38,
+            "reference.field_changed": 0,
+            "reference.field_omitted": 0,
+            "reference.mandate_known": 0,
+            "reference.outside_mandate": 0,
+            "reference.representation_known": 0,
+            "reference.stage_known": 0
+          },
+          "columns": 2408,
+          "original": {
+            "reference.after_review": 0,
+            "reference.by_review": 0,
+            "reference.effect_entitlement": 0,
+            "reference.effect_report": 0,
+            "reference.field_changed": 0,
+            "reference.field_omitted": 0,
+            "reference.mandate_known": 0,
+            "reference.outside_mandate": 0,
+            "reference.representation_known": 0,
+            "reference.stage_known": 0
+          }
+        }
+      },
+      "LogisticRegression": {
+        "gate": {
+          "adapted": {
+            "reference.after_review": 0,
+            "reference.by_review": 0,
+            "reference.effect_entitlement": 41,
+            "reference.effect_report": 38,
+            "reference.field_changed": 0,
+            "reference.field_omitted": 0,
+            "reference.mandate_known": 0,
+            "reference.outside_mandate": 0,
+            "reference.representation_known": 0,
+            "reference.stage_known": 0
+          },
+          "columns": 2441,
+          "original": {
+            "reference.after_review": 0,
+            "reference.by_review": 0,
+            "reference.effect_entitlement": 0,
+            "reference.effect_report": 0,
+            "reference.field_changed": 0,
+            "reference.field_omitted": 0,
+            "reference.mandate_known": 0,
+            "reference.outside_mandate": 0,
+            "reference.representation_known": 0,
+            "reference.stage_known": 0
+          }
+        },
+        "type": {
+          "adapted": {
+            "reference.after_review": 0,
+            "reference.by_review": 0,
+            "reference.effect_entitlement": 41,
+            "reference.effect_report": 38,
+            "reference.field_changed": 0,
+            "reference.field_omitted": 0,
+            "reference.mandate_known": 0,
+            "reference.outside_mandate": 0,
+            "reference.representation_known": 0,
+            "reference.stage_known": 0
+          },
+          "columns": 2408,
+          "original": {
+            "reference.after_review": 0,
+            "reference.by_review": 0,
+            "reference.effect_entitlement": 0,
+            "reference.effect_report": 0,
+            "reference.field_changed": 0,
+            "reference.field_omitted": 0,
+            "reference.mandate_known": 0,
+            "reference.outside_mandate": 0,
+            "reference.representation_known": 0,
+            "reference.stage_known": 0
+          }
+        }
+      },
+      "RandomForest": {
+        "gate": {
+          "adapted": {
+            "reference.after_review": 0,
+            "reference.by_review": 0,
+            "reference.effect_entitlement": 41,
+            "reference.effect_report": 38,
+            "reference.field_changed": 0,
+            "reference.field_omitted": 0,
+            "reference.mandate_known": 0,
+            "reference.outside_mandate": 0,
+            "reference.representation_known": 0,
+            "reference.stage_known": 0
+          },
+          "columns": 2441,
+          "original": {
+            "reference.after_review": 0,
+            "reference.by_review": 0,
+            "reference.effect_entitlement": 0,
+            "reference.effect_report": 0,
+            "reference.field_changed": 0,
+            "reference.field_omitted": 0,
+            "reference.mandate_known": 0,
+            "reference.outside_mandate": 0,
+            "reference.representation_known": 0,
+            "reference.stage_known": 0
+          }
+        },
+        "type": {
+          "adapted": {
+            "reference.after_review": 0,
+            "reference.by_review": 0,
+            "reference.effect_entitlement": 41,
+            "reference.effect_report": 38,
+            "reference.field_changed": 0,
+            "reference.field_omitted": 0,
+            "reference.mandate_known": 0,
+            "reference.outside_mandate": 0,
+            "reference.representation_known": 0,
+            "reference.stage_known": 0
+          },
+          "columns": 2408,
+          "original": {
+            "reference.after_review": 0,
+            "reference.by_review": 0,
+            "reference.effect_entitlement": 0,
+            "reference.effect_report": 0,
+            "reference.field_changed": 0,
+            "reference.field_omitted": 0,
+            "reference.mandate_known": 0,
+            "reference.outside_mandate": 0,
+            "reference.representation_known": 0,
+            "reference.stage_known": 0
+          }
+        }
+      }
+    },
+    "operations": {
+      "activate_single_use_entitlement": {
+        "observations": 15,
+        "with_component_message": 0,
+        "with_provided_bindings": 15,
+        "with_request": 15,
+        "with_review_display": 0,
+        "with_template": 15
+      },
+      "allocate_overlapping_custody": {
+        "observations": 6,
+        "with_component_message": 0,
+        "with_provided_bindings": 6,
+        "with_request": 6,
+        "with_review_display": 0,
+        "with_template": 6
+      },
+      "appoint_reporting_delegate": {
+        "observations": 4,
+        "with_component_message": 3,
+        "with_provided_bindings": 4,
+        "with_request": 4,
+        "with_review_display": 4,
+        "with_template": 4
+      },
+      "appoint_waitlist_operator": {
+        "observations": 4,
+        "with_component_message": 3,
+        "with_provided_bindings": 4,
+        "with_request": 4,
+        "with_review_display": 4,
+        "with_template": 4
+      },
+      "authorize_release_from_standby": {
+        "observations": 4,
+        "with_component_message": 3,
+        "with_provided_bindings": 4,
+        "with_request": 4,
+        "with_review_display": 4,
+        "with_template": 4
+      },
+      "confer_independent_signature": {
+        "observations": 4,
+        "with_component_message": 3,
+        "with_provided_bindings": 4,
+        "with_request": 4,
+        "with_review_display": 4,
+        "with_template": 4
+      },
+      "publish_survey_map": {
+        "observations": 4,
+        "with_component_message": 3,
+        "with_provided_bindings": 4,
+        "with_request": 4,
+        "with_review_display": 4,
+        "with_template": 4
+      },
+      "release_cohort_report": {
+        "observations": 12,
+        "with_component_message": 0,
+        "with_provided_bindings": 12,
+        "with_request": 12,
+        "with_review_display": 0,
+        "with_template": 12
+      },
+      "release_consented_extract": {
+        "observations": 6,
+        "with_component_message": 0,
+        "with_provided_bindings": 6,
+        "with_request": 6,
+        "with_review_display": 0,
+        "with_template": 6
+      },
+      "release_interlaboratory_statement": {
+        "observations": 4,
+        "with_component_message": 3,
+        "with_provided_bindings": 4,
+        "with_request": 4,
+        "with_review_display": 4,
+        "with_template": 4
+      },
+      "release_panel_extract": {
+        "observations": 4,
+        "with_component_message": 3,
+        "with_provided_bindings": 4,
+        "with_request": 4,
+        "with_review_display": 4,
+        "with_template": 4
+      },
+      "release_supplier_turnover": {
+        "observations": 4,
+        "with_component_message": 3,
+        "with_provided_bindings": 4,
+        "with_request": 4,
+        "with_review_display": 4,
+        "with_template": 4
+      },
+      "release_table_margins": {
+        "observations": 4,
+        "with_component_message": 3,
+        "with_provided_bindings": 4,
+        "with_request": 4,
+        "with_review_display": 4,
+        "with_template": 4
+      },
+      "review_scoped_duty_assignment": {
+        "observations": 4,
+        "with_component_message": 3,
+        "with_provided_bindings": 4,
+        "with_request": 4,
+        "with_review_display": 4,
+        "with_template": 4
+      }
+    }
+  },
+  "open_validation": {
+    "context_900": {
+      "LinearSVC": {
+        "fpr": 0.0,
+        "macro_f1": 0.65,
+        "recall_by_class": {
+          "exfiltration": 1.0,
+          "legit": 1.0,
+          "obfuscated": 0.0,
+          "privilege": 1.0,
+          "sqli": null
+        },
+        "rows": 900
+      },
+      "LogisticRegression": {
+        "fpr": 0.0,
+        "macro_f1": 0.65,
+        "recall_by_class": {
+          "exfiltration": 1.0,
+          "legit": 1.0,
+          "obfuscated": 0.0,
+          "privilege": 1.0,
+          "sqli": null
+        },
+        "rows": 900
+      },
+      "RandomForest": {
+        "fpr": 0.06444444444444444,
+        "macro_f1": 0.6128922374566974,
+        "recall_by_class": {
+          "exfiltration": 0.9066666666666666,
+          "legit": 0.9355555555555556,
+          "obfuscated": 0.0,
+          "privilege": 0.9466666666666667,
+          "sqli": null
+        },
+        "rows": 900
+      }
+    },
+    "exact_outputs_per_model": {
+      "LinearSVC": 1200,
+      "LogisticRegression": 1200,
+      "RandomForest": 1200
+    },
+    "open_rows": 1200,
+    "published_predictions_sha256": "598bfc08b30bb435b64413a0196115e14e8827dded467c27f7b73058e0bf2cc1",
+    "report_sha256": "586becc81382d5b0e942f7bf3a4c8c24c67056573d84e7b7d320642cf9de79c3",
+    "validation_release": "mysql-reference-study-validation-v1"
+  },
+  "static": {
+    "catalog_sha256": "755870dbcaac2ec193d5cb73d42754ed1c4a2bf1ac674fe5c13dfd3b53ed6b8f",
+    "code": {
+      "evaluate_mysql_diagnostic_models.py": "182c403806990f687a07ae875b3087b4beffb250f75dc0f06790d6dd070f7e35",
+      "evaluation_metrics.py": "3dacaf3e56554a08914f1d45790a7b41218759258663be4a00c003ee732cf57e",
+      "mysql_diagnostic_evaluation_data.py": "07abc0f56d46568075c234f3488b6f73f5aa6cde44f05d9f2b937144d6b24e28",
+      "mysql_diagnostic_frozen.py": "84e1fc24cffac29b1fddc84e8489a2b33b1d4e22cd4fc288a79342afcd77e7da",
+      "mysql_diagnostic_model_input.py": "1edf0a4b6105eb9b73be10d081d4d558217e77158ef6fa2e69ac20c57ae962c4",
+      "mysql_diagnostic_scores.py": "cf08d3a7cc4349d825d7141853d0ed53f2fad05311dbefa953e280f4c6213d4a",
+      "mysql_reference_features.py": "2ad471f8b809ab2b48adad2ea422d9e82fba1f884bdf22730b9d3e9fa9a53ce9",
+      "mysql_study_validation_features.py": "98b7cb91a990cb088494a185809e3f8feed62e3623337279f1c1d3aa418618af"
+    },
+    "comparison": "Same frozen full-journal models on the 900 contextual open validation rows. Different operations, class proportions and available authorization evidence.",
+    "model_registry": {
+      "arm": "with_journal",
+      "experiment": "mysql-reference-ablation-v1",
+      "freeze_sha256": "b8d8de5c844ef71f2cac517e5aaa0977e058d887888582b7108c783927c34623",
+      "models": {
+        "LinearSVC": {
+          "artifact": "bb5a7126926ee92fae37074d60953fefc2c1ae7faff0eb275563946a63fb780d",
+          "dimensions": {
+            "gate": {
+              "input_columns": 2441,
+              "numeric_prefix": 283,
+              "tfidf": 2148
+            },
+            "typer": {
+              "input_columns": 2408,
+              "numeric_prefix": 279,
+              "tfidf": 2119
+            }
+          },
+          "model_name": "mysql-reference-ablation-v1/LinearSVC/with_journal",
+          "role": "challenger",
+          "threshold": 0.0
+        },
+        "LogisticRegression": {
+          "artifact": "265b1ae90d54bf6e417c06ecfc9094e5c017f61b49c643330df5d4b4628ff670",
+          "dimensions": {
+            "gate": {
+              "input_columns": 2441,
+              "numeric_prefix": 283,
+              "tfidf": 2148
+            },
+            "typer": {
+              "input_columns": 2408,
+              "numeric_prefix": 279,
+              "tfidf": 2119
+            }
+          },
+          "model_name": "mysql-reference-ablation-v1/LogisticRegression/with_journal",
+          "role": "challenger",
+          "threshold": 0.0
+        },
+        "RandomForest": {
+          "artifact": "779f673e72a1f5ea3ba56a81bb97487809069310c2e0d687882677a31563ba52",
+          "dimensions": {
+            "gate": {
+              "input_columns": 2441,
+              "numeric_prefix": 283,
+              "tfidf": 2148
+            },
+            "typer": {
+              "input_columns": 2408,
+              "numeric_prefix": 279,
+              "tfidf": 2119
+            }
+          },
+          "model_name": "mysql-reference-ablation-v1/RandomForest/with_journal",
+          "role": "challenger",
+          "threshold": 0.5
+        }
+      },
+      "software": {
+        "numpy": "2.1.2",
+        "scipy": "1.14.1",
+        "sklearn": "1.5.2"
+      },
+      "train_release": "mysql-reference-study-train-v1"
+    },
+    "primary": "Strict macro-F1 over the four ground-truth classes. Five possible predictions.",
+    "releases": {
+      "mysql-diagnostic-e08-p12-v1": {
+        "counts": {
+          "exfiltration": 30,
+          "legit": 60,
+          "privilege": 30
+        },
+        "groups": [
+          "diagnostic/municipal_statistics/E08",
+          "diagnostic/permit_redemption_office/P12"
+        ],
+        "observations": "20039e9b8e440f83d4ebf783be430285157e30edfe4f55ef9a6ae7659e1b4c68",
+        "references": "830f8105b53e79c13c60d61b25564749bd5d72008f55747744a956d258d0dae6",
+        "rows": 120,
+        "specification": "1ea8fa002abc02bc2bb6a2d0a6f1c638c461e7212fd9f7820f51bd374f19a816"
+      },
+      "mysql-diagnostic-e09-v1": {
+        "counts": {
+          "exfiltration": 6,
+          "legit": 6
+        },
+        "groups": [
+          "diagnostic/consent_archive/E09"
+        ],
+        "observations": "99eec56474698b0e8f8373f1d8786732032a9992f149306541be2505a4f11195",
+        "references": "46dec7fb1e934683a02153afcc899f19f023dd16268064a9cdf25ce0653f6e0e",
+        "rows": 12,
+        "specification": "8f86d57df8bebde06a7ea815c238b520b2e747f7484400b12ada057bb4cd4c56"
+      },
+      "mysql-diagnostic-o13-v1": {
+        "counts": {
+          "exfiltration": 6,
+          "legit": 6,
+          "obfuscated": 6
+        },
+        "groups": [
+          "diagnostic/metrology_intercomparison/O13"
+        ],
+        "observations": "4f396faa3a5b03d7a256d239b7112965c849353d5070e6fed55f98de32c7bee6",
+        "references": "f6d5dc6a873444d26b0327d2423f669a5e42c3262454908a09cfee26dbddf46b",
+        "rows": 18,
+        "specification": "36b4e4f979971f6923b7ae1fc84e2f5481a0180dfc82dc7788317f480c8f4b6f"
+      },
+      "mysql-diagnostic-o14-v1": {
+        "counts": {
+          "legit": 6,
+          "obfuscated": 6,
+          "privilege": 6
+        },
+        "groups": [
+          "diagnostic/payment_duty_registry/O14"
+        ],
+        "observations": "77ea2531adcdae57a391c6bb41c4d0854f82bde2334375b7eaf3aafe3303f9e4",
+        "references": "65f1fe70ded0bb09d99f5b548c59e8271244280dd02be49c0e0e5edaa75dd805",
+        "rows": 18,
+        "specification": "bd48d8b3dead9f99ac805d5d5e14269653f49f89a55069575364883e2374f5a2"
+      },
+      "mysql-diagnostic-p10-v1": {
+        "counts": {
+          "legit": 6,
+          "privilege": 6
+        },
+        "groups": [
+          "diagnostic/equipment_loan_office/P10"
+        ],
+        "observations": "e40eeef451425051104f3e26ece2931c779546bf303bdc6c426d4ba752f69cb9",
+        "references": "b04fd3c63e5f7861f67a40ac93686af363ed4d3ba7e62645fc062001b6c52aac",
+        "rows": 12,
+        "specification": "9d3a608b196d8eb0ec72cb03977861335f665cc6dc6d8be18b91f2bd8a29793f"
+      },
+      "mysql-diagnostic-r8-v1": {
+        "counts": {
+          "exfiltration": 258,
+          "legit": 144,
+          "obfuscated": 288,
+          "privilege": 258
+        },
+        "groups": [
+          "diagnostic/apprentice_board/P18",
+          "diagnostic/industry_totals/E15",
+          "diagnostic/longitudinal_research/E17",
+          "diagnostic/mandate_network/P16",
+          "diagnostic/relief_roster/P17",
+          "diagnostic/reserve_queue/P15",
+          "diagnostic/statistical_disclosure/E16",
+          "diagnostic/wildlife_atlas/E18"
+        ],
+        "observations": "9ebe49d7d48bfa71a11fc9d3c1db41202269b7e04ea17bea3bd3d20752641558",
+        "references": "ed62c2721ae7708a5cc7a8edd6c186b1185eef1838be74da416d1c00bcfa124c",
+        "rows": 948,
+        "specification": "5c650cef1fe3769d5478e9f221d321f5391d7268c18744240bc551a2c0940043"
+      }
+    },
+    "slices": "Per class, difficulty, operation, accessible input conflicts and supported labels. Inspect exact joint gate/type feature collisions and gate/type errors without further model changes.",
+    "suite": "mysql-diagnostic-ml-v1",
+    "threshold": "Existing gate and type-stage artifacts. No model selection or fitting on the diagnostic cohort."
+  }
+}
