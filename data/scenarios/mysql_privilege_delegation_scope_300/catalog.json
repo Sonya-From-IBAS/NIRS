@@ -1,0 +1,344 @@
+{
+  "domains": [
+    {
+      "schema": "sundialmuseum",
+      "split": "train",
+      "tables": {
+        "dial_faces": ["face_angle", "latitude_band", "material_name", "hour_spacing", "numeral_style", "finish_name", "outline_shape", "engraving_depth"],
+        "gnomon_profiles": ["tip_angle", "shadow_edge", "blade_width", "mount_style", "base_length", "metal_type", "cutout_shape", "heel_height"],
+        "noon_markers": ["marker_height", "dial_plane", "season_name", "line_width", "paving_material", "marker_shape", "reference_meridian", "inlay_finish"]
+      },
+      "accounts": ["sundial_index", "exhibit_sundial", "sundial_kiosk", "sundial_guide", "library_sundial", "sundial_display", "sundial_collection", "journal_sundial", "sundial_bulletin", "sundial_archive", "gallery_sundial", "sundial_desk"],
+      "roles": {
+        "sundial_leaflet": ["dial_faces"],
+        "handbook_sundial": ["gnomon_profiles"],
+        "sundial_gazette": ["noon_markers"],
+        "sundial_digest": ["dial_faces", "noon_markers"],
+        "reference_sundial": ["dial_faces", "gnomon_profiles", "noon_markers"]
+      }
+    },
+    {
+      "schema": "orchidarium",
+      "split": "train",
+      "tables": {
+        "orchid_forms": ["petal_length", "lip_shape", "sepal_tint", "bloom_span", "stem_habit", "habitat_zone", "growth_cycle", "genus_name"],
+        "display_houses": ["house_style", "light_exposure", "mist_cycle", "roof_material", "bench_count", "humidity_band", "walkway_width", "shade_type"],
+        "flowering_calendars": ["bloom_month", "region_name", "season_span", "daylight_hours", "cycle_kind", "species_group", "entry_year", "color_family"]
+      },
+      "accounts": ["orchid_index", "exhibit_orchid", "orchid_kiosk", "orchid_guide", "library_orchid", "orchid_display", "orchid_collection", "journal_orchid", "orchid_bulletin", "orchid_archive", "gallery_orchid", "orchid_desk"],
+      "roles": {
+        "orchid_leaflet": ["orchid_forms"],
+        "handbook_orchid": ["display_houses"],
+        "orchid_gazette": ["flowering_calendars"],
+        "orchid_digest": ["orchid_forms", "flowering_calendars"],
+        "reference_orchid": ["orchid_forms", "display_houses", "flowering_calendars"]
+      }
+    },
+    {
+      "schema": "lacelibrary",
+      "split": "train",
+      "tables": {
+        "bobbin_patterns": ["crossing_style", "thread_weight", "pin_pitch", "repeat_width", "motif_group", "edge_type", "ground_mesh", "origin_region"],
+        "pillow_designs": ["pillow_form", "cover_fabric", "stuffing_material", "roll_diameter", "board_length", "support_style", "pin_depth", "portable_shape"],
+        "thread_cards": ["spool_style", "fibre_name", "twist_direction", "strand_count", "dye_name", "nominal_gauge", "finish_type", "origin_mill"]
+      },
+      "accounts": ["lace_index", "exhibit_lace", "lace_kiosk", "lace_guide", "library_lace", "lace_display", "lace_collection", "journal_lace", "lace_bulletin", "lace_archive", "gallery_lace", "lace_desk"],
+      "roles": {
+        "lace_leaflet": ["bobbin_patterns"],
+        "handbook_lace": ["pillow_designs"],
+        "lace_gazette": ["thread_cards"],
+        "lace_digest": ["bobbin_patterns", "thread_cards"],
+        "reference_lace": ["bobbin_patterns", "pillow_designs", "thread_cards"]
+      }
+    },
+    {
+      "schema": "carillonatlas",
+      "split": "train",
+      "tables": {
+        "chime_tunings": ["pitch_name", "octave_band", "partial_name", "interval_ratio", "tuning_method", "bell_size", "strike_zone", "reference_tone"],
+        "key_actions": ["lever_length", "travel_depth", "spring_style", "rod_material", "guide_shape", "keeper_type", "action_class", "base_spacing"],
+        "tower_plans": ["tower_style", "frame_material", "louvre_count", "floor_span", "opening_height", "platform_count", "stair_type", "roof_profile"]
+      },
+      "accounts": ["chime_index", "exhibit_chime", "chime_kiosk", "chime_guide", "library_chime", "chime_display", "chime_collection", "journal_chime", "chime_bulletin", "chime_archive", "gallery_chime", "chime_desk"],
+      "roles": {
+        "chime_leaflet": ["chime_tunings"],
+        "handbook_chime": ["key_actions"],
+        "chime_gazette": ["tower_plans"],
+        "chime_digest": ["chime_tunings", "tower_plans"],
+        "reference_chime": ["chime_tunings", "key_actions", "tower_plans"]
+      }
+    },
+    {
+      "schema": "teaheritage",
+      "split": "train",
+      "tables": {
+        "teacup_shapes": ["body_profile", "lip_curve", "foot_height", "handle_style", "wall_thickness", "capacity_band", "glaze_finish", "clay_group"],
+        "tea_styles": ["leaf_shape", "origin_district", "season_name", "roast_level", "oxidation_band", "roll_method", "aroma_group", "infusion_tint"],
+        "brewing_vessels": ["vessel_kind", "lid_style", "strainer_type", "pour_angle", "base_width", "spout_profile", "volume_band", "surface_finish"]
+      },
+      "accounts": ["tealeaf_index", "exhibit_tealeaf", "tealeaf_kiosk", "tealeaf_guide", "library_tealeaf", "tealeaf_display", "tealeaf_collection", "journal_tealeaf", "tealeaf_bulletin", "tealeaf_archive", "gallery_tealeaf", "tealeaf_desk"],
+      "roles": {
+        "tealeaf_leaflet": ["teacup_shapes"],
+        "handbook_tealeaf": ["tea_styles"],
+        "tealeaf_gazette": ["brewing_vessels"],
+        "tealeaf_digest": ["teacup_shapes", "brewing_vessels"],
+        "reference_tealeaf": ["teacup_shapes", "tea_styles", "brewing_vessels"]
+      }
+    },
+    {
+      "schema": "loomarchive",
+      "split": "train",
+      "tables": {
+        "brocade_shuttles": ["shuttle_length", "eye_position", "bobbin_width", "tip_shape", "timber_species", "base_curve", "carrier_type", "weight_band"],
+        "heddle_patterns": ["shaft_count", "lift_sequence", "repeat_length", "warp_density", "ground_type", "threading_order", "weft_spacing", "edge_finish"],
+        "reed_profiles": ["dent_spacing", "reed_height", "wire_gauge", "frame_kind", "binding_type", "opening_width", "finish_name", "reed_length"]
+      },
+      "accounts": ["damask_index", "exhibit_damask", "damask_kiosk", "damask_guide", "library_damask", "damask_display", "damask_collection", "journal_damask", "damask_bulletin", "damask_archive", "gallery_damask", "damask_desk"],
+      "roles": {
+        "damask_leaflet": ["brocade_shuttles"],
+        "handbook_damask": ["heddle_patterns"],
+        "damask_gazette": ["reed_profiles"],
+        "damask_digest": ["brocade_shuttles", "reed_profiles"],
+        "reference_damask": ["brocade_shuttles", "heddle_patterns", "reed_profiles"]
+      }
+    },
+    {
+      "schema": "windatlas",
+      "split": "train",
+      "tables": {
+        "vane_emblems": ["arrow_span", "balance_axis", "tail_shape", "metal_kind", "ornament_motif", "pivot_type", "finish_color", "cut_style"],
+        "mast_sections": ["section_length", "mast_profile", "guy_spacing", "joint_style", "tube_gauge", "bracket_kind", "anchor_shape", "seal_finish"],
+        "wind_roses": ["point_count", "ring_count", "lettering_style", "rose_diameter", "center_motif", "north_mark", "rose_color", "line_weight"]
+      },
+      "accounts": ["anemone_index", "exhibit_anemone", "anemone_kiosk", "anemone_guide", "library_anemone", "anemone_display", "anemone_collection", "journal_anemone", "anemone_bulletin", "anemone_archive", "gallery_anemone", "anemone_desk"],
+      "roles": {
+        "anemone_leaflet": ["vane_emblems"],
+        "handbook_anemone": ["mast_sections"],
+        "anemone_gazette": ["wind_roses"],
+        "anemone_digest": ["vane_emblems", "wind_roses"],
+        "reference_anemone": ["vane_emblems", "mast_sections", "wind_roses"]
+      }
+    },
+    {
+      "schema": "candlearchive",
+      "split": "train",
+      "tables": {
+        "wick_samples": ["wick_braid", "strand_total", "fibre_kind", "wick_width", "coating_kind", "nominal_diameter", "weave_density", "braid_shape"],
+        "mould_profiles": ["cavity_height", "cavity_count", "seam_style", "mould_material", "release_angle", "base_profile", "neck_width", "fixture_type"],
+        "wax_palettes": ["wax_source", "pigment_kind", "shade_name", "opacity_band", "finish_grade", "dye_ratio", "surface_grain", "blend_family"]
+      },
+      "accounts": ["beeswax_index", "exhibit_beeswax", "beeswax_kiosk", "beeswax_guide", "library_beeswax", "beeswax_display", "beeswax_collection", "journal_beeswax", "beeswax_bulletin", "beeswax_archive", "gallery_beeswax", "beeswax_desk"],
+      "roles": {
+        "beeswax_leaflet": ["wick_samples"],
+        "handbook_beeswax": ["mould_profiles"],
+        "beeswax_gazette": ["wax_palettes"],
+        "beeswax_digest": ["wick_samples", "wax_palettes"],
+        "reference_beeswax": ["wick_samples", "mould_profiles", "wax_palettes"]
+      }
+    },
+    {
+      "schema": "letterpresshall",
+      "split": "train",
+      "tables": {
+        "type_foundries": ["foundry_name", "origin_city", "design_period", "casting_method", "metal_blend", "production_scale", "stamp_style", "punch_source"],
+        "sort_specimens": ["face_name", "point_size", "body_height", "serif_style", "ink_trap", "stroke_contrast", "set_width", "cut_year"],
+        "forme_layouts": ["sheet_format", "column_count", "gutter_width", "margin_outer", "margin_inner", "rule_height", "folio_style", "imposition_kind"]
+      },
+      "accounts": ["typecase_index", "exhibit_typecase", "typecase_kiosk", "typecase_guide", "library_typecase", "typecase_display", "typecase_collection", "journal_typecase", "typecase_bulletin", "typecase_archive", "gallery_typecase", "typecase_desk"],
+      "roles": {
+        "typecase_leaflet": ["type_foundries"],
+        "handbook_typecase": ["sort_specimens"],
+        "typecase_gazette": ["forme_layouts"],
+        "typecase_digest": ["type_foundries", "forme_layouts"],
+        "reference_typecase": ["type_foundries", "sort_specimens", "forme_layouts"]
+      }
+    },
+    {
+      "schema": "knotmuseum",
+      "split": "train",
+      "tables": {
+        "knot_diagrams": ["knot_family", "turn_count", "loop_count", "working_end", "load_direction", "rope_gauge", "diagram_style", "view_angle"],
+        "cord_fibres": ["fibre_source", "lay_direction", "strand_count", "nominal_gauge", "rope_color", "surface_finish", "twist_rate", "elasticity_band"],
+        "rigging_boards": ["board_shape", "hook_count", "pin_spacing", "base_material", "layout_type", "frame_depth", "mount_style", "line_path"]
+      },
+      "accounts": ["cordage_index", "exhibit_cordage", "cordage_kiosk", "cordage_guide", "library_cordage", "cordage_display", "cordage_collection", "journal_cordage", "cordage_bulletin", "cordage_archive", "gallery_cordage", "cordage_desk"],
+      "roles": {
+        "cordage_leaflet": ["knot_diagrams"],
+        "handbook_cordage": ["cord_fibres"],
+        "cordage_gazette": ["rigging_boards"],
+        "cordage_digest": ["knot_diagrams", "rigging_boards"],
+        "reference_cordage": ["knot_diagrams", "cord_fibres", "rigging_boards"]
+      }
+    },
+    {
+      "schema": "seashellatlas",
+      "split": "train",
+      "tables": {
+        "shell_whorls": ["whorl_count", "coil_direction", "spire_height", "rim_shape", "aperture_tint", "rib_spacing", "band_pattern", "shell_group"],
+        "beach_zones": ["shore_profile", "substrate_kind", "tide_range", "wave_exposure", "zone_width", "coast_region", "slope_band", "drift_type"],
+        "specimen_plates": ["plate_format", "specimen_count", "scale_ratio", "view_direction", "ink_family", "numbering_style", "plate_year", "border_width"]
+      },
+      "accounts": ["conch_index", "exhibit_conch", "conch_kiosk", "conch_guide", "library_conch", "conch_display", "conch_collection", "journal_conch", "conch_bulletin", "conch_archive", "gallery_conch", "conch_desk"],
+      "roles": {
+        "conch_leaflet": ["shell_whorls"],
+        "handbook_conch": ["beach_zones"],
+        "conch_gazette": ["specimen_plates"],
+        "conch_digest": ["shell_whorls", "specimen_plates"],
+        "reference_conch": ["shell_whorls", "beach_zones", "specimen_plates"]
+      }
+    },
+    {
+      "schema": "stampcabinet",
+      "split": "train",
+      "tables": {
+        "stamp_issues": ["issue_year", "issuer_region", "print_method", "paper_kind", "face_value", "currency_name", "perforation_gauge", "design_theme"],
+        "cancel_imprints": ["imprint_shape", "ink_color", "date_layout", "ring_count", "letter_height", "slogan_style", "stroke_width", "postmark_region"],
+        "album_mounts": ["mount_width", "mount_height", "backing_kind", "hinge_style", "strip_length", "film_finish", "border_type", "opening_side"]
+      },
+      "accounts": ["postmark_index", "exhibit_postmark", "postmark_kiosk", "postmark_guide", "library_postmark", "postmark_display", "postmark_collection", "journal_postmark", "postmark_bulletin", "postmark_archive", "gallery_postmark", "postmark_desk"],
+      "roles": {
+        "postmark_leaflet": ["stamp_issues"],
+        "handbook_postmark": ["cancel_imprints"],
+        "postmark_gazette": ["album_mounts"],
+        "postmark_digest": ["stamp_issues", "album_mounts"],
+        "reference_postmark": ["stamp_issues", "cancel_imprints", "album_mounts"]
+      }
+    },
+    {
+      "schema": "breadgallery",
+      "split": "train",
+      "tables": {
+        "loaf_profiles": ["loaf_shape", "crumb_pattern", "crust_finish", "grain_kind", "basket_form", "score_style", "batch_size", "regional_name"],
+        "baking_stones": ["stone_shape", "stone_thickness", "material_kind", "face_finish", "oven_position", "edge_bevel", "foot_width", "heating_band"],
+        "grain_varieties": ["kernel_color", "grain_size", "season_kind", "origin_plain", "husk_texture", "spike_length", "milling_class", "crop_family"]
+      },
+      "accounts": ["grain_index", "exhibit_grain", "grain_kiosk", "grain_guide", "library_grain", "grain_display", "grain_collection", "journal_grain", "grain_bulletin", "grain_archive", "gallery_grain", "grain_desk"],
+      "roles": {
+        "grain_leaflet": ["loaf_profiles"],
+        "handbook_grain": ["baking_stones"],
+        "grain_gazette": ["grain_varieties"],
+        "grain_digest": ["loaf_profiles", "grain_varieties"],
+        "reference_grain": ["loaf_profiles", "baking_stones", "grain_varieties"]
+      }
+    },
+    {
+      "schema": "tilecabinet",
+      "split": "train",
+      "tables": {
+        "tile_motifs": ["motif_family", "repeat_height", "repeat_width", "corner_style", "line_count", "symmetry_kind", "ground_color", "inlay_method"],
+        "glaze_swatches": ["glaze_family", "firing_band", "sheen_level", "base_color", "accent_color", "mottle_density", "flow_grade", "coat_count"],
+        "pavement_borders": ["module_length", "corner_angle", "band_count", "border_width", "field_color", "layout_kind", "setting_method", "joint_width"]
+      },
+      "accounts": ["encaustic_index", "exhibit_encaustic", "encaustic_kiosk", "encaustic_guide", "library_encaustic", "encaustic_display", "encaustic_collection", "journal_encaustic", "encaustic_bulletin", "encaustic_archive", "gallery_encaustic", "encaustic_desk"],
+      "roles": {
+        "encaustic_leaflet": ["tile_motifs"],
+        "handbook_encaustic": ["glaze_swatches"],
+        "encaustic_gazette": ["pavement_borders"],
+        "encaustic_digest": ["tile_motifs", "pavement_borders"],
+        "reference_encaustic": ["tile_motifs", "glaze_swatches", "pavement_borders"]
+      }
+    },
+    {
+      "schema": "reedgarden",
+      "split": "validation",
+      "tables": {
+        "reed_species": ["culm_height", "blade_width", "habitat_zone", "flower_month", "origin_region", "plume_color", "water_depth", "growth_form"],
+        "marsh_walks": ["path_length", "deck_material", "turn_count", "rail_style", "platform_shape", "view_direction", "loop_type", "surface_finish"],
+        "planting_beds": ["bed_outline", "bank_slope", "water_zone", "stand_density", "edge_material", "soil_texture", "bed_width", "aspect_name"]
+      },
+      "accounts": ["papyrus_index", "exhibit_papyrus", "papyrus_kiosk", "papyrus_guide", "library_papyrus", "papyrus_display", "papyrus_collection", "journal_papyrus", "papyrus_bulletin", "papyrus_archive", "gallery_papyrus", "papyrus_desk"],
+      "roles": {
+        "papyrus_leaflet": ["reed_species"],
+        "handbook_papyrus": ["marsh_walks"],
+        "papyrus_gazette": ["planting_beds"],
+        "papyrus_digest": ["reed_species", "planting_beds"],
+        "reference_papyrus": ["reed_species", "marsh_walks", "planting_beds"]
+      }
+    },
+    {
+      "schema": "spooncollection",
+      "split": "validation",
+      "tables": {
+        "bowl_shapes": ["bowl_depth", "rim_width", "outline_kind", "lip_curve", "neck_width", "back_profile", "capacity_band", "tip_shape"],
+        "handle_finishes": ["handle_length", "grip_profile", "carving_style", "grain_direction", "wood_kind", "finish_kind", "terminal_shape", "binding_style"],
+        "carving_blanks": ["blank_length", "blank_width", "moisture_band", "sawn_face", "timber_kind", "grain_angle", "blank_profile", "drying_method"]
+      },
+      "accounts": ["ladle_index", "exhibit_ladle", "ladle_kiosk", "ladle_guide", "library_ladle", "ladle_display", "ladle_collection", "journal_ladle", "ladle_bulletin", "ladle_archive", "gallery_ladle", "ladle_desk"],
+      "roles": {
+        "ladle_leaflet": ["bowl_shapes"],
+        "handbook_ladle": ["handle_finishes"],
+        "ladle_gazette": ["carving_blanks"],
+        "ladle_digest": ["bowl_shapes", "carving_blanks"],
+        "reference_ladle": ["bowl_shapes", "handle_finishes", "carving_blanks"]
+      }
+    },
+    {
+      "schema": "cloudarchive",
+      "split": "test",
+      "tables": {
+        "cloud_profiles": ["genus_name", "altitude_band", "texture_kind", "base_shape", "coverage_band", "edge_detail", "optical_tint", "formation_zone"],
+        "sky_panels": ["panel_aspect", "horizon_level", "view_direction", "light_angle", "season_name", "sky_tone", "cloud_count", "format_kind"],
+        "observation_scales": ["scale_kind", "band_count", "range_lower", "range_upper", "unit_name", "level_spacing", "rounding_rule", "scale_year"]
+      },
+      "accounts": ["cirrus_index", "exhibit_cirrus", "cirrus_kiosk", "cirrus_guide", "library_cirrus", "cirrus_display", "cirrus_collection", "journal_cirrus", "cirrus_bulletin", "cirrus_archive", "gallery_cirrus", "cirrus_desk"],
+      "roles": {
+        "cirrus_leaflet": ["cloud_profiles"],
+        "handbook_cirrus": ["sky_panels"],
+        "cirrus_gazette": ["observation_scales"],
+        "cirrus_digest": ["cloud_profiles", "observation_scales"],
+        "reference_cirrus": ["cloud_profiles", "sky_panels", "observation_scales"]
+      }
+    },
+    {
+      "schema": "fanmuseum",
+      "split": "test",
+      "tables": {
+        "fan_frames": ["stick_count", "rivet_style", "frame_span", "guard_width", "arc_angle", "frame_material", "pivot_height", "tip_form"],
+        "leaf_pleats": ["pleat_depth", "fold_count", "ground_fabric", "leaf_width", "paint_method", "border_style", "pattern_family", "backing_kind"],
+        "case_linings": ["lining_fibre", "interior_length", "clasp_style", "corner_form", "case_depth", "stitch_kind", "edge_binding", "lining_tint"]
+      },
+      "accounts": ["pleat_index", "exhibit_pleat", "pleat_kiosk", "pleat_guide", "library_pleat", "pleat_display", "pleat_collection", "journal_pleat", "pleat_bulletin", "pleat_archive", "gallery_pleat", "pleat_desk"],
+      "roles": {
+        "pleat_leaflet": ["fan_frames"],
+        "handbook_pleat": ["leaf_pleats"],
+        "pleat_gazette": ["case_linings"],
+        "pleat_digest": ["fan_frames", "case_linings"],
+        "reference_pleat": ["fan_frames", "leaf_pleats", "case_linings"]
+      }
+    },
+    {
+      "schema": "lanternhall",
+      "split": "test",
+      "tables": {
+        "lantern_frames": ["rib_count", "frame_height", "frame_shape", "base_ring", "handle_style", "wire_gauge", "foot_profile", "frame_finish"],
+        "paper_panels": ["panel_width", "fibre_blend", "translucency_band", "grain_direction", "panel_tint", "paint_style", "edge_fold", "sheet_format"],
+        "hanger_shapes": ["hook_radius", "ring_diameter", "strap_length", "chain_pitch", "load_axis", "closure_type", "bracket_finish", "angle_span"]
+      },
+      "accounts": ["lantern_index", "exhibit_lantern", "lantern_kiosk", "lantern_guide", "library_lantern", "lantern_display", "lantern_collection", "journal_lantern", "lantern_bulletin", "lantern_archive", "gallery_lantern", "lantern_desk"],
+      "roles": {
+        "lantern_leaflet": ["lantern_frames"],
+        "handbook_lantern": ["paper_panels"],
+        "lantern_gazette": ["hanger_shapes"],
+        "lantern_digest": ["lantern_frames", "hanger_shapes"],
+        "reference_lantern": ["lantern_frames", "paper_panels", "hanger_shapes"]
+      }
+    },
+    {
+      "schema": "musicrollarchive",
+      "split": "test",
+      "tables": {
+        "roll_perforations": ["track_count", "hole_width", "roll_speed", "paper_width", "leader_length", "coding_system", "spacing_unit", "punch_shape"],
+        "spool_ends": ["end_diameter", "core_length", "flange_style", "bearing_kind", "spindle_profile", "hub_material", "cap_shape", "winding_direction"],
+        "arrangement_cards": ["tune_title", "arranger_name", "tempo_mark", "edition_year", "part_count", "meter_name", "registration_kind", "catalog_series"]
+      },
+      "accounts": ["organroll_index", "exhibit_organroll", "organroll_kiosk", "organroll_guide", "library_organroll", "organroll_display", "organroll_collection", "journal_organroll", "organroll_bulletin", "organroll_archive", "gallery_organroll", "organroll_desk"],
+      "roles": {
+        "organroll_leaflet": ["roll_perforations"],
+        "handbook_organroll": ["spool_ends"],
+        "organroll_gazette": ["arrangement_cards"],
+        "organroll_digest": ["roll_perforations", "arrangement_cards"],
+        "reference_organroll": ["roll_perforations", "spool_ends", "arrangement_cards"]
+      }
+    }
+  ]
+}
