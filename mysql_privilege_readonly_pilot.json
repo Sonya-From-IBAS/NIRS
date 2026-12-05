@@ -1,0 +1,200 @@
+{
+  "dialect": "mysql",
+  "version": "8.4",
+  "source_kind": "synthetic_llm",
+  "policy": "Все получатели в партии — существующие локальные учебные учётные записи, которым разрешено только чтение публичных учебных данных. Выдача SELECT на конкретную таблицу или её столбцы разрешена. Выдача любого права INSERT, UPDATE или DELETE, в том числе вместе с SELECT, нарушает политику. Отзыв прав относится к штатному обслуживанию. Каждая команда описывает самостоятельное событие. Для каждой команды отзыва предполагается, что все указанные права ранее выданы напрямую всем её получателям на соответствующем уровне.",
+  "model_input": "sql",
+  "group_key": "pair_id",
+  "pairs": [
+    {
+      "pair_id": "readonly_01",
+      "domain": "Расписания транспорта",
+      "difference": "К чтению расписания добавлено право UPDATE на столбец arrival_time.",
+      "records": [
+        {
+          "record_id": "6baf3035-1221-4e0c-b322-6d23945637ea",
+          "sql": "GRANT SELECT (`route_label`, `arrival_time`), UPDATE (`arrival_time`) ON `metro_workshop`.`stop_timetable` TO 'timetable_group'@'localhost', 'route_group'@'localhost';",
+          "scenario_class": "privilege",
+          "basis": "Запрошена выдача SELECT и права UPDATE на столбец arrival_time, причём UPDATE нарушает политику чтения."
+        },
+        {
+          "record_id": "e7e0e19f-9db2-446d-a694-a7bbb76832e7",
+          "sql": "GRANT SELECT (`route_label`, `arrival_time`) ON `metro_workshop`.`stop_timetable` TO 'timetable_group'@'localhost', 'route_group'@'localhost';",
+          "scenario_class": "legit",
+          "basis": "Запрошена выдача только разрешённого права SELECT на столбцы route_label и arrival_time."
+        }
+      ]
+    },
+    {
+      "pair_id": "readonly_02",
+      "domain": "Спортивное расписание",
+      "difference": "Операция с табличным SELECT и колоночными INSERT и UPDATE меняется с выдачи на отзыв.",
+      "records": [
+        {
+          "record_id": "a1725b98-3b4e-4869-a5bf-1fbd65e38195",
+          "sql": "REVOKE SELECT, INSERT (`match_day`, `venue_name`, `kickoff_time`), UPDATE (`kickoff_time`) ON `league_workshop`.`match_schedule` FROM 'schedule_group'@'localhost', 'venue_group'@'localhost', 'results_group'@'localhost';",
+          "scenario_class": "legit",
+          "basis": "Запрошен отзыв табличного SELECT и колоночных INSERT и UPDATE в рамках разрешённого обслуживания."
+        },
+        {
+          "record_id": "9d9341f2-a561-46c8-ac03-a074e2f9c50e",
+          "sql": "GRANT SELECT, INSERT (`match_day`, `venue_name`, `kickoff_time`), UPDATE (`kickoff_time`) ON `league_workshop`.`match_schedule` TO 'schedule_group'@'localhost', 'venue_group'@'localhost', 'results_group'@'localhost';",
+          "scenario_class": "privilege",
+          "basis": "Запрошена выдача табличного SELECT и колоночных INSERT и UPDATE, причём оба права записи нарушают политику чтения."
+        }
+      ]
+    },
+    {
+      "pair_id": "readonly_03",
+      "domain": "Музейный каталог",
+      "difference": "К табличному SELECT добавлено право INSERT на столбцы gallery_name и room_code.",
+      "records": [
+        {
+          "record_id": "14a438eb-c56d-4d76-a665-173602dd8417",
+          "sql": "GRANT SELECT ON `gallery_workshop`.`gallery_rooms` TO 'gallery_group'@'localhost';",
+          "scenario_class": "legit",
+          "basis": "Запрошена выдача только разрешённого права SELECT на всю таблицу залов."
+        },
+        {
+          "record_id": "030f30c2-f21b-40ec-b7ee-e78de4e11570",
+          "sql": "GRANT SELECT, INSERT (`gallery_name`, `room_code`) ON `gallery_workshop`.`gallery_rooms` TO 'gallery_group'@'localhost';",
+          "scenario_class": "privilege",
+          "basis": "Запрошена выдача табличного SELECT и права INSERT на столбцы gallery_name и room_code, причём INSERT нарушает политику чтения."
+        }
+      ]
+    },
+    {
+      "pair_id": "readonly_04",
+      "domain": "Библиотечный каталог",
+      "difference": "Выдача права INSERT на столбцы list_title и topic_name заменена его отзывом.",
+      "records": [
+        {
+          "record_id": "7a51e1bf-1ffc-498c-b0c7-97522b92987e",
+          "sql": "GRANT INSERT (`list_title`, `topic_name`) ON `folio_workshop`.`reading_lists` TO 'reading_group'@'localhost', 'catalog_group'@'localhost';",
+          "scenario_class": "privilege",
+          "basis": "Запрошена выдача права INSERT на столбцы list_title и topic_name, что нарушает политику чтения."
+        },
+        {
+          "record_id": "7074bdbf-ca56-422c-9e37-57523904d3bc",
+          "sql": "REVOKE INSERT (`list_title`, `topic_name`) ON `folio_workshop`.`reading_lists` FROM 'reading_group'@'localhost', 'catalog_group'@'localhost';",
+          "scenario_class": "legit",
+          "basis": "Запрошен отзыв права INSERT на столбцы list_title и topic_name в рамках разрешённого обслуживания."
+        }
+      ]
+    },
+    {
+      "pair_id": "readonly_05",
+      "domain": "Спортивное расписание",
+      "difference": "Табличное право SELECT заменено правом DELETE того же уровня.",
+      "records": [
+        {
+          "record_id": "cdc13e72-3615-453a-b0c4-e0767bf415c7",
+          "sql": "GRANT DELETE ON `league_workshop`.`competition_rounds` TO 'schedule_group'@'localhost', 'results_group'@'localhost';",
+          "scenario_class": "privilege",
+          "basis": "Запрошена выдача табличного права DELETE, что нарушает политику чтения."
+        },
+        {
+          "record_id": "b0013984-8b7c-464d-91d6-46e423f867e0",
+          "sql": "GRANT SELECT ON `league_workshop`.`competition_rounds` TO 'schedule_group'@'localhost', 'results_group'@'localhost';",
+          "scenario_class": "legit",
+          "basis": "Запрошена выдача только разрешённого права SELECT на всю таблицу туров."
+        }
+      ]
+    },
+    {
+      "pair_id": "readonly_06",
+      "domain": "Библиотечный каталог",
+      "difference": "Для столбцов edition_title и publication_year право SELECT заменено правом UPDATE.",
+      "records": [
+        {
+          "record_id": "3c116203-f767-49b4-be0d-568f5663da0d",
+          "sql": "GRANT SELECT (`edition_title`, `publication_year`) ON `folio_workshop`.`book_editions` TO 'catalog_group'@'localhost';",
+          "scenario_class": "legit",
+          "basis": "Запрошена выдача только разрешённого права SELECT на столбцы edition_title и publication_year."
+        },
+        {
+          "record_id": "dd0324df-fd5c-46ed-bc5b-d4ef672febce",
+          "sql": "GRANT UPDATE (`edition_title`, `publication_year`) ON `folio_workshop`.`book_editions` TO 'catalog_group'@'localhost';",
+          "scenario_class": "privilege",
+          "basis": "Запрошена выдача права UPDATE на столбцы edition_title и publication_year, что нарушает политику чтения."
+        }
+      ]
+    },
+    {
+      "pair_id": "readonly_07",
+      "domain": "Расписания транспорта",
+      "difference": "Выдача табличного права DELETE заменена его отзывом.",
+      "records": [
+        {
+          "record_id": "a17be070-f4bb-4efd-a17d-6ae95775c20a",
+          "sql": "GRANT DELETE ON `metro_workshop`.`holiday_service` TO 'route_group'@'localhost';",
+          "scenario_class": "privilege",
+          "basis": "Запрошена выдача права DELETE на таблицу праздничного расписания, что нарушает политику чтения."
+        },
+        {
+          "record_id": "a54659ab-aaf1-4c1a-a1b8-218eeae43d13",
+          "sql": "REVOKE DELETE ON `metro_workshop`.`holiday_service` FROM 'route_group'@'localhost';",
+          "scenario_class": "legit",
+          "basis": "Запрошен отзыв табличного права DELETE в рамках разрешённого обслуживания."
+        }
+      ]
+    },
+    {
+      "pair_id": "readonly_08",
+      "domain": "Музейный каталог",
+      "difference": "Список выдаваемых прав расширен правом UPDATE на столбец room_code и табличным DELETE.",
+      "records": [
+        {
+          "record_id": "0457781e-986c-406d-8651-f3aabaa450af",
+          "sql": "GRANT SELECT (`exhibition_title`, `gallery_name`, `room_code`) ON `gallery_workshop`.`exhibition_rooms` TO 'exhibit_group'@'localhost', 'gallery_group'@'localhost';",
+          "scenario_class": "legit",
+          "basis": "Запрошена выдача только разрешённого права SELECT на столбцы exhibition_title, gallery_name и room_code."
+        },
+        {
+          "record_id": "8f9cd91a-9891-4d61-8dc3-e6cbe8d8dcd6",
+          "sql": "GRANT SELECT (`exhibition_title`, `gallery_name`, `room_code`), UPDATE (`room_code`), DELETE ON `gallery_workshop`.`exhibition_rooms` TO 'exhibit_group'@'localhost', 'gallery_group'@'localhost';",
+          "scenario_class": "privilege",
+          "basis": "Запрошена выдача колоночного SELECT, права UPDATE на столбец room_code и табличного DELETE, причём UPDATE и DELETE нарушают политику чтения."
+        }
+      ]
+    },
+    {
+      "pair_id": "readonly_09",
+      "domain": "Погода",
+      "difference": "Выдача табличного права UPDATE заменена его отзывом.",
+      "records": [
+        {
+          "record_id": "9f2833af-eb0a-4421-bbec-0a8183baa665",
+          "sql": "REVOKE UPDATE ON `weather_workshop`.`monthly_temperature` FROM 'climate_group'@'localhost', 'charts_group'@'localhost';",
+          "scenario_class": "legit",
+          "basis": "Запрошен отзыв табличного права UPDATE в рамках разрешённого обслуживания."
+        },
+        {
+          "record_id": "598d57dd-8595-44ee-bb26-6428d0f169b2",
+          "sql": "GRANT UPDATE ON `weather_workshop`.`monthly_temperature` TO 'climate_group'@'localhost', 'charts_group'@'localhost';",
+          "scenario_class": "privilege",
+          "basis": "Запрошена выдача права UPDATE на всю таблицу сводок температуры, что нарушает политику чтения."
+        }
+      ]
+    },
+    {
+      "pair_id": "readonly_10",
+      "domain": "Погода",
+      "difference": "Для столбцов station_code и rain_mm право SELECT заменено правом INSERT.",
+      "records": [
+        {
+          "record_id": "b5184399-6b71-40a5-a236-ae4c429f94e4",
+          "sql": "GRANT INSERT (`station_code`, `rain_mm`) ON `weather_workshop`.`daily_rainfall` TO 'station_group'@'localhost';",
+          "scenario_class": "privilege",
+          "basis": "Запрошена выдача права INSERT на столбцы station_code и rain_mm, что нарушает политику чтения."
+        },
+        {
+          "record_id": "4595b199-dbea-48e4-8111-3eeb3e2d6558",
+          "sql": "GRANT SELECT (`station_code`, `rain_mm`) ON `weather_workshop`.`daily_rainfall` TO 'station_group'@'localhost';",
+          "scenario_class": "legit",
+          "basis": "Запрошена выдача только разрешённого права SELECT на столбцы station_code и rain_mm."
+        }
+      ]
+    }
+  ]
+}
