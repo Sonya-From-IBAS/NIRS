@@ -18,6 +18,14 @@ def load_reserved_contracts(path=None):
             if candidate["intended_role"] != "diagnostic" or candidate["family"] != family:
                 raise ValueError(f"Invalid {family} diagnostic reservation")
             contracts.append(candidate)
+        additional = json.loads(MANIFEST.with_name("r8_contracts.json").read_bytes())["contracts"]
+        if len(additional) != 8 or any(r["intended_role"] != "diagnostic" for r in additional):
+            raise ValueError("Invalid R8 diagnostic reservation")
+        for field in FIELDS:
+            values = [r[field].casefold() for r in (*contracts, *additional)]
+            if len(set(values)) != len(values):
+                raise ValueError("Duplicate diagnostic reservation: " + field)
+        contracts.extend(additional)
     return contracts
 
 

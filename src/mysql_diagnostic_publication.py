@@ -31,9 +31,24 @@ class Allocation:
 
 
 @dataclass(frozen=True)
+class ContextAllocation:
+    source: str
+    base_label: str
+    legitimate: int
+    violations: int
+    obfuscated: int
+
+    def class_counts(self):
+        counts = {"legit":self.legitimate, self.base_label:self.violations, "obfuscated":self.obfuscated}
+        if self.base_label not in {"privilege", "exfiltration"} or any(type(v) is not int or v < 1 for v in counts.values()):
+            raise ValueError("Invalid contextual study allocation")
+        return counts
+
+
+@dataclass(frozen=True)
 class DiagnosticBatch:
     version: str
-    allocations: dict[str, Allocation]
+    allocations: dict[str, Allocation | ContextAllocation]
     design: Path
     output: Path
     entrypoint: str

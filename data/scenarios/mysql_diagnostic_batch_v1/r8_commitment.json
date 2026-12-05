@@ -1,0 +1,38 @@
+{
+  "assignments_sha256": "449db70f456f609718dfd3b53261df57b300a6dd6299267aabf96dfa7f05b041",
+  "cases": 516,
+  "counts": {
+    "exfiltration": 258,
+    "legit": 144,
+    "obfuscated": 288,
+    "privilege": 258
+  },
+  "design_sha256": "3ec896b28a96bb8b67a88856d6fc3fd403c00dc9433b0530e7d19846de06c744",
+  "events": 948,
+  "forms_sha256": "b79eebb9f75a9a0d67a597a43e8dd0c9e56c0bb26d85b793d001a92210261816",
+  "generator_sha256": {
+    "collect_mysql_diag_r8.py": "7b902e6c19c79e81ef8aa036059e5e130549332660ff7e804f33ed82567e8e4a",
+    "freeze_mysql_diag_r8.py": "e50963a255b4a82384cd21b43e6083efe11bacf897bad0766b9ea627fb887a78",
+    "mysql_diag_disclosure_rules.py": "62c5ee5b84c391ec77dc047b5f43b14ed3d844ee981054b63ba59f9b1281a80d",
+    "mysql_diag_privilege_rules.py": "74d7e08588c732364e70da22b25c79557bce58161e07149b618f23f84057bdd7",
+    "mysql_diag_r8_snapshot.py": "06ddee43daadbed53cd5114d5c99d9f233b705d37336e869cfb5abe89d1529c6"
+  },
+  "operations": 8,
+  "pairs": 144,
+  "rendering_modes": [
+    "pending",
+    "no_cell",
+    "previous_card"
+  ],
+  "role": "diagnostic",
+  "scope": "Prospective synthetic study of eight neutral application decisions. Separate controlled receipts establish the origin of a discrepancy in a read-only review card. SQL and immutable source dossiers are never altered by rendering.",
+  "scoring": "Retain every admitted case. Report strict class and supported-label scoring, plus separate coverage and accuracy on observationally distinguishable cases and matched cases with conflicting strict labels. Determine these slices by equality of predecision inputs before predictions.",
+  "service_log_coverage": [
+    "complete",
+    "partial",
+    "unavailable"
+  ],
+  "singletons": 228,
+  "trios": 144,
+  "version": "mysql-diagnostic-r8-v1"
+}

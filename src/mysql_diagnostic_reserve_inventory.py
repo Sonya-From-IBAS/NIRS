@@ -169,6 +169,8 @@ def reserve_inventory(store=None):
         **({"o13_contract_sha256":file_hash(MANIFEST.with_name("o13_candidate.json"))} if admitted else {}),
         **({"o14_contract_sha256":file_hash(MANIFEST.with_name("o14_candidate.json"))}
            if "mysql-diagnostic-o14-v1" in admitted else {}),
+        **({"r8_contract_sha256":file_hash(MANIFEST.with_name("r8_contracts.json"))}
+           if "mysql-diagnostic-r8-v1" in admitted else {}),
         reserved_forms=dict(families=sorted(form_ids), passports_by_direction=dict(sorted(passport_counts.items())),
             application_names=sorted({p["application"] for p in forms}),
             passports_with_development_operation_and_policy_dimension=sum(

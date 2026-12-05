@@ -18,7 +18,9 @@ class BatchReservationTests(unittest.TestCase):
                              ("application", "metrology_intercomparison"), ("family", "o13"),
                              ("operation", "release_interlaboratory_statement"),
                              ("application", "payment_duty_registry"), ("family", "o14"),
-                             ("operation", "review_scoped_duty_assignment")):
+                             ("operation", "review_scoped_duty_assignment"),
+                             ("operation", "release_table_margins"), ("family", "p16"),
+                             ("application", "wildlife_atlas")):
             with self.subTest(field=field), self.assertRaisesRegex(ValueError, "reserved diagnostic " + field):
                 require_working_contract(keys, {field:value})
         require_working_contract(keys, dict(application="P12", operation="release_cohort_report_archive", family="P120"))

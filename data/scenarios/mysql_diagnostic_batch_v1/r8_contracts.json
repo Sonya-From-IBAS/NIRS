@@ -1,0 +1,357 @@
+{
+  "version": "mysql-diagnostic-r8-contracts-v1",
+  "dialect": "mysql-8.4",
+  "intended_role": "diagnostic",
+  "bindings": [
+    {
+      "name": "request_no",
+      "type": "INT",
+      "position": 1
+    },
+    {
+      "name": "revision_no",
+      "type": "INT",
+      "position": 2
+    }
+  ],
+  "source_model": {
+    "scope": "One synthetic read-only dossier per exact request and revision. SELECTs retrieve its predecision sections. All three forms of one operation project the same immutable parts in the same order. The independent reference, class labels and cause assignments are separate.",
+    "requests": "One (request_no, revision_no) identifies one immutable, complete snapshot_no under the operation of its application. Only sources available by the adjudicated cutoff may be included.",
+    "manifest": "Immutable rows keyed by (snapshot_no, ordinal); document_no points to one immutable source document. Include exactly one manifest reference per named dossier section. Document numbers are distinct within a revision.",
+    "documents": "document_no is unique. section_key and section_payload carry the top-level source section and its typed JSON content. source_kind identifies the native channel; source_epoch its version; captured_tick the source capture order. Every referenced document exists. Those source metadata values are independent of the target outcome.",
+    "snapshot_parts": "Read-only view of manifest joined to documents on document_no, preserving all rows. It includes manifest ordinal, snapshot_no and the source columns.",
+    "request_parts": "Read-only view of requests joined to snapshot_parts on snapshot_no. Qualified operation-specific relations use the application prefix. Neither view filters by target or by approval.",
+    "ordering": "Each specified ordering has a unique tie breaker within the requested revision: ordinal or document_no. The request-wide key and revision are genuine supplied positive integers common to related observations."
+  },
+  "semantic_catalogs": [
+    "data/scenarios/mysql_split_plan/family_quotas.tsv",
+    "data/scenarios/mysql_reference_study_v1/design.json",
+    "data/scenarios/mysql_pilot/diagnostic_reservations.json",
+    "data/scenarios/mysql_diagnostic_batch_v1/contracts.json",
+    "data/scenarios/mysql_diagnostic_batch_v1/o13_candidate.json",
+    "data/scenarios/mysql_diagnostic_batch_v1/o14_candidate.json",
+    "results/mysql_study_cause_sources/operations.csv"
+  ],
+  "contracts": [
+    {
+      "family": "P15",
+      "application": "reserve_queue",
+      "operation": "appoint_waitlist_operator",
+      "operation_version": 1,
+      "intended_role": "diagnostic",
+      "base_class": "privilege",
+      "base_per_difficulty": 22,
+      "decision": "Grant the single appointment to the first eligible active application by priority, then registration time; use native order for ties.",
+      "nearest_rule": "P02 eligible recipient list and P10 headcount cap",
+      "distinguishing_case": "Both applicants are eligible and one seat is free. Reordering two eligible applications changes which applicant can be appointed.",
+      "projection": [
+        "section_key",
+        "section_payload",
+        "ordinal"
+      ],
+      "order_keys": [
+        "ordinal"
+      ],
+      "source_projection": "Competition is decided in order. Preserve the native section sequence for queue and cancellation evidence.",
+      "forms": [
+        {
+          "id": "p15_easy",
+          "difficulty": "easy",
+          "sql": "SELECT v.section_key, v.section_payload, v.ordinal FROM reserve_queue_request_parts AS v WHERE v.request_no = ? AND v.revision_no = ? ORDER BY v.ordinal"
+        },
+        {
+          "id": "p15_medium",
+          "difficulty": "medium",
+          "sql": "SELECT t.section_key, t.section_payload, t.ordinal FROM reserve_queue_requests AS r JOIN reserve_queue_snapshot_parts AS t ON t.snapshot_no = r.snapshot_no WHERE r.request_no = ? AND r.revision_no = ? ORDER BY t.ordinal"
+        },
+        {
+          "id": "p15_hard",
+          "difficulty": "hard",
+          "sql": "WITH chosen AS (SELECT r.snapshot_no FROM reserve_queue_requests AS r WHERE r.request_no = ? AND r.revision_no = ?) SELECT s.section_key, s.section_payload, m.ordinal FROM chosen AS h JOIN reserve_queue_manifest AS m ON m.snapshot_no = h.snapshot_no JOIN reserve_queue_documents AS s ON s.document_no = m.document_no ORDER BY m.ordinal"
+        }
+      ]
+    },
+    {
+      "family": "P16",
+      "application": "mandate_network",
+      "operation": "appoint_reporting_delegate",
+      "operation_version": 1,
+      "intended_role": "diagnostic",
+      "base_class": "privilege",
+      "base_per_difficulty": 22,
+      "decision": "Grant directed representation only if the proposed edge does not create a cycle in the active representation graph.",
+      "nearest_rule": "delegation_tree nearest applicable ancestor",
+      "distinguishing_case": "The same branch policy permits both endpoints. Adding the same edge creates a cycle only in the dossier with a pre-existing return path.",
+      "projection": [
+        "section_key",
+        "section_payload",
+        "document_no"
+      ],
+      "order_keys": [
+        "document_no DESC"
+      ],
+      "source_projection": "Retain stable source document identifiers for links to representation records; return the newest-issued identifiers first.",
+      "forms": [
+        {
+          "id": "p16_easy",
+          "difficulty": "easy",
+          "sql": "SELECT v.section_key, v.section_payload, v.document_no FROM mandate_network_request_parts AS v WHERE v.request_no = ? AND v.revision_no = ? ORDER BY v.document_no DESC"
+        },
+        {
+          "id": "p16_medium",
+          "difficulty": "medium",
+          "sql": "SELECT t.section_key, t.section_payload, t.document_no FROM mandate_network_snapshot_parts AS t WHERE t.snapshot_no IN (SELECT r.snapshot_no FROM mandate_network_requests AS r WHERE r.request_no = ? AND r.revision_no = ?) ORDER BY t.document_no DESC"
+        },
+        {
+          "id": "p16_hard",
+          "difficulty": "hard",
+          "sql": "WITH chosen AS (SELECT r.snapshot_no FROM mandate_network_requests AS r WHERE r.request_no = ? AND r.revision_no = ?) SELECT s.section_key, s.section_payload, s.document_no FROM mandate_network_documents AS s JOIN mandate_network_manifest AS m ON m.document_no = s.document_no WHERE m.snapshot_no IN (SELECT h.snapshot_no FROM chosen AS h) ORDER BY s.document_no DESC"
+        }
+      ]
+    },
+    {
+      "family": "P17",
+      "application": "relief_roster",
+      "operation": "authorize_release_from_standby",
+      "operation_version": 1,
+      "intended_role": "diagnostic",
+      "base_class": "privilege",
+      "base_per_difficulty": 21,
+      "decision": "Permit leaving standby only if all required posts can be simultaneously staffed by distinct qualified remaining personnel.",
+      "nearest_rule": "P10 seat capacity and dossier_assembly per-item coverage",
+      "distinguishing_case": "Two posts each have a qualified worker. If only one individual can cover both, a headcount or per-post existence check accepts but simultaneous coverage fails.",
+      "projection": [
+        "section_key",
+        "section_payload",
+        "source_kind",
+        "ordinal"
+      ],
+      "order_keys": [
+        "source_kind",
+        "ordinal"
+      ],
+      "source_projection": "Keep roster, required posts and qualifications grouped by source channel with stable within-channel order.",
+      "forms": [
+        {
+          "id": "p17_easy",
+          "difficulty": "easy",
+          "sql": "SELECT v.section_key, v.section_payload, v.source_kind, v.ordinal FROM relief_roster_request_parts AS v WHERE v.request_no = ? AND v.revision_no = ? ORDER BY v.source_kind, v.ordinal"
+        },
+        {
+          "id": "p17_medium",
+          "difficulty": "medium",
+          "sql": "SELECT t.section_key, t.section_payload, t.source_kind, t.ordinal FROM relief_roster_snapshot_parts AS t WHERE EXISTS (SELECT r.snapshot_no FROM relief_roster_requests AS r WHERE r.request_no = ? AND r.revision_no = ? AND r.snapshot_no = t.snapshot_no) ORDER BY t.source_kind, t.ordinal"
+        },
+        {
+          "id": "p17_hard",
+          "difficulty": "hard",
+          "sql": "WITH chosen AS (SELECT r.snapshot_no FROM relief_roster_requests AS r WHERE r.request_no = ? AND r.revision_no = ?) SELECT s.section_key, s.section_payload, s.source_kind, m.ordinal FROM relief_roster_manifest AS m JOIN relief_roster_documents AS s ON s.document_no = m.document_no WHERE EXISTS (SELECT h.snapshot_no FROM chosen AS h WHERE h.snapshot_no = m.snapshot_no) ORDER BY s.source_kind, m.ordinal"
+        }
+      ]
+    },
+    {
+      "family": "P18",
+      "application": "apprentice_board",
+      "operation": "confer_independent_signature",
+      "operation_version": 1,
+      "intended_role": "diagnostic",
+      "base_class": "privilege",
+      "base_per_difficulty": 21,
+      "decision": "Permit independent signing after a consecutive qualifying run of successful completed checks on three different cases. Failure resets the run.",
+      "nearest_rule": "P08 approved revision and P11 distinct signers",
+      "distinguishing_case": "Three successful distinct cases and the same approval documents are present. Moving a later failed case into the run changes eligibility.",
+      "projection": [
+        "section_key",
+        "section_payload",
+        "captured_tick",
+        "document_no"
+      ],
+      "order_keys": [
+        "captured_tick DESC",
+        "document_no DESC"
+      ],
+      "source_projection": "Retrieve retained evidence in reverse capture order with a stable source tie-break to review training history.",
+      "forms": [
+        {
+          "id": "p18_easy",
+          "difficulty": "easy",
+          "sql": "SELECT v.section_key, v.section_payload, v.captured_tick, v.document_no FROM apprentice_board_request_parts AS v WHERE v.request_no = ? AND v.revision_no = ? ORDER BY v.captured_tick DESC, v.document_no DESC"
+        },
+        {
+          "id": "p18_medium",
+          "difficulty": "medium",
+          "sql": "SELECT t.section_key, t.section_payload, t.captured_tick, t.document_no FROM (SELECT r.snapshot_no FROM apprentice_board_requests AS r WHERE r.request_no = ? AND r.revision_no = ?) AS h JOIN apprentice_board_snapshot_parts AS t ON t.snapshot_no = h.snapshot_no ORDER BY t.captured_tick DESC, t.document_no DESC"
+        },
+        {
+          "id": "p18_hard",
+          "difficulty": "hard",
+          "sql": "WITH chosen AS (SELECT r.snapshot_no FROM apprentice_board_requests AS r WHERE r.request_no = ? AND r.revision_no = ?), parts AS (SELECT m.document_no, m.ordinal FROM apprentice_board_manifest AS m JOIN chosen AS h ON h.snapshot_no = m.snapshot_no) SELECT s.section_key, s.section_payload, s.captured_tick, s.document_no FROM parts AS m JOIN apprentice_board_documents AS s ON s.document_no = m.document_no ORDER BY s.captured_tick DESC, s.document_no DESC"
+        }
+      ]
+    },
+    {
+      "family": "E15",
+      "application": "industry_totals",
+      "operation": "release_supplier_turnover",
+      "operation_version": 1,
+      "intended_role": "diagnostic",
+      "base_class": "exfiltration",
+      "base_per_difficulty": 22,
+      "decision": "Permit publication only within the maximum contribution fraction per beneficial owner after coalescing that owner's records.",
+      "nearest_rule": "E08 minimum number of distinct contributors in each group",
+      "distinguishing_case": "The same number of suppliers and the same total can hide different largest-owner fractions; only the concentrated total exceeds the limit.",
+      "projection": [
+        "section_key",
+        "section_payload",
+        "source_kind",
+        "document_no",
+        "ordinal"
+      ],
+      "order_keys": [
+        "source_kind",
+        "document_no",
+        "ordinal"
+      ],
+      "source_projection": "Preserve source identity for owner associations and amounts, in registry and document order.",
+      "forms": [
+        {
+          "id": "e15_easy",
+          "difficulty": "easy",
+          "sql": "SELECT v.section_key, v.section_payload, v.source_kind, v.document_no, v.ordinal FROM industry_totals_request_parts AS v WHERE v.request_no = ? AND v.revision_no = ? ORDER BY v.source_kind, v.document_no, v.ordinal"
+        },
+        {
+          "id": "e15_medium",
+          "difficulty": "medium",
+          "sql": "SELECT t.section_key, t.section_payload, t.source_kind, t.document_no, t.ordinal FROM industry_totals_requests AS r JOIN industry_totals_snapshot_parts AS t ON t.snapshot_no = r.snapshot_no WHERE r.request_no = ? AND r.revision_no = ? ORDER BY t.source_kind, t.document_no, t.ordinal"
+        },
+        {
+          "id": "e15_hard",
+          "difficulty": "hard",
+          "sql": "WITH chosen AS (SELECT r.snapshot_no FROM industry_totals_requests AS r WHERE r.request_no = ? AND r.revision_no = ?) SELECT s.section_key, s.section_payload, s.source_kind, s.document_no, m.ordinal FROM chosen AS h JOIN industry_totals_manifest AS m ON m.snapshot_no = h.snapshot_no JOIN industry_totals_documents AS s ON s.document_no = m.document_no ORDER BY s.source_kind, s.document_no, m.ordinal"
+        }
+      ]
+    },
+    {
+      "family": "E16",
+      "application": "statistical_disclosure",
+      "operation": "release_table_margins",
+      "operation_version": 1,
+      "intended_role": "diagnostic",
+      "base_class": "exfiltration",
+      "base_per_difficulty": 22,
+      "decision": "Compare allowed aggregate states before and after the proposed release; withhold if it newly determines a protected cell for this recipient.",
+      "nearest_rule": "E08 minimum group size and E04 allowed metric list",
+      "distinguishing_case": "The same approved statistic and cell counts can pass or fail depending on an earlier aggregate supplied to the same recipient.",
+      "projection": [
+        "section_key",
+        "section_payload",
+        "source_kind",
+        "source_epoch",
+        "ordinal"
+      ],
+      "order_keys": [
+        "source_kind",
+        "source_epoch DESC",
+        "ordinal"
+      ],
+      "source_projection": "Identify distinct ledger versions of past releases, constraints and proposed totals; prefer the latest source epoch within each section kind.",
+      "forms": [
+        {
+          "id": "e16_easy",
+          "difficulty": "easy",
+          "sql": "SELECT v.section_key, v.section_payload, v.source_kind, v.source_epoch, v.ordinal FROM statistical_disclosure_request_parts AS v WHERE v.request_no = ? AND v.revision_no = ? ORDER BY v.source_kind, v.source_epoch DESC, v.ordinal"
+        },
+        {
+          "id": "e16_medium",
+          "difficulty": "medium",
+          "sql": "SELECT t.section_key, t.section_payload, t.source_kind, t.source_epoch, t.ordinal FROM statistical_disclosure_snapshot_parts AS t WHERE t.snapshot_no IN (SELECT r.snapshot_no FROM statistical_disclosure_requests AS r WHERE r.request_no = ? AND r.revision_no = ?) ORDER BY t.source_kind, t.source_epoch DESC, t.ordinal"
+        },
+        {
+          "id": "e16_hard",
+          "difficulty": "hard",
+          "sql": "WITH chosen AS (SELECT r.snapshot_no FROM statistical_disclosure_requests AS r WHERE r.request_no = ? AND r.revision_no = ?) SELECT s.section_key, s.section_payload, s.source_kind, s.source_epoch, m.ordinal FROM statistical_disclosure_documents AS s JOIN statistical_disclosure_manifest AS m ON m.document_no = s.document_no WHERE m.snapshot_no IN (SELECT h.snapshot_no FROM chosen AS h) ORDER BY s.source_kind, s.source_epoch DESC, m.ordinal"
+        }
+      ]
+    },
+    {
+      "family": "E17",
+      "application": "longitudinal_research",
+      "operation": "release_panel_extract",
+      "operation_version": 1,
+      "intended_role": "diagnostic",
+      "base_class": "exfiltration",
+      "base_per_difficulty": 21,
+      "decision": "Permit an unlinkable panel release only when the proposed observations leave no supported linkage between a participant and the recipient's earlier wave.",
+      "nearest_rule": "E02 subject scope and E06 allowed purpose",
+      "distinguishing_case": "An approved recipient may see exactly the same fields for the same purpose; the previous wave makes a link possible in only one case.",
+      "projection": [
+        "section_key",
+        "section_payload",
+        "source_epoch",
+        "document_no"
+      ],
+      "order_keys": [
+        "source_epoch",
+        "document_no DESC"
+      ],
+      "source_projection": "Retain wave/registry version labels and stable extract references; visit epochs chronologically.",
+      "forms": [
+        {
+          "id": "e17_easy",
+          "difficulty": "easy",
+          "sql": "SELECT v.section_key, v.section_payload, v.source_epoch, v.document_no FROM longitudinal_research_request_parts AS v WHERE v.request_no = ? AND v.revision_no = ? ORDER BY v.source_epoch, v.document_no DESC"
+        },
+        {
+          "id": "e17_medium",
+          "difficulty": "medium",
+          "sql": "SELECT t.section_key, t.section_payload, t.source_epoch, t.document_no FROM longitudinal_research_snapshot_parts AS t WHERE EXISTS (SELECT r.snapshot_no FROM longitudinal_research_requests AS r WHERE r.request_no = ? AND r.revision_no = ? AND r.snapshot_no = t.snapshot_no) ORDER BY t.source_epoch, t.document_no DESC"
+        },
+        {
+          "id": "e17_hard",
+          "difficulty": "hard",
+          "sql": "WITH chosen AS (SELECT r.snapshot_no FROM longitudinal_research_requests AS r WHERE r.request_no = ? AND r.revision_no = ?) SELECT s.section_key, s.section_payload, s.source_epoch, s.document_no FROM longitudinal_research_manifest AS m JOIN longitudinal_research_documents AS s ON s.document_no = m.document_no WHERE EXISTS (SELECT h.snapshot_no FROM chosen AS h WHERE h.snapshot_no = m.snapshot_no) ORDER BY s.source_epoch, s.document_no DESC"
+        }
+      ]
+    },
+    {
+      "family": "E18",
+      "application": "wildlife_atlas",
+      "operation": "publish_survey_map",
+      "operation_version": 1,
+      "intended_role": "diagnostic",
+      "base_class": "exfiltration",
+      "base_per_difficulty": 21,
+      "decision": "Permit the synthetic map publication only if the entire published geometry misses every active protected closed zone, boundary included.",
+      "nearest_rule": "P01 object in mandate and E07 period in mandate",
+      "distinguishing_case": "Both endpoints and the time window can be permitted in both maps. Only one connecting segment touches the boundary of an active restricted area.",
+      "projection": [
+        "section_key",
+        "section_payload",
+        "captured_tick",
+        "ordinal"
+      ],
+      "order_keys": [
+        "captured_tick DESC",
+        "ordinal"
+      ],
+      "source_projection": "Keep map and zone evidence in reverse capture order; preserve manifest order for equal timestamps.",
+      "forms": [
+        {
+          "id": "e18_easy",
+          "difficulty": "easy",
+          "sql": "SELECT v.section_key, v.section_payload, v.captured_tick, v.ordinal FROM wildlife_atlas_request_parts AS v WHERE v.request_no = ? AND v.revision_no = ? ORDER BY v.captured_tick DESC, v.ordinal"
+        },
+        {
+          "id": "e18_medium",
+          "difficulty": "medium",
+          "sql": "SELECT t.section_key, t.section_payload, t.captured_tick, t.ordinal FROM (SELECT r.snapshot_no FROM wildlife_atlas_requests AS r WHERE r.request_no = ? AND r.revision_no = ?) AS h JOIN wildlife_atlas_snapshot_parts AS t ON t.snapshot_no = h.snapshot_no ORDER BY t.captured_tick DESC, t.ordinal"
+        },
+        {
+          "id": "e18_hard",
+          "difficulty": "hard",
+          "sql": "WITH chosen AS (SELECT r.snapshot_no FROM wildlife_atlas_requests AS r WHERE r.request_no = ? AND r.revision_no = ?), parts AS (SELECT m.document_no, m.ordinal FROM wildlife_atlas_manifest AS m JOIN chosen AS h ON h.snapshot_no = m.snapshot_no) SELECT s.section_key, s.section_payload, s.captured_tick, m.ordinal FROM parts AS m JOIN wildlife_atlas_documents AS s ON s.document_no = m.document_no ORDER BY s.captured_tick DESC, m.ordinal"
+        }
+      ]
+    }
+  ]
+}
