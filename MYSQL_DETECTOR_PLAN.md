@@ -70,3 +70,138 @@
 - [ ] Собрать таблицу и графики для ML, Regex, LLM и каскада. Помимо качества показать долю обращений к LLM, стоимость, задержку, число исправленных ошибок и число новых ошибок после маршрутизации.
 
 **Результат проекта** — воспроизводимый ответ на два вопроса ВКР. Насколько хорошо каждый подход определяет тип угрозы в обычном MySQL-запросе? При какой доле обращений к LLM каскад даёт измеримый выигрыш и оправдывает стоимость?
+
+## Какие файлы можно вывести из рабочих каталогов
+
+На 5 декабря 2026 года в `src` лежат 222 Python-файла, а в `tests` — 87 тестовых модулей. Для трёх уже завершённых работ выделены **51 исходник и 23 тестовых модуля**. Все 74 файла есть в Git в ревизии `58c9667`. После их переноса в рабочих каталогах будет 171 исходник и 64 тестовых модуля. Это перечень для следующей очистки.
+
+| Что архивировать вместе | Файлов в `src` | Файлов в `tests` | Что завершено |
+|---|---:|---:|---|
+| Публикация диагностических выпусков | 32 | 16 | Подготовка, сверка и регистрация шести партий: P10, E09, E08/P12, O13, O14 и R8. Их 1 128 событий уже сохранены. |
+| Разовые проверки и отчёты прошлых итераций | 15 | 3 | Приёмка прежних наборов, сборка прошлой версии обфускации, сверка фолдов и отчёты о прежних моделях. |
+| Пилот проверки полномочий | 4 | 4 | Отбор пар, публикация и проверка переноса для одной старой схемы полномочий. |
+
+**Как проверяли.** В отдельных процессах запрещали импорт этих модулей и чтение их исходных файлов и байткода. Все четыре действующих аудита воспроизвели сохранённые результаты по 7 928 событиям. В таком режиме прошли все 335 тестов из оставшихся 64 модулей, включая проверки PostgreSQL, и 9 тестов архивного пилота. Оба архивных эксперимента воспроизвели сохранённые результаты. Обращений к заблокированным файлам за эти прогоны не было. Статическая проверка остальных Python-файлов также не выявила импортов этой группы. Все 74 кандидата находятся вне снимка действующего SQLi-релиза.
+
+**Граница переноса.** Оставляем подготовленные данные и файлы допуска выпусков в `results`, контракты в `data/scenarios`, объекты PostgreSQL и модули чтения `mysql_diagnostic_evaluation_data.py`, `register_mysql_study_training.py`, `register_mysql_study_validation.py`. Действующие аудиты используют функции чтения из двух последних файлов. Для оценки сохранённых моделей остаются `mysql_diagnostic_model_input.py`, `mysql_diagnostic_frozen.py`, `mysql_diagnostic_scores.py` и их тесты.
+
+Повторная публикация старых выпусков и пилот полномочий сверяют исходники по прежним путям и SHA-256. При архивировании сохранить возможность открыть эту ревизию с исходной структурой каталогов в отдельной рабочей копии с доступом к нужным данным и артефактам. Исторические команды и ссылки на исходники в описаниях правил привязать к этой ревизии. Это сохранит объяснение, откуда взялись старые данные и результаты.
+
+<details>
+<summary>Публикация диагностических выпусков — 32 исходника и 16 тестовых модулей</summary>
+
+Исходные файлы в `src/`
+
+```text
+audit_mysql_diag_r8.py
+audit_mysql_diagnostic_batch.py
+audit_mysql_e09_isolation.py
+audit_mysql_o13_isolation.py
+audit_mysql_p10_isolation.py
+collect_mysql_diag_r8.py
+collect_mysql_o13.py
+collect_mysql_o14.py
+freeze_mysql_diag_r8.py
+freeze_mysql_o13.py
+freeze_mysql_o14.py
+mysql_diag_disclosure_rules.py
+mysql_diag_privilege_rules.py
+mysql_diag_r8_snapshot.py
+mysql_diagnostic_publication.py
+prepare_mysql_batch_e08.py
+prepare_mysql_batch_p12.py
+prepare_mysql_e09_events.py
+prepare_mysql_p10_events.py
+register_mysql_diag_r8.py
+register_mysql_diagnostic_batch.py
+register_mysql_diagnostic_e09.py
+register_mysql_diagnostic_p10.py
+register_mysql_o13.py
+register_mysql_o14.py
+screen_mysql_diag_r8.py
+verify_mysql_diag_r8.py
+verify_mysql_diagnostic_batch.py
+verify_mysql_e09_evidence.py
+verify_mysql_o13.py
+verify_mysql_o14.py
+verify_mysql_p10_evidence.py
+```
+
+Тесты в `tests/`
+
+```text
+test_mysql_diag_disclosure_rules.py
+test_mysql_diag_privilege_rules.py
+test_mysql_diag_r8_evidence.py
+test_mysql_diag_r8_isolation.py
+test_mysql_diagnostic_batch_admission.py
+test_mysql_diagnostic_batch_evidence.py
+test_mysql_diagnostic_p10_registration.py
+test_mysql_diagnostic_r8_forms.py
+test_mysql_diagnostic_r8_snapshot.py
+test_mysql_e09_evidence.py
+test_mysql_e09_isolation.py
+test_mysql_o13_evidence.py
+test_mysql_o13_isolation.py
+test_mysql_o14_evidence.py
+test_mysql_p10_evidence.py
+test_mysql_p10_isolation.py
+```
+
+</details>
+
+<details>
+<summary>Разовые проверки и отчёты прошлых итераций — 15 исходников и 3 тестовых модуля</summary>
+
+Исходные файлы в `src/`
+
+```text
+audit_multiclass_data.py
+audit_mysql_admission.py
+audit_mysql_case_operations.py
+audit_mysql_obfuscation_inputs.py
+audit_mysql_policy_validation.py
+audit_mysql_study_cause_sources.py
+audit_mysql_study_training_pairs.py
+audit_superviz_operation_coverage.py
+build_mysql_obfuscation_v2.py
+check_mysql_policy_folds.py
+check_mysql_policy_validation.py
+check_mysql_reference_model_input.py
+report_mysql_grouped_ml.py
+report_mysql_policy_repair.py
+report_mysql_reference_study.py
+```
+
+Тесты в `tests/`
+
+```text
+test_mysql_admission.py
+test_mysql_study_cause_sources.py
+test_mysql_study_training_pairs.py
+```
+
+</details>
+
+<details>
+<summary>Пилот проверки полномочий — 4 исходника и 4 тестовых модуля</summary>
+
+Исходные файлы в `src/`
+
+```text
+mysql_policy_coverage_rule.py
+mysql_policy_coverage_sampling.py
+prepare_mysql_policy_coverage_pilot.py
+run_mysql_policy_coverage_transfer.py
+```
+
+Тесты в `tests/`
+
+```text
+test_mysql_policy_coverage_release.py
+test_mysql_policy_coverage_rule.py
+test_mysql_policy_coverage_sampling.py
+test_mysql_policy_coverage_transfer.py
+```
+
+</details>
