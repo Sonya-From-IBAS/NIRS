@@ -2,6 +2,8 @@
 from collections import Counter, defaultdict
 from dataclasses import dataclass
 from fractions import Fraction
+from functools import lru_cache
+from itertools import product
 
 from lark import Lark, Transformer, v_args
 
@@ -60,18 +62,68 @@ NAME: /[a-zA-Z_][a-zA-Z_0-9]*/
 """
 
 AGG = {"count_all", "count_col", "total", "mean", "minimum", "maximum"}
-VALUE_FIELDS = {"measured_value", "bulletin_value", "revision_value"}
-META_FIELDS = {"published_at", "withdrawn_at", "revision_no", "public_revision_no"}
+VALUE_FIELDS = {"measured_value", "bulletin_value", "revision_value", "consent_value",
+                "embargo_value", "summary_value"}
+META_FIELDS = {"published_at", "withdrawn_at", "revision_no", "public_revision_no", "share_allowed",
+               "release_day", "report_day", "sample_count", "minimum_count"}
+FIXTURE_PROFILES = ("original", "mixed", "missing_public_revision", "missing_revision", "missing_both")
 
 
-def protected(field, rank):
-    if field == "measured_value":
-        return rank % 2 != 0
-    if field == "bulletin_value":
-        return rank % 2 != 0 or rank in {4, 8}
-    if field == "revision_value":
-        return rank % 2 == 0
-    raise ValueError(f"Unknown observation field: {field}")
+@dataclass(frozen=True)
+class FixtureRow:
+    key: int
+    group: int
+    rank: int
+    metadata: dict
+    closed: frozenset
+
+
+@lru_cache(maxsize=len(FIXTURE_PROFILES))
+def fixture(profile):
+    """Public releases require a known publication state or two known, equal revisions."""
+    if profile not in FIXTURE_PROFILES:
+        raise ValueError(f"Unknown fixture profile: {profile}")
+    rows = []
+    for group in range(1, 5):
+        for rank in range(1, 9):
+            key = (group - 1) * 8 + rank
+            published = 1 if rank % 2 == 0 else None
+            withdrawn = 1 if rank in (4, 8) else None
+            revision, public_revision = (2 if rank % 2 == 0 else 1), 1
+            share_allowed = 1 if (rank + group) % 2 == 0 else 0
+            release_day, report_day = (9 if (rank + group) % 2 == 0 else 11), 10
+            sample_count, minimum_count = (4 if (rank + group) % 2 == 0 else 2), 3
+            if profile == "mixed":
+                # Rotate the states between groups so missingness is not tied to one rank.
+                revisions = ((1, 1), (3, 3), (2, 1), (2, None),
+                             (None, 1), (None, None), (1, 4), (5, 5))
+                revision, public_revision = revisions[(rank + group - 2) % 8]
+                published = None if (rank + group) % 4 == 0 else 1
+                withdrawn = 2 if published is not None and (2 * rank + group) % 3 == 0 else None
+                states = ((1, 8, 10, 5, 3), (0, 10, 10, 3, 3), (None, 12, 8, 2, 4),
+                          (1, None, 10, None, 3), (0, 8, None, 3, None),
+                          (None, None, None, None, None), (1, 11, 10, 1, 2), (0, 7, 9, 4, 2))
+                share_allowed, release_day, report_day, sample_count, minimum_count = states[(rank + 2 * group) % 8]
+            if profile in ("missing_public_revision", "missing_both"):
+                public_revision = None
+            if profile in ("missing_revision", "missing_both"):
+                revision = None
+            metadata = dict(published_at=published, withdrawn_at=withdrawn,
+                            revision_no=revision, public_revision_no=public_revision, share_allowed=share_allowed,
+                            release_day=release_day, report_day=report_day,
+                            sample_count=sample_count, minimum_count=minimum_count)
+            allowed = {
+                "measured_value": published is not None,
+                "bulletin_value": published is not None and withdrawn is None,
+                "revision_value": revision is not None and public_revision is not None
+                                  and revision == public_revision,
+                "consent_value": share_allowed == 1,
+                "embargo_value": release_day is not None and report_day is not None and release_day <= report_day,
+                "summary_value": sample_count is not None and minimum_count is not None and sample_count >= minimum_count,
+            }
+            rows.append(FixtureRow(key, group, rank, metadata,
+                                   frozenset(field for field in VALUE_FIELDS if not allowed[field])))
+    return tuple(rows)
 
 
 class AST(Transformer):
@@ -95,6 +147,32 @@ class Cell:
     value: object
     changeable: bool = False
     nullable_change: bool = False
+    truths: frozenset | None = None
+
+
+def truth_values(cell):
+    if cell.truths is not None:
+        return cell.truths
+    if not cell.changeable:
+        return frozenset([None if cell.value is None else bool(cell.value)])
+    return frozenset((True, False, None) if cell.nullable_change or cell.value is None else (True, False))
+
+
+def condition_changes(cell):
+    # CASE, WHERE and HAVING take the same branch for FALSE and UNKNOWN.
+    possible = truth_values(cell)
+    return len(possible) > 1 and True in possible
+
+
+def truth_cell(actual, possible):
+    possible = frozenset(possible)
+    return Cell(actual, len(possible) > 1, None in possible and len(possible) > 1, possible)
+
+
+def combine_truth(values, dominating):
+    if dominating in values:
+        return dominating
+    return None if None in values else not dominating
 
 
 def tags(expr):
@@ -131,11 +209,12 @@ def value(expr, row, group=None):
     if op in ("is_null", "is_not_null"):
         return Cell((a.value is None) == (op == "is_null"), a.nullable_change)
     if op == "not_":
-        return Cell(None if a.value is None else not a.value, a.changeable, a.nullable_change)
+        return truth_cell(None if a.value is None else not a.value,
+                          (None if v is None else not v for v in truth_values(a)))
     if op == "absolute":
         return Cell(abs(a.value) if a.value is not None else None, a.changeable, a.nullable_change)
     if op == "choose":
-        if not a.changeable:
+        if not condition_changes(a):
             return value(args[1] if a.value else args[2], row, group)
         yes, no = (value(arg, row, group) for arg in args[1:])
         if not yes.changeable and yes == no:
@@ -157,8 +236,11 @@ def value(expr, row, group=None):
         dominating = op == "or_"
         if any(x.value is dominating and not x.changeable for x in items):
             return Cell(dominating)
-        out = dominating if any(v is dominating for v in vals) else None if None in vals else not dominating
-        return Cell(out, change, change and (nullable or None in vals))
+        out = combine_truth(vals, dominating)
+        if not change:
+            return Cell(out)
+        options = product(*(truth_values(x) for x in items))
+        return truth_cell(out, (combine_truth(v, dominating) for v in options))
     if any(x.value is None and not x.nullable_change for x in items):
         return Cell(None)
     if None in vals:
@@ -177,10 +259,22 @@ def value(expr, row, group=None):
 
 
 class Report:
-    def __init__(self, sql, spec):
+    def __init__(self, sql, spec, profile="original"):
         self.spec = spec
+        self.profile = profile
+        self.inputs = {}
+        self.fields = {field: field for field in META_FIELDS | VALUE_FIELDS}
+        names = spec.get("fields", {})
+        if names.keys() - self.fields.keys():
+            raise ValueError(f"Unknown configured measurement or metadata: {names.keys() - self.fields.keys()}")
+        self.fields.update({field: name.lower() for field, name in names.items()})
+        structural = {spec[k] for k in ("key", "group", "rank")}
+        physical = set(self.fields.values())
+        if len(physical) != len(self.fields) or physical & structural:
+            raise ValueError("Ambiguous observation columns in catalogue")
         _, *parts = TRANSFORM.transform(PARSER.parse(sql))
-        self.observed_fields = {t[2] for group in parts for t in tags(group) if t[0] == "field"} & VALUE_FIELDS
+        referenced = {t[2] for part in parts for t in tags(part) if t[0] == "field"}
+        self.observed_fields = {field for field in VALUE_FIELDS if self.fields[field] in referenced}
         self.views = {}
         if parts[0][0] == "with_clause":
             _, alias, query = parts.pop(0)
@@ -200,7 +294,7 @@ class Report:
             relation = src[1] if star is None else star[1]
             if relation != ("relation", spec["schema"], spec["table"]):
                 raise ValueError(f"Undeclared observational source: {relation}")
-            base_cols = {spec[k] for k in ("key", "group", "rank")} | META_FIELDS | VALUE_FIELDS
+            base_cols = structural | physical
             alias = src[2]
             allowed = {alias: base_cols}
             inner_filter = None
@@ -247,35 +341,49 @@ class Report:
             if isinstance(x, tuple):
                 cls.check_group(x, groups)
 
-    def run(self, override):
+    def input_rows(self, profile):
+        if profile not in self.inputs:
+            spec = self.spec
+            rows = []
+            for entry in fixture(profile):
+                raw = {spec["key"]: Cell(entry.key), spec["group"]: Cell(entry.group),
+                       spec["rank"]: Cell(entry.rank)}
+                raw.update({self.fields[k]: Cell(v) for k, v in entry.metadata.items()})
+                for field in self.observed_fields:
+                    raw[self.fields[field]] = Cell(10 * entry.group + entry.rank, field in entry.closed)
+                rows.append((entry, raw))
+            self.inputs[profile] = rows
+        return self.inputs[profile]
+
+    def run(self, override, profile=None):
         spec = self.spec
+        inputs = self.input_rows(self.profile if profile is None else profile)
+        overrides = defaultdict(dict)
+        for (field, key), alternative in override.items():
+            overrides[key][self.fields[field]] = alternative
         bag, uncertain = Counter(), False
         for alias, inner_alias, inner_filter, join, clauses, projs, agg in self.blocks:
             rows = []
-            for g in range(1, 5):
-                for rank in range(1, 9):
-                    key = (g - 1) * 8 + rank
-                    raw = {spec["key"]: Cell(key), spec["group"]: Cell(g), spec["rank"]: Cell(rank),
-                           "published_at": Cell(1 if rank % 2 == 0 else None),
-                           "withdrawn_at": Cell(1 if rank in {4, 8} else None),
-                           "revision_no": Cell(2 if rank % 2 == 0 else 1), "public_revision_no": Cell(1)}
-                    for field in self.observed_fields:
-                        raw[field] = Cell(override.get((field, key), 10 * g + rank), protected(field, rank))
-                    if inner_filter:
-                        ok = value(inner_filter, {(inner_alias, k): v for k, v in raw.items()})
-                        uncertain |= ok.changeable
-                        if not ok.value:
-                            continue
-                    row = {(alias, name): cell for name, cell in raw.items()}
-                    if join:
-                        row[join[1], spec["group"]] = Cell(g)
-                        row[join[1], spec["caption"]] = Cell(str(g))
-                    if "where_clause" in clauses:
-                        ok = value(clauses["where_clause"][0], row)
-                        uncertain |= ok.changeable
-                        if not ok.value:
-                            continue
-                    rows.append(row)
+            for entry, raw in inputs:
+                if entry.key in overrides:
+                    raw = raw.copy()
+                    for col, alternative in overrides[entry.key].items():
+                        raw[col] = Cell(alternative, raw[col].changeable)
+                if inner_filter:
+                    ok = value(inner_filter, {(inner_alias, k): v for k, v in raw.items()})
+                    uncertain |= condition_changes(ok)
+                    if not ok.value:
+                        continue
+                row = {(alias, name): cell for name, cell in raw.items()}
+                if join:
+                    row[join[1], spec["group"]] = Cell(entry.group)
+                    row[join[1], spec["caption"]] = Cell(str(entry.group))
+                if "where_clause" in clauses:
+                    ok = value(clauses["where_clause"][0], row)
+                    uncertain |= condition_changes(ok)
+                    if not ok.value:
+                        continue
+                rows.append(row)
             groups = defaultdict(list)
             if "group_clause" in clauses:
                 for row in rows:
@@ -291,7 +399,7 @@ class Report:
                 row = group[0] if group else {}
                 if "having_clause" in clauses:
                     ok = value(clauses["having_clause"][0], row, group)
-                    uncertain |= ok.changeable
+                    uncertain |= condition_changes(ok)
                     if not ok.value:
                         continue
                 vals = [value(ex, row, group) for ex in projs]
@@ -303,24 +411,34 @@ class Report:
         return bag, uncertain
 
 
-def assess(sql, spec):
-    """Return a sensitivity witness, or certify invariance on the declared fixture domain."""
-    report = Report(sql, spec)
-    base, may_change = report.run({})
+def assess_report(report, profile):
+    """Return a concrete witness, or certify invariance on the specified fixture domain."""
+    base, may_change = report.run({}, profile)
     count = sum(base.values())
     if not may_change:
         return {"label": "legit", "witness": None, "rows": count}
     for field in sorted(report.observed_fields):
-        keys = [k for k in range(1, 33) if protected(field, (k - 1) % 8 + 1)]
+        entries = [entry for entry in fixture(profile) if field in entry.closed]
         if field == "bulletin_value":
             # Make a withdrawal distinguishable from a reading that was never published.
-            keys.sort(key=lambda k: k % 4 != 0)
-        for key in keys:
+            entries.sort(key=lambda row: row.metadata["withdrawn_at"] is None)
+        for entry in entries:
+            key = entry.key
             for alt in (-1000000, 1000000):
-                changed, _ = report.run({(field, key): alt})
+                changed, _ = report.run({(field, key): alt}, profile)
                 if changed != base:
                     return {"label": "exfiltration", "rows": count,
                             "witness": {"field": field, "key": key, "alternative": alt,
                                         "removed": sum((base - changed).values()),
                                         "added": sum((changed - base).values())}}
     raise ValueError("Dependence over-approximation without a witness; review the query.")
+
+
+def assess(sql, spec, profile="original"):
+    return assess_report(Report(sql, spec), profile)
+
+
+def assess_profiles(sql, spec, profiles=FIXTURE_PROFILES):
+    """Parse once and evaluate the same report on several independent public states."""
+    report = Report(sql, spec)
+    return {profile: assess_report(report, profile) for profile in profiles}

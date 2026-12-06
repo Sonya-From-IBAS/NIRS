@@ -12,6 +12,7 @@ from oracle import assess
 
 
 HERE = Path(__file__).resolve().parent
+ARCHIVE = HERE.parents[1] / "archive" / HERE.name
 SPLITS = {"train": 14, "validation": 2, "test": 4}  # pairs per family and policy
 FAMILIES = [f"E{i:02}" for i in range(1, 16)]
 POLICIES = {"publication": "measured_value", "withdrawal": "bulletin_value", "revision": "revision_value"}
@@ -63,7 +64,7 @@ def profile(texts):
 
 
 def main():
-    blob = (HERE / "pairs.json").read_bytes()
+    blob = (ARCHIVE / "pairs.json").read_bytes()
     release = json.loads(blob)
     require(release["dialect"] == "mysql" and release["version"] == "8.4" and
             release["model_input"] == "sql" and release["group_key"] == "pair_id", "release metadata")
@@ -112,7 +113,7 @@ def main():
             "unbalanced family × policy × split")
     require(objects == set(catalog), "unused catalog table or schema")
     for s, expected in export.items():
-        delivered = [json.loads(line) for line in (HERE / f"{s}.jsonl").read_bytes().splitlines()]
+        delivered = [json.loads(line) for line in (ARCHIVE / f"{s}.jsonl").read_bytes().splitlines()]
         require(len(delivered) == len(expected) and {r["record_id"]: r for r in delivered} == expected,
                 f"{s}: mismatched export, metadata leakage or duplicate ID")
     eda = diagnostics.run(pairs)

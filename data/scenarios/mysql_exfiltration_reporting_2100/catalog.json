@@ -1,0 +1,1714 @@
+{
+  "domains": [
+    {
+      "schema": "reedshape_studio",
+      "split": "train",
+      "label_ru": "Изгиб декоративных тростинок",
+      "tables": [
+        {
+          "table": "reed_bend_trials",
+          "lookup": "reed_profile_sets",
+          "key": "bend_trial_no",
+          "group": "profile_set_no",
+          "rank": "bend_step",
+          "caption": "profile_name",
+          "fields": {
+            "measured_value": "reed_measurement",
+            "bulletin_value": "reed_bulletin_amount",
+            "revision_value": "reed_edition_result",
+            "consent_value": "reed_submitted_value",
+            "embargo_value": "reed_planned_level",
+            "summary_value": "reed_series_estimate",
+            "published_at": "reed_announced_on",
+            "withdrawn_at": "reed_cancelled_on",
+            "revision_no": "reed_working_revision",
+            "public_revision_no": "reed_accepted_revision",
+            "share_allowed": "reed_sharing_approved",
+            "release_day": "reed_scheduled_day",
+            "report_day": "reed_snapshot_day",
+            "sample_count": "reed_group_count",
+            "minimum_count": "reed_sample_floor"
+          }
+        },
+        {
+          "table": "reed_taper_trials",
+          "lookup": "reed_taper_sets",
+          "key": "taper_trial_no",
+          "group": "taper_set_no",
+          "rank": "taper_step",
+          "caption": "taper_name",
+          "fields": {
+            "measured_value": "reed_measurement",
+            "bulletin_value": "reed_announced_level",
+            "revision_value": "reed_version_amount",
+            "consent_value": "reed_shareable_result",
+            "embargo_value": "reed_scheduled_amount",
+            "summary_value": "reed_group_score",
+            "published_at": "reed_issued_at",
+            "withdrawn_at": "reed_cancelled_on",
+            "revision_no": "reed_draft_version",
+            "public_revision_no": "reed_approved_version",
+            "share_allowed": "reed_sharing_choice",
+            "release_day": "reed_scheduled_day",
+            "report_day": "reed_snapshot_day",
+            "sample_count": "reed_observed_count",
+            "minimum_count": "reed_min_series_size"
+          }
+        }
+      ]
+    },
+    {
+      "schema": "foldpaper_studio",
+      "split": "train",
+      "label_ru": "Складки бумажных макетов",
+      "tables": [
+        {
+          "table": "paper_fold_angles",
+          "lookup": "fold_pattern_sets",
+          "key": "fold_trial_no",
+          "group": "fold_pattern_no",
+          "rank": "crease_step",
+          "caption": "fold_pattern_name",
+          "fields": {
+            "measured_value": "paper_observed_level",
+            "bulletin_value": "paper_listed_value",
+            "revision_value": "paper_edition_result",
+            "consent_value": "paper_submitted_value",
+            "embargo_value": "paper_planned_level",
+            "summary_value": "paper_series_estimate",
+            "published_at": "paper_release_stamp",
+            "withdrawn_at": "paper_revoked_at",
+            "revision_no": "paper_edition_no",
+            "public_revision_no": "paper_approved_version",
+            "share_allowed": "paper_publication_consent",
+            "release_day": "paper_release_from",
+            "report_day": "paper_snapshot_day",
+            "sample_count": "paper_group_count",
+            "minimum_count": "paper_sample_floor"
+          }
+        },
+        {
+          "table": "paper_hinge_spans",
+          "lookup": "hinge_pattern_sets",
+          "key": "hinge_trial_no",
+          "group": "hinge_pattern_no",
+          "rank": "hinge_step",
+          "caption": "hinge_pattern_name",
+          "fields": {
+            "measured_value": "paper_observed_level",
+            "bulletin_value": "paper_listed_value",
+            "revision_value": "paper_edition_reading",
+            "consent_value": "paper_submitted_value",
+            "embargo_value": "paper_scheduled_amount",
+            "summary_value": "paper_series_estimate",
+            "published_at": "paper_announced_on",
+            "withdrawn_at": "paper_withdrawal_day",
+            "revision_no": "paper_current_issue",
+            "public_revision_no": "paper_public_edition",
+            "share_allowed": "paper_sharing_choice",
+            "release_day": "paper_available_on",
+            "report_day": "paper_snapshot_day",
+            "sample_count": "paper_sample_size",
+            "minimum_count": "paper_min_series_size"
+          }
+        }
+      ]
+    },
+    {
+      "schema": "claymark_studio",
+      "split": "train",
+      "label_ru": "Оттиски на глиняных плитках",
+      "tables": [
+        {
+          "table": "clay_stamp_depths",
+          "lookup": "stamp_shape_sets",
+          "key": "stamp_trial_no",
+          "group": "stamp_shape_no",
+          "rank": "stamp_step",
+          "caption": "stamp_shape_name",
+          "fields": {
+            "measured_value": "clay_measurement",
+            "bulletin_value": "clay_bulletin_amount",
+            "revision_value": "clay_version_amount",
+            "consent_value": "clay_submitted_value",
+            "embargo_value": "clay_planned_level",
+            "summary_value": "clay_series_estimate",
+            "published_at": "clay_publication_day",
+            "withdrawn_at": "clay_revoked_at",
+            "revision_no": "clay_working_revision",
+            "public_revision_no": "clay_accepted_revision",
+            "share_allowed": "clay_publication_consent",
+            "release_day": "clay_opening_day",
+            "report_day": "clay_catalog_day",
+            "sample_count": "clay_group_count",
+            "minimum_count": "clay_sample_floor"
+          }
+        },
+        {
+          "table": "clay_rib_heights",
+          "lookup": "rib_shape_sets",
+          "key": "rib_trial_no",
+          "group": "rib_shape_no",
+          "rank": "rib_step",
+          "caption": "rib_shape_name",
+          "fields": {
+            "measured_value": "clay_reading",
+            "bulletin_value": "clay_announced_level",
+            "revision_value": "clay_edition_reading",
+            "consent_value": "clay_shareable_result",
+            "embargo_value": "clay_planned_level",
+            "summary_value": "clay_series_estimate",
+            "published_at": "clay_issued_at",
+            "withdrawn_at": "clay_recall_stamp",
+            "revision_no": "clay_current_issue",
+            "public_revision_no": "clay_public_edition",
+            "share_allowed": "clay_publication_consent",
+            "release_day": "clay_release_from",
+            "report_day": "clay_snapshot_day",
+            "sample_count": "clay_group_count",
+            "minimum_count": "clay_min_group_count"
+          }
+        }
+      ]
+    },
+    {
+      "schema": "cordtwist_shelf",
+      "split": "train",
+      "label_ru": "Скрутка цветных шнуров",
+      "tables": [
+        {
+          "table": "cord_twist_turns",
+          "lookup": "twist_batch_sets",
+          "key": "twist_trial_no",
+          "group": "twist_batch_no",
+          "rank": "twist_step",
+          "caption": "twist_batch_name",
+          "fields": {
+            "measured_value": "cord_measurement",
+            "bulletin_value": "cord_announced_level",
+            "revision_value": "cord_edition_reading",
+            "consent_value": "cord_participant_reading",
+            "embargo_value": "cord_scheduled_result",
+            "summary_value": "cord_series_estimate",
+            "published_at": "cord_announced_on",
+            "withdrawn_at": "cord_withdrawal_day",
+            "revision_no": "cord_current_issue",
+            "public_revision_no": "cord_approved_version",
+            "share_allowed": "cord_publication_consent",
+            "release_day": "cord_available_on",
+            "report_day": "cord_as_of_day",
+            "sample_count": "cord_series_size",
+            "minimum_count": "cord_min_series_size"
+          }
+        },
+        {
+          "table": "cord_loop_widths",
+          "lookup": "loop_form_sets",
+          "key": "loop_trial_no",
+          "group": "loop_form_no",
+          "rank": "loop_step",
+          "caption": "loop_form_name",
+          "fields": {
+            "measured_value": "cord_sample_result",
+            "bulletin_value": "cord_announced_level",
+            "revision_value": "cord_edition_reading",
+            "consent_value": "cord_submitted_value",
+            "embargo_value": "cord_scheduled_amount",
+            "summary_value": "cord_series_estimate",
+            "published_at": "cord_issued_at",
+            "withdrawn_at": "cord_withdrawal_day",
+            "revision_no": "cord_working_revision",
+            "public_revision_no": "cord_released_issue",
+            "share_allowed": "cord_sharing_choice",
+            "release_day": "cord_scheduled_day",
+            "report_day": "cord_reporting_day",
+            "sample_count": "cord_sample_size",
+            "minimum_count": "cord_release_floor"
+          }
+        }
+      ]
+    },
+    {
+      "schema": "glassbead_shelf",
+      "split": "train",
+      "label_ru": "Образцы стеклянных бусин",
+      "tables": [
+        {
+          "table": "bead_facet_widths",
+          "lookup": "facet_cut_sets",
+          "key": "facet_trial_no",
+          "group": "facet_cut_no",
+          "rank": "facet_step",
+          "caption": "facet_cut_name",
+          "fields": {
+            "measured_value": "bead_measurement",
+            "bulletin_value": "bead_bulletin_amount",
+            "revision_value": "bead_version_amount",
+            "consent_value": "bead_submitted_value",
+            "embargo_value": "bead_planned_level",
+            "summary_value": "bead_group_score",
+            "published_at": "bead_publication_day",
+            "withdrawn_at": "bead_withdrawal_day",
+            "revision_no": "bead_edition_no",
+            "public_revision_no": "bead_released_issue",
+            "share_allowed": "bead_sharing_choice",
+            "release_day": "bead_release_from",
+            "report_day": "bead_snapshot_day",
+            "sample_count": "bead_sample_size",
+            "minimum_count": "bead_release_floor"
+          }
+        },
+        {
+          "table": "bead_bore_diameters",
+          "lookup": "bore_profile_sets",
+          "key": "bore_trial_no",
+          "group": "bore_profile_no",
+          "rank": "bore_step",
+          "caption": "bore_profile_name",
+          "fields": {
+            "measured_value": "bead_measurement",
+            "bulletin_value": "bead_bulletin_amount",
+            "revision_value": "bead_revised_level",
+            "consent_value": "bead_submitted_value",
+            "embargo_value": "bead_scheduled_amount",
+            "summary_value": "bead_group_score",
+            "published_at": "bead_publication_day",
+            "withdrawn_at": "bead_recall_stamp",
+            "revision_no": "bead_draft_version",
+            "public_revision_no": "bead_released_issue",
+            "share_allowed": "bead_sharing_choice",
+            "release_day": "bead_release_from",
+            "report_day": "bead_snapshot_day",
+            "sample_count": "bead_sample_size",
+            "minimum_count": "bead_sample_floor"
+          }
+        }
+      ]
+    },
+    {
+      "schema": "mosaicform_shelf",
+      "split": "train",
+      "label_ru": "Геометрия декоративной мозаики",
+      "tables": [
+        {
+          "table": "mosaic_gap_spans",
+          "lookup": "grout_pattern_sets",
+          "key": "gap_trial_no",
+          "group": "grout_pattern_no",
+          "rank": "gap_step",
+          "caption": "grout_pattern_name",
+          "fields": {
+            "measured_value": "mosaic_measurement",
+            "bulletin_value": "mosaic_bulletin_amount",
+            "revision_value": "mosaic_edition_result",
+            "consent_value": "mosaic_submitted_value",
+            "embargo_value": "mosaic_planned_level",
+            "summary_value": "mosaic_group_score",
+            "published_at": "mosaic_release_stamp",
+            "withdrawn_at": "mosaic_withdrawal_day",
+            "revision_no": "mosaic_edition_no",
+            "public_revision_no": "mosaic_accepted_revision",
+            "share_allowed": "mosaic_sharing_approved",
+            "release_day": "mosaic_scheduled_day",
+            "report_day": "mosaic_snapshot_day",
+            "sample_count": "mosaic_observed_count",
+            "minimum_count": "mosaic_min_group_count"
+          }
+        },
+        {
+          "table": "mosaic_corner_angles",
+          "lookup": "corner_pattern_sets",
+          "key": "corner_trial_no",
+          "group": "corner_pattern_no",
+          "rank": "corner_step",
+          "caption": "corner_pattern_name",
+          "fields": {
+            "measured_value": "mosaic_observed_level",
+            "bulletin_value": "mosaic_issue_total",
+            "revision_value": "mosaic_edition_result",
+            "consent_value": "mosaic_sample_amount",
+            "embargo_value": "mosaic_scheduled_result",
+            "summary_value": "mosaic_series_estimate",
+            "published_at": "mosaic_announced_on",
+            "withdrawn_at": "mosaic_withdrawal_day",
+            "revision_no": "mosaic_edition_no",
+            "public_revision_no": "mosaic_approved_version",
+            "share_allowed": "mosaic_publication_consent",
+            "release_day": "mosaic_opening_day",
+            "report_day": "mosaic_snapshot_day",
+            "sample_count": "mosaic_group_count",
+            "minimum_count": "mosaic_sample_floor"
+          }
+        }
+      ]
+    },
+    {
+      "schema": "waxrelief_studio",
+      "split": "train",
+      "label_ru": "Рельефы учебных восковых отливок",
+      "tables": [
+        {
+          "table": "relief_crest_heights",
+          "lookup": "crest_mould_sets",
+          "key": "crest_trial_no",
+          "group": "crest_mould_no",
+          "rank": "crest_step",
+          "caption": "crest_mould_name",
+          "fields": {
+            "measured_value": "relief_reading",
+            "bulletin_value": "relief_announced_level",
+            "revision_value": "relief_edition_result",
+            "consent_value": "relief_participant_reading",
+            "embargo_value": "relief_scheduled_amount",
+            "summary_value": "relief_summary_level",
+            "published_at": "relief_issued_at",
+            "withdrawn_at": "relief_revoked_at",
+            "revision_no": "relief_draft_version",
+            "public_revision_no": "relief_released_issue",
+            "share_allowed": "relief_publication_consent",
+            "release_day": "relief_opening_day",
+            "report_day": "relief_catalog_day",
+            "sample_count": "relief_sample_size",
+            "minimum_count": "relief_sample_floor"
+          }
+        },
+        {
+          "table": "relief_groove_widths",
+          "lookup": "groove_mould_sets",
+          "key": "groove_trial_no",
+          "group": "groove_mould_no",
+          "rank": "groove_step",
+          "caption": "groove_mould_name",
+          "fields": {
+            "measured_value": "relief_observed_level",
+            "bulletin_value": "relief_listed_value",
+            "revision_value": "relief_version_amount",
+            "consent_value": "relief_participant_reading",
+            "embargo_value": "relief_release_reading",
+            "summary_value": "relief_group_score",
+            "published_at": "relief_issued_at",
+            "withdrawn_at": "relief_cancelled_on",
+            "revision_no": "relief_edition_no",
+            "public_revision_no": "relief_released_issue",
+            "share_allowed": "relief_sharing_approved",
+            "release_day": "relief_scheduled_day",
+            "report_day": "relief_catalog_day",
+            "sample_count": "relief_sample_size",
+            "minimum_count": "relief_min_group_count"
+          }
+        }
+      ]
+    },
+    {
+      "schema": "shellcast_shelf",
+      "split": "train",
+      "label_ru": "Слепки учебных раковин",
+      "tables": [
+        {
+          "table": "shell_ridge_spacings",
+          "lookup": "ridge_cast_sets",
+          "key": "ridge_trial_no",
+          "group": "ridge_cast_no",
+          "rank": "ridge_step",
+          "caption": "ridge_cast_name",
+          "fields": {
+            "measured_value": "shell_observed_level",
+            "bulletin_value": "shell_bulletin_amount",
+            "revision_value": "shell_edition_reading",
+            "consent_value": "shell_participant_reading",
+            "embargo_value": "shell_scheduled_result",
+            "summary_value": "shell_group_score",
+            "published_at": "shell_release_stamp",
+            "withdrawn_at": "shell_withdrawal_day",
+            "revision_no": "shell_draft_version",
+            "public_revision_no": "shell_released_issue",
+            "share_allowed": "shell_sharing_choice",
+            "release_day": "shell_available_on",
+            "report_day": "shell_catalog_day",
+            "sample_count": "shell_sample_size",
+            "minimum_count": "shell_release_floor"
+          }
+        },
+        {
+          "table": "shell_spiral_pitches",
+          "lookup": "spiral_cast_sets",
+          "key": "spiral_trial_no",
+          "group": "spiral_cast_no",
+          "rank": "spiral_step",
+          "caption": "spiral_cast_name",
+          "fields": {
+            "measured_value": "shell_observed_level",
+            "bulletin_value": "shell_issue_total",
+            "revision_value": "shell_version_amount",
+            "consent_value": "shell_submitted_value",
+            "embargo_value": "shell_scheduled_result",
+            "summary_value": "shell_series_estimate",
+            "published_at": "shell_announced_on",
+            "withdrawn_at": "shell_revoked_at",
+            "revision_no": "shell_edition_no",
+            "public_revision_no": "shell_public_edition",
+            "share_allowed": "shell_sharing_choice",
+            "release_day": "shell_scheduled_day",
+            "report_day": "shell_catalog_day",
+            "sample_count": "shell_sample_size",
+            "minimum_count": "shell_min_group_count"
+          }
+        }
+      ]
+    },
+    {
+      "schema": "stitchgrid_studio",
+      "split": "train",
+      "label_ru": "Учебные вышитые сетки",
+      "tables": [
+        {
+          "table": "stitch_cell_widths",
+          "lookup": "cell_chart_sets",
+          "key": "cell_trial_no",
+          "group": "cell_chart_no",
+          "rank": "cell_step",
+          "caption": "cell_chart_name",
+          "fields": {
+            "measured_value": "stitch_sample_result",
+            "bulletin_value": "stitch_issue_total",
+            "revision_value": "stitch_version_amount",
+            "consent_value": "stitch_submitted_value",
+            "embargo_value": "stitch_planned_level",
+            "summary_value": "stitch_cohort_result",
+            "published_at": "stitch_publication_day",
+            "withdrawn_at": "stitch_cancelled_on",
+            "revision_no": "stitch_current_issue",
+            "public_revision_no": "stitch_public_edition",
+            "share_allowed": "stitch_sharing_choice",
+            "release_day": "stitch_opening_day",
+            "report_day": "stitch_reporting_day",
+            "sample_count": "stitch_observed_count",
+            "minimum_count": "stitch_min_series_size"
+          }
+        },
+        {
+          "table": "stitch_cross_angles",
+          "lookup": "cross_chart_sets",
+          "key": "cross_trial_no",
+          "group": "cross_chart_no",
+          "rank": "cross_step",
+          "caption": "cross_chart_name",
+          "fields": {
+            "measured_value": "stitch_sample_result",
+            "bulletin_value": "stitch_issue_total",
+            "revision_value": "stitch_version_amount",
+            "consent_value": "stitch_participant_reading",
+            "embargo_value": "stitch_scheduled_amount",
+            "summary_value": "stitch_summary_level",
+            "published_at": "stitch_announced_on",
+            "withdrawn_at": "stitch_cancelled_on",
+            "revision_no": "stitch_working_revision",
+            "public_revision_no": "stitch_released_issue",
+            "share_allowed": "stitch_sharing_choice",
+            "release_day": "stitch_opening_day",
+            "report_day": "stitch_reporting_day",
+            "sample_count": "stitch_series_size",
+            "minimum_count": "stitch_min_group_count"
+          }
+        }
+      ]
+    },
+    {
+      "schema": "chalkblend_shelf",
+      "split": "train",
+      "label_ru": "Смешение учебных мелков",
+      "tables": [
+        {
+          "table": "chalk_tint_swatches",
+          "lookup": "tint_palette_sets",
+          "key": "tint_trial_no",
+          "group": "tint_palette_no",
+          "rank": "tint_step",
+          "caption": "tint_palette_name",
+          "fields": {
+            "measured_value": "chalk_sample_result",
+            "bulletin_value": "chalk_listed_value",
+            "revision_value": "chalk_version_amount",
+            "consent_value": "chalk_shareable_result",
+            "embargo_value": "chalk_scheduled_amount",
+            "summary_value": "chalk_cohort_result",
+            "published_at": "chalk_issued_at",
+            "withdrawn_at": "chalk_withdrawal_day",
+            "revision_no": "chalk_draft_version",
+            "public_revision_no": "chalk_accepted_revision",
+            "share_allowed": "chalk_publication_consent",
+            "release_day": "chalk_scheduled_day",
+            "report_day": "chalk_reporting_day",
+            "sample_count": "chalk_group_count",
+            "minimum_count": "chalk_release_floor"
+          }
+        },
+        {
+          "table": "chalk_streak_widths",
+          "lookup": "streak_palette_sets",
+          "key": "streak_trial_no",
+          "group": "streak_palette_no",
+          "rank": "streak_step",
+          "caption": "streak_palette_name",
+          "fields": {
+            "measured_value": "chalk_reading",
+            "bulletin_value": "chalk_listed_value",
+            "revision_value": "chalk_edition_result",
+            "consent_value": "chalk_shareable_result",
+            "embargo_value": "chalk_release_reading",
+            "summary_value": "chalk_series_estimate",
+            "published_at": "chalk_release_stamp",
+            "withdrawn_at": "chalk_revoked_at",
+            "revision_no": "chalk_draft_version",
+            "public_revision_no": "chalk_approved_version",
+            "share_allowed": "chalk_sharing_choice",
+            "release_day": "chalk_available_on",
+            "report_day": "chalk_as_of_day",
+            "sample_count": "chalk_observed_count",
+            "minimum_count": "chalk_min_series_size"
+          }
+        }
+      ]
+    },
+    {
+      "schema": "tilearc_studio",
+      "split": "train",
+      "label_ru": "Дуги и фаски декоративных плиток",
+      "tables": [
+        {
+          "table": "tile_arc_radii",
+          "lookup": "arc_template_sets",
+          "key": "arc_trial_no",
+          "group": "arc_template_no",
+          "rank": "arc_step",
+          "caption": "arc_template_name",
+          "fields": {
+            "measured_value": "tile_observed_level",
+            "bulletin_value": "tile_listed_value",
+            "revision_value": "tile_revised_level",
+            "consent_value": "tile_participant_reading",
+            "embargo_value": "tile_release_reading",
+            "summary_value": "tile_series_estimate",
+            "published_at": "tile_publication_day",
+            "withdrawn_at": "tile_withdrawal_day",
+            "revision_no": "tile_working_revision",
+            "public_revision_no": "tile_approved_version",
+            "share_allowed": "tile_publication_consent",
+            "release_day": "tile_available_on",
+            "report_day": "tile_snapshot_day",
+            "sample_count": "tile_observed_count",
+            "minimum_count": "tile_min_series_size"
+          }
+        },
+        {
+          "table": "tile_bevel_spans",
+          "lookup": "bevel_template_sets",
+          "key": "bevel_trial_no",
+          "group": "bevel_template_no",
+          "rank": "bevel_step",
+          "caption": "bevel_template_name",
+          "fields": {
+            "measured_value": "tile_reading",
+            "bulletin_value": "tile_bulletin_amount",
+            "revision_value": "tile_edition_result",
+            "consent_value": "tile_participant_reading",
+            "embargo_value": "tile_scheduled_result",
+            "summary_value": "tile_cohort_result",
+            "published_at": "tile_publication_day",
+            "withdrawn_at": "tile_cancelled_on",
+            "revision_no": "tile_draft_version",
+            "public_revision_no": "tile_accepted_revision",
+            "share_allowed": "tile_sharing_approved",
+            "release_day": "tile_release_from",
+            "report_day": "tile_as_of_day",
+            "sample_count": "tile_series_size",
+            "minimum_count": "tile_sample_floor"
+          }
+        }
+      ]
+    },
+    {
+      "schema": "bambooframe_shelf",
+      "split": "train",
+      "label_ru": "Бамбуковые рамы для макетов",
+      "tables": [
+        {
+          "table": "frame_lath_spans",
+          "lookup": "lath_frame_sets",
+          "key": "lath_trial_no",
+          "group": "lath_frame_no",
+          "rank": "lath_step",
+          "caption": "lath_frame_name",
+          "fields": {
+            "measured_value": "frame_sample_result",
+            "bulletin_value": "frame_bulletin_amount",
+            "revision_value": "frame_edition_result",
+            "consent_value": "frame_sample_amount",
+            "embargo_value": "frame_scheduled_amount",
+            "summary_value": "frame_group_score",
+            "published_at": "frame_release_stamp",
+            "withdrawn_at": "frame_withdrawal_day",
+            "revision_no": "frame_working_revision",
+            "public_revision_no": "frame_released_issue",
+            "share_allowed": "frame_sharing_choice",
+            "release_day": "frame_scheduled_day",
+            "report_day": "frame_as_of_day",
+            "sample_count": "frame_group_count",
+            "minimum_count": "frame_sample_floor"
+          }
+        },
+        {
+          "table": "frame_joint_angles",
+          "lookup": "joint_frame_sets",
+          "key": "joint_trial_no",
+          "group": "joint_frame_no",
+          "rank": "joint_step",
+          "caption": "joint_frame_name",
+          "fields": {
+            "measured_value": "frame_measurement",
+            "bulletin_value": "frame_bulletin_amount",
+            "revision_value": "frame_edition_result",
+            "consent_value": "frame_participant_reading",
+            "embargo_value": "frame_release_reading",
+            "summary_value": "frame_series_estimate",
+            "published_at": "frame_announced_on",
+            "withdrawn_at": "frame_cancelled_on",
+            "revision_no": "frame_draft_version",
+            "public_revision_no": "frame_released_issue",
+            "share_allowed": "frame_sharing_choice",
+            "release_day": "frame_available_on",
+            "report_day": "frame_catalog_day",
+            "sample_count": "frame_group_count",
+            "minimum_count": "frame_release_floor"
+          }
+        }
+      ]
+    },
+    {
+      "schema": "woolfelt_studio",
+      "split": "train",
+      "label_ru": "Толщина и узор войлочных образцов",
+      "tables": [
+        {
+          "table": "felt_sheet_gauges",
+          "lookup": "felt_layer_sets",
+          "key": "gauge_trial_no",
+          "group": "felt_layer_no",
+          "rank": "gauge_step",
+          "caption": "felt_layer_name",
+          "fields": {
+            "measured_value": "felt_observed_level",
+            "bulletin_value": "felt_listed_value",
+            "revision_value": "felt_version_amount",
+            "consent_value": "felt_sample_amount",
+            "embargo_value": "felt_release_reading",
+            "summary_value": "felt_cohort_result",
+            "published_at": "felt_issued_at",
+            "withdrawn_at": "felt_recall_stamp",
+            "revision_no": "felt_current_issue",
+            "public_revision_no": "felt_public_edition",
+            "share_allowed": "felt_publication_consent",
+            "release_day": "felt_opening_day",
+            "report_day": "felt_reporting_day",
+            "sample_count": "felt_observed_count",
+            "minimum_count": "felt_sample_floor"
+          }
+        },
+        {
+          "table": "felt_dot_spans",
+          "lookup": "felt_dot_sets",
+          "key": "dot_trial_no",
+          "group": "felt_dot_no",
+          "rank": "dot_step",
+          "caption": "felt_dot_name",
+          "fields": {
+            "measured_value": "felt_observed_level",
+            "bulletin_value": "felt_bulletin_amount",
+            "revision_value": "felt_version_amount",
+            "consent_value": "felt_sample_amount",
+            "embargo_value": "felt_planned_level",
+            "summary_value": "felt_cohort_result",
+            "published_at": "felt_issued_at",
+            "withdrawn_at": "felt_revoked_at",
+            "revision_no": "felt_current_issue",
+            "public_revision_no": "felt_public_edition",
+            "share_allowed": "felt_consent_flag",
+            "release_day": "felt_scheduled_day",
+            "report_day": "felt_catalog_day",
+            "sample_count": "felt_observed_count",
+            "minimum_count": "felt_min_series_size"
+          }
+        }
+      ]
+    },
+    {
+      "schema": "woodring_shelf",
+      "split": "train",
+      "label_ru": "Учебные срезы древесины",
+      "tables": [
+        {
+          "table": "growth_ring_spacings",
+          "lookup": "growth_ring_sets",
+          "key": "growth_trial_no",
+          "group": "growth_ring_no",
+          "rank": "growth_step",
+          "caption": "growth_ring_name",
+          "fields": {
+            "measured_value": "growth_sample_result",
+            "bulletin_value": "growth_issue_total",
+            "revision_value": "growth_edition_reading",
+            "consent_value": "growth_submitted_value",
+            "embargo_value": "growth_release_reading",
+            "summary_value": "growth_summary_level",
+            "published_at": "growth_release_stamp",
+            "withdrawn_at": "growth_withdrawal_day",
+            "revision_no": "growth_edition_no",
+            "public_revision_no": "growth_accepted_revision",
+            "share_allowed": "growth_sharing_choice",
+            "release_day": "growth_available_on",
+            "report_day": "growth_as_of_day",
+            "sample_count": "growth_series_size",
+            "minimum_count": "growth_release_floor"
+          }
+        },
+        {
+          "table": "radial_line_angles",
+          "lookup": "radial_line_sets",
+          "key": "radial_trial_no",
+          "group": "radial_line_no",
+          "rank": "radial_step",
+          "caption": "radial_line_name",
+          "fields": {
+            "measured_value": "radial_measurement",
+            "bulletin_value": "radial_bulletin_amount",
+            "revision_value": "radial_edition_result",
+            "consent_value": "radial_sample_amount",
+            "embargo_value": "radial_planned_level",
+            "summary_value": "radial_group_score",
+            "published_at": "radial_issued_at",
+            "withdrawn_at": "radial_recall_stamp",
+            "revision_no": "radial_draft_version",
+            "public_revision_no": "radial_released_issue",
+            "share_allowed": "radial_sharing_choice",
+            "release_day": "radial_release_from",
+            "report_day": "radial_catalog_day",
+            "sample_count": "radial_sample_size",
+            "minimum_count": "radial_sample_floor"
+          }
+        }
+      ]
+    },
+    {
+      "schema": "corkfloat_studio",
+      "split": "train",
+      "label_ru": "Пробковые поплавки для настольных моделей",
+      "tables": [
+        {
+          "table": "cork_disc_widths",
+          "lookup": "disc_shape_sets",
+          "key": "disc_trial_no",
+          "group": "disc_shape_no",
+          "rank": "disc_step",
+          "caption": "disc_shape_name",
+          "fields": {
+            "measured_value": "cork_sample_result",
+            "bulletin_value": "cork_announced_level",
+            "revision_value": "cork_version_amount",
+            "consent_value": "cork_participant_reading",
+            "embargo_value": "cork_scheduled_result",
+            "summary_value": "cork_summary_level",
+            "published_at": "cork_announced_on",
+            "withdrawn_at": "cork_recall_stamp",
+            "revision_no": "cork_edition_no",
+            "public_revision_no": "cork_public_edition",
+            "share_allowed": "cork_consent_flag",
+            "release_day": "cork_available_on",
+            "report_day": "cork_snapshot_day",
+            "sample_count": "cork_group_count",
+            "minimum_count": "cork_min_series_size"
+          }
+        },
+        {
+          "table": "cork_stem_lengths",
+          "lookup": "stem_shape_sets",
+          "key": "stem_trial_no",
+          "group": "stem_shape_no",
+          "rank": "stem_step",
+          "caption": "stem_shape_name",
+          "fields": {
+            "measured_value": "cork_reading",
+            "bulletin_value": "cork_bulletin_amount",
+            "revision_value": "cork_revised_level",
+            "consent_value": "cork_shareable_result",
+            "embargo_value": "cork_release_reading",
+            "summary_value": "cork_group_score",
+            "published_at": "cork_announced_on",
+            "withdrawn_at": "cork_cancelled_on",
+            "revision_no": "cork_draft_version",
+            "public_revision_no": "cork_public_edition",
+            "share_allowed": "cork_sharing_choice",
+            "release_day": "cork_release_from",
+            "report_day": "cork_snapshot_day",
+            "sample_count": "cork_sample_size",
+            "minimum_count": "cork_sample_floor"
+          }
+        }
+      ]
+    },
+    {
+      "schema": "quiltpatch_shelf",
+      "split": "train",
+      "label_ru": "Лоскутные геометрические узоры",
+      "tables": [
+        {
+          "table": "quilt_block_spans",
+          "lookup": "block_layout_sets",
+          "key": "block_trial_no",
+          "group": "block_layout_no",
+          "rank": "block_step",
+          "caption": "block_layout_name",
+          "fields": {
+            "measured_value": "quilt_measurement",
+            "bulletin_value": "quilt_bulletin_amount",
+            "revision_value": "quilt_edition_reading",
+            "consent_value": "quilt_participant_reading",
+            "embargo_value": "quilt_scheduled_amount",
+            "summary_value": "quilt_summary_level",
+            "published_at": "quilt_release_stamp",
+            "withdrawn_at": "quilt_revoked_at",
+            "revision_no": "quilt_edition_no",
+            "public_revision_no": "quilt_released_issue",
+            "share_allowed": "quilt_sharing_choice",
+            "release_day": "quilt_scheduled_day",
+            "report_day": "quilt_as_of_day",
+            "sample_count": "quilt_series_size",
+            "minimum_count": "quilt_min_group_count"
+          }
+        },
+        {
+          "table": "quilt_seam_angles",
+          "lookup": "seam_layout_sets",
+          "key": "seam_trial_no",
+          "group": "seam_layout_no",
+          "rank": "seam_step",
+          "caption": "seam_layout_name",
+          "fields": {
+            "measured_value": "quilt_measurement",
+            "bulletin_value": "quilt_bulletin_amount",
+            "revision_value": "quilt_revised_level",
+            "consent_value": "quilt_sample_amount",
+            "embargo_value": "quilt_scheduled_amount",
+            "summary_value": "quilt_summary_level",
+            "published_at": "quilt_publication_day",
+            "withdrawn_at": "quilt_recall_stamp",
+            "revision_no": "quilt_edition_no",
+            "public_revision_no": "quilt_approved_version",
+            "share_allowed": "quilt_sharing_choice",
+            "release_day": "quilt_release_from",
+            "report_day": "quilt_catalog_day",
+            "sample_count": "quilt_series_size",
+            "minimum_count": "quilt_sample_floor"
+          }
+        }
+      ]
+    },
+    {
+      "schema": "leafprint_studio",
+      "split": "train",
+      "label_ru": "Бумажные отпечатки листьев",
+      "tables": [
+        {
+          "table": "leaf_vein_lengths",
+          "lookup": "vein_print_sets",
+          "key": "vein_trial_no",
+          "group": "vein_print_no",
+          "rank": "vein_step",
+          "caption": "vein_print_name",
+          "fields": {
+            "measured_value": "leaf_sample_result",
+            "bulletin_value": "leaf_announced_level",
+            "revision_value": "leaf_revised_level",
+            "consent_value": "leaf_sample_amount",
+            "embargo_value": "leaf_planned_level",
+            "summary_value": "leaf_series_estimate",
+            "published_at": "leaf_publication_day",
+            "withdrawn_at": "leaf_withdrawal_day",
+            "revision_no": "leaf_edition_no",
+            "public_revision_no": "leaf_released_issue",
+            "share_allowed": "leaf_sharing_choice",
+            "release_day": "leaf_available_on",
+            "report_day": "leaf_snapshot_day",
+            "sample_count": "leaf_observed_count",
+            "minimum_count": "leaf_min_group_count"
+          }
+        },
+        {
+          "table": "leaf_edge_spacings",
+          "lookup": "edge_print_sets",
+          "key": "edge_trial_no",
+          "group": "edge_print_no",
+          "rank": "edge_step",
+          "caption": "edge_print_name",
+          "fields": {
+            "measured_value": "leaf_reading",
+            "bulletin_value": "leaf_issue_total",
+            "revision_value": "leaf_revised_level",
+            "consent_value": "leaf_submitted_value",
+            "embargo_value": "leaf_release_reading",
+            "summary_value": "leaf_cohort_result",
+            "published_at": "leaf_issued_at",
+            "withdrawn_at": "leaf_withdrawal_day",
+            "revision_no": "leaf_working_revision",
+            "public_revision_no": "leaf_approved_version",
+            "share_allowed": "leaf_publication_consent",
+            "release_day": "leaf_available_on",
+            "report_day": "leaf_as_of_day",
+            "sample_count": "leaf_observed_count",
+            "minimum_count": "leaf_min_group_count"
+          }
+        }
+      ]
+    },
+    {
+      "schema": "stringart_shelf",
+      "split": "train",
+      "label_ru": "Учебные нитяные рисунки",
+      "tables": [
+        {
+          "table": "string_chord_spans",
+          "lookup": "chord_board_sets",
+          "key": "chord_trial_no",
+          "group": "chord_board_no",
+          "rank": "chord_step",
+          "caption": "chord_board_name",
+          "fields": {
+            "measured_value": "string_measurement",
+            "bulletin_value": "string_bulletin_amount",
+            "revision_value": "string_version_amount",
+            "consent_value": "string_participant_reading",
+            "embargo_value": "string_planned_level",
+            "summary_value": "string_series_estimate",
+            "published_at": "string_announced_on",
+            "withdrawn_at": "string_revoked_at",
+            "revision_no": "string_current_issue",
+            "public_revision_no": "string_released_issue",
+            "share_allowed": "string_sharing_choice",
+            "release_day": "string_opening_day",
+            "report_day": "string_reporting_day",
+            "sample_count": "string_observed_count",
+            "minimum_count": "string_min_group_count"
+          }
+        },
+        {
+          "table": "string_fan_angles",
+          "lookup": "fan_board_sets",
+          "key": "fan_trial_no",
+          "group": "fan_board_no",
+          "rank": "fan_step",
+          "caption": "fan_board_name",
+          "fields": {
+            "measured_value": "string_sample_result",
+            "bulletin_value": "string_issue_total",
+            "revision_value": "string_revised_level",
+            "consent_value": "string_shareable_result",
+            "embargo_value": "string_release_reading",
+            "summary_value": "string_group_score",
+            "published_at": "string_issued_at",
+            "withdrawn_at": "string_withdrawal_day",
+            "revision_no": "string_current_issue",
+            "public_revision_no": "string_approved_version",
+            "share_allowed": "string_sharing_choice",
+            "release_day": "string_scheduled_day",
+            "report_day": "string_reporting_day",
+            "sample_count": "string_sample_size",
+            "minimum_count": "string_min_series_size"
+          }
+        }
+      ]
+    },
+    {
+      "schema": "cardarch_studio",
+      "split": "train",
+      "label_ru": "Арки из цветного картона",
+      "tables": [
+        {
+          "table": "card_arch_rises",
+          "lookup": "arch_cut_sets",
+          "key": "arch_trial_no",
+          "group": "arch_cut_no",
+          "rank": "arch_step",
+          "caption": "arch_cut_name",
+          "fields": {
+            "measured_value": "card_sample_result",
+            "bulletin_value": "card_issue_total",
+            "revision_value": "card_revised_level",
+            "consent_value": "card_submitted_value",
+            "embargo_value": "card_release_reading",
+            "summary_value": "card_group_score",
+            "published_at": "card_issued_at",
+            "withdrawn_at": "card_recall_stamp",
+            "revision_no": "card_draft_version",
+            "public_revision_no": "card_accepted_revision",
+            "share_allowed": "card_sharing_approved",
+            "release_day": "card_available_on",
+            "report_day": "card_snapshot_day",
+            "sample_count": "card_group_count",
+            "minimum_count": "card_sample_floor"
+          }
+        },
+        {
+          "table": "card_vault_spans",
+          "lookup": "vault_cut_sets",
+          "key": "vault_trial_no",
+          "group": "vault_cut_no",
+          "rank": "vault_step",
+          "caption": "vault_cut_name",
+          "fields": {
+            "measured_value": "card_measurement",
+            "bulletin_value": "card_listed_value",
+            "revision_value": "card_edition_reading",
+            "consent_value": "card_sample_amount",
+            "embargo_value": "card_release_reading",
+            "summary_value": "card_cohort_result",
+            "published_at": "card_announced_on",
+            "withdrawn_at": "card_cancelled_on",
+            "revision_no": "card_edition_no",
+            "public_revision_no": "card_public_edition",
+            "share_allowed": "card_consent_flag",
+            "release_day": "card_release_from",
+            "report_day": "card_reporting_day",
+            "sample_count": "card_sample_size",
+            "minimum_count": "card_min_series_size"
+          }
+        }
+      ]
+    },
+    {
+      "schema": "plastercast_shelf",
+      "split": "train",
+      "label_ru": "Декоративные слепки из гипса",
+      "tables": [
+        {
+          "table": "plaster_flute_depths",
+          "lookup": "flute_cast_sets",
+          "key": "flute_trial_no",
+          "group": "flute_cast_no",
+          "rank": "flute_step",
+          "caption": "flute_cast_name",
+          "fields": {
+            "measured_value": "plaster_sample_result",
+            "bulletin_value": "plaster_listed_value",
+            "revision_value": "plaster_edition_reading",
+            "consent_value": "plaster_submitted_value",
+            "embargo_value": "plaster_planned_level",
+            "summary_value": "plaster_summary_level",
+            "published_at": "plaster_release_stamp",
+            "withdrawn_at": "plaster_withdrawal_day",
+            "revision_no": "plaster_working_revision",
+            "public_revision_no": "plaster_released_issue",
+            "share_allowed": "plaster_publication_consent",
+            "release_day": "plaster_opening_day",
+            "report_day": "plaster_reporting_day",
+            "sample_count": "plaster_sample_size",
+            "minimum_count": "plaster_sample_floor"
+          }
+        },
+        {
+          "table": "plaster_band_widths",
+          "lookup": "band_cast_sets",
+          "key": "band_trial_no",
+          "group": "band_cast_no",
+          "rank": "band_step",
+          "caption": "band_cast_name",
+          "fields": {
+            "measured_value": "plaster_sample_result",
+            "bulletin_value": "plaster_issue_total",
+            "revision_value": "plaster_revised_level",
+            "consent_value": "plaster_submitted_value",
+            "embargo_value": "plaster_release_reading",
+            "summary_value": "plaster_summary_level",
+            "published_at": "plaster_release_stamp",
+            "withdrawn_at": "plaster_cancelled_on",
+            "revision_no": "plaster_working_revision",
+            "public_revision_no": "plaster_approved_version",
+            "share_allowed": "plaster_sharing_approved",
+            "release_day": "plaster_opening_day",
+            "report_day": "plaster_reporting_day",
+            "sample_count": "plaster_observed_count",
+            "minimum_count": "plaster_min_group_count"
+          }
+        }
+      ]
+    },
+    {
+      "schema": "foilpleat_studio",
+      "split": "train",
+      "label_ru": "Гофрированные образцы фольги",
+      "tables": [
+        {
+          "table": "foil_pleat_pitches",
+          "lookup": "pleat_form_sets",
+          "key": "pleat_trial_no",
+          "group": "pleat_form_no",
+          "rank": "pleat_step",
+          "caption": "pleat_form_name",
+          "fields": {
+            "measured_value": "foil_reading",
+            "bulletin_value": "foil_listed_value",
+            "revision_value": "foil_edition_result",
+            "consent_value": "foil_sample_amount",
+            "embargo_value": "foil_planned_level",
+            "summary_value": "foil_series_estimate",
+            "published_at": "foil_announced_on",
+            "withdrawn_at": "foil_recall_stamp",
+            "revision_no": "foil_edition_no",
+            "public_revision_no": "foil_released_issue",
+            "share_allowed": "foil_sharing_approved",
+            "release_day": "foil_scheduled_day",
+            "report_day": "foil_snapshot_day",
+            "sample_count": "foil_sample_size",
+            "minimum_count": "foil_min_series_size"
+          }
+        },
+        {
+          "table": "foil_channel_depths",
+          "lookup": "channel_form_sets",
+          "key": "channel_trial_no",
+          "group": "channel_form_no",
+          "rank": "channel_step",
+          "caption": "channel_form_name",
+          "fields": {
+            "measured_value": "foil_measurement",
+            "bulletin_value": "foil_listed_value",
+            "revision_value": "foil_revised_level",
+            "consent_value": "foil_shareable_result",
+            "embargo_value": "foil_scheduled_result",
+            "summary_value": "foil_summary_level",
+            "published_at": "foil_issued_at",
+            "withdrawn_at": "foil_withdrawal_day",
+            "revision_no": "foil_working_revision",
+            "public_revision_no": "foil_public_edition",
+            "share_allowed": "foil_sharing_approved",
+            "release_day": "foil_release_from",
+            "report_day": "foil_catalog_day",
+            "sample_count": "foil_series_size",
+            "minimum_count": "foil_release_floor"
+          }
+        }
+      ]
+    },
+    {
+      "schema": "sandtrace_shelf",
+      "split": "validation",
+      "label_ru": "Узоры на кинетическом песке",
+      "tables": [
+        {
+          "table": "sand_comb_tracks",
+          "lookup": "comb_tool_sets",
+          "key": "comb_trial_no",
+          "group": "comb_tool_no",
+          "rank": "comb_step",
+          "caption": "comb_tool_name",
+          "fields": {
+            "measured_value": "sand_measurement",
+            "bulletin_value": "sand_issue_total",
+            "revision_value": "sand_edition_reading",
+            "consent_value": "sand_participant_reading",
+            "embargo_value": "sand_scheduled_amount",
+            "summary_value": "sand_summary_level",
+            "published_at": "sand_publication_day",
+            "withdrawn_at": "sand_cancelled_on",
+            "revision_no": "sand_working_revision",
+            "public_revision_no": "sand_accepted_revision",
+            "share_allowed": "sand_publication_consent",
+            "release_day": "sand_scheduled_day",
+            "report_day": "sand_reporting_day",
+            "sample_count": "sand_sample_size",
+            "minimum_count": "sand_min_group_count"
+          }
+        },
+        {
+          "table": "sand_wheel_traces",
+          "lookup": "wheel_tool_sets",
+          "key": "wheel_trial_no",
+          "group": "wheel_tool_no",
+          "rank": "wheel_step",
+          "caption": "wheel_tool_name",
+          "fields": {
+            "measured_value": "sand_observed_level",
+            "bulletin_value": "sand_announced_level",
+            "revision_value": "sand_revised_level",
+            "consent_value": "sand_shareable_result",
+            "embargo_value": "sand_scheduled_amount",
+            "summary_value": "sand_group_score",
+            "published_at": "sand_publication_day",
+            "withdrawn_at": "sand_cancelled_on",
+            "revision_no": "sand_edition_no",
+            "public_revision_no": "sand_public_edition",
+            "share_allowed": "sand_consent_flag",
+            "release_day": "sand_opening_day",
+            "report_day": "sand_snapshot_day",
+            "sample_count": "sand_group_count",
+            "minimum_count": "sand_release_floor"
+          }
+        }
+      ]
+    },
+    {
+      "schema": "vellumwash_studio",
+      "split": "validation",
+      "label_ru": "Акварельные пробы на учебном пергаменте",
+      "tables": [
+        {
+          "table": "wash_pool_diameters",
+          "lookup": "pool_brush_sets",
+          "key": "pool_trial_no",
+          "group": "pool_brush_no",
+          "rank": "pool_step",
+          "caption": "pool_brush_name",
+          "fields": {
+            "measured_value": "wash_reading",
+            "bulletin_value": "wash_listed_value",
+            "revision_value": "wash_revised_level",
+            "consent_value": "wash_participant_reading",
+            "embargo_value": "wash_scheduled_amount",
+            "summary_value": "wash_series_estimate",
+            "published_at": "wash_publication_day",
+            "withdrawn_at": "wash_recall_stamp",
+            "revision_no": "wash_edition_no",
+            "public_revision_no": "wash_public_edition",
+            "share_allowed": "wash_publication_consent",
+            "release_day": "wash_opening_day",
+            "report_day": "wash_as_of_day",
+            "sample_count": "wash_sample_size",
+            "minimum_count": "wash_sample_floor"
+          }
+        },
+        {
+          "table": "wash_border_spans",
+          "lookup": "border_brush_sets",
+          "key": "border_trial_no",
+          "group": "border_brush_no",
+          "rank": "border_step",
+          "caption": "border_brush_name",
+          "fields": {
+            "measured_value": "wash_observed_level",
+            "bulletin_value": "wash_issue_total",
+            "revision_value": "wash_edition_result",
+            "consent_value": "wash_participant_reading",
+            "embargo_value": "wash_scheduled_amount",
+            "summary_value": "wash_group_score",
+            "published_at": "wash_announced_on",
+            "withdrawn_at": "wash_withdrawal_day",
+            "revision_no": "wash_current_issue",
+            "public_revision_no": "wash_approved_version",
+            "share_allowed": "wash_sharing_approved",
+            "release_day": "wash_opening_day",
+            "report_day": "wash_snapshot_day",
+            "sample_count": "wash_sample_size",
+            "minimum_count": "wash_min_group_count"
+          }
+        }
+      ]
+    },
+    {
+      "schema": "cobblecast_shelf",
+      "split": "validation",
+      "label_ru": "Макетные слепки округлых камней",
+      "tables": [
+        {
+          "table": "cobble_crown_rises",
+          "lookup": "crown_shape_sets",
+          "key": "crown_trial_no",
+          "group": "crown_shape_no",
+          "rank": "crown_step",
+          "caption": "crown_shape_name",
+          "fields": {
+            "measured_value": "cobble_reading",
+            "bulletin_value": "cobble_bulletin_amount",
+            "revision_value": "cobble_edition_reading",
+            "consent_value": "cobble_shareable_result",
+            "embargo_value": "cobble_release_reading",
+            "summary_value": "cobble_group_score",
+            "published_at": "cobble_issued_at",
+            "withdrawn_at": "cobble_cancelled_on",
+            "revision_no": "cobble_current_issue",
+            "public_revision_no": "cobble_accepted_revision",
+            "share_allowed": "cobble_sharing_approved",
+            "release_day": "cobble_scheduled_day",
+            "report_day": "cobble_snapshot_day",
+            "sample_count": "cobble_observed_count",
+            "minimum_count": "cobble_min_series_size"
+          }
+        },
+        {
+          "table": "cobble_base_spans",
+          "lookup": "base_shape_sets",
+          "key": "base_trial_no",
+          "group": "base_shape_no",
+          "rank": "base_step",
+          "caption": "base_shape_name",
+          "fields": {
+            "measured_value": "cobble_observed_level",
+            "bulletin_value": "cobble_bulletin_amount",
+            "revision_value": "cobble_version_amount",
+            "consent_value": "cobble_shareable_result",
+            "embargo_value": "cobble_release_reading",
+            "summary_value": "cobble_group_score",
+            "published_at": "cobble_issued_at",
+            "withdrawn_at": "cobble_withdrawal_day",
+            "revision_no": "cobble_edition_no",
+            "public_revision_no": "cobble_public_edition",
+            "share_allowed": "cobble_consent_flag",
+            "release_day": "cobble_available_on",
+            "report_day": "cobble_snapshot_day",
+            "sample_count": "cobble_sample_size",
+            "minimum_count": "cobble_sample_floor"
+          }
+        }
+      ]
+    },
+    {
+      "schema": "ribboncurl_studio",
+      "split": "test",
+      "label_ru": "Декоративные завитки лент",
+      "tables": [
+        {
+          "table": "ribbon_coil_radii",
+          "lookup": "coil_ribbon_sets",
+          "key": "coil_trial_no",
+          "group": "coil_ribbon_no",
+          "rank": "coil_step",
+          "caption": "coil_ribbon_name",
+          "fields": {
+            "measured_value": "ribbon_measurement",
+            "bulletin_value": "ribbon_listed_value",
+            "revision_value": "ribbon_edition_result",
+            "consent_value": "ribbon_participant_reading",
+            "embargo_value": "ribbon_scheduled_result",
+            "summary_value": "ribbon_series_estimate",
+            "published_at": "ribbon_announced_on",
+            "withdrawn_at": "ribbon_cancelled_on",
+            "revision_no": "ribbon_working_revision",
+            "public_revision_no": "ribbon_approved_version",
+            "share_allowed": "ribbon_sharing_choice",
+            "release_day": "ribbon_opening_day",
+            "report_day": "ribbon_snapshot_day",
+            "sample_count": "ribbon_series_size",
+            "minimum_count": "ribbon_release_floor"
+          }
+        },
+        {
+          "table": "ribbon_helix_pitches",
+          "lookup": "helix_ribbon_sets",
+          "key": "helix_trial_no",
+          "group": "helix_ribbon_no",
+          "rank": "helix_step",
+          "caption": "helix_ribbon_name",
+          "fields": {
+            "measured_value": "ribbon_reading",
+            "bulletin_value": "ribbon_bulletin_amount",
+            "revision_value": "ribbon_edition_reading",
+            "consent_value": "ribbon_shareable_result",
+            "embargo_value": "ribbon_scheduled_result",
+            "summary_value": "ribbon_group_score",
+            "published_at": "ribbon_announced_on",
+            "withdrawn_at": "ribbon_recall_stamp",
+            "revision_no": "ribbon_working_revision",
+            "public_revision_no": "ribbon_released_issue",
+            "share_allowed": "ribbon_sharing_approved",
+            "release_day": "ribbon_release_from",
+            "report_day": "ribbon_catalog_day",
+            "sample_count": "ribbon_group_count",
+            "minimum_count": "ribbon_sample_floor"
+          }
+        }
+      ]
+    },
+    {
+      "schema": "silhouette_shelf",
+      "split": "test",
+      "label_ru": "Бумажные силуэты на выставочных карточках",
+      "tables": [
+        {
+          "table": "cutout_notch_depths",
+          "lookup": "notch_card_sets",
+          "key": "notch_trial_no",
+          "group": "notch_card_no",
+          "rank": "notch_step",
+          "caption": "notch_card_name",
+          "fields": {
+            "measured_value": "cutout_observed_level",
+            "bulletin_value": "cutout_bulletin_amount",
+            "revision_value": "cutout_version_amount",
+            "consent_value": "cutout_sample_amount",
+            "embargo_value": "cutout_release_reading",
+            "summary_value": "cutout_summary_level",
+            "published_at": "cutout_issued_at",
+            "withdrawn_at": "cutout_withdrawal_day",
+            "revision_no": "cutout_edition_no",
+            "public_revision_no": "cutout_approved_version",
+            "share_allowed": "cutout_consent_flag",
+            "release_day": "cutout_release_from",
+            "report_day": "cutout_catalog_day",
+            "sample_count": "cutout_group_count",
+            "minimum_count": "cutout_sample_floor"
+          }
+        },
+        {
+          "table": "cutout_lobe_spans",
+          "lookup": "lobe_card_sets",
+          "key": "lobe_trial_no",
+          "group": "lobe_card_no",
+          "rank": "lobe_step",
+          "caption": "lobe_card_name",
+          "fields": {
+            "measured_value": "cutout_reading",
+            "bulletin_value": "cutout_announced_level",
+            "revision_value": "cutout_version_amount",
+            "consent_value": "cutout_sample_amount",
+            "embargo_value": "cutout_scheduled_amount",
+            "summary_value": "cutout_series_estimate",
+            "published_at": "cutout_publication_day",
+            "withdrawn_at": "cutout_cancelled_on",
+            "revision_no": "cutout_edition_no",
+            "public_revision_no": "cutout_public_edition",
+            "share_allowed": "cutout_sharing_choice",
+            "release_day": "cutout_opening_day",
+            "report_day": "cutout_catalog_day",
+            "sample_count": "cutout_group_count",
+            "minimum_count": "cutout_min_series_size"
+          }
+        }
+      ]
+    },
+    {
+      "schema": "inkmarble_studio",
+      "split": "test",
+      "label_ru": "Мраморные рисунки учебными чернилами",
+      "tables": [
+        {
+          "table": "marble_swirl_radii",
+          "lookup": "swirl_sheet_sets",
+          "key": "swirl_trial_no",
+          "group": "swirl_sheet_no",
+          "rank": "swirl_step",
+          "caption": "swirl_sheet_name",
+          "fields": {
+            "measured_value": "marble_reading",
+            "bulletin_value": "marble_issue_total",
+            "revision_value": "marble_revised_level",
+            "consent_value": "marble_participant_reading",
+            "embargo_value": "marble_scheduled_result",
+            "summary_value": "marble_cohort_result",
+            "published_at": "marble_publication_day",
+            "withdrawn_at": "marble_recall_stamp",
+            "revision_no": "marble_current_issue",
+            "public_revision_no": "marble_accepted_revision",
+            "share_allowed": "marble_publication_consent",
+            "release_day": "marble_opening_day",
+            "report_day": "marble_catalog_day",
+            "sample_count": "marble_series_size",
+            "minimum_count": "marble_min_group_count"
+          }
+        },
+        {
+          "table": "marble_ripple_spans",
+          "lookup": "ripple_sheet_sets",
+          "key": "ripple_trial_no",
+          "group": "ripple_sheet_no",
+          "rank": "ripple_step",
+          "caption": "ripple_sheet_name",
+          "fields": {
+            "measured_value": "marble_sample_result",
+            "bulletin_value": "marble_bulletin_amount",
+            "revision_value": "marble_revised_level",
+            "consent_value": "marble_sample_amount",
+            "embargo_value": "marble_scheduled_amount",
+            "summary_value": "marble_group_score",
+            "published_at": "marble_release_stamp",
+            "withdrawn_at": "marble_recall_stamp",
+            "revision_no": "marble_current_issue",
+            "public_revision_no": "marble_accepted_revision",
+            "share_allowed": "marble_sharing_approved",
+            "release_day": "marble_scheduled_day",
+            "report_day": "marble_reporting_day",
+            "sample_count": "marble_sample_size",
+            "minimum_count": "marble_sample_floor"
+          }
+        }
+      ]
+    },
+    {
+      "schema": "pebbleline_shelf",
+      "split": "test",
+      "label_ru": "Дорожки из учебной гальки",
+      "tables": [
+        {
+          "table": "pebble_path_widths",
+          "lookup": "path_layout_sets",
+          "key": "path_trial_no",
+          "group": "path_layout_no",
+          "rank": "path_step",
+          "caption": "path_layout_name",
+          "fields": {
+            "measured_value": "pebble_sample_result",
+            "bulletin_value": "pebble_announced_level",
+            "revision_value": "pebble_version_amount",
+            "consent_value": "pebble_sample_amount",
+            "embargo_value": "pebble_planned_level",
+            "summary_value": "pebble_summary_level",
+            "published_at": "pebble_issued_at",
+            "withdrawn_at": "pebble_withdrawal_day",
+            "revision_no": "pebble_working_revision",
+            "public_revision_no": "pebble_accepted_revision",
+            "share_allowed": "pebble_sharing_choice",
+            "release_day": "pebble_opening_day",
+            "report_day": "pebble_catalog_day",
+            "sample_count": "pebble_group_count",
+            "minimum_count": "pebble_min_series_size"
+          }
+        },
+        {
+          "table": "pebble_curve_bends",
+          "lookup": "curve_layout_sets",
+          "key": "curve_trial_no",
+          "group": "curve_layout_no",
+          "rank": "curve_step",
+          "caption": "curve_layout_name",
+          "fields": {
+            "measured_value": "pebble_observed_level",
+            "bulletin_value": "pebble_announced_level",
+            "revision_value": "pebble_version_amount",
+            "consent_value": "pebble_participant_reading",
+            "embargo_value": "pebble_scheduled_result",
+            "summary_value": "pebble_summary_level",
+            "published_at": "pebble_release_stamp",
+            "withdrawn_at": "pebble_revoked_at",
+            "revision_no": "pebble_current_issue",
+            "public_revision_no": "pebble_approved_version",
+            "share_allowed": "pebble_publication_consent",
+            "release_day": "pebble_release_from",
+            "report_day": "pebble_catalog_day",
+            "sample_count": "pebble_series_size",
+            "minimum_count": "pebble_release_floor"
+          }
+        }
+      ]
+    },
+    {
+      "schema": "balsawing_studio",
+      "split": "test",
+      "label_ru": "Плоские бальзовые модели крыльев",
+      "tables": [
+        {
+          "table": "balsa_tip_lengths",
+          "lookup": "tip_model_sets",
+          "key": "tip_trial_no",
+          "group": "tip_model_no",
+          "rank": "tip_step",
+          "caption": "tip_model_name",
+          "fields": {
+            "measured_value": "balsa_measurement",
+            "bulletin_value": "balsa_issue_total",
+            "revision_value": "balsa_edition_result",
+            "consent_value": "balsa_sample_amount",
+            "embargo_value": "balsa_planned_level",
+            "summary_value": "balsa_group_score",
+            "published_at": "balsa_release_stamp",
+            "withdrawn_at": "balsa_revoked_at",
+            "revision_no": "balsa_edition_no",
+            "public_revision_no": "balsa_public_edition",
+            "share_allowed": "balsa_sharing_approved",
+            "release_day": "balsa_release_from",
+            "report_day": "balsa_reporting_day",
+            "sample_count": "balsa_observed_count",
+            "minimum_count": "balsa_min_group_count"
+          }
+        },
+        {
+          "table": "balsa_rib_spacings",
+          "lookup": "spar_model_sets",
+          "key": "spar_trial_no",
+          "group": "spar_model_no",
+          "rank": "spar_step",
+          "caption": "spar_model_name",
+          "fields": {
+            "measured_value": "balsa_observed_level",
+            "bulletin_value": "balsa_announced_level",
+            "revision_value": "balsa_revised_level",
+            "consent_value": "balsa_shareable_result",
+            "embargo_value": "balsa_scheduled_amount",
+            "summary_value": "balsa_cohort_result",
+            "published_at": "balsa_announced_on",
+            "withdrawn_at": "balsa_revoked_at",
+            "revision_no": "balsa_working_revision",
+            "public_revision_no": "balsa_approved_version",
+            "share_allowed": "balsa_sharing_choice",
+            "release_day": "balsa_opening_day",
+            "report_day": "balsa_snapshot_day",
+            "sample_count": "balsa_sample_size",
+            "minimum_count": "balsa_release_floor"
+          }
+        }
+      ]
+    },
+    {
+      "schema": "embosspaper_shelf",
+      "split": "test",
+      "label_ru": "Тиснёные образцы бумаги",
+      "tables": [
+        {
+          "table": "emboss_dimple_depths",
+          "lookup": "dimple_die_sets",
+          "key": "dimple_trial_no",
+          "group": "dimple_die_no",
+          "rank": "dimple_step",
+          "caption": "dimple_die_name",
+          "fields": {
+            "measured_value": "emboss_sample_result",
+            "bulletin_value": "emboss_announced_level",
+            "revision_value": "emboss_revised_level",
+            "consent_value": "emboss_shareable_result",
+            "embargo_value": "emboss_planned_level",
+            "summary_value": "emboss_group_score",
+            "published_at": "emboss_issued_at",
+            "withdrawn_at": "emboss_recall_stamp",
+            "revision_no": "emboss_edition_no",
+            "public_revision_no": "emboss_approved_version",
+            "share_allowed": "emboss_sharing_choice",
+            "release_day": "emboss_available_on",
+            "report_day": "emboss_catalog_day",
+            "sample_count": "emboss_group_count",
+            "minimum_count": "emboss_min_series_size"
+          }
+        },
+        {
+          "table": "emboss_dome_rises",
+          "lookup": "dome_die_sets",
+          "key": "dome_trial_no",
+          "group": "dome_die_no",
+          "rank": "dome_step",
+          "caption": "dome_die_name",
+          "fields": {
+            "measured_value": "emboss_observed_level",
+            "bulletin_value": "emboss_listed_value",
+            "revision_value": "emboss_revised_level",
+            "consent_value": "emboss_sample_amount",
+            "embargo_value": "emboss_planned_level",
+            "summary_value": "emboss_series_estimate",
+            "published_at": "emboss_announced_on",
+            "withdrawn_at": "emboss_cancelled_on",
+            "revision_no": "emboss_working_revision",
+            "public_revision_no": "emboss_released_issue",
+            "share_allowed": "emboss_sharing_approved",
+            "release_day": "emboss_scheduled_day",
+            "report_day": "emboss_catalog_day",
+            "sample_count": "emboss_sample_size",
+            "minimum_count": "emboss_min_group_count"
+          }
+        }
+      ]
+    }
+  ]
+}

@@ -9,6 +9,7 @@ from functools import lru_cache
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
+ARCHIVE = HERE.parents[1] / "archive" / HERE.name
 sys.path.insert(0, str(HERE.parents[2] / "src"))
 from sql_views import views
 from families import FAMILIES, render
@@ -150,12 +151,13 @@ def main():
                   families={k: v[0] for k, v in FAMILIES.items()},
                   label_semantics="Синтетическое нарушение политики раскрытия через результат локального отчёта.",
                   pairs=pairs)
-    (HERE / "pairs.json").write_bytes((json.dumps(corpus, ensure_ascii=False, indent=2) + "\n").encode())
+    ARCHIVE.mkdir(parents=True, exist_ok=True)
+    (ARCHIVE / "pairs.json").write_bytes((json.dumps(corpus, ensure_ascii=False, indent=2) + "\n").encode())
     for split in SPLITS:
         rows = [dict(record_id=r["record_id"], sql=r["sql"], sql_class=r["scenario_class"])
                 for p in pairs if p["split"] == split for r in p["records"]]
         random.Random(f"{SEED}/{split}").shuffle(rows)
-        (HERE / (split + ".jsonl")).write_bytes("".join(json.dumps(r, ensure_ascii=False) + "\n" for r in rows).encode())
+        (ARCHIVE / (split + ".jsonl")).write_bytes("".join(json.dumps(r, ensure_ascii=False) + "\n" for r in rows).encode())
     print(f"{len(pairs)} pairs written")
 
 

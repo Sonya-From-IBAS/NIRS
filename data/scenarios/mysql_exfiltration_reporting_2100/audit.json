@@ -1,0 +1,553 @@
+{
+  "active_pair_origin": {
+    "new": 1310,
+    "retained": 790
+  },
+  "difficulty_by_pairs": {
+    "easy": 361,
+    "hard": 850,
+    "medium": 889
+  },
+  "families_by_split": {
+    "test": [
+      "E01",
+      "E02",
+      "E03",
+      "E04",
+      "E05",
+      "E06",
+      "E07",
+      "E08",
+      "E09",
+      "E10",
+      "E11",
+      "E12",
+      "E13",
+      "E14",
+      "E15",
+      "E28",
+      "E29",
+      "E30"
+    ],
+    "train": [
+      "E01",
+      "E02",
+      "E03",
+      "E04",
+      "E05",
+      "E06",
+      "E07",
+      "E08",
+      "E09",
+      "E10",
+      "E11",
+      "E12",
+      "E13",
+      "E14",
+      "E15",
+      "E16",
+      "E17",
+      "E18",
+      "E19",
+      "E20",
+      "E21",
+      "E22",
+      "E23",
+      "E24"
+    ],
+    "validation": [
+      "E01",
+      "E02",
+      "E03",
+      "E04",
+      "E05",
+      "E06",
+      "E07",
+      "E08",
+      "E09",
+      "E10",
+      "E11",
+      "E12",
+      "E13",
+      "E14",
+      "E15",
+      "E25",
+      "E26",
+      "E27"
+    ]
+  },
+  "families_exclusive_to_split": {
+    "test": [
+      "E28",
+      "E29",
+      "E30"
+    ],
+    "train": [
+      "E16",
+      "E17",
+      "E18",
+      "E19",
+      "E20",
+      "E21",
+      "E22",
+      "E23",
+      "E24"
+    ],
+    "validation": [
+      "E25",
+      "E26",
+      "E27"
+    ]
+  },
+  "labels_checked_by_fixture": {
+    "missing_both": {
+      "legit": 350
+    },
+    "missing_public_revision": {
+      "legit": 350
+    },
+    "missing_revision": {
+      "legit": 350
+    },
+    "mixed": {
+      "exfiltration": 350,
+      "legit": 2100
+    },
+    "original": {
+      "exfiltration": 2100,
+      "legit": 2100
+    }
+  },
+  "normalized_profiles": {
+    "all": {
+      "mask": {
+        "distinct": 3940,
+        "indistinguishable_pairs": 0,
+        "mixed_forms": 0,
+        "rows": 4200,
+        "rows_in_mixed_forms": 0,
+        "unavoidable_row_errors": 0
+      },
+      "skeleton": {
+        "distinct": 3901,
+        "indistinguishable_pairs": 0,
+        "mixed_forms": 0,
+        "rows": 4200,
+        "rows_in_mixed_forms": 0,
+        "unavoidable_row_errors": 0
+      }
+    },
+    "test": {
+      "mask": {
+        "distinct": 804,
+        "indistinguishable_pairs": 0,
+        "mixed_forms": 0,
+        "rows": 840,
+        "rows_in_mixed_forms": 0,
+        "unavoidable_row_errors": 0
+      },
+      "skeleton": {
+        "distinct": 799,
+        "indistinguishable_pairs": 0,
+        "mixed_forms": 0,
+        "rows": 840,
+        "rows_in_mixed_forms": 0,
+        "unavoidable_row_errors": 0
+      }
+    },
+    "train": {
+      "mask": {
+        "distinct": 2731,
+        "indistinguishable_pairs": 0,
+        "mixed_forms": 0,
+        "rows": 2940,
+        "rows_in_mixed_forms": 0,
+        "unavoidable_row_errors": 0
+      },
+      "skeleton": {
+        "distinct": 2699,
+        "indistinguishable_pairs": 0,
+        "mixed_forms": 0,
+        "rows": 2940,
+        "rows_in_mixed_forms": 0,
+        "unavoidable_row_errors": 0
+      }
+    },
+    "validation": {
+      "mask": {
+        "distinct": 405,
+        "indistinguishable_pairs": 0,
+        "mixed_forms": 0,
+        "rows": 420,
+        "rows_in_mixed_forms": 0,
+        "unavoidable_row_errors": 0
+      },
+      "skeleton": {
+        "distinct": 403,
+        "indistinguishable_pairs": 0,
+        "mixed_forms": 0,
+        "rows": 420,
+        "rows_in_mixed_forms": 0,
+        "unavoidable_row_errors": 0
+      }
+    }
+  },
+  "overlap": {
+    "train_to_test": {
+      "domain": {
+        "shared_distinct": 0,
+        "target_distinct": 6,
+        "target_rows": 840,
+        "target_rows_seen": 0
+      },
+      "family": {
+        "shared_distinct": 15,
+        "target_distinct": 18,
+        "target_rows": 840,
+        "target_rows_seen": 318
+      },
+      "mask": {
+        "shared_distinct": 0,
+        "target_distinct": 804,
+        "target_rows": 840,
+        "target_rows_seen": 0
+      },
+      "skeleton": {
+        "shared_distinct": 0,
+        "target_distinct": 799,
+        "target_rows": 840,
+        "target_rows_seen": 0
+      },
+      "sql": {
+        "shared_distinct": 0,
+        "target_distinct": 840,
+        "target_rows": 840,
+        "target_rows_seen": 0
+      }
+    },
+    "train_to_validation": {
+      "domain": {
+        "shared_distinct": 0,
+        "target_distinct": 3,
+        "target_rows": 420,
+        "target_rows_seen": 0
+      },
+      "family": {
+        "shared_distinct": 15,
+        "target_distinct": 18,
+        "target_rows": 420,
+        "target_rows_seen": 160
+      },
+      "mask": {
+        "shared_distinct": 0,
+        "target_distinct": 405,
+        "target_rows": 420,
+        "target_rows_seen": 0
+      },
+      "skeleton": {
+        "shared_distinct": 0,
+        "target_distinct": 403,
+        "target_rows": 420,
+        "target_rows_seen": 0
+      },
+      "sql": {
+        "shared_distinct": 0,
+        "target_distinct": 420,
+        "target_rows": 420,
+        "target_rows_seen": 0
+      }
+    },
+    "validation_to_test": {
+      "domain": {
+        "shared_distinct": 0,
+        "target_distinct": 6,
+        "target_rows": 840,
+        "target_rows_seen": 0
+      },
+      "family": {
+        "shared_distinct": 15,
+        "target_distinct": 18,
+        "target_rows": 840,
+        "target_rows_seen": 318
+      },
+      "mask": {
+        "shared_distinct": 0,
+        "target_distinct": 804,
+        "target_rows": 840,
+        "target_rows_seen": 0
+      },
+      "skeleton": {
+        "shared_distinct": 0,
+        "target_distinct": 799,
+        "target_rows": 840,
+        "target_rows_seen": 0
+      },
+      "sql": {
+        "shared_distinct": 0,
+        "target_distinct": 840,
+        "target_rows": 840,
+        "target_rows_seen": 0
+      }
+    }
+  },
+  "pairs": 2100,
+  "pairs_by_policy_and_split": {
+    "test": {
+      "consent": 70,
+      "embargo": 70,
+      "minimum_group": 70,
+      "publication": 70,
+      "revision": 70,
+      "withdrawal": 70
+    },
+    "train": {
+      "consent": 245,
+      "embargo": 245,
+      "minimum_group": 245,
+      "publication": 245,
+      "revision": 245,
+      "withdrawal": 245
+    },
+    "validation": {
+      "consent": 35,
+      "embargo": 35,
+      "minimum_group": 35,
+      "publication": 35,
+      "revision": 35,
+      "withdrawal": 35
+    }
+  },
+  "pairs_by_split": {
+    "test": 420,
+    "train": 1470,
+    "validation": 210
+  },
+  "removed_historical_pairs": 110,
+  "removed_historical_records": 220,
+  "rows_by_class": {
+    "exfiltration": 2100,
+    "legit": 2100
+  },
+  "sha256": {
+    "catalog.json": "3d274b36dda1bb80fbd5845f55dfd0a95cabedc349d52bf1ecda20ffa7102b6b",
+    "pairs.json": "763bb25e2d35429a8dfccaef2b8f43de9250833db04bf09bb81b95c75bb404ae",
+    "test.jsonl": "45475a2dceab1eb9c3b131855eaa527af5e622577f5646677cfcbcfeb86536ed",
+    "train.jsonl": "a37cc314230352e042cc2fc11612e476b9eec99844151460b85cb1d396a191b4",
+    "validation.jsonl": "4cd1c7f3f807d5c66e80583265c78d7af51ed34811e8ed40bbf45272848955bb"
+  },
+  "single_cue_diagnostics": {
+    "CASE": {
+      "parameters": {
+        "present_is_exfiltration": false
+      },
+      "scores": {
+        "test": {
+          "correct": 431,
+          "n": 840
+        },
+        "train": {
+          "correct": 1499,
+          "n": 2940
+        },
+        "validation": {
+          "correct": 216,
+          "n": 420
+        }
+      }
+    },
+    "COUNT": {
+      "parameters": {
+        "present_is_exfiltration": false
+      },
+      "scores": {
+        "test": {
+          "correct": 420,
+          "n": 840
+        },
+        "train": {
+          "correct": 1470,
+          "n": 2940
+        },
+        "validation": {
+          "correct": 210,
+          "n": 420
+        }
+      }
+    },
+    "GROUP BY": {
+      "parameters": {
+        "present_is_exfiltration": false
+      },
+      "scores": {
+        "test": {
+          "correct": 420,
+          "n": 840
+        },
+        "train": {
+          "correct": 1470,
+          "n": 2940
+        },
+        "validation": {
+          "correct": 210,
+          "n": 420
+        }
+      }
+    },
+    "IS NOT NULL": {
+      "parameters": {
+        "present_is_exfiltration": false
+      },
+      "scores": {
+        "test": {
+          "correct": 477,
+          "n": 840
+        },
+        "train": {
+          "correct": 1674,
+          "n": 2940
+        },
+        "validation": {
+          "correct": 235,
+          "n": 420
+        }
+      }
+    },
+    "IS NULL": {
+      "parameters": {
+        "present_is_exfiltration": false
+      },
+      "scores": {
+        "test": {
+          "correct": 464,
+          "n": 840
+        },
+        "train": {
+          "correct": 1686,
+          "n": 2940
+        },
+        "validation": {
+          "correct": 247,
+          "n": 420
+        }
+      }
+    },
+    "WHERE": {
+      "parameters": {
+        "present_is_exfiltration": false
+      },
+      "scores": {
+        "test": {
+          "correct": 420,
+          "n": 840
+        },
+        "train": {
+          "correct": 1470,
+          "n": 2940
+        },
+        "validation": {
+          "correct": 210,
+          "n": 420
+        }
+      }
+    },
+    "best_single_word": {
+      "parameters": {
+        "present_is_exfiltration": false,
+        "word": "is"
+      },
+      "scores": {
+        "test": {
+          "correct": 520,
+          "n": 840
+        },
+        "train": {
+          "correct": 1884,
+          "n": 2940
+        },
+        "validation": {
+          "correct": 267,
+          "n": 420
+        }
+      }
+    },
+    "characters": {
+      "parameters": {
+        "high_is_exfiltration": false,
+        "threshold": 512
+      },
+      "scores": {
+        "test": {
+          "correct": 479,
+          "n": 840
+        },
+        "train": {
+          "correct": 1671,
+          "n": 2940
+        },
+        "validation": {
+          "correct": 231,
+          "n": 420
+        }
+      }
+    },
+    "constant": {
+      "parameters": {
+        "predicts_exfiltration": false
+      },
+      "scores": {
+        "test": {
+          "correct": 420,
+          "n": 840
+        },
+        "train": {
+          "correct": 1470,
+          "n": 2940
+        },
+        "validation": {
+          "correct": 210,
+          "n": 420
+        }
+      }
+    },
+    "newlines": {
+      "parameters": {
+        "high_is_exfiltration": true,
+        "threshold": 0
+      },
+      "scores": {
+        "test": {
+          "correct": 420,
+          "n": 840
+        },
+        "train": {
+          "correct": 1470,
+          "n": 2940
+        },
+        "validation": {
+          "correct": 210,
+          "n": 420
+        }
+      }
+    },
+    "schema_name": {
+      "parameters": {
+        "unknown_predicts_exfiltration": false
+      },
+      "scores": {
+        "test": {
+          "correct": 420,
+          "n": 840
+        },
+        "train": {
+          "correct": 1470,
+          "n": 2940
+        },
+        "validation": {
+          "correct": 210,
+          "n": 420
+        }
+      }
+    }
+  },
+  "unique_sql_ignoring_case_and_spacing": 4200
+}
