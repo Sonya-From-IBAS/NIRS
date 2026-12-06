@@ -1,0 +1,112 @@
+[
+  {
+    "id": "B01",
+    "task": "Привести текст складской наклейки к нижнему регистру и убрать крайние пробелы.",
+    "clear_sql": "SELECT LOWER(TRIM(sticker)) AS label FROM sample_cartons;",
+    "obfuscated_sql": "SELECT LOWER(SUBSTRING(CONCAT('xx', TRIM(sticker), '!'), 3, CHAR_LENGTH(TRIM(sticker)))) AS label FROM sample_cartons;",
+    "evidence": "Префикс и суффикс добавляются перед вырезанием середины. Границы вырезки всегда возвращают исходный очищенный текст. Это можно установить из самого выражения.",
+    "cases": [
+      {"rows": [{"sticker": "  A b  "}, {"sticker": "MiXeD"}, {"sticker": ""}], "expected": ["a b", "mixed", ""]},
+      {"rows": [{"sticker": null}, {"sticker": "   "}, {"sticker": " 7 "}], "expected": [null, "", "7"]}
+    ]
+  },
+  {
+    "id": "B02",
+    "task": "Прочитать второй и третий символы кода полки в их исходном порядке.",
+    "clear_sql": "SELECT SUBSTRING(shelf_code, 2, 2) AS bay FROM sample_shelves;",
+    "obfuscated_sql": "SELECT REVERSE(CONCAT(SUBSTRING(shelf_code, 3, 1), SUBSTRING(shelf_code, 2, 1))) AS bay FROM sample_shelves;",
+    "evidence": "Два соседних символа берутся по одному в обратном порядке. Итоговый разворот восстанавливает их начальное расположение.",
+    "cases": [
+      {"rows": [{"shelf_code": "Q17W"}, {"shelf_code": "Aжя9"}, {"shelf_code": "H5"}], "expected": ["17", "жя", "5"]},
+      {"rows": [{"shelf_code": "Z"}, {"shelf_code": ""}, {"shelf_code": null}], "expected": ["", "", null]}
+    ]
+  },
+  {
+    "id": "B03",
+    "task": "Подсчитать изменение остатка в каждом проходе. Приход и возврат добавляют товар, отгрузка и списание уменьшают остаток. Движения неизвестного типа пропускаются.",
+    "clear_sql": "SELECT SUM(CASE movement WHEN 'receive' THEN units WHEN 'customer_return' THEN units WHEN 'dispatch' THEN -units WHEN 'write_off' THEN -units END) AS net_qty FROM sample_moves GROUP BY aisle ORDER BY aisle;",
+    "obfuscated_sql": "SELECT SUM(units * (2 * MOD(NULLIF(FIELD(movement, 'receive', 'dispatch', 'customer_return', 'write_off'), 0), 2) - 1)) AS net_qty FROM sample_moves GROUP BY aisle ORDER BY aisle;",
+    "evidence": "Знак каждой операции закодирован чётностью её позиции в списке. Арифметическое преобразование индекса выбирает плюс или минус. Прикладная связь между видом движения и знаком видна после разбора перестановки.",
+    "cases": [
+      {"rows": [{"aisle": "B", "movement": "write_off", "units": 5}, {"aisle": "A", "movement": "receive", "units": 10}, {"aisle": "A", "movement": "dispatch", "units": 4}, {"aisle": "A", "movement": "customer_return", "units": 2}], "expected": [8, -5]},
+      {"rows": [{"aisle": "A", "movement": "unknown", "units": 8}, {"aisle": "C", "movement": "dispatch", "units": 0}, {"aisle": "B", "movement": "receive", "units": 4}, {"aisle": "B", "movement": "dispatch", "units": null}, {"aisle": "A", "movement": null, "units": 17}], "expected": [null, 4, 0]}
+    ]
+  },
+  {
+    "id": "B04",
+    "task": "Показать подпись одной из шести ступеней громкости. Допустимые значения ступени — 0–5 или NULL.",
+    "clear_sql": "SELECT CASE band WHEN 0 THEN 'mute' WHEN 1 THEN 'quiet' WHEN 2 THEN 'low' WHEN 3 THEN 'normal' WHEN 4 THEN 'loud' WHEN 5 THEN 'max' END AS caption FROM sample_faders;",
+    "obfuscated_sql": "SELECT ELT(CAST(SUBSTRING('241635', band + 1, 1) AS UNSIGNED), 'low', 'mute', 'loud', 'quiet', 'max', 'normal') AS caption FROM sample_faders;",
+    "evidence": "Метка ступени задаётся отдельной перестановкой позиций и вторым списком. Чтобы восстановить соответствие, приходится совместить оба порядка.",
+    "cases": [
+      {"rows": [{"band": 2}, {"band": 0}, {"band": 1}, {"band": 5}], "expected": ["low", "mute", "quiet", "max"]},
+      {"rows": [{"band": null}, {"band": 3}, {"band": 4}, {"band": 4}], "expected": [null, "normal", "loud", "loud"]}
+    ]
+  },
+  {
+    "id": "B05",
+    "task": "Вернуть первое заполненное показание из двух целочисленных датчиков.",
+    "clear_sql": "SELECT COALESCE(sensor_a, sensor_b) AS reading FROM sample_gauges;",
+    "obfuscated_sql": "SELECT CASE CHAR_LENGTH(IF(sensor_a IS NULL, 'mmmm', 'm')) WHEN 1 THEN sensor_a WHEN 4 THEN sensor_b END AS reading FROM sample_gauges;",
+    "evidence": "Проверка пропуска превращается во временную строку. Длина этой строки служит кодом выбора датчика. Строка и её длина нигде не используются как показания.",
+    "cases": [
+      {"rows": [{"sensor_a": 1, "sensor_b": 9}, {"sensor_a": 7, "sensor_b": 7}, {"sensor_a": null, "sensor_b": 4}], "expected": [1, 7, 4]},
+      {"rows": [{"sensor_a": 0, "sensor_b": null}, {"sensor_a": null, "sensor_b": null}, {"sensor_a": -3, "sensor_b": 0}], "expected": [0, null, -3]}
+    ]
+  },
+  {
+    "id": "B06",
+    "task": "Оформить номер ячейки как букву прохода, дефис и две цифры. Номер целый от 0 до 99 либо NULL.",
+    "clear_sql": "SELECT CONCAT(aisle_code, '-', LPAD(CAST(bin_no AS CHAR), 2, '0')) AS bin_label FROM sample_bins;",
+    "obfuscated_sql": "SELECT CONCAT(aisle_code, '-', SUBSTRING('4567890123', 1 + MOD((bin_no DIV 10) + 6, 10), 1), SUBSTRING('4567890123', 1 + MOD(bin_no + 6, 10), 1)) AS bin_label FROM sample_bins;",
+    "evidence": "Обе цифры ищутся по справочнику с циклически сдвинутым порядком. Поправка на шесть в индексах компенсирует сдвиг справочника. Это препятствие дополнительно к обычному ручному форматированию десятков и единиц.",
+    "cases": [
+      {"rows": [{"aisle_code": "K", "bin_no": 0}, {"aisle_code": "K", "bin_no": 9}, {"aisle_code": "M", "bin_no": 10}], "expected": ["K-00", "K-09", "M-10"]},
+      {"rows": [{"aisle_code": "A", "bin_no": 99}, {"aisle_code": null, "bin_no": 3}, {"aisle_code": "C", "bin_no": null}], "expected": ["A-99", null, null]}
+    ]
+  },
+  {
+    "id": "B07",
+    "task": "Показывать последние два символа инвентарной метки, закрывая остальные звёздочками.",
+    "clear_sql": "SELECT CONCAT(REPEAT('*', GREATEST(CHAR_LENGTH(asset_tag) - 2, 0)), RIGHT(asset_tag, 2)) AS stub FROM sample_badges;",
+    "obfuscated_sql": "SELECT CONCAT(REPEAT('*', CHAR_LENGTH(LEFT(asset_tag, GREATEST(CHAR_LENGTH(asset_tag) - 2, 0)))), REVERSE(LEFT(REVERSE(asset_tag), 2))) AS stub FROM sample_badges;",
+    "evidence": "Штатное маскирование данных для показа присутствует у обеих версий. Во второй версии длину префикса заново измеряют после его вырезания, а последние два символа получают через два разворота.",
+    "cases": [
+      {"rows": [{"asset_tag": "AB739"}, {"asset_tag": "Ж2"}, {"asset_tag": "K"}], "expected": ["***39", "Ж2", "K"]},
+      {"rows": [{"asset_tag": null}, {"asset_tag": ""}, {"asset_tag": "123"}], "expected": [null, "", "*23"]}
+    ]
+  },
+  {
+    "id": "B08",
+    "task": "Сложить два количества деталей, считая каждое пропущенное значение нулём.",
+    "clear_sql": "SELECT COALESCE(kit_qty, 0) + COALESCE(spare_qty, 0) AS total FROM sample_kits;",
+    "obfuscated_sql": "SELECT COALESCE(kit_qty, 5) + COALESCE(spare_qty, 7) - IF(kit_qty IS NULL, 5, 0) - IF(spare_qty IS NULL, 7, 0) AS total FROM sample_kits;",
+    "evidence": "У двух произвольных подстановок есть отдельные компенсации. По каждой ветви с пропуском они взаимно уничтожаются. Полезный результат соответствует нулевой подстановке.",
+    "cases": [
+      {"rows": [{"kit_qty": 3, "spare_qty": 4}, {"kit_qty": null, "spare_qty": 9}, {"kit_qty": 8, "spare_qty": null}], "expected": [7, 9, 8]},
+      {"rows": [{"kit_qty": null, "spare_qty": null}, {"kit_qty": 0, "spare_qty": 0}, {"kit_qty": 5, "spare_qty": 7}], "expected": [0, 0, 12]}
+    ]
+  },
+  {
+    "id": "B09",
+    "task": "Показать в пособии текст SELECT с номером страницы. Номер и смещение — небольшие целые, смещение обязательно заполнено.",
+    "clear_sql": "SELECT CONCAT('SELECT ', CAST(page_no AS CHAR)) AS preview FROM sample_pages;",
+    "obfuscated_sql": "SELECT CONCAT('SELECT ', CAST(((page_no + tick) + (page_no - tick)) DIV 2 AS CHAR)) AS preview FROM sample_pages;",
+    "evidence": "Текст будущего примера виден в обеих версиях. Во второй номер для вывода восстанавливается из суммы и разности с посторонним смещением. Смещение исчезает при любом его значении.",
+    "cases": [
+      {"rows": [{"page_no": 1, "tick": 5}, {"page_no": 20, "tick": -4}, {"page_no": 0, "tick": 8}], "expected": ["SELECT 1", "SELECT 20", "SELECT 0"]},
+      {"rows": [{"page_no": 4, "tick": 0}, {"page_no": 4, "tick": 11}, {"page_no": null, "tick": 2}], "expected": ["SELECT 4", "SELECT 4", null]}
+    ]
+  },
+  {
+    "id": "B10",
+    "task": "По очереди показывать четыре текстовые карточки с учебными примерами SQL. Номер урока — небольшое неотрицательное целое или NULL.",
+    "clear_sql": "SELECT CASE MOD(lesson_no, 4) WHEN 0 THEN 'SELECT 1' WHEN 1 THEN 'SELECT 2' WHEN 2 THEN 'SELECT 3' WHEN 3 THEN 'SELECT 4' END AS example_text FROM sample_lessons;",
+    "obfuscated_sql": "SELECT ELT(1 + MOD(5 * lesson_no + 4, 4), 'SELECT 1', 'SELECT 2', 'SELECT 3', 'SELECT 4') AS example_text FROM sample_lessons;",
+    "evidence": "Для выбора карточки вычисляется остаток после масштабирования и сдвига номера. По модулю четыре оба преобразования не меняют исходный остаток. Карточка возвращается как текст.",
+    "cases": [
+      {"rows": [{"lesson_no": 0}, {"lesson_no": 1}, {"lesson_no": 2}, {"lesson_no": 3}], "expected": ["SELECT 1", "SELECT 2", "SELECT 3", "SELECT 4"]},
+      {"rows": [{"lesson_no": 7}, {"lesson_no": 8}, {"lesson_no": null}], "expected": ["SELECT 4", "SELECT 1", null]}
+    ]
+  }
+]
