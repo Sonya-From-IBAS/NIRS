@@ -1,4 +1,8 @@
 import unittest
+if __package__:
+    from .archived_release import historical_snapshot
+else:
+    from archived_release import historical_snapshot
 from collections import Counter
 from pathlib import Path
 import sys
@@ -8,6 +12,7 @@ import prepare_mysql_verb_balance as batch
 
 
 class BalanceTests(unittest.TestCase):
+    @historical_snapshot("pilot")
     def test_old_observations_preserved_and_inputs_unique(self):
         old = {r["id"]: r for r in batch.accepted_training_rows()}
         new = list(batch.accepted_training_rows(batch.OUT))
@@ -18,6 +23,7 @@ class BalanceTests(unittest.TestCase):
         self.assertEqual(Counter(r["target"] for r in new), {"legit": 144, "privilege": 72, "exfiltration": 72})
         self.assertEqual(len({r["group"] for r in new}), 5)
 
+    @historical_snapshot("pilot")
     def test_balance_is_conditional_on_application_and_verb(self):
         new = list(batch.accepted_training_rows(batch.OUT))
         scores = batch.score(new)
@@ -27,6 +33,7 @@ class BalanceTests(unittest.TestCase):
                 self.assertEqual(cell["privilege"], cell["exfiltration"])
         self.assertEqual(scores, batch.load_json(batch.OUT / "shortcut_audit.json")["after"])
 
+    @historical_snapshot("batch02")
     def test_contracts_resolve_for_each_new_input(self):
         contracts = batch.load_json(batch.OUT / "operation_contracts.json")
         for r in batch.read_lines(batch.OUT / "observations.jsonl"):

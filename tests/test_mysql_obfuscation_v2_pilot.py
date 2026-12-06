@@ -3,6 +3,10 @@ import hashlib
 import json
 import sys
 import unittest
+if __package__:
+    from .archived_release import historical_snapshot
+else:
+    from archived_release import historical_snapshot
 from collections import Counter
 from pathlib import Path
 
@@ -33,6 +37,7 @@ def key_names(value):
             yield from key_names(item)
 
 
+@historical_snapshot("obfuscation")
 class ObservationPilotTests(unittest.TestCase):
     @classmethod
     def setUpClass(cls):

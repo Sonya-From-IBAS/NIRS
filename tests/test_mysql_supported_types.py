@@ -1,5 +1,9 @@
 import sys
 import unittest
+if __package__:
+    from .archived_release import historical_snapshot
+else:
+    from archived_release import historical_snapshot
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "src"))
@@ -7,6 +11,7 @@ from report_mysql_supported_types import open_scores
 
 
 class SupportedTypeTests(unittest.TestCase):
+    @historical_snapshot("study")
     def test_strict_supported_base_other_type_and_missed_are_distinct(self):
         models = open_scores()["models"]
         counts = models["RandomForest"]["obfuscated"]

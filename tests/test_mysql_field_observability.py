@@ -1,5 +1,9 @@
 import sys
 import unittest
+if __package__:
+    from .archived_release import historical_snapshot
+else:
+    from archived_release import historical_snapshot
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "src"))
@@ -17,6 +21,7 @@ class LaboratoryObservabilityTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "Review the new schema"):
             inspect_snapshot(snapshot)
 
+    @historical_snapshot("coverage")
     def test_feature_collision_and_heldout_type_predictions(self):
         audit = historical_check()
         self.assertEqual(audit["attack_feature_differences"], [])

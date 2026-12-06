@@ -1,5 +1,9 @@
 import sys
 import unittest
+if __package__:
+    from .archived_release import historical_snapshot
+else:
+    from archived_release import historical_snapshot
 from collections import Counter
 from copy import deepcopy
 from pathlib import Path
@@ -12,6 +16,7 @@ from prepare_mysql_corpus import construct, design, load_rows
 
 
 class CorpusTests(unittest.TestCase):
+    @historical_snapshot("corpus")
     def test_scored_membership_and_disjoint_sources(self):
         ids, parents, components = set(), set(), set()
         for role,n in zip(ROLES,(700,150,150)):

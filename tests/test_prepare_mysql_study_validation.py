@@ -1,6 +1,10 @@
 import json
 import sys
 import unittest
+if __package__:
+    from .archived_release import historical_snapshot
+else:
+    from archived_release import historical_snapshot
 from collections import Counter, defaultdict
 from pathlib import Path
 from tempfile import TemporaryDirectory
@@ -28,6 +32,7 @@ class ValidationCohortTests(unittest.TestCase):
             self.assertEqual(Counter(r["availability"] for r in rows),{"full":30,"partial":10,"absent":10})
             self.assertEqual(Counter(r["difficulty"] for r in rows),dict(zip(study.LEVELS,spec["pairs_by_difficulty"])))
 
+    @historical_snapshot("study")
     def test_counterfactual_witnesses_are_fully_paired_and_grouped(self):
         inputs = {r["id"]:r["input"] for r in read_gz(study.OUT/"observations.jsonl.gz")}
         ref = read_gz(study.OUT/"references.jsonl.gz")
@@ -42,6 +47,7 @@ class ValidationCohortTests(unittest.TestCase):
             self.assertEqual(a["group"],b["group"])
             self.assertEqual(study.without_correlation(inputs[a["id"]]), study.without_correlation(inputs[b["id"]]))
 
+    @historical_snapshot("study")
     def test_loss_of_observation_preserves_counterfactual_reference(self):
         inputs = {r["id"]:r["input"] for r in read_gz(study.OUT/"observations.jsonl.gz")}
         references = {r["id"]:r for r in read_gz(study.OUT/"references.jsonl.gz")}
@@ -55,6 +61,7 @@ class ValidationCohortTests(unittest.TestCase):
                 self.assertNotIn(r["missing_snapshot"],raw["reference_evidence"])
             self.assertEqual(raw["sql"],raw["template"].replace("?",str(raw["values"][0])))
 
+    @historical_snapshot("study")
     def test_rebuild_is_byte_identical_and_requires_matching_ledger(self):
         with TemporaryDirectory() as tmp:
             directory = Path(tmp)

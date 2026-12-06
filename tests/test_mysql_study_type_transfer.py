@@ -1,5 +1,9 @@
 import sys
 import unittest
+if __package__:
+    from .archived_release import historical_snapshot
+else:
+    from archived_release import historical_snapshot
 from pathlib import Path
 
 from scipy.sparse import hstack
@@ -35,6 +39,7 @@ class TypeTransferTests(unittest.TestCase):
         with self.assertRaises(ValueError):
             list(training_folds(examples))
 
+    @historical_snapshot("study")
     def test_clean_arm_equals_fitting_only_sql_template_parameters_and_appending_facts(self):
         contracts = training_contracts()
         examples = [r["input"] for r in read_gz(OUT/"observations.jsonl.gz")[:16]]

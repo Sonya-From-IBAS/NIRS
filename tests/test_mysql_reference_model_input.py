@@ -1,6 +1,10 @@
 import json
 import sys
 import unittest
+if __package__:
+    from .archived_release import historical_snapshot
+else:
+    from archived_release import historical_snapshot
 from pathlib import Path
 from unittest.mock import patch
 
@@ -13,6 +17,7 @@ from train_mysql_grouped import encode
 from train_mysql_policy_repair import portable_record
 
 
+@historical_snapshot("obfuscation")
 class ReferenceMatrixTests(unittest.TestCase):
     @classmethod
     def setUpClass(cls):

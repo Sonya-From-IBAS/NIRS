@@ -1,5 +1,9 @@
 import sys
 import unittest
+if __package__:
+    from .archived_release import historical_snapshot
+else:
+    from archived_release import historical_snapshot
 from collections import Counter
 from pathlib import Path
 
@@ -8,6 +12,7 @@ import prepare_mysql_batch03 as batch
 
 
 class Batch03Tests(unittest.TestCase):
+    @historical_snapshot("pilot")
     def test_release_and_closed_roles(self):
         manifest = batch.load_json(batch.OUT / "manifest.json")
         rows = list(batch.accepted_training_rows(batch.OUT, include_tags=True))
@@ -25,6 +30,7 @@ class Batch03Tests(unittest.TestCase):
         self.assertEqual(len(parent_ids), 8)
         self.assertTrue(parent_ids.isdisjoint(r["id"] for r in rows))
 
+    @historical_snapshot("batch03")
     def test_event_lineage_and_policy_without_using_gold(self):
         design = batch.load_json(batch.OUT/"masking_design.json")
         cases = {c["case"]: c for c in design["assignments"]}

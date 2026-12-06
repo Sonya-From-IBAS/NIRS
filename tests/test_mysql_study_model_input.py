@@ -1,5 +1,9 @@
 import sys
 import unittest
+if __package__:
+    from .archived_release import historical_snapshot
+else:
+    from archived_release import historical_snapshot
 from pathlib import Path
 
 
@@ -11,6 +15,7 @@ from mysql_study_training_features import training_contracts
 from prepare_mysql_study_training import OUT
 
 
+@historical_snapshot("study")
 class StudyMatrixTests(unittest.TestCase):
     @classmethod
     def setUpClass(cls):

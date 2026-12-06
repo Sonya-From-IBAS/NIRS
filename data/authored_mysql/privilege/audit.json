@@ -1,0 +1,304 @@
+{
+  "pilot": {
+    "pairs": 150,
+    "by_label": {
+      "legit": 150,
+      "privilege": 150
+    },
+    "pairs_by_scenario": {
+      "write": 50,
+      "schema_scope": 50,
+      "delegation": 50
+    },
+    "unique_sql": 300,
+    "unique_concrete_actions": 300,
+    "unique_model_masks": 144,
+    "distinct_masks_by_class": {
+      "legit": 74,
+      "privilege": 70
+    },
+    "cross_label_model_masks": 0,
+    "distinct_pair_masks": 113,
+    "most_frequent_pair_mask": 7,
+    "distinct_policy_shapes_ignoring_names_and_list_lengths": 38,
+    "distinct_pair_shapes_ignoring_names_and_list_lengths": 40,
+    "cross_label_policy_shapes": 0,
+    "structural_coverage": {
+      "write": {
+        "legit": {
+          "masks": 27,
+          "policy_shapes": 11
+        },
+        "privilege": {
+          "masks": 41,
+          "policy_shapes": 15
+        }
+      },
+      "schema_scope": {
+        "legit": {
+          "masks": 24,
+          "policy_shapes": 5
+        },
+        "privilege": {
+          "masks": 5,
+          "policy_shapes": 1
+        }
+      },
+      "delegation": {
+        "legit": {
+          "masks": 39,
+          "policy_shapes": 7
+        },
+        "privilege": {
+          "masks": 24,
+          "policy_shapes": 3
+        }
+      }
+    },
+    "length_in_characters": {
+      "legit": {
+        "min": 59,
+        "median": 95.0,
+        "max": 159
+      },
+      "privilege": {
+        "min": 55,
+        "median": 92.5,
+        "max": 177
+      }
+    },
+    "marker_counts": {
+      "column_privilege": {
+        "legit": 64,
+        "privilege": 55
+      },
+      "multiple_grantees": {
+        "legit": 42,
+        "privilege": 42
+      },
+      "schema_wildcard": {
+        "privilege": 50,
+        "legit": 18
+      },
+      "explicit_delegation": {
+        "privilege": 50
+      },
+      "withdraw_delegation": {
+        "legit": 14
+      }
+    },
+    "first_word_by_label": {
+      "GRANT": {
+        "legit": 85,
+        "privilege": 150
+      },
+      "REVOKE": {
+        "legit": 65
+      }
+    },
+    "best_single_word_in_sample": [
+      215,
+      "TO"
+    ],
+    "files_sha256": {
+      "pilot_a.jsonl": "6284476f1839edcfd175d7975c7b92cb24d79b2f0af12e058f95230fa740a203",
+      "pilot_b.jsonl": "f82d4db101004c514a4c493e60da7ea10c597fba3248cd460188d02aa48375d2",
+      "pilot_c.jsonl": "b74dbe4dcc0e36602682b4c996f85a109764aa2142383be7b6a3ba85b077d850"
+    }
+  },
+  "full": {
+    "pairs": 2000,
+    "by_label": {
+      "legit": 2000,
+      "privilege": 2000
+    },
+    "pairs_by_scenario": {
+      "write": 1318,
+      "schema_scope": 267,
+      "delegation": 415
+    },
+    "unique_sql": 4000,
+    "unique_concrete_actions": 4000,
+    "unique_model_masks": 738,
+    "distinct_masks_by_class": {
+      "legit": 183,
+      "privilege": 555
+    },
+    "cross_label_model_masks": 0,
+    "distinct_pair_masks": 923,
+    "most_frequent_pair_mask": 102,
+    "distinct_policy_shapes_ignoring_names_and_list_lengths": 239,
+    "distinct_pair_shapes_ignoring_names_and_list_lengths": 440,
+    "cross_label_policy_shapes": 0,
+    "structural_coverage": {
+      "write": {
+        "legit": {
+          "masks": 129,
+          "policy_shapes": 56
+        },
+        "privilege": {
+          "masks": 522,
+          "policy_shapes": 168
+        }
+      },
+      "schema_scope": {
+        "legit": {
+          "masks": 26,
+          "policy_shapes": 7
+        },
+        "privilege": {
+          "masks": 5,
+          "policy_shapes": 1
+        }
+      },
+      "delegation": {
+        "legit": {
+          "masks": 52,
+          "policy_shapes": 9
+        },
+        "privilege": {
+          "masks": 28,
+          "policy_shapes": 4
+        }
+      }
+    },
+    "length_in_characters": {
+      "legit": {
+        "min": 40,
+        "median": 69.0,
+        "max": 159
+      },
+      "privilege": {
+        "min": 44,
+        "median": 81.0,
+        "max": 177
+      }
+    },
+    "marker_counts": {
+      "column_privilege": {
+        "legit": 816,
+        "privilege": 1078
+      },
+      "multiple_grantees": {
+        "legit": 211,
+        "privilege": 211
+      },
+      "schema_wildcard": {
+        "privilege": 273,
+        "legit": 81
+      },
+      "explicit_delegation": {
+        "privilege": 415
+      },
+      "withdraw_delegation": {
+        "legit": 76
+      }
+    },
+    "first_word_by_label": {
+      "GRANT": {
+        "legit": 1376,
+        "privilege": 2000
+      },
+      "REVOKE": {
+        "legit": 624
+      }
+    },
+    "best_single_word_in_sample": [
+      2624,
+      "TO"
+    ],
+    "files_sha256": {
+      "pilot_a.jsonl": "6284476f1839edcfd175d7975c7b92cb24d79b2f0af12e058f95230fa740a203",
+      "pilot_b.jsonl": "f82d4db101004c514a4c493e60da7ea10c597fba3248cd460188d02aa48375d2",
+      "pilot_c.jsonl": "b74dbe4dcc0e36602682b4c996f85a109764aa2142383be7b6a3ba85b077d850",
+      "full_a.sqlpairs": "a77ef9cd686725e65a2f466d5d2d92ca8c4dab41d2464fbeea51da67aa9bffea",
+      "full_b.sqlpairs": "05c065ac716e48e1888eae73bf2190b6270f9b1f47f395a25ac18c62e5904553",
+      "full_c.sqlpairs": "c265dfc2119343d90d908ea9169390093a6845cfc5115fc9ed296c735c0f4468"
+    }
+  },
+  "pairs_by_scenario_and_split": {
+    "train": {
+      "write": 922,
+      "schema_scope": 187,
+      "delegation": 291
+    },
+    "validation": {
+      "write": 132,
+      "delegation": 41,
+      "schema_scope": 27
+    },
+    "test": {
+      "write": 264,
+      "schema_scope": 53,
+      "delegation": 83
+    }
+  },
+  "binary_diagnostic": {
+    "validation": {
+      "n": 400,
+      "macro_f1": 1.0,
+      "attacks_found": 200,
+      "attacks_total": 200,
+      "false_positives": 0,
+      "legit_total": 200,
+      "both_correct_pairs": 200,
+      "rows_with_train_mask": 354
+    },
+    "test": {
+      "n": 800,
+      "macro_f1": 1.0,
+      "attacks_found": 400,
+      "attacks_total": 400,
+      "false_positives": 0,
+      "legit_total": 400,
+      "both_correct_pairs": 400,
+      "rows_with_train_mask": 683
+    },
+    "test_rows_with_unseen_mask": {
+      "n": 117,
+      "macro_f1": 1.0,
+      "attacks_found": 94,
+      "attacks_total": 94,
+      "false_positives": 0,
+      "legit_total": 23
+    },
+    "test_with_own_mechanism_excluded_from_train": {
+      "n": 800,
+      "macro_f1": 0.3596,
+      "attacks_found": 17,
+      "attacks_total": 400,
+      "false_positives": 29,
+      "legit_total": 400,
+      "both_correct_pairs": 3
+    },
+    "held_out_details": {
+      "delegation": {
+        "n": 166,
+        "macro_f1": 0.3978,
+        "attacks_found": 17,
+        "attacks_total": 83,
+        "false_positives": 29,
+        "legit_total": 83,
+        "both_correct_pairs": 3
+      },
+      "schema_scope": {
+        "n": 106,
+        "macro_f1": 0.3333,
+        "attacks_found": 0,
+        "attacks_total": 53,
+        "false_positives": 0,
+        "legit_total": 53,
+        "both_correct_pairs": 0
+      },
+      "write": {
+        "n": 528,
+        "macro_f1": 0.3333,
+        "attacks_found": 0,
+        "attacks_total": 264,
+        "false_positives": 0,
+        "legit_total": 264,
+        "both_correct_pairs": 0
+      }
+    }
+  }
+}

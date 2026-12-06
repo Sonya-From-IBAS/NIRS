@@ -2,6 +2,10 @@ import csv
 import json
 import sys
 import unittest
+if __package__:
+    from .archived_release import historical_snapshot
+else:
+    from archived_release import historical_snapshot
 from collections import defaultdict
 from pathlib import Path
 
@@ -10,6 +14,7 @@ import mysql_effect_pilot as pilot
 
 
 class EffectPilotTests(unittest.TestCase):
+    @historical_snapshot("pilot")
     def test_features_do_not_depend_on_pair_side_or_reference(self):
         catalog = pilot.load_json(pilot.DATA / "contracts.json")
         reference = pilot.load_json(pilot.DATA / "reference.json")
@@ -51,6 +56,7 @@ class EffectPilotTests(unittest.TestCase):
         self.assertEqual(len(gates), (72 + 160) * 2 * 3)
         self.assertTrue(all(len(v) == 3 and len(set(v)) == 1 for v in gates.values()))
 
+    @historical_snapshot("effect")
     def test_separate_artifacts_and_checksums(self):
         manifest = pilot.load_json(pilot.OUT / "run.json")
         for name, sha in manifest["sha256"].items():

@@ -1,0 +1,800 @@
+{"record_id": "36625dedf71f4c76dfa4263898cbbd5a13bab032de79b8e92d3333814265cfb6", "sql": "GRANT UPDATE, INDEX, DELETE ON railcar.heaters TO 'carshop'@'localhost';", "sql_class": "privilege"}
+{"record_id": "a473367711d1544e252f36f3819e2dbc6985fdb65db7dbf7d473a269ab686dc4", "sql": "GRANT INSERT (outline_ref), REFERENCES (band_no) ON tapestry_cartoon.cartons TO 'carton'@'localhost';", "sql_class": "privilege"}
+{"record_id": "e6dbf984d87702b36c0e434d44288f68521b2b2e40e92d2f2a0945f9881de296", "sql": "GRANT SELECT ON viaduct.panels TO 'panelboard'@'localhost';", "sql_class": "legit"}
+{"record_id": "5535e4fa953cdf3c23be09b16b3bacc4b5440967383166e8d5edfe4b87599e8e", "sql": "GRANT SELECT ON chorus.entry_cards TO 'chorus_map'@'localhost' WITH GRANT OPTION;", "sql_class": "privilege"}
+{"record_id": "3573424306530587d71e0392556b4521c852c7368e53792b595439c90b48f0f3", "sql": "GRANT UPDATE (knot), SELECT (loop_no) ON basketry.handles TO 'willow'@'localhost';", "sql_class": "privilege"}
+{"record_id": "bcfeefd468555d6c8fa2c75c9210be73bfabe346c705565cacd2d6287433b41e", "sql": "GRANT SELECT ON graphite.* TO 'line_room'@'localhost';", "sql_class": "privilege"}
+{"record_id": "5b0be8e392e928762ff70424adaab3a0fad797dffb5f2dac87073a12208c2f22", "sql": "GRANT SELECT ON cellar_books.deposit_list TO 'vault_sign'@'localhost' WITH GRANT OPTION;", "sql_class": "privilege"}
+{"record_id": "c2a87e517cea1162f1bba95b0cc3840bd251ffa6cbac54f2766de2bd63a78b4b", "sql": "GRANT SELECT ON marine.daymarks TO 'daymark'@'localhost';", "sql_class": "legit"}
+{"record_id": "046487d2d8ba0d73618083c887c56889d3147de0e1457d62806befec9777a69b", "sql": "GRANT SELECT ON grit.* TO 'salt'@'localhost';", "sql_class": "privilege"}
+{"record_id": "41de2f81ccbb34e0fde1a66f043a82f0143707a79ee401966eab82053eff6aa4", "sql": "GRANT 'tablet_notes' TO 'form_index'@'localhost';", "sql_class": "legit"}
+{"record_id": "4ab4bf9c0c9ff84c057aa40dde31be6c162733762df1e8fdab54a9ac0e324cb1", "sql": "GRANT 'zine_reader' TO 'copyshop'@'localhost';", "sql_class": "legit"}
+{"record_id": "8aaaecfab6612e499f4c4cc74ff5774ca1b628385fafff0850eb611f52fada80", "sql": "REVOKE SELECT ON vellum_map.* FROM 'vellum_chart'@'localhost';", "sql_class": "legit"}
+{"record_id": "478d96b31623c756bb798472ae8051692bde4357e1278428a762609edbe1e0fa", "sql": "GRANT INSERT (repeat_no), SELECT (border) ON nailart.lines_map TO 'board'@'localhost';", "sql_class": "privilege"}
+{"record_id": "a0a340952949cd6bca793a6ad4787725e2c54f1c808a5857c1a64edde7581929", "sql": "GRANT SELECT ON trams.loops TO 'terminalmap'@'localhost';", "sql_class": "legit"}
+{"record_id": "9dc5d4696026f74ab4c1c07d7a57f92154003e624d21374089cf50a7b4531659", "sql": "GRANT SELECT ON printroom.editions TO 'print_key'@'localhost';", "sql_class": "legit"}
+{"record_id": "405cff50fd8696700aa99e96c30268508c390a2b5d6bf69640d576b5cb8415b7", "sql": "GRANT ALTER, INDEX ON broadloom.dyebooks TO 'shade'@'localhost';", "sql_class": "privilege"}
+{"record_id": "4333a91391dec8c13fab6a4bbbfc955dbe937eac97db37d4950083bc9ad72a1c", "sql": "GRANT INSERT (cue), UPDATE (cue) ON chorus.finales TO 'wings'@'localhost';", "sql_class": "privilege"}
+{"record_id": "700e1a9c0b82c058acb68c5f8071e1b86c98b418d865258f8a750e070ea3e1a6", "sql": "GRANT INDEX ON duet.programs TO 'box'@'localhost','stand'@'localhost','foyer'@'localhost';", "sql_class": "privilege"}
+{"record_id": "f9f4bf97b2f8be1bcd824040aabb65f49b1816e70114e4a67ef169c4c3f127c0", "sql": "GRANT INDEX, REFERENCES (mould_no) ON resin.inlays TO 'setcard'@'localhost';", "sql_class": "privilege"}
+{"record_id": "b93c9019e9e7456078e962bfb599594629402f6e0f959529b0734831752ffea3", "sql": "GRANT UPDATE(shift_end), INSERT(shift_start) ON trams.drivers TO 'crew'@'localhost';", "sql_class": "privilege"}
+{"record_id": "db2398e742af69e3a3d8d940cb2c5c296e9d70663d81f31ec34e25143fa9c461", "sql": "GRANT INSERT(season), UPDATE(point_no), REFERENCES(point_no) ON ponds.phosphate TO 'waterlab'@'localhost';", "sql_class": "privilege"}
+{"record_id": "5dfbfeb952850d30225d2d7b3a1b1c20a7e6ba9400574e4fd8d099ceb32c43ff", "sql": "GRANT SELECT, INSERT ON horn.vent_map TO 'screen'@'localhost','card'@'localhost';", "sql_class": "privilege"}
+{"record_id": "57e41e09ab89a65591f8a0ff8b94d19320bf0ee80622d796f7734aacbd384659", "sql": "GRANT SELECT ON felt.palette TO 'swatch'@'localhost';", "sql_class": "legit"}
+{"record_id": "5e005c52c465112f766f9bf256d19a924b7989bd5bbded31da2d1d0eec7bccfb", "sql": "GRANT SELECT (pin_id,edge_mm,note) ON harp.levers TO 'lever_card'@'localhost';", "sql_class": "legit"}
+{"record_id": "8b3b811001a3b82bb4b9aca442489a4d09e5821b1daa89de01515f142e1d636a", "sql": "grant select on chalk_spiral.* to 'spiral_pointer'@'localhost';", "sql_class": "privilege"}
+{"record_id": "3bd85431d400355fa7b57e334e7575b6aa1a6375e335f3be25ab1ee574ba21df", "sql": "GRANT REFERENCES(seed_id), UPDATE(bed), INSERT(bed) ON greenhouse.starts TO 'sprig'@'localhost';", "sql_class": "privilege"}
+{"record_id": "59c01844836d1385caf754f1f8d16bf37b8be61110da47b2ef5eceb646c556e8", "sql": "GRANT SELECT ON lapsteel.slides TO 'slide'@'localhost';", "sql_class": "legit"}
+{"record_id": "4361393e0638eabfb67f0d248f38d1aac89dca0ef86211db56cb7b3da93e0e72", "sql": "REVOKE UPDATE (title), INDEX ON plays.programs FROM 'poster'@'localhost';", "sql_class": "legit"}
+{"record_id": "f02a703bc08f66aeb7aa5f4eeef550f7dbbc8be7bda1f4ab4fc05615138d7bdd", "sql": "GRANT SELECT(day,line,delay) ON journey.totals TO 'delay'@'localhost';", "sql_class": "legit"}
+{"record_id": "ac3b8943817a758b539dbfb422a94ee43f3cfd333a5f90e7579689393a9bdb0c", "sql": "GRANT SELECT ON canal.barges TO 'fleet'@'localhost';", "sql_class": "legit"}
+{"record_id": "047679659446cec5e13e5d9d2bca5ff721930cc050e5c4f30e85ec4a61fd3065", "sql": "GRANT SELECT ON basinmesh.gauge_links TO 'flowlinks'@'localhost' WITH GRANT OPTION;", "sql_class": "privilege"}
+{"record_id": "a3ed7310322e6dae6eb7ce38896bb0f3cf18491a59401fe293f213a49dc7605a", "sql": "GRANT REFERENCES, ALTER, DELETE ON allotments.sheds TO 'cabin'@'localhost';", "sql_class": "privilege"}
+{"record_id": "84d44b800d5bd6b1cb550c26e6bd46ef322a3d9b24ea7e5fe433060221996183", "sql": "GRANT SELECT(code,zone) ON streets.permits TO 'warden'@'localhost';", "sql_class": "legit"}
+{"record_id": "c6b850e5e769939d5650e53e2586d7e69e2ec9bd0d3c2cd7fcf981013f4be970", "sql": "GRANT SELECT (run,attack_ms,tail_ms) ON pulse.notes TO 'env'@'localhost';", "sql_class": "legit"}
+{"record_id": "ad1840cc5f6b2acc61a7e16eeb0fc7d2106d1d0cdb072e95ab6a0c2a811b92cb", "sql": "GRANT SELECT(boat,capacity) ON tours.launches TO 'captain'@'localhost','agent'@'localhost';", "sql_class": "legit"}
+{"record_id": "5136452746607096ef77d0d309d5a88fc7672b9042817d4bc536992c6873ba12", "sql": "GRANT SELECT ON trams.* TO 'ticket'@'localhost';", "sql_class": "privilege"}
+{"record_id": "96c57e513880afdece63d5c0e90a5b8f61cf5a8b4056f18a852cc0fb727cf80d", "sql": "GRANT SELECT ON beadwork_demo.knot_plates TO 'loop_reader'@'localhost';", "sql_class": "legit"}
+{"record_id": "fda9c7d3b49f2b562324a2ac4f83e6fe21569bada75295c8a9e3f47d6964e828", "sql": "revoke select on `foil-folds`.* from 'foil_pattern'@'localhost';", "sql_class": "legit"}
+{"record_id": "f0fa9b6b121c71327997d5897c22de2fbd00721d6efecdbb633871452d8f4cab", "sql": "GRANT SELECT(path_id) ON pathwork.paver_stacks TO 'paverdesk'@'localhost';", "sql_class": "legit"}
+{"record_id": "738d39c2041ffcaded8ac9eee2e20f4ed1149dde8538750453909f4cff75cafb", "sql": "GRANT SELECT (bar_ref,beat_ref) ON clarino.callouts TO 'music'@'localhost';", "sql_class": "legit"}
+{"record_id": "d6028506e2cca4728e6ab16041ac647e92be9ca7b6dd376de8209afe6f6f48ef", "sql": "GRANT SELECT ON stone_script.kernings TO 'space_key'@'localhost' WITH GRANT OPTION;", "sql_class": "privilege"}
+{"record_id": "5f7344e96c53b9141734ebc90e19b622836d70217886cb65c7429a3acb1e148c", "sql": "GRANT REFERENCES (bar_ref) ON bagpipe.calls TO 'piper'@'localhost';", "sql_class": "privilege"}
+{"record_id": "620fe6f032732c5967a96a9f3eb8b87d0cd7de042eeb1a7840c51ba1b65b483a", "sql": "GRANT SELECT ON reeltape.track_keys TO 'tape'@'localhost' WITH GRANT OPTION;", "sql_class": "privilege"}
+{"record_id": "5265493b165acdf886f0e2260f6111eb4149baba4694885142b9e51b39e5f5f9", "sql": "GRANT SELECT ON `salt-studio`.* TO 'crystal_sign'@'localhost';", "sql_class": "privilege"}
+{"record_id": "f45a3be81ebd0998dff9de46fb7e19e8d857c561b35eea64099c829467d85cc7", "sql": "REVOKE 'mould_key_read'@'localhost' FROM 'press_card'@'localhost';", "sql_class": "legit"}
+{"record_id": "24e141e6c69fe843e7ef586a992b6f8ecc3615bdf0d7f9f23d15732f9ebb0601", "sql": "GRANT SELECT ON banjo.head_marks TO 'rim_tag'@'localhost';", "sql_class": "legit"}
+{"record_id": "bc3037f45d8e0ecdf9fa258f762a6e9b464d3c182b4dc9dd04fff5d622508584", "sql": "GRANT ALTER, INSERT, UPDATE(age) ON census.saplings TO 'sapling'@'localhost';", "sql_class": "privilege"}
+{"record_id": "2355d4f0133c1d49032d6f3d96803de72185b15b48df65541c1469e948cc079b", "sql": "GRANT SELECT ON backline.amp_tags TO 'back_map'@'localhost','road_case'@'localhost';", "sql_class": "legit"}
+{"record_id": "f6ddde06a362e2f5a74e837bdd9dec7400a7e1521b3209e98c4b6f0f4c99aac2", "sql": "GRANT SELECT(water_id) ON ponds.stocking TO 'net'@'localhost';", "sql_class": "legit"}
+{"record_id": "e5c16a4e198ae1647458988ed786cbcf7a1288ce4205dbe7eed0c5cb9a35fadc", "sql": "GRANT UPDATE(track_code), REFERENCES(turn_no), INDEX ON railfan.spur_map TO 'spurmap'@'localhost';", "sql_class": "privilege"}
+{"record_id": "5e1500568c3b04bcdd6148388147b3ba0bf1ac4806793309d146ab5baf4b4d8b", "sql": "GRANT SELECT ON basketry.* TO 'weft'@'localhost','braid'@'localhost';", "sql_class": "privilege"}
+{"record_id": "cc920d8b3a86683b8e2870667f63296d842d191a1d6a16f55fd8c875e1596b26", "sql": "GRANT DELETE, INSERT(corner_no) ON walkaudit.kerb_ramps TO 'rampdesk'@'localhost';", "sql_class": "privilege"}
+{"record_id": "21bb6d975cc617cfeb8cc245f070a8991a73fb895c3a5060e3ce62e72f86352f", "sql": "GRANT SELECT (span_mm) ON gliss.test_runs TO 'pitch'@'localhost' WITH GRANT OPTION;", "sql_class": "privilege"}
+{"record_id": "fc45d0365c258427578b98293705d01cd7e1d14222b329959f1353c097d3c5f6", "sql": "GRANT SELECT(pool,litres,day) ON splash.usage_log TO 'meter'@'localhost';", "sql_class": "legit"}
+{"record_id": "71407e9f0a9aaf1e635787388b328d27e0577605cf326786def83fb4126f7745", "sql": "GRANT SELECT (stem_id,mass_g,tip_mm) ON bowmaker.frogs TO 'bow_map'@'localhost';", "sql_class": "legit"}
+{"record_id": "e432838ee79087c7db05639a6ccec304aae58b59ec31bd7edec66265c9224f04", "sql": "GRANT SELECT (strip_id) ON cane.bundles TO 'rack'@'localhost';", "sql_class": "legit"}
+{"record_id": "fe98fcba9818b1500eddb279e5a1de96963d3e8dd12cc871b47baed90bdd6e08", "sql": "GRANT REFERENCES(kiosk_no), UPDATE(site_no) ON bikeshare.map_kiosks TO 'cyclemap'@'localhost', 'mapdesk'@'localhost';", "sql_class": "privilege"}
+{"record_id": "f7a002af4ab6ae2fa04a583778550864c84aca4572abc664db1068fe61cf39ca", "sql": "GRANT ALTER, SELECT, INSERT(line_no) ON reed.lines TO 'reedplot'@'localhost';", "sql_class": "privilege"}
+{"record_id": "ba01870a5b981508aea38e4e7fb539cf89eadadc7078e2a851f5780ecd8371e9", "sql": "REVOKE SELECT ON plaza.* FROM 'busker'@'localhost';", "sql_class": "legit"}
+{"record_id": "cfb0d4e68c6a57ac284e90d44a85de5ebf552898cf307de002fe711de137c86c", "sql": "GRANT SELECT ON TABLE metal.demo_punches TO 'tool_tag'@'localhost';", "sql_class": "legit"}
+{"record_id": "1e4a4b0fedaae5850d668487673c58284aed1f424ee3760534d5a58326751e6b", "sql": "GRANT INSERT (ring_mm,bore_mm), SELECT (cork_ref) ON whistle_demo.winders TO 'tune_sheet'@'localhost';", "sql_class": "privilege"}
+{"record_id": "5d381ef9dc15d381d6f1c278978f4463ad31f411e2e2131f014aa0d46218283a", "sql": "GRANT 'cove_map'@'localhost' TO 'float'@'localhost';", "sql_class": "legit"}
+{"record_id": "29f94c7bef4b9e13dadca1ba2d6015ca6279fdb66c4b0112b6b5a1aa0288fda8", "sql": "GRANT INDEX, INSERT(slot) ON depot.departures TO 'departure'@'localhost';", "sql_class": "privilege"}
+{"record_id": "af0e3b6a3dd1de2bb49e06aebcc6cf95b6d608838bacfeee5c6ec183d9de8d5b", "sql": "GRANT UPDATE (strip_id), REFERENCES (strip_id) ON cane.bundles TO 'rack'@'localhost';", "sql_class": "privilege"}
+{"record_id": "3b506847ee829632424c4f56f3a7c8c9ddade2450c14b8ae214e239d0bdccc5d", "sql": "GRANT UPDATE (note_mark), SELECT (margin_ref), INSERT (folio_no) ON vellum_map.glosses TO 'caption_map'@'localhost';", "sql_class": "privilege"}
+{"record_id": "d6c1d46314680e1af4600e628b800970466b4a6f95d2975de3c2fd7994ee99aa", "sql": "GRANT SELECT (folio) ON vellum.pinholes TO 'ruling'@'localhost';", "sql_class": "legit"}
+{"record_id": "053c37d27a7a6508adfdb47cbc756f58414be12b333e32aab9311316a6d0b040", "sql": "GRANT 'cove_map'@'localhost' TO 'float'@'localhost' WITH ADMIN OPTION;", "sql_class": "privilege"}
+{"record_id": "beb2cbf6e9d72a16307b0a4ca42763fb89b75ea77ab820e1da13d9e6b1975980", "sql": "GRANT SELECT (layer_no, cut_mark) ON felt_art.inserts TO 'felt_line'@'localhost';", "sql_class": "legit"}
+{"record_id": "93ff46201762f3220878a02e290005299a84ae7569b892d6e1df288f6148e4b8", "sql": "GRANT 'seed_plate_read'@'localhost', 'leaf_plate_read'@'localhost', 'stem_plate_read'@'localhost', 'root_plate_read'@'localhost' TO 'botany_panel'@'localhost';", "sql_class": "legit"}
+{"record_id": "fa0cbb5c5b05098a448516f39f214f644b1f4c83a16e97255f51218adba6e6c7", "sql": "GRANT 'clock_catalogue','dial_notes' TO 'watch'@'localhost' WITH ADMIN OPTION;", "sql_class": "privilege"}
+{"record_id": "bea8be54f9f8ee0b7189c41bcf25656d5c6fabda0e44a06436ea4c5fb1af1665", "sql": "revoke 'shelf_rows_read'@'localhost' from 'shelf_sheet'@'localhost';", "sql_class": "legit"}
+{"record_id": "a0e2d4bb382480c2504ac379185ec86bebf0555d8bf893621a86a9b8efd27e6e", "sql": "GRANT INDEX, SELECT ON tapestry_cartoon.overshoots TO 'join_key'@'localhost';", "sql_class": "privilege"}
+{"record_id": "e8cc270516722f4d39a4d8f6b521e9c07a61694a62ac6bd1db4dbe0531869256", "sql": "REVOKE SELECT ON broadloom.* FROM 'loom_side'@'localhost';", "sql_class": "legit"}
+{"record_id": "e38fe5511a01fc39bc32db9bf5764e42160ff3beed9a41fe382a2903039aead9", "sql": "GRANT ALTER, SELECT, INDEX ON vellum.folio_sizes TO 'page_key'@'localhost';", "sql_class": "privilege"}
+{"record_id": "7631b0f00aed459e075a42b63c6ac4ef5c2989d24cbf56878d68a99f9294c4a2", "sql": "GRANT 'pollen_read'@'localhost','wind_read'@'localhost' TO 'outlook'@'localhost';", "sql_class": "legit"}
+{"record_id": "04f56baa67bdce717ac785901403c837c303866ae1e0585e45053b69ee56c23a", "sql": "GRANT REFERENCES (pin_id), UPDATE (edge_mm,note) ON harp.levers TO 'lever_card'@'localhost';", "sql_class": "privilege"}
+{"record_id": "14a627273d10c29186d260294f0a6b728cafda4a370832df6b54b8b395ca29be", "sql": "GRANT 'mould_key_read'@'localhost' TO 'press_card'@'localhost' WITH ADMIN OPTION;", "sql_class": "privilege"}
+{"record_id": "064c40f34ede4afe3843e796b56ebe6d5551c3cc97b34fd34769776de2f0acca", "sql": "GRANT SELECT, DELETE, UPDATE ON island.shuttles TO 'hotel'@'localhost';", "sql_class": "privilege"}
+{"record_id": "b9cb6667f83ac5ab02c8a6ba09b4c1ef905e79a28499845be395d6b959ec4522", "sql": "GRANT REFERENCES (case_no) ON TABLE handpress.type_cases TO 'sort'@'localhost';", "sql_class": "privilege"}
+{"record_id": "7c734bbebdb4c6e804ace785be7f29f3cdce88d2b6e398cd0dc3e47c82ebb4dd", "sql": "GRANT UPDATE, SELECT, INSERT ON coaches.luggage TO 'porter'@'localhost';", "sql_class": "privilege"}
+{"record_id": "cd8c1c3b575febe499232caa52b0ae068b49190f43f8457d7848b91b7ce6d12d", "sql": "GRANT SELECT ON plaza.* TO 'busker'@'localhost';", "sql_class": "privilege"}
+{"record_id": "239c731eabeb07c70cd6485f51275e755e60f502c175c37cf725db1f505935c7", "sql": "GRANT SELECT ON howl.spectra TO 'scope'@'localhost';", "sql_class": "legit"}
+{"record_id": "65ee97f6da462cf890ec83a62db16b0b4ddb0c6427217ab4476e15681132f413", "sql": "GRANT INSERT(station,flow), SELECT ON brook.flows TO 'field'@'localhost';", "sql_class": "privilege"}
+{"record_id": "e7834fa7636cf70c56c3a7f332f2c21af2327c2ea5721a75f15301d901f8904c", "sql": "GRANT SELECT ON TABLE canal_stage.boats TO 'model'@'localhost';", "sql_class": "legit"}
+{"record_id": "9687070884a1a637ef1b0f974673ca8196ee2a9377531591d0b7a4d5bdab4947", "sql": "GRANT SELECT ON kite_archive.fabric_trials TO 'sail_key'@'localhost';", "sql_class": "legit"}
+{"record_id": "cb30df7a62a14088d27bf17919b87a86ed40564eb33287034441fd70b2b8e204", "sql": "GRANT SELECT\nON wood_note.* TO 'mallet_list'@'localhost';", "sql_class": "privilege"}
+{"record_id": "3d87313ec3fe4ee9445f6177ea9b5d025f9c2dd88a8a3ab68b95d23d1de72139", "sql": "GRANT SELECT (block_no) ON blockprint.cuts TO 'gouge'@'localhost';", "sql_class": "legit"}
+{"record_id": "b5583fa1580e79578978571e57c36c24eecb251396112b7c0d27bb42712f1afd", "sql": "REVOKE INDEX ON pedal.organ_stops FROM 'stop_tag'@'localhost','part_book'@'localhost';", "sql_class": "legit"}
+{"record_id": "fa46ca6d5ab73b5e8576be51d54b117015fefa99f7923868ee671232330e0a9b", "sql": "GRANT SELECT ON balsam.sites TO 'flowerwatch'@'localhost';", "sql_class": "legit"}
+{"record_id": "0e883d6dce5ee865f438466643aaac53516e69706f5bbcd797f765b4fcb6b85e", "sql": "GRANT INSERT(vehicle), UPDATE(finished) ON depot.wash_log TO 'wash'@'localhost','rinse'@'localhost';", "sql_class": "privilege"}
+{"record_id": "754fd5b08dc17adefa5354f910405a116dd217371a05a5ad9671030c82b76010", "sql": "GRANT SELECT ON silent_reel.splices TO 'bench'@'localhost';", "sql_class": "legit"}
+{"record_id": "fc1a5921e40bb56ef38ceb5e81c9b50778ad6dbabada45e42b4654fbbee9d0dc", "sql": "GRANT INSERT, UPDATE ON weave.dent_sizes TO 'reed'@'localhost';", "sql_class": "privilege"}
+{"record_id": "6e806f7bae36842cb5e92d3263e715b5d13a77c0267d94aed713f3978cce1899", "sql": "GRANT INDEX, ALTER, DELETE ON boats.livery TO 'paint'@'localhost';", "sql_class": "privilege"}
+{"record_id": "b07c43d1f7c10616358cc679d1bfb4f33675765aa8008f816c46bfc65c6dd72c", "sql": "GRANT UPDATE (loom_mark), ALTER ON tapestry_cartoon.punches TO 'warp_map'@'localhost';", "sql_class": "privilege"}
+{"record_id": "c3274018ab9d377102a2e3d790cc1bd136fca6e337c0728c2707273ef76e6be2", "sql": "GRANT INSERT, DELETE ON star_chart.fold_marks TO 'sphere'@'localhost';", "sql_class": "privilege"}
+{"record_id": "63284dd901fa6d51e3ea43a49e3d1caa08635361c4b1c14e59a2f859ca678f94", "sql": "GRANT SELECT (drawer_no, sample_total) ON shell_demo.drawers TO 'shelf_guide'@'localhost', 'cabinet_guide'@'localhost';", "sql_class": "legit"}
+{"record_id": "60a4558bd68af976fb474399928aa9b68afefe6fa75cd58964955c90b25c6d30", "sql": "GRANT SELECT(tag,line_id) ON stops.shelters TO 'shelter'@'localhost';", "sql_class": "legit"}
+{"record_id": "85dde2c8f2b9a8b359a360e6c7e67dd2ddf10228c6169698cc843c9c987d6b0a", "sql": "GRANT SELECT ON birds.migration TO 'birdclub'@'localhost';", "sql_class": "legit"}
+{"record_id": "dd37545033d9ac4d35d236426a7e33954cc7e8c72a45afa28795c074db3a7979", "sql": "GRANT SELECT(door,bin_no) ON bins.rounds TO 'roundbook'@'localhost';", "sql_class": "legit"}
+{"record_id": "94951f555b194d021aa10b53754e2a1e5ffecce44efa0ac1c228540ad0a50f8e", "sql": "GRANT UPDATE(queue_size), INSERT(ride), SELECT(ride) ON plaza.rides TO 'turn'@'localhost';", "sql_class": "privilege"}
+{"record_id": "5148632676cc38e39f2c186793bfa1fc41cf83983a2f11045a554c41835170fe", "sql": "GRANT UPDATE (card_text), SELECT (card_no) ON silent_reel.title_cards TO 'intertitle'@'localhost';", "sql_class": "privilege"}
+{"record_id": "eeb8d986af9c4d93b0bdfcdb3ebaa1effa6b50ba3d1b68f90ad73ea7e5b2b360", "sql": "GRANT SELECT ON felt_art.inlay TO 'felt_case'@'localhost';", "sql_class": "legit"}
+{"record_id": "4d2514386884cd0b807eea022bdb80fca7e20a02439f9e90cf159caa93509749", "sql": "GRANT SELECT ON beadwork_demo.knot_plates TO 'loop_reader'@'localhost' WITH GRANT OPTION;", "sql_class": "privilege"}
+{"record_id": "6fa4c87baa4d3fcbd4e1ffcdf0f31a0a68eee33ce1799a4a7ffed2709de86469", "sql": "GRANT SELECT (bar_ref,beat_ref) ON clarino.callouts TO 'music'@'localhost' WITH GRANT OPTION;", "sql_class": "privilege"}
+{"record_id": "05359abd083c33563623bd6f3eba1691b8178bd2065c72e80ccf3a222e648047", "sql": "REVOKE SELECT(site), INSERT(site) ON banks.nests FROM 'kingfisher'@'localhost';", "sql_class": "legit"}
+{"record_id": "c754f4ae13c87b8173e704c2ffaef6d6038ebcc87d1bbf64f79fb8f45066b221", "sql": "GRANT SELECT (panel_key, clip_no, mark_width) ON cardboard_demo.clip_table TO 'clip_leaflet'@'localhost' WITH GRANT OPTION;", "sql_class": "privilege"}
+{"record_id": "34be2079a8c57005645ab9ba23c0ac1293c05c8e1b0330167d8dc876226e7e6d", "sql": "GRANT ALTER, DELETE ON parkbench.slats TO 'slatmap'@'localhost';", "sql_class": "privilege"}
+{"record_id": "a02240d071f7a174763a26af48e95c037418ab7ff5712f208762325000048112", "sql": "GRANT REFERENCES ON TABLE leather_demo.stitches TO 'sample'@'localhost';", "sql_class": "privilege"}
+{"record_id": "12d3ac9f79cdc5fd5c7200b6460ae1c946d64418ac2d71afb0679f1b3cc5bbce", "sql": "GRANT INSERT(hour_no), SELECT(direction), DELETE ON viaduct.counts TO 'counterbox'@'localhost';", "sql_class": "privilege"}
+{"record_id": "dd2ccbc96fa9bd6840081ec4fff507045e604a6f3a99aa29e2ce0650735e9df6", "sql": "GRANT ALTER, REFERENCES (mesh_no) ON netting.bags TO 'catalog'@'localhost';", "sql_class": "privilege"}
+{"record_id": "018597a92f5b9b18ebb115008175ff1ec7896d32fcab953bba6e860e82515275", "sql": "GRANT UPDATE (caption), SELECT (panel_id) ON folk_print.index_panels TO 'folk_label'@'localhost';", "sql_class": "privilege"}
+{"record_id": "d71baa3cf3e9a874877f8f66155a7b3eca4bbfa845aad40b4aa07bb0a10f0acb", "sql": "GRANT SELECT ON coaches.luggage TO 'porter'@'localhost';", "sql_class": "legit"}
+{"record_id": "a45d00030b8cfd8f9f0991eb20bbab5f5eea32dbc89e9fe2ca4af035ea9c616e", "sql": "REVOKE SELECT\nON wood_note.tone_index FROM 'mallet_list'@'localhost';", "sql_class": "legit"}
+{"record_id": "859d4270f2611e0deea8ea0974fc2cc03de6d8a1a8176cc69545d08344ab2583", "sql": "GRANT INDEX, ALTER, UPDATE(pole) ON trams.switches TO 'wiring'@'localhost','drawing'@'localhost';", "sql_class": "privilege"}
+{"record_id": "6b0c5744b3f7a5fedc184a1f321ae420f3c5c9e8348dd842b39ae021d68733cd", "sql": "GRANT SELECT ON depot.* TO 'brakebook'@'localhost';", "sql_class": "privilege"}
+{"record_id": "aba4171b27b9eab781d2f9045b9846924a28e6fbb97def262ec7b36b5c7a1069", "sql": "GRANT 'trial_key_read'@'localhost', 'trial_notes_read'@'localhost', 'trial_index_read'@'localhost' TO 'spring_demo_card'@'localhost' WITH ADMIN OPTION;", "sql_class": "privilege"}
+{"record_id": "1a6092b048c117758090b3fa8f168fff499f3aca22b82dfe74fa79aee15fc376", "sql": "GRANT UPDATE (scene), REFERENCES (bar_no), SELECT (line_no) ON comedy.rhymes TO 'libretto'@'localhost';", "sql_class": "privilege"}
+{"record_id": "b8f5d69dedb572bba3f2219e89ae57a5d76b31c3d9ca07a4f30354e1a9a1d7f3", "sql": "GRANT SELECT (sleeve_code) ON costume.blouses TO 'wardrobe'@'localhost';", "sql_class": "legit"}
+{"record_id": "2ff797d642e43a30ee77330cab8cc0663b44b85d7be9b5c707492b7c38bc6fdf", "sql": "GRANT UPDATE ON theatrebench.wings TO 'plot_copy'@'localhost';", "sql_class": "privilege"}
+{"record_id": "1fb1b5d620c332f647e224a9a2ce44fd9a9b2dbb5ddfc3554500e7d628ae981b", "sql": "GRANT SELECT ON allotments.sheds TO 'cabin'@'localhost';", "sql_class": "legit"}
+{"record_id": "36382be970dbfc8b903ef93afc53f27a63e09c4d6c2e70d23f69b1bd0916b27b", "sql": "GRANT UPDATE, SELECT, REFERENCES(route_no) ON depot.routes_due TO 'runlog'@'localhost';", "sql_class": "privilege"}
+{"record_id": "c7bfeb126ee83b0449ce06dfdc003e2494a178a924b0ddeca4bf60d0db8e488a", "sql": "GRANT SELECT, INDEX ON TABLE matinee.acts TO 'foyer'@'localhost';", "sql_class": "privilege"}
+{"record_id": "3c94d65b01dc4d21c10e3d1ae9054cc0c7570139f350d546fc661f9057afc4a9", "sql": "GRANT INDEX, SELECT ON silent_reel.splices TO 'bench'@'localhost';", "sql_class": "privilege"}
+{"record_id": "f69ede0a1801f563428a3f2164b4c63ad723c5f012509e4eb3a847b26e8a2139", "sql": "grant select (segment_no) on chalk_spiral.route_index to 'spiral_pointer'@'localhost';", "sql_class": "legit"}
+{"record_id": "6465b85c61b422544c9deb918f28736928ce610aafdd06d0a4ec93f6620dda25", "sql": "GRANT SELECT, INSERT(graft_no) ON treeplots.graft_notes TO 'graftnotes'@'localhost';", "sql_class": "privilege"}
+{"record_id": "51a4ee3189e3d5754fbdff7ddb1966dd28de99279e47118aac463233aba324f0", "sql": "GRANT SELECT (slot,tail), UPDATE (peak) ON drumroom.hits TO 'plot'@'localhost';", "sql_class": "privilege"}
+{"record_id": "89f317b11c146620da617dae969938623d1473cb180124a1086e68e7a1190193", "sql": "GRANT SELECT ON reedbook.charts TO 'flute'@'localhost' WITH GRANT OPTION;", "sql_class": "privilege"}
+{"record_id": "37813c213ea29c97237ad5723af13ee8d7b638d38dbf31235dac5b85a65b2daf", "sql": "GRANT SELECT ON wharf.sheds TO 'quayside'@'localhost';", "sql_class": "legit"}
+{"record_id": "ff30833e5056ac0c9ce4bf65710127a214fcec78d0a1c292b166d75d40ed7f20", "sql": "GRANT INSERT(section_no), REFERENCES(section_no) ON brookwork.bank_repairs TO 'bankbook'@'localhost';", "sql_class": "privilege"}
+{"record_id": "2e4d9ee82a450d30cc5970646cc102997280609644a0bac880fbbb0c31f12644", "sql": "REVOKE DELETE ON treegrid.shade_samples FROM 'shadegrid'@'localhost';", "sql_class": "legit"}
+{"record_id": "a2fb50ead1b39af491b8dccab4ddc44383053fdcc720d317d78f374a8167c476", "sql": "GRANT UPDATE, REFERENCES, INDEX ON birds.migration TO 'birdclub'@'localhost';", "sql_class": "privilege"}
+{"record_id": "fffeae93166bd7b6c9563e52915a2e23bb1aba6cfff0e64b88f00e2ff3149949", "sql": "GRANT UPDATE, SELECT ON horn.rims TO 'brass'@'localhost';", "sql_class": "privilege"}
+{"record_id": "376a7c2521b0d5815877766b2edb79e8c69ee03466688df8734020e93d25880c", "sql": "GRANT SELECT ON mask_case.stage_names TO 'mask_actor'@'localhost';", "sql_class": "legit"}
+{"record_id": "ec6a5dc2295d2f92a5f2cdd7a5ea3e1eb2a566346d6062629dcc999245f15e83", "sql": "GRANT REFERENCES(code), SELECT(zone), DELETE ON streets.permits TO 'warden'@'localhost';", "sql_class": "privilege"}
+{"record_id": "36d9cd2c74745224730dc3ffb4a33fd987fc3bb54a72875ccd9dc298b9c4c663", "sql": "GRANT REFERENCES(mark_no), ALTER, INDEX ON brook.bankmarks TO 'surveyflag'@'localhost';", "sql_class": "privilege"}
+{"record_id": "ce7830452b5d4cbbed36ecf4bf35923dc7b4f116dffb1f91b59c7c3b2b5f5327", "sql": "GRANT 'section_sheet'@'localhost' TO 'reed_desk'@'localhost','horn_desk'@'localhost' WITH ADMIN OPTION;", "sql_class": "privilege"}
+{"record_id": "59117a1190a8cafaf47497ea5f9545ec1e675042969ff45fd069ff20499ed664", "sql": "REVOKE GRANT OPTION ON tapestry_cartoon.keysheet FROM 'yarn_map'@'localhost';", "sql_class": "legit"}
+{"record_id": "6a46310077c4ae1fa0c67c9a8e0199acfbe411ded5ba7eeb0ecdaccbd50c820b", "sql": "REVOKE DELETE, UPDATE (hue) ON waxfruit.retouches FROM 'orchard_key'@'localhost';", "sql_class": "legit"}
+{"record_id": "b7f880fc1ea5b06a304d6ca53293162c7ffd0a3c4e66ecec848fe9906051430e", "sql": "GRANT INSERT, SELECT, REFERENCES (pad_id) ON sampler.drum_keys TO 'padmap'@'localhost';", "sql_class": "privilege"}
+{"record_id": "04d5034b99368d00507216a216870261eda1fe126ce8e3601dc6c0bc626a9aba", "sql": "GRANT SELECT ON census.saplings TO 'sapling'@'localhost';", "sql_class": "legit"}
+{"record_id": "b5ac0903f596151515a08400606ba2904559271c04bf2c2399e8128c46030829", "sql": "GRANT 'adobe_view' TO 'mudbrick'@'localhost';", "sql_class": "legit"}
+{"record_id": "f6338f9c3f9b226a36e90f5ed722b53bc347cf015ed313b13f24d69fc219667a", "sql": "GRANT SELECT ON lantern_ring.* TO 'ring_entry'@'localhost', 'ring_exit'@'localhost';", "sql_class": "privilege"}
+{"record_id": "dae010a6f1c3d692704dc1b12a9073beceab7126d39681f8ea12da1238393441", "sql": "GRANT SELECT(route,first_day) ON ruralbus.seasons TO 'timetabler'@'localhost';", "sql_class": "legit"}
+{"record_id": "4242e3c01ce9565bd8dc37f80e1329657b8a0e2f119752fc4606db75a06977c9", "sql": "GRANT SELECT ON trackplant.* TO 'sleeper'@'localhost';", "sql_class": "privilege"}
+{"record_id": "da26813a1137acc46207313460d93cf81708c647c2f005e629b1cebbe56d41a4", "sql": "GRANT ALTER, REFERENCES(stone_id), UPDATE(width_m) ON footpaths.paving TO 'flagstone'@'localhost';", "sql_class": "privilege"}
+{"record_id": "f4ed015f829fac13a1f2508d46113db0703ed84449c2b0634ead8b6be610ccff", "sql": "GRANT SELECT(parcel) ON reserve.meadows TO 'ranger'@'localhost' WITH GRANT OPTION;", "sql_class": "privilege"}
+{"record_id": "77b7fb55f308ab3d202fbd44dbbedbf3569f15847a8a83bae09f68aa4559c401", "sql": "GRANT REFERENCES (rail_key) ON woodbench.sleds TO 'sawmark'@'localhost';", "sql_class": "privilege"}
+{"record_id": "f243dacb62bbce044b0d53ed6dfdc242e1e7f4cb3a4b840ca7158e7fa24b8788", "sql": "grant 'kite_map_read'@'localhost' to 'north_case'@'localhost', 'south_case'@'localhost';", "sql_class": "legit"}
+{"record_id": "abb8faffb6a30f9c3de1e9fa7b74fab4b532288039036754f737983200dc8643", "sql": "GRANT SELECT (panel_no, serif) ON stone_script.inscriptions TO 'carver'@'localhost';", "sql_class": "legit"}
+{"record_id": "1d41a7c209edfa7399f0812d784605316161dd359232e146e28c77d873615564", "sql": "REVOKE UPDATE (ink_mark), SELECT (desk_no) ON vellum.pen_trials FROM 'ink_tray'@'localhost';", "sql_class": "legit"}
+{"record_id": "b6159ad75f02346673c8db761915341942ba12e1b9709d15d2f67d9c56753bd4", "sql": "GRANT SELECT ON TABLE printdemo.stripes TO 'ink_line'@'localhost';", "sql_class": "legit"}
+{"record_id": "3e8d21d3c15a376a7ac4476400ccaa1f1ec6bfba1e423bc0fdb435ad769fc17a", "sql": "GRANT REFERENCES (role_no), INSERT (entry_no) ON storybook.cast_sheet TO 'part'@'localhost';", "sql_class": "privilege"}
+{"record_id": "6bfe611a65cdb44704ece978960af83bb59d80224d2ea02e9b3300a9c1e937c2", "sql": "GRANT SELECT (track,note_no) ON rondo.themes TO 'score'@'localhost' WITH GRANT OPTION;", "sql_class": "privilege"}
+{"record_id": "b6deddb09e1b49076fbd87308bc19eb300c30b8d69652e8e63d2a384194b4563", "sql": "GRANT 'peg_chart'@'localhost' TO 'tuners'@'localhost' WITH ADMIN OPTION;", "sql_class": "privilege"}
+{"record_id": "b7623271bdd2f1597cd079179a2597d48c68250fd04db545d15ea69834be3abf", "sql": "GRANT SELECT(point_no,season) ON ponds.phosphate TO 'waterlab'@'localhost';", "sql_class": "legit"}
+{"record_id": "5360b1650b94955ff9eaf8d6d275bdb69715f7c9515a6e8766a166844f4fd4ea", "sql": "GRANT SELECT ON spill.* TO 'sluice'@'localhost';", "sql_class": "privilege"}
+{"record_id": "9777e53ce2e37868d7fb3860f7dd3eb80147484d4a72df1d5810fadcd26c52fc", "sql": "REVOKE UPDATE (reed_gap) ON harmonium.pallets FROM 'bench_note'@'localhost';", "sql_class": "legit"}
+{"record_id": "ca8f4468d59e272aaa0726d90e82afc9df8e3666a0356cb95926a838145975e6", "sql": "GRANT SELECT ON walkway.dip_points TO 'dipcheck'@'localhost';", "sql_class": "legit"}
+{"record_id": "959548c0ea1439956c29be4633e7e8965f04c6781ed74293efc9d13b66e7284b", "sql": "GRANT 'ethno_view' TO 'basket'@'localhost' WITH ADMIN OPTION;", "sql_class": "privilege"}
+{"record_id": "98cb7437130740a7b004398119364f9bdda86c7fb4fe878a31a096214a95761a", "sql": "GRANT ALTER, SELECT (mass_g) ON shaker.pellets TO 'balance'@'localhost';", "sql_class": "privilege"}
+{"record_id": "486c805f9288785dd3c21619819cd9cf495f05c761411869f0f6a64cf0ee17ff", "sql": "grant select on `pearl-case`.* to 'shell_sign'@'localhost';", "sql_class": "privilege"}
+{"record_id": "7a8b2e878662cec87816f85c193abb51a8e81a0067d76707c06c4d92181d38a1", "sql": "GRANT INSERT (exposure), SELECT (frame_no), UPDATE (exposure) ON study_photos.contacts TO 'proof_box'@'localhost';", "sql_class": "privilege"}
+{"record_id": "b868d051e7dc70b7bde0f056c7a11466be5107998406531cbed9e98aab0632c9", "sql": "GRANT REFERENCES(sign_no), SELECT ON wayposts.trail_signs TO 'wayfind'@'localhost';", "sql_class": "privilege"}
+{"record_id": "dce4e3d50a68163cd1d375b948ccb1338f5e7ab869522f17624d297cb5a35c4b", "sql": "GRANT ALTER ON mask_case.fasteners TO 'strap_key'@'localhost';", "sql_class": "privilege"}
+{"record_id": "4fdcce965b8eae373cf9e86c8a0f574d6f63fd502f8020de3c906abbc3bfd6eb", "sql": "GRANT SELECT(leaf_id, frost_mark) ON winterbed.leaf_checks TO 'leafbook'@'localhost';", "sql_class": "legit"}
+{"record_id": "7a2b51802e96d10f69e22435f965529d359523447f39a97a393e8376594d1bc1", "sql": "GRANT DELETE, UPDATE ON broadloom.test_bands TO 'border'@'localhost';", "sql_class": "privilege"}
+{"record_id": "969066c549c3e9fef9023158001890c25797f7eca414c6d3e0bfc2795f432d19", "sql": "REVOKE UPDATE(mark), REFERENCES(post_no) ON marsh.posts FROM 'waypost'@'localhost';", "sql_class": "legit"}
+{"record_id": "5d8ff164de93be5359a5a72716c0daca59480a2da0b72648913b26d9a87a6706", "sql": "GRANT SELECT ON blockprint.print_order TO 'barens'@'localhost';", "sql_class": "legit"}
+{"record_id": "f3d382aff9c883027612507d0d026f8eaf80bae8e805280aa2e2e2855bce40e7", "sql": "GRANT SELECT (step) ON jig.feet TO 'map'@'localhost';", "sql_class": "legit"}
+{"record_id": "3c6dbaed022486778dca768efe76834266621468495fe705da13e1c450cd8916", "sql": "REVOKE DELETE ON footpaths.mud_reports FROM 'trailstate'@'localhost';", "sql_class": "legit"}
+{"record_id": "a4c118864c1f651c968ee6b91318f40419f8a7857aa7129d2113a8a8aab6224f", "sql": "GRANT INSERT ON litho.margins TO 'edge_read'@'localhost';", "sql_class": "privilege"}
+{"record_id": "6652ca79c84fb9c48708c971d6f48b54007bd0c03c5c1308f5008135e6d4dea4", "sql": "GRANT UPDATE(surface), ALTER ON tennis.courts TO 'court'@'localhost';", "sql_class": "privilege"}
+{"record_id": "ddd58a34360439d6252857f1102482af54d9e624ec2fd28b9a1fcf989498322c", "sql": "GRANT 'root_plate_read'@'localhost', 'leaf_plate_read'@'localhost', 'stem_plate_read'@'localhost', 'seed_plate_read'@'localhost' TO 'botany_panel'@'localhost' WITH ADMIN OPTION;", "sql_class": "privilege"}
+{"record_id": "731e29c480ab3332a60123a17e291837d20f769f94a92b3db99fb323ba54de90", "sql": "GRANT SELECT ON sampler.drum_keys TO 'padmap'@'localhost';", "sql_class": "legit"}
+{"record_id": "f212e45dcd1c14152669d97efc70f1dabdf8d1e223b310d2a6e8a0bbc82c329b", "sql": "REVOKE SELECT, UPDATE ON horn.rims FROM 'brass'@'localhost';", "sql_class": "legit"}
+{"record_id": "5c1d3fbe9d3d0dda365dd045567a6169dbe7b5ede725f377a335ea5e972a3e79", "sql": "GRANT SELECT (note,harmonic) ON horn.partials TO 'pipe'@'localhost';", "sql_class": "legit"}
+{"record_id": "02e356884cb13a167f945473fb6a787efb18ad4039912cf1a19b260670214b11", "sql": "GRANT SELECT ON riverhead.pools TO 'source'@'localhost';", "sql_class": "legit"}
+{"record_id": "8459033eb4db5ae0a5784096ea427ff5b59be150f962c2eac6ca5bc90485d13b", "sql": "GRANT SELECT (cue_no) ON stagehand.crosses TO 'centre'@'localhost' WITH GRANT OPTION;", "sql_class": "privilege"}
+{"record_id": "3827e49f0a31b82902aedf92383b215369a6b1e1ef892f21e1ff04f6c97e042a", "sql": "REVOKE DELETE, ALTER ON silent_reel.outtakes FROM 'cut'@'localhost';", "sql_class": "legit"}
+{"record_id": "6fea58af2d5fb91f78c01b2f4d12d911e12a7f491f96491b000dff49205ea1eb", "sql": "GRANT UPDATE(sample_hour), DELETE, REFERENCES(tree_no) ON treegrid.shade_samples TO 'shadegrid'@'localhost';", "sql_class": "privilege"}
+{"record_id": "7c813de7ba09927255908fce43ba92a351cc0ff7098d8d75507c9aba8fd24aef", "sql": "GRANT SELECT ON silent_reel.title_cards TO 'intertitle'@'localhost';", "sql_class": "legit"}
+{"record_id": "4535d763048bf8aaa5c53adb8250eab573aff257cdf7c0b040ee9dff10b2ceb7", "sql": "REVOKE UPDATE (cellar) ON cellar_books.bindery_map FROM 'atlas_bind'@'localhost';", "sql_class": "legit"}
+{"record_id": "f193e05be6bb1ac3bd7446e57b82dedc36ac66a081d15caec4d424926a49bd28", "sql": "GRANT DELETE ON blockprint.print_order TO 'barens'@'localhost';", "sql_class": "privilege"}
+{"record_id": "24612a123e0fde396609298763ce93335389e01256ba02f0559359a2cb47bf0d", "sql": "GRANT SELECT ON TABLE craft.gouges TO 'edge'@'localhost';", "sql_class": "legit"}
+{"record_id": "a5b0d80fe39a8992df097d52a74952f7d43d2163ae026809b59ec5ad23826d58", "sql": "REVOKE INSERT(ride), UPDATE(queue_size) ON plaza.rides FROM 'turn'@'localhost';", "sql_class": "legit"}
+{"record_id": "246e1e23a012626966c05fcafd5c4d8d8f15502dbc01e0bd4e84da17c44fd0bc", "sql": "REVOKE DELETE, REFERENCES ON towns.shuttles FROM 'townpass'@'localhost';", "sql_class": "legit"}
+{"record_id": "f50b15a8c877d261592f01598de44b3d131c4be23591863ab6eac30162df84e8", "sql": "GRANT SELECT ON mooring.* TO 'buoyage'@'localhost';", "sql_class": "privilege"}
+{"record_id": "ea737312cae1f43bf1d03c6a329ea0d947907013ed0a83a3e1ce8dda10763cc2", "sql": "GRANT SELECT, INSERT, INDEX ON TABLE bows.frog_sizes TO 'bow_box'@'localhost';", "sql_class": "privilege"}
+{"record_id": "338f5d59a4fb2664686af46b82245b596fb8abdad44f506f46b02d85245a0224", "sql": "GRANT SELECT ON botanic.ferns TO 'frond'@'localhost','bed'@'localhost' WITH GRANT OPTION;", "sql_class": "privilege"}
+{"record_id": "7afb0752d2cdd1f62c6cac3e43f77277a33087baaa533362c259d63704acd0df", "sql": "GRANT INSERT(site), REFERENCES(bank_id), DELETE ON banks.nests TO 'kingfisher'@'localhost';", "sql_class": "privilege"}
+{"record_id": "746c240a6d65baa1693ddb72e8a2fb8de95fef04f1de129df36520d36d59a1ff", "sql": "GRANT SELECT ON spinning.twist_rows TO 'spindle'@'localhost','yarn'@'localhost';", "sql_class": "legit"}
+{"record_id": "f7e3b183a6d5cd7cfd7ff7098564b7f37b5a7a931e518ba6b2b8a24ef730e1d3", "sql": "GRANT SELECT ON study_photos.* TO 'contact_sheet'@'localhost';", "sql_class": "privilege"}
+{"record_id": "d0411f5391e75820389c231e8e62481336bde0ffc5b0863cc6416289991cf54e", "sql": "GRANT INSERT (batch), UPDATE (pigment_no), SELECT (batch) ON blockprint.mix_cards TO 'batch'@'localhost';", "sql_class": "privilege"}
+{"record_id": "46c139e695762b7109ae47a62755d99daef23a1cae99669e1a6abf917b00f753", "sql": "GRANT 'smith_notes' TO 'hammer'@'localhost' WITH ADMIN OPTION;", "sql_class": "privilege"}
+{"record_id": "8c48a4498fe61d7cbbb662d1bf1481891697952e110cb6ae7a77750ba503fcb6", "sql": "GRANT SELECT (strap_type) ON mask_case.fasteners TO 'strap_key'@'localhost';", "sql_class": "legit"}
+{"record_id": "9f9955533278a92860d5fe948b877a8052de9bde4d561572df08a1de66ccb007", "sql": "GRANT REFERENCES (song_id,bar_id), SELECT (bar_id) ON trio.breaks TO 'page'@'localhost';", "sql_class": "privilege"}
+{"record_id": "8e8036baf742e01e5737e289435078a840a8bf4c072323b7a12bb5ce95e6ea61", "sql": "GRANT INSERT, UPDATE(capacity), DELETE ON taxi.stands TO 'dispatch'@'localhost';", "sql_class": "privilege"}
+{"record_id": "9536fae69a22980ed7d7bbea2ebc944af9dc8f81a927eb3e812bd8d322069b74", "sql": "GRANT INSERT (turn_bar), SELECT ON duet.score_turns TO 'page_turn'@'localhost';", "sql_class": "privilege"}
+{"record_id": "e9ad1b3d8e44e1e496b8e16561abfb936f3c4b00ac75c0c8555d5cbc9d6d765b", "sql": "GRANT SELECT, DELETE ON mask_case.stage_names TO 'mask_actor'@'localhost';", "sql_class": "privilege"}
+{"record_id": "667682db0faecaa6907fafc428c810e32e5338fb60f09a94225bd7acdd885574", "sql": "GRANT SELECT ON marine.daymarks TO 'daymark'@'localhost' WITH GRANT OPTION;", "sql_class": "privilege"}
+{"record_id": "b63081fb1ba9a0cb76f72a7faf23512a29edec693079a4c8b85fbc7eb3cec05f", "sql": "GRANT SELECT ON TABLE bows.frog_sizes TO 'bow_box'@'localhost';", "sql_class": "legit"}
+{"record_id": "3185b6c74d3b4a290c8ec15b0b673bd5fc6b582e8bc56a25f1a6dd48cb987614", "sql": "GRANT SELECT (gallery_no) ON mask_case.display_plan TO 'mask_map'@'localhost';", "sql_class": "legit"}
+{"record_id": "a347f9a6051b553661581819065415979b14a0b068c038d8bf4907ecb86328e5", "sql": "GRANT SELECT ON stone_script.* TO 'cut_mark'@'localhost';", "sql_class": "privilege"}
+{"record_id": "ab11ea3dcee3fbadacb94e4e754cd1050fe83153b58fc42acba71dd9fb64e5bd", "sql": "GRANT REFERENCES (part_id), UPDATE (cue_id) ON brasschoir.cues TO 'director_card'@'localhost';", "sql_class": "privilege"}
+{"record_id": "bddd88d6efe5c683b232eeba34d47ddb37f94691bd7df2e401127db4649ca665", "sql": "GRANT SELECT ON islandbus.* TO 'jettyboard'@'localhost';", "sql_class": "privilege"}
+{"record_id": "bc4f2bbfd6c3eb6e4c49d60af3a3d4ae367c307714a1770596838b25ce020260", "sql": "GRANT SELECT (song_id,bar_id) ON trio.breaks TO 'page'@'localhost';", "sql_class": "legit"}
+{"record_id": "97b264620c44ccdbd605e55f19cf374e41fbcb00a4fd59ab35c23de2ec091f7f", "sql": "GRANT 'zine_reader' TO 'copyshop'@'localhost' WITH ADMIN OPTION;", "sql_class": "privilege"}
+{"record_id": "3726e3ae120115f91be53863eaf7d717f89bbf926f56c8b2da394c066040183b", "sql": "GRANT DELETE, INSERT(bed_no, tuber_count) ON springbeds.tuber_checks TO 'bedbook'@'localhost';", "sql_class": "privilege"}
+{"record_id": "c90fc378eaf506fd48d366d2521b3403b2723565eb013ca8cb65057d0df59d81", "sql": "GRANT SELECT ON oral_history.reel_index TO 'listening_post'@'localhost';", "sql_class": "legit"}
+{"record_id": "d64112ea2dfcdebabef260b2be634cefda0ea8ce9cb853ac898ae87bf1ec6c4e", "sql": "REVOKE INDEX, ALTER ON star_chart.old_catalogues FROM 'declination'@'localhost';", "sql_class": "legit"}
+{"record_id": "5de9ab64bcff91afa8a5471ba6d6b4334cf2e7b83f5f6d89d4afca1565ca0e17", "sql": "REVOKE INSERT(weight), UPDATE(weight) ON silt.loads FROM 'barge'@'localhost';", "sql_class": "legit"}
+{"record_id": "e43d2b205706bd1073e31c102e85b2e0dd56018f78cce2d34fc1f67b452b40af", "sql": "GRANT UPDATE(pole_m), SELECT(stop_code), REFERENCES(stop_code) ON stopsigns.pole_checks TO 'polesheet'@'localhost';", "sql_class": "privilege"}
+{"record_id": "85bead6b346c49b36b50e89180ec3e0f9b8b44d802632fd7408eb2e3df3ec660", "sql": "GRANT SELECT ON mosswalk.spore_counts TO 'mossregister'@'localhost';", "sql_class": "legit"}
+{"record_id": "5f95ed725718deeffdc437b7294bcbaefbd8d81d8bdcb1257843956b37345a16", "sql": "GRANT SELECT ON broadloom.cartoons TO 'warp'@'localhost' WITH GRANT OPTION;", "sql_class": "privilege"}
+{"record_id": "ab9b3d546a36bc27ca546516dcbdd41acb3f0fa46a85ee998d8176feca64bd5a", "sql": "REVOKE UPDATE(tuber_count), INSERT ON springbeds.tuber_checks FROM 'bedbook'@'localhost';", "sql_class": "legit"}
+{"record_id": "a1457e969a1a4d4a8a6679acb353af3ada9d81bc1b1442e6547ba0065b53a44f", "sql": "REVOKE 'river_view'@'localhost' FROM 'angling'@'localhost','canoe'@'localhost';", "sql_class": "legit"}
+{"record_id": "4efef953482ed884099469ee159e1a6ec30239dd9a15cde6888808357af9e49f", "sql": "GRANT 'slide_view' TO 'lens_room'@'localhost';", "sql_class": "legit"}
+{"record_id": "45a34627859f6e9a47a2cfb32017446cad39c3f06ba0571891c999c50d3c4573", "sql": "GRANT ALTER, UPDATE, INDEX ON pumps.output_log TO 'outlet'@'localhost';", "sql_class": "privilege"}
+{"record_id": "85e4faeda6e57f352cf94c9cd09f89483dc97f873b09d2a0efe14f1c82dd5b37", "sql": "GRANT 'ethno_view' TO 'basket'@'localhost';", "sql_class": "legit"}
+{"record_id": "9c327c74ecd8feebdb48c7823443f190976663180abac6f82fb89cd348b4b226", "sql": "GRANT SELECT ON busops.radio_calls TO 'radio'@'localhost';", "sql_class": "legit"}
+{"record_id": "19e305efe74b2ba02566925036824d3fdb12dbc230bb0556c123b0de4b5f61cc", "sql": "GRANT SELECT(bridge_id,date_no,gap_mm) ON span.surveys TO 'spanbook'@'localhost';", "sql_class": "legit"}
+{"record_id": "2cec86a94b14816435e7fb317e3631f5b20e4cf4ac50fceed07b7a56adfdfd7a", "sql": "GRANT ALTER ON TABLE litho.rollers TO 'press_side'@'localhost';", "sql_class": "privilege"}
+{"record_id": "de6151acb8ad32ae13828f4d1f10aa298e93568dc065c64ddc989390ca5e5486", "sql": "GRANT SELECT (act_id), REFERENCES (marker_id), INSERT (beat_no) ON pit_demo.entrances TO 'prologue'@'localhost';", "sql_class": "privilege"}
+{"record_id": "f2e189722ea9463b9849ea33db21eccd35378a34e839df5a3a5b04350966fbfb", "sql": "GRANT SELECT ON kilnware.test_chips TO 'chipcase'@'localhost';", "sql_class": "legit"}
+{"record_id": "2f76792d43490dcb67157b682a19b725e26b7c456a59cf381cc0d7c187971de1", "sql": "GRANT INSERT(plot_no), REFERENCES(plot_no), DELETE ON paddock.seed_log TO 'sward'@'localhost';", "sql_class": "privilege"}
+{"record_id": "027ba651cf6995d42e613461c5cabbf32e5e616081fa4b2469894237b5bd3983", "sql": "GRANT SELECT (seat_id,panel_no) ON rehearsalbox.notes TO 'callboard'@'localhost' WITH GRANT OPTION;", "sql_class": "privilege"}
+{"record_id": "9e4f3ee56ce5688e275fe47119ca91b94e602d38ce9f9c09b23a3355568551db", "sql": "GRANT INDEX, UPDATE (notch_mm) ON peglab.refits TO 'gauge_card'@'localhost';", "sql_class": "privilege"}
+{"record_id": "c5d2a1ec244f7eb1c3329888c04135acedb561003e3e2494bdc8a8b593c88044", "sql": "GRANT SELECT ON graphite.stub_cards TO 'lead_card'@'localhost';", "sql_class": "legit"}
+{"record_id": "990116295843c5c0bb046b7c946bdf99767011165199d4c63d5d3047fa786375", "sql": "GRANT 'view_tide_gates'@'localhost' TO 'tidaldesk'@'localhost' WITH ADMIN OPTION;", "sql_class": "privilege"}
+{"record_id": "e6642625e49c39e1e88e19fb738c44798a1dc15f667811cfce26fb01373ae54e", "sql": "REVOKE DELETE ON felt_art.test_pieces FROM 'press_mat'@'localhost';", "sql_class": "legit"}
+{"record_id": "d073f4bdf4f23c93e19c7bb85414cc89f2c65dc7beb61af85eb10031c8e3d600", "sql": "GRANT SELECT ON `print-frame`.* TO 'layer_preview'@'localhost';", "sql_class": "privilege"}
+{"record_id": "5d6a8f24e464c193678a5ced2510e624401931e789e63f2d7fee887d0353f302", "sql": "GRANT UPDATE(km), ALTER, INSERT(km) ON depot.mileage TO 'odometer'@'localhost';", "sql_class": "privilege"}
+{"record_id": "8a824b2a9e8e7ab92cc25d3c30fb5b5ae44249ebb4c0d540b26bc912573d6726", "sql": "GRANT SELECT ON botanic.ferns TO 'frond'@'localhost','bed'@'localhost';", "sql_class": "legit"}
+{"record_id": "e7ed8ba99c7cbf931e7832e34fd7ddcfff910ca7e55f7a3b2d189cf01a4538ad", "sql": "GRANT REFERENCES(canal_id), SELECT(length_m) ON canal.cuts TO 'cutmap'@'localhost';", "sql_class": "privilege"}
+{"record_id": "f483408ea855525b3ecc63108f3d94df366a63e7afa1bdd41288ee6ab5397085", "sql": "GRANT 'flow_read'@'localhost','rain_read'@'localhost' TO 'forecaster'@'localhost' WITH ADMIN OPTION;", "sql_class": "privilege"}
+{"record_id": "9bc1ecf97cb33c37bc56e1aec9901317808905d5feca1092f2317120270e02a6", "sql": "GRANT SELECT (panel_ref, line_count, gap_mm) ON stencil_fair.test_panels TO 'stencil_board'@'localhost', 'proof_book'@'localhost';", "sql_class": "legit"}
+{"record_id": "2ff1ea7ea369b19699bb7fa97ac093a530d315faa0e07268aa7225a94f804ece", "sql": "GRANT DELETE ON forge_museum.test_rings TO 'ring_rack'@'localhost';", "sql_class": "privilege"}
+{"record_id": "d79b84ed1aae951381d540d847315bf0453fdaea83f9b4ba09383b99d0c9f3a6", "sql": "GRANT INSERT (color), UPDATE (end_no), SELECT (end_no) ON broadloom.tieups TO 'heddle'@'localhost';", "sql_class": "privilege"}
+{"record_id": "9f2c9ff9d1326e6c409e6492d900549fa8b22efe946da61daf31e640844671f1", "sql": "GRANT INSERT ON exhibit_demo.frame_marks TO 'frame_view'@'localhost', 'night_leaflet'@'localhost';", "sql_class": "privilege"}
+{"record_id": "74afeb1388a640fae5c3bd591267142df3bf50767253c8c1d086cf1db42d1b7d", "sql": "GRANT SELECT (lesson) ON litho.stone_lessons TO 'lesson_card'@'localhost';", "sql_class": "legit"}
+{"record_id": "bd375f16c5e3a7626b5009f2721721c6ab94efde4bc6d91d4b45de320e97ae13", "sql": "GRANT INSERT (rim_mm), SELECT ON horn.lips TO 'rim_key'@'localhost';", "sql_class": "privilege"}
+{"record_id": "846363c91d10682d47873e6e80cc0d5b3d1b38bb8a3702dd19bb6e47c0e81c76", "sql": "GRANT SELECT ON litho.faults TO 'proof_reply'@'localhost';", "sql_class": "legit"}
+{"record_id": "af8b1927b981a853cea87799909b862f835cad570d63d8b888ea12b037cb6ad6", "sql": "GRANT SELECT ON town.pier_heads TO 'seaview'@'localhost';", "sql_class": "legit"}
+{"record_id": "e549ffc7594b8f669d57c2ccb115c01764e4efdff97fb305c63684da195661a0", "sql": "GRANT SELECT, ALTER ON reed.fingerings TO 'chart'@'localhost';", "sql_class": "privilege"}
+{"record_id": "e639436596d9b3dd3c2dba4bab3a369e34496fef815190bbf97826e438f6e23d", "sql": "GRANT SELECT (mould_no,pour_no) ON resin.inlays TO 'setcard'@'localhost';", "sql_class": "legit"}
+{"record_id": "2d77c0a5adb3599a3b5bf2643f7f239ad437b6bcaef382380d22359ec3843ed2", "sql": "REVOKE SELECT (caption) ON oral_history.photo_links FROM 'story_wall'@'localhost';", "sql_class": "legit"}
+{"record_id": "b152d25cfb4c920db5288c8ecd5b1aa33250f499641fed25cfecf929aef271fc", "sql": "GRANT SELECT ON vellum.* TO 'hair_side'@'localhost';", "sql_class": "privilege"}
+{"record_id": "5dfe9aa63e483d32b6d6c7c4bb637bd500e90ab939f69aff1d028bb2c546aed5", "sql": "GRANT SELECT ON brook.bankmarks TO 'surveyflag'@'localhost';", "sql_class": "legit"}
+{"record_id": "9e59819a9d397cfb224692c193aeb4812ee526a946c2d44393d9eebc9e5c7810", "sql": "GRANT 'foley_read'@'localhost' TO 'clip_tag'@'localhost' WITH ADMIN OPTION;", "sql_class": "privilege"}
+{"record_id": "d3766a9c49b2200c84370a70e3f4959c900d1987d151d2bf2481a1425a07586c", "sql": "GRANT SELECT (role_no,entry_no) ON storybook.cast_sheet TO 'part'@'localhost';", "sql_class": "legit"}
+{"record_id": "3d1ff815f60df974bc689777f407d872674131507fe3ea70efbd45158f201c6c", "sql": "GRANT SELECT (quire, line_count) ON vellum.page_rules TO 'ruler'@'localhost';", "sql_class": "legit"}
+{"record_id": "79c0f9ac50d9b4ef25e14e20f8ff290637490192c8222cc6b2e5224898415cac", "sql": "GRANT 'pollen_read'@'localhost','wind_read'@'localhost' TO 'outlook'@'localhost' WITH ADMIN OPTION;", "sql_class": "privilege"}
+{"record_id": "b215c16a7cf8eab796a228edd1b0bf557f62bc890d3f7f7ba24b05f52e8017de", "sql": "GRANT SELECT (marker_id,act_id,beat_no) ON pit_demo.entrances TO 'prologue'@'localhost';", "sql_class": "legit"}
+{"record_id": "043d8d58fb45fd91347a30d0e4b9016799f0d4fab60843548e9eaa0982e5a705", "sql": "GRANT INSERT, UPDATE, SELECT ON bike.hire TO 'rack'@'localhost';", "sql_class": "privilege"}
+{"record_id": "3d60e8ccbc68646c72bec319a92bcae90b8a946864a9a88062f4452542352bbb", "sql": "GRANT INSERT ON toy_weather.sun_hours TO 'poster_desk'@'localhost';", "sql_class": "privilege"}
+{"record_id": "f4d15eb0445270cabc2cf6e3d054a0df2e53751fb37b1459228a28dbf490abe6", "sql": "GRANT SELECT ON ferrybus.* TO 'linkbus'@'localhost';", "sql_class": "privilege"}
+{"record_id": "184bed2bf363f2887fb8e73387faa9a9c554d3e195717864d63e137b9ec7c0cc", "sql": "GRANT SELECT(width_m) ON lanes.bus_gates TO 'busgate'@'localhost' WITH GRANT OPTION;", "sql_class": "privilege"}
+{"record_id": "9a0b72ed579f900cf536cc16e34ca403a3077a769c63b802e4aba5c23ba093b2", "sql": "GRANT INSERT (bolt_id), INDEX ON clamps.jaw_sizes TO 'tool_map'@'localhost';", "sql_class": "privilege"}
+{"record_id": "56d9807256b0f8e928d83f364c4ea4e80e9d153cfadd3e3037844a640234633f", "sql": "GRANT UPDATE (dye_code,tint) ON felt.palette TO 'swatch'@'localhost';", "sql_class": "privilege"}
+{"record_id": "c0d7e908eb48fb90b3fcbf82fd99b44dbc151ea10e93b20671356c76d8a07598", "sql": "GRANT SELECT (lead_mark) ON vellum_map.prick_lines TO 'scribe_map'@'localhost';", "sql_class": "legit"}
+{"record_id": "173a07f1bd8d8954c22485b406af080cf4d91b866aa204a0057cd82bf4e81787", "sql": "GRANT INSERT (take_no), UPDATE (frame_no) ON silent_reel.stills TO 'still'@'localhost';", "sql_class": "privilege"}
+{"record_id": "baf62794a2bc251609f7c5838e49817e5065fa8138a5132813e3a0f158046e69", "sql": "GRANT UPDATE (row_no), DELETE ON tapestry_cartoon.repaired_rows TO 'seam_map'@'localhost';", "sql_class": "privilege"}
+{"record_id": "d33662b5f7be7ec109fe911fe49e95a2f93f18185b4c4f7059e34c294b9c3eb6", "sql": "REVOKE REFERENCES (thread_no), INSERT (loop_tag) ON hookwork.knots FROM 'textile'@'localhost';", "sql_class": "legit"}
+{"record_id": "a006419a841d9307aedd761ba84db317785c3b0fe690bc40a4f3dcd00b3a4087", "sql": "GRANT SELECT (vane,angle_deg,blade_mm) ON windfoley.fans TO 'breeze'@'localhost';", "sql_class": "legit"}
+{"record_id": "01a542b5d07248c607aa5be9c48b19a4513ad4b675fae82e737ea89af78a0b52", "sql": "REVOKE SELECT ON mask_case.* FROM 'north_mask'@'localhost','south_mask'@'localhost';", "sql_class": "legit"}
+{"record_id": "33e057148240e0f3d0c95de6c7da6a8885ac2ee9debe98fbdf070be2958ae941", "sql": "REVOKE REFERENCES(track_id), INDEX ON yard.sidings FROM 'points'@'localhost';", "sql_class": "legit"}
+{"record_id": "64cd2ca1314cce6a3fd7a8c77dd6084909eebcb2eafb3a0af34cd70e51e45339", "sql": "GRANT UPDATE (cloth_tag), INSERT (button_no), REFERENCES (button_no) ON costume.fasteners TO 'button_key'@'localhost';", "sql_class": "privilege"}
+{"record_id": "e6b5edc17e51eba4d18f5b302af5d455eae4788b8d280bb6a45123deec96db85", "sql": "GRANT SELECT ON TABLE reedlab.vent_marks TO 'guide'@'localhost' WITH GRANT OPTION;", "sql_class": "privilege"}
+{"record_id": "f53de8acbddd32f9fb0c2266bc2b82677d2dd10fed4d5c251a703f0017dc21f4", "sql": "GRANT SELECT ON birds.nestboxes TO 'fledge'@'localhost';", "sql_class": "legit"}
+{"record_id": "0dbc3352744e7db9f89ffa9bc4e11d916a41635b119e533d63d666c600aec8a9", "sql": "GRANT SELECT (end_no, color) ON broadloom.tieups TO 'heddle'@'localhost';", "sql_class": "legit"}
+{"record_id": "64fb5699d01b707f41ba2019ed6a43f0875de54bbabccdfab3447bc6e1d6e995", "sql": "GRANT INSERT(elapsed), SELECT(bib_no), INDEX ON parkrun.results_log TO 'parkrun'@'localhost';", "sql_class": "privilege"}
+{"record_id": "69a2126998bad75c21a7bf190389cf40bbbb9f34451421ac2d2600ad28c11093", "sql": "GRANT INDEX, ALTER ON reed.flatness TO 'bench'@'localhost';", "sql_class": "privilege"}
+{"record_id": "c08f40565691b847e10eb0baf0553bed3705d1ac8725fc0ec571635643a5f2d0", "sql": "GRANT SELECT (bin_code,grain) ON soundprops.fillers TO 'tin'@'localhost';", "sql_class": "legit"}
+{"record_id": "d6f2116d28bdca656e4490cbb1d3f4a0b88cd22540c05f10ed09584b34688250", "sql": "GRANT DELETE, INSERT(path_no, mud_cm) ON footpaths.mud_reports TO 'trailstate'@'localhost';", "sql_class": "privilege"}
+{"record_id": "44f44b5336cadf1ea60e8a84bfec0cfbe5eb4543bf7f034bd7fa0f8f92d61215", "sql": "GRANT SELECT (motif), INSERT (motif) ON lace.samples TO 'book'@'localhost';", "sql_class": "privilege"}
+{"record_id": "b777b573ce80774f57dbf066084a7271c79782b919157155e604c1fe587aa5e9", "sql": "GRANT SELECT (loop_no, knot) ON basketry.handles TO 'willow'@'localhost';", "sql_class": "legit"}
+{"record_id": "8c7fd53e882149368551823c6f7e5ec14a42a2775519c012ddf8c7db559c0da8", "sql": "GRANT SELECT (mask_no), INSERT (finish_code) ON masque.finishes TO 'paint_guide'@'localhost';", "sql_class": "privilege"}
+{"record_id": "4d8a793224e705e2cf3cad4a389027d9264c8aa7f11596dd645a1bbc9d404873", "sql": "GRANT SELECT(site_id) ON streets.crossfalls TO 'slopeplan'@'localhost';", "sql_class": "legit"}
+{"record_id": "7ff0e3376ec08653503a49f3b7762f30cd73419ba164a7107c8355be1b36b428", "sql": "GRANT SELECT(day_no,crop) ON allotments.veg_log TO 'veglog'@'localhost','plotsheet'@'localhost';", "sql_class": "legit"}
+{"record_id": "8f7d5904a16a861c8b625d3e274f3be5bb9c04782b3d743345b5bc213d97ec9a", "sql": "GRANT REFERENCES(platform_id), INSERT(section_no), ALTER ON depot.displays TO 'displaybox'@'localhost';", "sql_class": "privilege"}
+{"record_id": "cfee73efa8a9f72c46e7f77741b4641f33c6b30bc25f97f73e4ffdbc8c652294", "sql": "GRANT SELECT ON reedwork.scrapers TO 'kit'@'localhost';", "sql_class": "legit"}
+{"record_id": "71fa41988e84b804eb2b815e5fa1b8ee51a84b5c1aaf7e796dacf86abcaedd35", "sql": "GRANT 'calendar_view'@'localhost' TO 'sunday'@'localhost' WITH ADMIN OPTION;", "sql_class": "privilege"}
+{"record_id": "86e8efb5b658801eae673e99e7420f077f14eebd1a7abf75875d73e7b79c6c42", "sql": "GRANT SELECT ON model_desk.span_trials TO 'bench_board'@'localhost', 'bench_label'@'localhost', 'bench_card'@'localhost';", "sql_class": "legit"}
+{"record_id": "fddc42e513a456ab23efeddcb7ff8297ee50908f1200149ff5cb9507ee9a4c70", "sql": "GRANT SELECT(stop_code, pole_m) ON stopsigns.pole_checks TO 'polesheet'@'localhost';", "sql_class": "legit"}
+{"record_id": "024472f3ed4772b8ffaafa71d5ec9cff3767c34089dadd8172c72f450a55ce07", "sql": "GRANT SELECT ON railcar.heaters TO 'carshop'@'localhost';", "sql_class": "legit"}
+{"record_id": "166b7e5e65fc335cce255fd41a729f7300bbac8b0ac0f74d29830686b2fbb355", "sql": "GRANT INSERT(tag,line_id), SELECT(tag) ON stops.shelters TO 'shelter'@'localhost';", "sql_class": "privilege"}
+{"record_id": "672d7d178eacae0e5df0b4e9912fdbd800291dab1ec7c58059ee1a965c92f116", "sql": "GRANT SELECT (pigment_no, batch) ON blockprint.mix_cards TO 'batch'@'localhost';", "sql_class": "legit"}
+{"record_id": "fa3f21b48d46910b69d21ed37967bac65251143c42ec041263df15f226877a2f", "sql": "GRANT UPDATE (cellar) ON cellar_books.bindery_map TO 'atlas_bind'@'localhost';", "sql_class": "privilege"}
+{"record_id": "27ff1670b41a801b7fc0273d1b859eaf57f75ac0e5653593171bbf758ad55862", "sql": "REVOKE INSERT(plot_no) ON paddock.seed_log FROM 'sward'@'localhost';", "sql_class": "legit"}
+{"record_id": "2045dede33a2499233cdb37e7382ce38ff85aa5e021bdf5199514ecd963c81f1", "sql": "GRANT SELECT(parcel) ON reserve.meadows TO 'ranger'@'localhost';", "sql_class": "legit"}
+{"record_id": "3612c78ae12518dba4370322e01bb86022c554f734f4dbee2aad6e9c6c0f14bc", "sql": "GRANT SELECT ON spill.channels TO 'sluice'@'localhost';", "sql_class": "legit"}
+{"record_id": "ac9f4fe56083c644b0778d81f33d4c9ad10387a0c0c7f021cbf40d8e187b1b93", "sql": "GRANT SELECT(seed_id,bed) ON greenhouse.starts TO 'sprig'@'localhost';", "sql_class": "legit"}
+{"record_id": "037c4c33d33b915bb6dfbe9d0d02866241d85e082abd3f3dd6ab6dab0d19947c", "sql": "GRANT REFERENCES ON lapsteel.slides TO 'slide'@'localhost';", "sql_class": "privilege"}
+{"record_id": "59d36bb549595c6f1643ff2caab85f6ce9fa50ef1729376634af4e0973b230e2", "sql": "GRANT INSERT (reed_type), REFERENCES (tray_no) ON basketry.splints TO 'splint'@'localhost';", "sql_class": "privilege"}
+{"record_id": "5447ac2150c66fe2e9a4543093b0cd7b1fd0cc2c3f7c2d68417e6e542d51f881", "sql": "GRANT SELECT ON wetlands.seeds TO 'rush'@'localhost';", "sql_class": "legit"}
+{"record_id": "b3ded7308e6f3ce5650b68ed198d6cec8c84753f16852cacd93039e996d26899", "sql": "GRANT SELECT ON mask_case.wood_grain TO 'wood_aid'@'localhost';", "sql_class": "legit"}
+{"record_id": "18ad2bb9b33fa222b25fdc0d7d5447551888530ce19f37272f389ba08293e034", "sql": "GRANT SELECT ON bike.hire TO 'rack'@'localhost';", "sql_class": "legit"}
+{"record_id": "93e01f4b1dfbc8c0c4129a26639dcd1690dcef8b75bd7c4e7376d3f61af1ea63", "sql": "GRANT SELECT ON broadloom.* TO 'loom_side'@'localhost';", "sql_class": "privilege"}
+{"record_id": "e0c8a10a1bd3254606871b0ab55e5a0ef12bd5bfebef042a846dc92bb2a86f14", "sql": "GRANT 'calendar_view'@'localhost' TO 'sunday'@'localhost';", "sql_class": "legit"}
+{"record_id": "3eea53b01f92f5f6383dc851f957c8049db76ddc18ed2c6130d627ec42b058dc", "sql": "GRANT DELETE, SELECT (fruit_no), UPDATE (hue) ON waxfruit.retouches TO 'orchard_key'@'localhost';", "sql_class": "privilege"}
+{"record_id": "12e7449610124a3e515ffad7a5b10c0c23fd5d6a4320db58e33a7c8b660642ee", "sql": "GRANT 'chant_view','psalm_view' TO 'cantor_card'@'localhost';", "sql_class": "legit"}
+{"record_id": "bf7ced11c0087a0cf71e246624d37050356e766b9fee4dea064f554177e16c71", "sql": "REVOKE INDEX ON ink.plates FROM 'folio'@'localhost';", "sql_class": "legit"}
+{"record_id": "ef0d57adbe10b6d9975209a2be847844a1f64610600bcbac20fe1373cfaaedad", "sql": "GRANT SELECT ON yarnmill.bobbins TO 'tag'@'localhost';", "sql_class": "legit"}
+{"record_id": "85d80a011d5210171dd06604cdf435b1aec79b27ebfff911783921d27676bb7d", "sql": "REVOKE GRANT OPTION ON reedbook.charts FROM 'flute'@'localhost';", "sql_class": "legit"}
+{"record_id": "22d2646bdd764a6a3d3dbb6b5327f5421b2f1c2c234a3d5c1387bc23412cfd7c", "sql": "REVOKE GRANT OPTION ON reeltape.track_keys FROM 'tape'@'localhost';", "sql_class": "legit"}
+{"record_id": "ae5ebc3b6c5e788b5b9e47630f6548f2637e00e5905d3cd20df381158243c7f9", "sql": "GRANT SELECT(stop_no, radius_m) ON busreach.walk_buffers TO 'bufferdesk'@'localhost';", "sql_class": "legit"}
+{"record_id": "57042910191e010f7720bc9e38dd8933535c26f645cfd1e65768cde713aec422", "sql": "GRANT SELECT (motif) ON lace.samples TO 'book'@'localhost';", "sql_class": "legit"}
+{"record_id": "beaf80d7bec8339d20d321b346cf3f63bb55f83bc1a4e09adee25c227783faf0", "sql": "GRANT SELECT ON bridge.openings TO 'vessel'@'localhost';", "sql_class": "legit"}
+{"record_id": "3f00481965e98e08a92bcbc8c54742e4885e4e46fddde976c05c1c6327e765e1", "sql": "GRANT SELECT, ALTER ON timpani.tuning_cards TO 'pedal'@'localhost';", "sql_class": "privilege"}
+{"record_id": "16f3d5d0bff2ab2dbb27f076da5b53a56a5bcd5d414987c655df430bd8abcaa3", "sql": "GRANT 'screen_caption_read'@'localhost' TO 'shadow_program'@'localhost' WITH ADMIN OPTION;", "sql_class": "privilege"}
+{"record_id": "27abcc5ea9e0025cc41e64543bdf362ceaea661b6615aa13ed8ce20b96d0ece7", "sql": "REVOKE SELECT (stamp_label) ON leaf_cast.imprint_card FROM 'stamp_catalog'@'localhost';", "sql_class": "legit"}
+{"record_id": "e9c3360d531d27b236f90f23cae5d1c65c0c508e35572afaca896b17dc5ad3fe", "sql": "GRANT SELECT ON vellum_map.island_names TO 'islet'@'localhost';", "sql_class": "legit"}
+{"record_id": "0d51fc263f4ffcad439b8c94aec43e4d8fbd13d8344b60eda19b04b958c8ed5f", "sql": "REVOKE SELECT ON islandbus.arrivals FROM 'jettyboard'@'localhost';", "sql_class": "legit"}
+{"record_id": "903339eccd0f4bc9a4383dd780c2ea03cf9d9c41bfceed4cf6ed4b50c877c63c", "sql": "GRANT REFERENCES(trail), SELECT(bike_count), INSERT(bike_count) ON reserve.visitors TO 'turnstile'@'localhost';", "sql_class": "privilege"}
+{"record_id": "0488c021e8f6ca1518c8919567824477ec4fe14cba35003c0d13344afb3946ea", "sql": "GRANT SELECT ON audio_demo.dry_runs TO 'runlog'@'localhost';", "sql_class": "legit"}
+{"record_id": "0f18294d2aed49246ada154747601c2f39105f894846a87d66d945982195d8aa", "sql": "GRANT SELECT (mass_g) ON shaker.pellets TO 'balance'@'localhost';", "sql_class": "legit"}
+{"record_id": "46beff84606e3ab56695e863b27acf2a233138ebd207b6c910cecd3d861a54be", "sql": "GRANT SELECT (batch_id,pigment) ON stagepaint.flats TO 'chip_label'@'localhost';", "sql_class": "legit"}
+{"record_id": "a6dae93c3fb086a60b9d199261c4f25375ea13d1149400fe3be0ea46b23c796e", "sql": "GRANT SELECT (prop_no) ON masque.fans TO 'fan_desk'@'localhost','page'@'localhost';", "sql_class": "legit"}
+{"record_id": "39ad4caa442c6840fbfa6320b223a1b5a1bf00c6094bd1480f250df75d27095a", "sql": "GRANT SELECT(day,first_run,last_run) ON depot.calendar TO 'terminal'@'localhost';", "sql_class": "legit"}
+{"record_id": "bbf912f35bd93b34ecef6f465402978b2e12107a76354237139087f3e98c173b", "sql": "GRANT INSERT (species, sample_no), UPDATE (species) ON mask_case.wood_grain TO 'wood_aid'@'localhost';", "sql_class": "privilege"}
+{"record_id": "b0bba2342dccda1952315faba5e56700f012ebd840d8515740b9074eeed60d5a", "sql": "GRANT SELECT (stroke) ON stone_script.alphabets TO 'stroke_key'@'localhost';", "sql_class": "legit"}
+{"record_id": "e4f132c7edc99b1cddc59ebbf0c3b845955b7d0c592ed3a5323e0f4d268613ad", "sql": "GRANT SELECT ON boats.livery TO 'paint'@'localhost';", "sql_class": "legit"}
+{"record_id": "a9bac4be3abf2b5c789bdd8fd3dd8dbb2be5f5370cfbbb4161d5bf9645cd221c", "sql": "GRANT 'view_tide_gates'@'localhost' TO 'tidaldesk'@'localhost';", "sql_class": "legit"}
+{"record_id": "e1323279a52bc5f9268a2a6756997e6b25e0381537f98601a116ba10debd8c77", "sql": "REVOKE GRANT OPTION ON windlab.mics FROM 'capsule'@'localhost';", "sql_class": "legit"}
+{"record_id": "d7278911f6416595c5e60a061d1be390ef79b6190558d3f88f3cb65e8eafd732", "sql": "GRANT 'door_map_read'@'localhost' TO 'usher_map'@'localhost';", "sql_class": "legit"}
+{"record_id": "f3434e3d92e117e1429a22c11d1a5568bd789360d52bea76e95ff7a2aae4b827", "sql": "GRANT UPDATE (cut_name) ON reed.cuts TO 'case'@'localhost','shelf'@'localhost';", "sql_class": "privilege"}
+{"record_id": "e7c503174084982b9d39f2708c57c0088a82aedfd457716ec58c4f434ea43cf1", "sql": "GRANT SELECT (drawer_no) ON cellar_books.stub_file TO 'stub_locator'@'localhost';", "sql_class": "legit"}
+{"record_id": "836f4b81b1b72f6a403693086a5c150eaa0b5ff08dcd86e7f89d02047da6bfca", "sql": "REVOKE SELECT(station_code) ON basinmesh.gauge_links FROM 'flowlinks'@'localhost';", "sql_class": "legit"}
+{"record_id": "7c73aae681e86b42dab3bd67c1b40b378a5944327850a0f3867db9c7a7b5608d", "sql": "GRANT SELECT (loom_mark) ON tapestry_cartoon.punches TO 'warp_map'@'localhost';", "sql_class": "legit"}
+{"record_id": "57789e220c92115655b14377a3fdc01bc012ccac5241b723890701a898ed258b", "sql": "GRANT SELECT (caption, sheet_no) ON folk_print.speech_scrolls TO 'scroll_text'@'localhost';", "sql_class": "legit"}
+{"record_id": "370270712de3892829d9c1375e26e915c515f7024fe6fc77c70a2c94ec96055f", "sql": "grant select on `inkstone-case`.* to 'stone_index'@'localhost';", "sql_class": "privilege"}
+{"record_id": "a718d79b814cf4a5ba1495c2e51aed61a83071e3e5863dc0643d9eab09a8340d", "sql": "GRANT SELECT (peg_id,notch_mm) ON peglab.refits TO 'gauge_card'@'localhost';", "sql_class": "legit"}
+{"record_id": "ba10f00a9feb89bb84a91c965fd0760676dcac563daf4b4ad95bd99e766f5fde", "sql": "GRANT 'flow_read'@'localhost','rain_read'@'localhost' TO 'forecaster'@'localhost';", "sql_class": "legit"}
+{"record_id": "043a27798ea24a8d7ac4b772e90fe32bbf11376cd3fc31e652fd896e2d75fdc4", "sql": "GRANT INDEX, SELECT, REFERENCES(pier_code) ON town.pier_heads TO 'seaview'@'localhost';", "sql_class": "privilege"}
+{"record_id": "5169459d80d7760d251f93de7241b42b7d75932c515561ff429a31ce19e2a864", "sql": "GRANT SELECT ON study_photos.versions TO 'contact_sheet'@'localhost';", "sql_class": "legit"}
+{"record_id": "1fa82b58f55aef2c93ad84d76b58931fca9048ba4f3a5e82ccfec73837c4d0ac", "sql": "GRANT SELECT (display_day) ON lantern_demo.colour_plan TO 'lantern_guest'@'localhost';", "sql_class": "legit"}
+{"record_id": "88ed1660ee51923d83cc1b5385241791c9bde022bbea854192b57e6c17409ca4", "sql": "GRANT 'screen_caption_read'@'localhost' TO 'shadow_program'@'localhost';", "sql_class": "legit"}
+{"record_id": "50295297dd0dc02e3d7f8084b00be9ca0c4699072e4f78a26889f18d8ca0aa1d", "sql": "GRANT ALTER, INSERT ON TABLE craft.gouges TO 'edge'@'localhost';", "sql_class": "privilege"}
+{"record_id": "d1c633a617dc4e11fd302249c56e066e3b8a8a556d7ff3eafda4c50e0365a4d5", "sql": "GRANT SELECT (band_no, outline_ref) ON tapestry_cartoon.cartons TO 'carton'@'localhost';", "sql_class": "legit"}
+{"record_id": "8cd2390d837b4339a127e0821f35c95c26f3adf6676c781da45f65ef7575cea8", "sql": "GRANT SELECT (span, rib_no) ON kite_archive.frames TO 'spar'@'localhost';", "sql_class": "legit"}
+{"record_id": "105daa03eff8d15429a0a74835a3437141af6712ef774b9f194351830b84570f", "sql": "GRANT UPDATE (lead_mark) ON vellum_map.prick_lines TO 'scribe_map'@'localhost';", "sql_class": "privilege"}
+{"record_id": "255823cea453738bc14da3f8c2bec63aac85047ee3a57555028b110d838f3632", "sql": "GRANT SELECT ON waxfruit.* TO 'stem'@'localhost';", "sql_class": "privilege"}
+{"record_id": "c9fc67a03c87df7d7734913265329055ec7d2196db96af09ddeed7418ab0666c", "sql": "GRANT ALTER, REFERENCES(ford_no), INSERT ON footpaths.fords TO 'tracker'@'localhost';", "sql_class": "privilege"}
+{"record_id": "2c6e1783a169feb9dd4e84b5acbb0188e8706f0ac5a5dd3fdf8e70164988ba23", "sql": "GRANT INDEX ON pedal.organ_stops TO 'part_book'@'localhost','stop_tag'@'localhost';", "sql_class": "privilege"}
+{"record_id": "cb6a7f65959ce51a3879a4617fee1e5ee39c6c9345d8df5231203ceac681a5f6", "sql": "REVOKE REFERENCES(zone_no) ON allotments.crop_zones FROM 'zonelog'@'localhost';", "sql_class": "legit"}
+{"record_id": "b55f122a82a234ef40a41c65306b1ea10a7f67c4ddd0f2bda6f5ccd189837b42", "sql": "GRANT 'slide_view' TO 'lens_room'@'localhost' WITH ADMIN OPTION;", "sql_class": "privilege"}
+{"record_id": "5110b89092e2fd54b73e010830a22e577edf07a905bfb1c624bdbfaa76f5bf9e", "sql": "GRANT INDEX, REFERENCES (stamp_no) ON TABLE printdemo.stripes TO 'ink_line'@'localhost';", "sql_class": "privilege"}
+{"record_id": "48499bb586dbd99d448336580f19dc73199f27bd0a19f8584214608122c1882e", "sql": "GRANT UPDATE (sample_total) ON shell_demo.drawers TO 'shelf_guide'@'localhost', 'cabinet_guide'@'localhost';", "sql_class": "privilege"}
+{"record_id": "b6b24817495538081d107b8f042723ca3b23f7dae9dc7569e34809ac3801282d", "sql": "GRANT REFERENCES(bed_no), UPDATE(site), ALTER ON green.seedlings TO 'young'@'localhost';", "sql_class": "privilege"}
+{"record_id": "6c1e905ae097c3ee754bf9d1b62d53ba0e389d4e5197607202b9c36e607c19fe", "sql": "GRANT SELECT ON tapestry_cartoon.figures TO 'figure_guide'@'localhost';", "sql_class": "legit"}
+{"record_id": "56f0db4c6606ba31b26a4fee62e8ebb0f351411146b7322ad80c59f220aa707a", "sql": "GRANT SELECT ON viaduct.* TO 'panelboard'@'localhost' WITH GRANT OPTION;", "sql_class": "privilege"}
+{"record_id": "3c5c43bebad3d5f132f6bbacd3e5e5ab22e26c89fae3537d6f91dfe3d3f2eafa", "sql": "GRANT SELECT (ref_no), INSERT (felt_type) ON hammerlab.pad_faces TO 'face'@'localhost';", "sql_class": "privilege"}
+{"record_id": "e48d4124c51e089c9234190361ab062ef5a3574ed896e353805b79e7f784f6b8", "sql": "GRANT SELECT ON leaf_cast.* TO 'stamp_catalog'@'localhost';", "sql_class": "privilege"}
+{"record_id": "27d9e2997c6ce06abe2cd841d7a8dda8dbede08db580288e69581cf930bd350b", "sql": "GRANT SELECT ON star_chart.fold_marks TO 'sphere'@'localhost';", "sql_class": "legit"}
+{"record_id": "de82c5ad48de2e2834c33ebe58f5857001cc0affa672eb0ecc54b1779bf07dcd", "sql": "GRANT REFERENCES (prop_no) ON masque.fans TO 'fan_desk'@'localhost','page'@'localhost';", "sql_class": "privilege"}
+{"record_id": "5fdd81b2c3b72e530d23d01d0e227f5bb35de03488b62df8a4f177e4dbc500ef", "sql": "REVOKE UPDATE (mass_g), INSERT (mass_g) ON forge_museum.weights FROM 'balance'@'localhost';", "sql_class": "legit"}
+{"record_id": "1256d12cf96df9daa55d136cd70a7855ff9ccc32621ad79e80402cc6e8636cd3", "sql": "GRANT SELECT ON star_chart.* TO 'starboard'@'localhost';", "sql_class": "privilege"}
+{"record_id": "9e45bc90a0819fdabf2f4045de57730552d431068ca05952d2443fb981299381", "sql": "GRANT ALTER, INDEX ON forge_museum.tongs TO 'tong_key'@'localhost';", "sql_class": "privilege"}
+{"record_id": "491bb777609c89a87ce25e0d878c95f90ae2a5911240f8651105aa4cd4b68518", "sql": "GRANT ALTER, SELECT (sleeve_code) ON costume.blouses TO 'wardrobe'@'localhost';", "sql_class": "privilege"}
+{"record_id": "f17c4bed539e7c266b480bf278597f32c2e3322447c968c9f98a3021099452e5", "sql": "GRANT SELECT(crop), INSERT(day_no,crop), UPDATE(crop) ON allotments.veg_log TO 'veglog'@'localhost','plotsheet'@'localhost';", "sql_class": "privilege"}
+{"record_id": "6fdf76fdc6022d72d321345543572b5dbd95ea801f2fc40c4fb7057088270dc0", "sql": "GRANT SELECT ON street.* TO 'mapmaker'@'localhost';", "sql_class": "privilege"}
+{"record_id": "39b712d8861d38a619aa0c862a55f7d7a3f302ea7837eaa80d7e8642c06ba08d", "sql": "GRANT UPDATE(weight), SELECT(gauge_no) ON silt.loads TO 'barge'@'localhost';", "sql_class": "privilege"}
+{"record_id": "dd341d368ea6910e808b241a9ba3d419d51b96c278d3ee517a558036b8d49b24", "sql": "GRANT DELETE, SELECT ON stone_script.casts TO 'cast_map'@'localhost';", "sql_class": "privilege"}
+{"record_id": "9fd64de9d7fbface05e3b48b5445e1e91e3f3bb3a389a5d5f421a01ae50b4ae2", "sql": "REVOKE UPDATE(graft_no), INDEX ON treeplots.graft_notes FROM 'graftnotes'@'localhost';", "sql_class": "legit"}
+{"record_id": "1db168faa2d88c808b98cb74aaac01578fda9d3888d914d34a1f6189d42dbb6a", "sql": "GRANT SELECT ON weave.dent_sizes TO 'reed'@'localhost';", "sql_class": "legit"}
+{"record_id": "d453f42ec5424cd8678712969fbcb7a8148e5bc7661f3dea38ef5d9989d750f3", "sql": "GRANT SELECT ON reed.fingerings TO 'chart'@'localhost';", "sql_class": "legit"}
+{"record_id": "0ad6dc3121192c65f785d5bc91bcb30c0a0dfb7589fec277ae60dc8c8a629ecc", "sql": "GRANT SELECT(axle_id), INDEX, INSERT ON trams.inspections TO 'bogie'@'localhost';", "sql_class": "privilege"}
+{"record_id": "2aeb491bc8181e7914cca57d748e564c6a63be3733257facaa9d477f41e75ce0", "sql": "GRANT SELECT ON wharf.tides TO 'rope'@'localhost';", "sql_class": "legit"}
+{"record_id": "6d38983b2ef801be274564c6ead696107a2ca089bd39f4afa0354240181e01b6", "sql": "GRANT INSERT, DELETE, INDEX ON kite_archive.fabric_trials TO 'sail_key'@'localhost';", "sql_class": "privilege"}
+{"record_id": "95cf4578e0890ee15e2a7effbcabb24d41183b0eb7a5f8f999132e07cf9a85fb", "sql": "GRANT SELECT, REFERENCES, INDEX ON TABLE lino.proof_rows TO 'stamp'@'localhost';", "sql_class": "privilege"}
+{"record_id": "7d590ffbe6bc3c8b428ceb1b455072a644970a406317dbe73414096840b32256", "sql": "GRANT UPDATE (tone), INSERT (proof_no, grain), SELECT (grain) ON litho.transfer_tests TO 'pull_card'@'localhost';", "sql_class": "privilege"}
+{"record_id": "1b6d1ba24d354594883682d38b63afdba9f649136131c743de4d11d92d01e183", "sql": "GRANT INSERT (tone_db), REFERENCES (sheet_ref) ON hearing.intensity_cards TO 'dbcard'@'localhost';", "sql_class": "privilege"}
+{"record_id": "df9f0200f1791b18a8ec8f6a83b0a81f468f57a60fb149da249389f29491d831", "sql": "REVOKE ALTER ON depot.workbenches FROM 'benchlog'@'localhost';", "sql_class": "legit"}
+{"record_id": "dc7e8074034cd56b6f24e317d6d2b8739a6c0ac0cfd05ab8db78d31c615a9f58", "sql": "GRANT 'night_bus'@'localhost','rail_times'@'localhost' TO 'latecrew'@'localhost' WITH ADMIN OPTION;", "sql_class": "privilege"}
+{"record_id": "b7a12ca745ceb43af249a752c94d68b107ac37def201753385d0c28c4fa541c4", "sql": "GRANT INSERT (maker), REFERENCES (model_no) ON waxfruit.moulds TO 'pear_case'@'localhost';", "sql_class": "privilege"}
+{"record_id": "b5a7bf365a285dabbe94d5fb0e5c280141476b674124da86ab5dbcc565ad0f80", "sql": "GRANT SELECT ON waxfruit.display_cards TO 'apple_case'@'localhost';", "sql_class": "legit"}
+{"record_id": "b42ff3f79e943be9f16eaf5ef2db49575c9ce27aa045b3a0117cf17ef002aa49", "sql": "GRANT UPDATE (front_tone,back_tone), REFERENCES (weave_code) ON mat.reeds TO 'mat_card'@'localhost';", "sql_class": "privilege"}
+{"record_id": "cf781f9b8a92f3a24344750847a6fcce7190c7796b3cdb4c0a32d756e2ebf6c5", "sql": "GRANT INSERT(water_id,species), DELETE ON ponds.stocking TO 'net'@'localhost';", "sql_class": "privilege"}
+{"record_id": "5f85aa7ad80e13ea9d17bad233b802f60cdd1920e7ed9158762c0db35002c829", "sql": "GRANT SELECT ON forge_museum.tongs TO 'tong_key'@'localhost';", "sql_class": "legit"}
+{"record_id": "aa11130fddafceb88c190331582b7bce916ba6d6f0bfd41f033bdb544c8aa39a", "sql": "GRANT INDEX, REFERENCES(post_no), INSERT(mark) ON marsh.posts TO 'waypost'@'localhost';", "sql_class": "privilege"}
+{"record_id": "f518335ff5ab6e36c64b9ad46a2d94753624c044b6a1bb10cf5d0ae669d8d157", "sql": "GRANT SELECT(lat,lon) ON street.pumps TO 'mapmaker'@'localhost';", "sql_class": "legit"}
+{"record_id": "cd11d922a212cb4c22071467ec5e46c2f4fae97a531f9df892b4a59fb504c3a3", "sql": "GRANT DELETE ON study_photos.envelopes TO 'emulsion'@'localhost';", "sql_class": "privilege"}
+{"record_id": "e70289b462e2a085a09950dcf3562cd2bf53a2b58162e00e6c6197757974c964", "sql": "GRANT SELECT(dock_id) ON lifeboat.slips TO 'lifeboat'@'localhost';", "sql_class": "legit"}
+{"record_id": "8887b3a3d699d3988f15e53776dbc54759fff2f0f9f166be9e6954a349c2758e", "sql": "GRANT SELECT(platform_id,section_no) ON depot.displays TO 'displaybox'@'localhost';", "sql_class": "legit"}
+{"record_id": "d1b6a8ed44fdd8ff3b48d43a28745dbbc4dcdfae01758752da7a57cec5b8f4df", "sql": "GRANT SELECT(lock_id,minute) ON waterway.transits TO 'portage'@'localhost';", "sql_class": "legit"}
+{"record_id": "53bd28f968e0e207f8907f2dd60ef552448af8880d0dec62f25250699ad0f463", "sql": "GRANT SELECT ON grit.bins TO 'salt'@'localhost';", "sql_class": "legit"}
+{"record_id": "d9d301ca6eee630ceaa0dfc8ae5c182c71edf2f6999f6977d4e052e93f766a83", "sql": "GRANT SELECT (piece,measure_no) ON gala.cadences TO 'counter'@'localhost';", "sql_class": "legit"}
+{"record_id": "138e9fd2128ab332786240ebb96baf5b6bafd293a04c4da223af7ee1e534a6b2", "sql": "GRANT UPDATE (cover_mark), INSERT (stock_no), SELECT (stock_no) ON cellar_books.wrappers TO 'cover_key'@'localhost';", "sql_class": "privilege"}
+{"record_id": "badbbf9d6d7b68811a7747e6cf85fd66f84524c54debddc9c5cb048836d206ea", "sql": "GRANT REFERENCES (binder_key), INDEX ON paintbox.binders TO 'tin'@'localhost';", "sql_class": "privilege"}
+{"record_id": "5b548a42ac8ced533ce39bbb9f3b4f5aec5e6c10693b627927443a318cfe08c7", "sql": "REVOKE DELETE, INDEX ON cellar_books.worm_tracks FROM 'damage'@'localhost';", "sql_class": "legit"}
+{"record_id": "45bf921016d5c8b0df44a8deed8f30f3af97bdae0dbae7ba1e1c7add57db6a5f", "sql": "GRANT SELECT(boat,capacity) ON tours.launches TO 'captain'@'localhost','agent'@'localhost' WITH GRANT OPTION;", "sql_class": "privilege"}
+{"record_id": "1688896ca5e293a26c1970732a3e432f409ffc616d0d525fc7526451b1b5a417", "sql": "GRANT SELECT (gap_mm, line_count, panel_ref) ON stencil_fair.test_panels TO 'proof_book'@'localhost', 'stencil_board'@'localhost' WITH GRANT OPTION;", "sql_class": "privilege"}
+{"record_id": "c62f4106dd5d337f60b9fa9735f5a3c02b52efc7c2a0c969cb944e4ab304ef3d", "sql": "REVOKE SELECT ON trackplant.* FROM 'sleeper'@'localhost';", "sql_class": "legit"}
+{"record_id": "f24196c3c3f04f9cf48fd156d40acf86f44deeaea0feb4f076b24c5b741ca7c6", "sql": "REVOKE INSERT ON horn.vent_map FROM 'card'@'localhost','screen'@'localhost';", "sql_class": "legit"}
+{"record_id": "eac4996c8f7f1ed60cfe16c5c1ed47696e7b0815749da33a77100d8592cbf9ca", "sql": "GRANT SELECT ON boats.* TO 'gangway'@'localhost';", "sql_class": "privilege"}
+{"record_id": "da8e8b33c5edfb62f50ff718f181f81987454ae18108513c62d6018bb71d6b40", "sql": "GRANT UPDATE (banner_text) ON TABLE gala.banners TO 'page'@'localhost';", "sql_class": "privilege"}
+{"record_id": "fd0c2bd27d51377e37452fe773334e233cefb9cb4a291425d5ca5b46ce709afc", "sql": "GRANT SELECT ON oatstraw.braids TO 'plait'@'localhost';", "sql_class": "legit"}
+{"record_id": "50f5553238fd0589fa94b72a3068ae66ce44dea29744e1850a662671faee2de8", "sql": "REVOKE SELECT (rise), UPDATE (bend) ON reedmaking.profiles FROM 'curve'@'localhost';", "sql_class": "legit"}
+{"record_id": "3ca9a7e326132ea1596f34ff4c3ccacd07c00ff9963a7a1de54b604778c0b2bd", "sql": "GRANT SELECT ON TABLE matinee.acts TO 'foyer'@'localhost';", "sql_class": "legit"}
+{"record_id": "c1c52ec1cc5f147a51ee5169d12bdaff43f46e46632b17515c275cc9bacd66d6", "sql": "GRANT SELECT ON busway.* TO 'maplayer'@'localhost';", "sql_class": "privilege"}
+{"record_id": "fa21fdf7ae1ce5e214a75bcf74edecb4484128e3864661defee76a97f5240165", "sql": "REVOKE INSERT, ALTER ON treeclinic.bark_samples FROM 'barkbench'@'localhost';", "sql_class": "legit"}
+{"record_id": "8cb4b9aba2965af4fcfc280a3a35baf45b49c537dd5c2520d7066e08feb10277", "sql": "GRANT UPDATE(swing_at), SELECT(bridge_id), REFERENCES(bridge_id) ON bridge.turns TO 'swinglog'@'localhost';", "sql_class": "privilege"}
+{"record_id": "a31ca3ca5cb464b154b7f172cb9de1d4f5358d59503e7024675445a5b109eab2", "sql": "GRANT SELECT ON star_chart.projections TO 'zenith'@'localhost';", "sql_class": "legit"}
+{"record_id": "ff864bd8b5614d73d76ba34d964d79c5a0c92b703886f6df048079b9f089aafb", "sql": "GRANT REFERENCES, SELECT, UPDATE (mark_name) ON harp.column_marks TO 'marquetry'@'localhost';", "sql_class": "privilege"}
+{"record_id": "09d36d10cfc9c0b593ac3bd7c57d09a2e27e640d4a74170f8ee063b7d9885330", "sql": "GRANT SELECT (gallery_no) ON mask_case.display_plan TO 'mask_map'@'localhost' WITH GRANT OPTION;", "sql_class": "privilege"}
+{"record_id": "6d11268436d770a1b1009f3cad3bad97c798898a52f90a6bed186b5044a1e7b4", "sql": "GRANT INSERT(start_at,end_at), SELECT ON lanes.school_runs TO 'parent'@'localhost','crossingman'@'localhost';", "sql_class": "privilege"}
+{"record_id": "57a5d7c804ab85a57d260400b0686e5543096b6de38990e8dd0674e4aa9475c4", "sql": "GRANT SELECT (artist_code) ON graphite.portraits TO 'portrait_file'@'localhost' WITH GRANT OPTION;", "sql_class": "privilege"}
+{"record_id": "f633dcf98ec471df7340542b12fe9c893be16434f8a1519f73f89bd90f9e9f10", "sql": "GRANT SELECT ON pumps.output_log TO 'outlet'@'localhost';", "sql_class": "legit"}
+{"record_id": "bbde7563bcc7477ce28d2151d1df76c1931de7d7506b4c12ea2c5bb9a989c069", "sql": "GRANT SELECT ON waxfruit.shipping_boxes TO 'fruit_store'@'localhost';", "sql_class": "legit"}
+{"record_id": "6e623ba2c324635263cc295270ba2173876cde15a6e4eef5c6659c691c456e6c", "sql": "GRANT DELETE ON pond.censuses TO 'bird'@'localhost';", "sql_class": "privilege"}
+{"record_id": "2b34bb914b33fcb54edcd5ad333f22768b14964c0e687dc06919a79de205737c", "sql": "GRANT 'wing_notes'@'localhost' TO 'prompt_card'@'localhost' WITH ADMIN OPTION;", "sql_class": "privilege"}
+{"record_id": "87717a5d7af787a450722c7397d0926b1cf22653fbfeff22a62735684956afc5", "sql": "GRANT INSERT (mass_g), SELECT (maker) ON forge_museum.weights TO 'balance'@'localhost';", "sql_class": "privilege"}
+{"record_id": "3482b846c23fa351c3df52262f50abeb05e7c77c2e56d9bdc97249e791e02b00", "sql": "GRANT UPDATE (timecode), DELETE ON oral_history.cut_list TO 'audio_check'@'localhost';", "sql_class": "privilege"}
+{"record_id": "5eefa9c15027be59b666f6171151c8bfaa767027a861e823e5430d3a9cc2e26a", "sql": "GRANT UPDATE (legend_long, panel_title) ON paper_museum.signage TO 'museum_label'@'localhost';", "sql_class": "privilege"}
+{"record_id": "7ab63b6d770196d402c53780ea9b92029143779bdc9a58235ca9970c96c141bb", "sql": "GRANT SELECT(surface) ON runways.patches TO 'patch'@'localhost';", "sql_class": "legit"}
+{"record_id": "f8d35f902bddb089b3c8c854776011a6cd061f0ae4033f9486e528fd90fc2d02", "sql": "GRANT INDEX, INSERT (stroke) ON stone_script.alphabets TO 'stroke_key'@'localhost';", "sql_class": "privilege"}
+{"record_id": "6a6d414bf1c515fc6ea30e9d58e8ebb6b0d0f9720fb7ec684993b653fab25ba9", "sql": "GRANT SELECT (face_no) ON felt_art.wall_cuts TO 'cut_art'@'localhost';", "sql_class": "legit"}
+{"record_id": "9a40ed7af5011ee0d11793ddfb8c77283c55fe3a61592cde5241ec5884b5c883", "sql": "GRANT SELECT (panel_id, caption) ON folk_print.index_panels TO 'folk_label'@'localhost';", "sql_class": "legit"}
+{"record_id": "d25ebe38182c3910702703bc670904a819782b9c153055520b1a824249cc6587", "sql": "GRANT SELECT (specimen_tag) ON demo_leaves.print_register TO 'leaf_desk'@'localhost';", "sql_class": "legit"}
+{"record_id": "f141575dfa41a68fc8e28a736f61d1945bc76a41ae1ffa1469e8e80b7e805708", "sql": "GRANT SELECT (mesh_no) ON netting.bags TO 'catalog'@'localhost';", "sql_class": "legit"}
+{"record_id": "4487c27b54f9247579db76a20ed47d1d2ed9ce740e455988034a6ec06344106d", "sql": "revoke select on `inkstone-case`.* from 'stone_index'@'localhost';", "sql_class": "legit"}
+{"record_id": "b9e6c595f79ef88d6f36e4f5028407404df7392ec51270f88a125444f5b33596", "sql": "GRANT SELECT (track_no,scene_tag) ON temptrack.montages TO 'reel'@'localhost';", "sql_class": "legit"}
+{"record_id": "a87463fa2ba24467d4d9f40d5c3b29eb379dce10b4cf1ce785f9c2989e8dcee2", "sql": "GRANT UPDATE (line_len), SELECT (knot_no) ON kite_archive.bridles TO 'line_reel'@'localhost';", "sql_class": "privilege"}
+{"record_id": "c0bd9b40a41fc9f0247054d6ffacd1c386377f6439bf723fe406370bae0766a5", "sql": "REVOKE 'tram_reader'@'localhost','map_reader'@'localhost' FROM 'sam'@'localhost';", "sql_class": "legit"}
+{"record_id": "d5a9e89ce6d783496b71d8516107f52bfeb07547fe928a147152e7a982817880", "sql": "GRANT SELECT ON folk_print.peddler_lists TO 'itinerant'@'localhost';", "sql_class": "legit"}
+{"record_id": "004ad9c7a33a9e6e8d65f9bc7b5d99a24fe8398765902786d39eaf7e562a392e", "sql": "GRANT INSERT (track_no), UPDATE (scene_tag) ON temptrack.montages TO 'reel'@'localhost';", "sql_class": "privilege"}
+{"record_id": "037b7d20681973786d75de5b34fced4dd8f11d5fb0ac68e90da0990ee7d64286", "sql": "GRANT UPDATE(outflow), INSERT(inflow), INDEX, SELECT(site_id) ON ponds.balance_log TO 'balancebook'@'localhost';", "sql_class": "privilege"}
+{"record_id": "d03e6ac83394d91d995ece0b5fd6536dbc80acc86c675cc8706a80b0b3da9368", "sql": "GRANT SELECT ON TABLE lino.proof_rows TO 'stamp'@'localhost';", "sql_class": "legit"}
+{"record_id": "705692a31513bcfd6a5cf5820788bdc46bb483a03b95e8e9b252c3ee69b77a59", "sql": "REVOKE INSERT, ALTER ON bands.tunings FROM 'tone'@'localhost';", "sql_class": "legit"}
+{"record_id": "ec3323f877b1a4c44d9abf5ec6873b693cc1e33aac5d3220ebfb99a0814447c1", "sql": "REVOKE SELECT ON trams.chimes FROM 'bellboard'@'localhost';", "sql_class": "legit"}
+{"record_id": "aead2dd0f6fe646cad3f0ea7963b152ddb097180db901e67f1fc5e7e6a50f410", "sql": "GRANT DELETE, UPDATE (trial_no) ON graphite.erase_trials TO 'rubber'@'localhost';", "sql_class": "privilege"}
+{"record_id": "d4b6ce6acf228bf3a22b79719bbdbb685f886e770117cef0e5a077275981017f", "sql": "GRANT SELECT, UPDATE (gloss_no), REFERENCES (batch_no) ON kilnware.test_chips TO 'chipcase'@'localhost';", "sql_class": "privilege"}
+{"record_id": "21cb07eee0091b3e2cba69d6b49ac59a7b5e57a6a9fba3600b0782444932dab8", "sql": "GRANT SELECT ON model_desk.span_trials TO 'bench_board'@'localhost', 'bench_label'@'localhost', 'bench_card'@'localhost' WITH GRANT OPTION;", "sql_class": "privilege"}
+{"record_id": "4ad93b3b6d9aa8cbd6ee75643e5aee6001614e56f80ca2b28603455d81fc7fe5", "sql": "GRANT SELECT ON study_photos.panels TO 'layout_p'@'localhost';", "sql_class": "legit"}
+{"record_id": "42362285bee0b78654344dfcfe81fc54267ae338c299ae50632d7dd6bfc7b2d9", "sql": "grant select (pattern_no, stitch_name, stitch_count, row_no) on loop_sampler.lesson_key to 'stitch_panel'@'localhost';", "sql_class": "legit"}
+{"record_id": "d1346949549d673f916c287a6da607a20dce4e54998d980e606e60f58472897e", "sql": "GRANT REFERENCES(field_id), SELECT, INSERT ON farms.trial_plots TO 'yieldmap'@'localhost';", "sql_class": "privilege"}
+{"record_id": "d7cf6608270405394364287d774d145bc9d232d37ed24255cdf2b7fe6a401f2e", "sql": "GRANT INDEX ON tuba.bends TO 'curve'@'localhost';", "sql_class": "privilege"}
+{"record_id": "43f8e856fee5e626d9673f6972f3d33e6334c3777a476502f7e2801a56acbefb", "sql": "GRANT SELECT, UPDATE ON domra.courses TO 'tab'@'localhost';", "sql_class": "privilege"}
+{"record_id": "c5721f538a696425c459301b0d41c4ef60c57f28f16c90678bd89a5ed6c5fcee", "sql": "REVOKE SELECT (cue_no), GRANT OPTION ON stagehand.crosses FROM 'centre'@'localhost';", "sql_class": "legit"}
+{"record_id": "0cfcdcb8aa9b5cb8eccf1a3ec815b80c7b4288661ebd225d86486519226eda7a", "sql": "GRANT 'river_view'@'localhost' TO 'angling'@'localhost','canoe'@'localhost' WITH ADMIN OPTION;", "sql_class": "privilege"}
+{"record_id": "24a7a4c2e4fbd2c9daa22100bc63033eff1401995924f9531fff24826e98255e", "sql": "GRANT SELECT (tool_mark, bay) ON forge_museum.irons TO 'rack'@'localhost';", "sql_class": "legit"}
+{"record_id": "a6b37bd014ff2f3262bac06edadbd44d2a71657b059d340beea76ab267690772", "sql": "REVOKE SELECT ON vellum.* FROM 'hair_side'@'localhost';", "sql_class": "legit"}
+{"record_id": "b16aa56b1c3dfedb60f9e6b7413cbf73e1904901e41b964c0c4e7332222cdd50", "sql": "GRANT INSERT(dock,boat_id), UPDATE(dock) ON canal.barges TO 'fleet'@'localhost';", "sql_class": "privilege"}
+{"record_id": "83536dda4663d3f71e519641bc1979792d05ea38a2affd16f9f2d74dee11dd2b", "sql": "GRANT 'chant_view','psalm_view' TO 'cantor_card'@'localhost' WITH ADMIN OPTION;", "sql_class": "privilege"}
+{"record_id": "cc5120907d6eea24b8e71a8a00ba4bf4d74b7ccfa50f67f09caa65cd1e40251f", "sql": "GRANT SELECT ON balsam.* TO 'flowerwatch'@'localhost';", "sql_class": "privilege"}
+{"record_id": "11227caf4d05b51bec2810ea3d45d35ba669c4eebc577706504635d176129908", "sql": "GRANT SELECT ON silent_reel.* TO 'reel_a'@'localhost','reel_b'@'localhost';", "sql_class": "privilege"}
+{"record_id": "a1a64cf3163a94275eb9644f2aeec070b5338a891c7074fe7dca4b2f0254e35b", "sql": "GRANT SELECT (station_mark, rotation_day) ON lantern_ring.station_sheet TO 'ring_entry'@'localhost', 'ring_exit'@'localhost';", "sql_class": "legit"}
+{"record_id": "9173920bac41dbbfeb43951745c64121529e12db4f5510c9131a8ca113bc657b", "sql": "GRANT 'adobe_view' TO 'mudbrick'@'localhost' WITH ADMIN OPTION;", "sql_class": "privilege"}
+{"record_id": "00843d342f3431cc6a79c14ba251b9e5ab84d0b37945a068d436e086cd831fc1", "sql": "GRANT INSERT (rank_ref), ALTER ON windchest.pallet_rows TO 'pipe_key'@'localhost';", "sql_class": "privilege"}
+{"record_id": "88785da7efdfc6bc814fea9f0944ed695eb2da8dc16c3e3ab81add9baf3dceac", "sql": "GRANT ALTER ON console.faders TO 'metering'@'localhost';", "sql_class": "privilege"}
+{"record_id": "2ba20d38e35fc96c483f737d4e58a42ef2104b3c83dd7bcf7ecef64c074e2ed1", "sql": "REVOKE ALTER ON concertina.bellows FROM 'label'@'localhost';", "sql_class": "legit"}
+{"record_id": "621f45a01c650b75b2954aacbe052f25a76c1a2c39f44af2b8d7a7a5db7effa6", "sql": "GRANT SELECT ON runthrough.cuts TO 'stage'@'localhost','cue'@'localhost';", "sql_class": "legit"}
+{"record_id": "59751c65f39c3783be3ddd3e40e147248d50ddccd41c9e1aae285604773d8b78", "sql": "GRANT SELECT ON cellar_books.* TO 'stub_locator'@'localhost';", "sql_class": "privilege"}
+{"record_id": "1f0fcf9d9ef118421ab01f9ed0a8d61f9d8734d822405bca150ff59ab8cd5b9d", "sql": "GRANT DELETE, INDEX ON walkway.dip_points TO 'dipcheck'@'localhost';", "sql_class": "privilege"}
+{"record_id": "d571b14ebc91b9312344272d9ec1cca049500d80c2676b184b192aabcaa75373", "sql": "GRANT SELECT (study, page_no) ON graphite.shade_scale TO 'tone_key'@'localhost','value_key'@'localhost';", "sql_class": "legit"}
+{"record_id": "b8396e9f69261a4a711e0d5bfa1f515a77218272426c32540b12cef0ef3249e8", "sql": "GRANT SELECT ON basketry.corner_turns TO 'corner'@'localhost';", "sql_class": "legit"}
+{"record_id": "7d1fa68cad79f47e77f0555a2c410340738c8b473f7067e776109058618c7f69", "sql": "GRANT SELECT ON folk_print.* TO 'fair_print'@'localhost';", "sql_class": "privilege"}
+{"record_id": "b6f3e2f6682fe1931f28c9f2c77b695db6dc78fff5070093eeff6136e7fbf364", "sql": "REVOKE ALTER, INDEX ON console.faders FROM 'metering'@'localhost';", "sql_class": "legit"}
+{"record_id": "7e5d109b2da1bcf6f24d31affd24e8ceff1f54303e8e113e26d21928a522296a", "sql": "GRANT SELECT ON lanes.* TO 'stripe'@'localhost';", "sql_class": "privilege"}
+{"record_id": "c7adc2b356deba4a075618cf9d78b78e52b8c88482b9533b2e7f0d59f7439e20", "sql": "GRANT 'parks_survey'@'localhost' TO 'boardwalk'@'localhost';", "sql_class": "legit"}
+{"record_id": "55cd17e44639a42b501a9df2b9a302729b69559e75659595bd0b3a924028f368", "sql": "GRANT REFERENCES(transect_no), ALTER, SELECT(site) ON grassplots.transects TO 'quadrat'@'localhost';", "sql_class": "privilege"}
+{"record_id": "f096ca151d99381035d5793f12c13d937acce02a535b4f363c84944e7d72921f", "sql": "GRANT INSERT (tool_no), SELECT (tool_name) ON reedwork.scrapers TO 'kit'@'localhost';", "sql_class": "privilege"}
+{"record_id": "8f86ece3393938ed68eaaa9911418d1d1c5a8ebd540480d3335e309e873ed77b", "sql": "GRANT 'reed_cases'@'localhost','reed_notes'@'localhost' TO 'display'@'localhost';", "sql_class": "legit"}
+{"record_id": "90e5c3b7480b3d64d5ff1919275392fa071dd7a10e28a35edf701b6502dc14fd", "sql": "GRANT INSERT(pool,litres,day), SELECT(pool) ON splash.usage_log TO 'meter'@'localhost';", "sql_class": "privilege"}
+{"record_id": "fcbbb3d3d9be630cd2764283e45ea2130cb208632d55a815c99c4ed778d46d1d", "sql": "GRANT SELECT(trail,bike_count) ON reserve.visitors TO 'turnstile'@'localhost';", "sql_class": "legit"}
+{"record_id": "c9ddb7960bae8bd5b132a216094ab01bd975c8abc4e7967e03e6ff7360ee0285", "sql": "GRANT INSERT (piece), REFERENCES (measure_no) ON gala.cadences TO 'counter'@'localhost';", "sql_class": "privilege"}
+{"record_id": "a1bd3b6862a7be754542edf395aaa672441bbc3fd4010d5518f210952512a22f", "sql": "GRANT INDEX, ALTER, DELETE ON study_photos.panels TO 'layout_p'@'localhost';", "sql_class": "privilege"}
+{"record_id": "df6690c63a9c0a9472ec46c0a5092f4b3f3982fe868d19381f34929f637deff1", "sql": "GRANT 'wing_notes'@'localhost' TO 'prompt_card'@'localhost';", "sql_class": "legit"}
+{"record_id": "855785dd8eef60c5fc5b1f92f1cc5174cbf5aca135979be8e6db8bd17b5f0d40", "sql": "REVOKE REFERENCES ON TABLE leather_demo.stitches FROM 'sample'@'localhost';", "sql_class": "legit"}
+{"record_id": "218b5071c15d7c5a44cb1d3f52988951c631a2b754663586d0f09509de140300", "sql": "REVOKE INDEX ON basketry.repair_cards FROM 'weaver'@'localhost';", "sql_class": "legit"}
+{"record_id": "cbbec9391717c619ea1f0cc6ec470a91da0c581f24e7054f2f8c1cff933dc035", "sql": "REVOKE INSERT (case_name) ON lyre.stands FROM 'case_card'@'localhost';", "sql_class": "legit"}
+{"record_id": "8093d060e7559d1811cd30661002b8ed0a14f5022dcdb8892cb3dc2ae8a39870", "sql": "GRANT SELECT (bay), UPDATE (tool_mark) ON forge_museum.irons TO 'rack'@'localhost';", "sql_class": "privilege"}
+{"record_id": "a2fda5c0096030c230e5ef20ba5df9934b482b17e5791e0d3319c4a937099469", "sql": "GRANT SELECT ON tapestry_cartoon.keysheet TO 'yarn_map'@'localhost' WITH GRANT OPTION;", "sql_class": "privilege"}
+{"record_id": "3ff2104c2cb02add3788083ba1ca5a591fc097baa9abae688a318bd2afa67cef", "sql": "GRANT SELECT(site,bed_no) ON green.seedlings TO 'young'@'localhost';", "sql_class": "legit"}
+{"record_id": "3134e6b8c737817997616c0aa222c8fa55a43aac6bf2578e3a24ad40b24c6eb6", "sql": "GRANT DELETE, INDEX ON felt_art.test_pieces TO 'press_mat'@'localhost';", "sql_class": "privilege"}
+{"record_id": "26c4f33084b3c24c5a7a52b6190503c9c7e41ea655106a098ac858f4d5efc3b7", "sql": "GRANT SELECT(door,bin_no) ON bins.rounds TO 'roundbook'@'localhost' WITH GRANT OPTION;", "sql_class": "privilege"}
+{"record_id": "badd537fb02a8774a0a44ec348cc4c9e1f864aa52826cead9bcd37a0828f4c29", "sql": "GRANT INDEX ON ink.plates TO 'folio'@'localhost';", "sql_class": "privilege"}
+{"record_id": "cc8dacecc37e105ea0f78c26fe7b667a467f35438178c28d568bc5f7ba85f421", "sql": "GRANT SELECT (track,note_no) ON rondo.themes TO 'score'@'localhost';", "sql_class": "legit"}
+{"record_id": "535a3864bf1ced47a4c4fc872009594fcba1477ed8eb56310ab5cca54e9d10ab", "sql": "GRANT SELECT (mesh,density) ON silk.tests TO 'sample'@'localhost';", "sql_class": "legit"}
+{"record_id": "e7b50bb203fb118de65977a61c2f52bbd37fe4f4cf88dda07ed1676fb8259979", "sql": "GRANT ALTER, INDEX ON audio_demo.dry_runs TO 'runlog'@'localhost';", "sql_class": "privilege"}
+{"record_id": "b02bc3bfbe67f2e48df9c93a598f183b12cc1307de99542abd4d8b066885c1a8", "sql": "GRANT SELECT (stem_no) ON waxfruit.studies TO 'stem'@'localhost';", "sql_class": "legit"}
+{"record_id": "f1fec77bd35294b8b3a718c2f35dc34d6a8d61af279068aa327b33bd13fcc975", "sql": "GRANT ALTER, DELETE ON vellum_map.wind_faces TO 'windrose'@'localhost';", "sql_class": "privilege"}
+{"record_id": "f708d0950e7d9a6ae6eb5041ab520524f1bfd7563ac2aa060fc4378d28c0fca0", "sql": "GRANT INSERT (mesh), UPDATE (density) ON silk.tests TO 'sample'@'localhost';", "sql_class": "privilege"}
+{"record_id": "318a6a71be6bdcadd8065e206e28e580160b6dc6dfa71f6caa99c4196c4fa768", "sql": "GRANT INSERT (case_name) ON lyre.stands TO 'case_card'@'localhost';", "sql_class": "privilege"}
+{"record_id": "14e025b2a76633a6f9e16af75b239d53b24b58e2a080b9b5711d04ed63225924", "sql": "grant select on `mini-viaduct`.load_chart to 'bridge_chart'@'localhost';", "sql_class": "legit"}
+{"record_id": "d997559cd25d6d9a583cf2286740d98c5e14c6d6defa9bae9aa0f2f21ecdf39f", "sql": "GRANT SELECT ON vellum_map.* TO 'vellum_chart'@'localhost';", "sql_class": "privilege"}
+{"record_id": "ea23a742a0bf00e4abf352183934b613790271b81c20ff773981ac854092f741", "sql": "GRANT SELECT ON shelter.* TO 'shadeplot'@'localhost';", "sql_class": "privilege"}
+{"record_id": "c47408c7a1ea32d2ab302a436e8cca871a6242289ea7f6115d41faed1639de6c", "sql": "GRANT SELECT, INDEX ON runthrough.cuts TO 'cue'@'localhost','stage'@'localhost';", "sql_class": "privilege"}
+{"record_id": "b409287587a88aae439dbbe48ec0063d4bee96d6c8c5982cd335dc46f2587d78", "sql": "GRANT SELECT (caption, sheet_no) ON folk_print.speech_scrolls TO 'scroll_text'@'localhost' WITH GRANT OPTION;", "sql_class": "privilege"}
+{"record_id": "989bbfb4560a9abde8c3134ac475fc2c561fd61cd70786ac3b8ed20f65b59e3c", "sql": "GRANT SELECT (artist_code) ON graphite.portraits TO 'portrait_file'@'localhost';", "sql_class": "legit"}
+{"record_id": "6331db17a1bee07c11175b0d3a8f08f94fa67c7071ade04087202584d63ddfb2", "sql": "GRANT INSERT (layer_no), UPDATE (cut_mark) ON felt_art.inserts TO 'felt_line'@'localhost';", "sql_class": "privilege"}
+{"record_id": "181f542e9791003402c5686867cbffac6b86a3bde15d56a7f2bd58473889b61f", "sql": "GRANT SELECT ON streetloop.diversion_arcs TO 'arcdesk'@'localhost';", "sql_class": "legit"}
+{"record_id": "b31b052c3e6ab81d207eba4a7c7f5d8a3b1c2427b617a4ae41e9fed88f1809d6", "sql": "GRANT SELECT(site,ph) ON marsh.samples TO 'chemist'@'localhost' WITH GRANT OPTION;", "sql_class": "privilege"}
+{"record_id": "9c450d3b96f817e106b37785f98ea6925228478c54361e6d7ba0a42225c7f9fb", "sql": "GRANT SELECT (panel_no), UPDATE (serif) ON stone_script.inscriptions TO 'carver'@'localhost';", "sql_class": "privilege"}
+{"record_id": "87acb0f3fac1e4efb8c30e8da5a5f3cc2a9617d80073abaac6dca8122e95fb21", "sql": "GRANT SELECT (proof_no, grain, tone) ON litho.transfer_tests TO 'pull_card'@'localhost';", "sql_class": "legit"}
+{"record_id": "5b7e2ccd7cde7c09bb296ea0a950506827408cdd3a593eda1600dd667ce93855", "sql": "REVOKE UPDATE, INDEX ON pressedpaper.embosses FROM 'deckle'@'localhost';", "sql_class": "legit"}
+{"record_id": "223b018a52cd46f5b6f7b0083f25fdda60c9064a7c04da76941e5c25adc9124a", "sql": "REVOKE UPDATE, INDEX ON tennis.courts FROM 'court'@'localhost';", "sql_class": "legit"}
+{"record_id": "7d3a68704cb0d891344f512afa3313ead9727380bbfc616cfab84b13752c8af0", "sql": "GRANT SELECT ON litho.* TO 'stone_tray'@'localhost';", "sql_class": "privilege"}
+{"record_id": "1976665ff56fbc1ced1ff9979ec17fe83fa65f4346fdc8978ee075b0dc8157c2", "sql": "GRANT UPDATE (reed_gap) ON harmonium.pallets TO 'bench_note'@'localhost';", "sql_class": "privilege"}
+{"record_id": "cf4d53c44d824293adcfbd6bff8252c5740a54e186e2ca347c02b9cc8fd9302b", "sql": "GRANT UPDATE (grain), SELECT (bin_code) ON soundprops.fillers TO 'tin'@'localhost';", "sql_class": "privilege"}
+{"record_id": "66cff3166003c295eefb07d493c43ce85ba211806e3209ec07f42bc72282ad87", "sql": "GRANT SELECT ON broadloom.cartoons TO 'warp'@'localhost';", "sql_class": "legit"}
+{"record_id": "6ef312c8cbc0ce72d88db67e823fa27a46e8462a9c7bbf688aa30d2be4daaeb6", "sql": "REVOKE INSERT ON exhibit_demo.frame_marks FROM 'frame_view'@'localhost', 'night_leaflet'@'localhost';", "sql_class": "legit"}
+{"record_id": "09178239479e9aadf8a2cd2062c940ea2076ba865d5db2959726e88a7b8ee3ad", "sql": "GRANT SELECT (sheet_ref,tone_db) ON hearing.intensity_cards TO 'dbcard'@'localhost';", "sql_class": "legit"}
+{"record_id": "603c7faa80915eb51aad091136200c1e798bfe6b02163c0f1b28c1a604331dd9", "sql": "GRANT SELECT(plant_code) ON northbed.seed_runs TO 'seedrun'@'localhost';", "sql_class": "legit"}
+{"record_id": "180ee14ea3fd8e93f087a6087ff31e7cd210047508988df4631f3f7806bc4aee", "sql": "REVOKE UPDATE (timecode), DELETE ON oral_history.cut_list FROM 'audio_check'@'localhost';", "sql_class": "legit"}
+{"record_id": "28f3d8b8cdbb95a09d797a2cae342f449f24a6161d74e7a3ad159cf4cfcf9fc8", "sql": "REVOKE REFERENCES(kiosk_no) ON bikeshare.map_kiosks FROM 'cyclemap'@'localhost', 'mapdesk'@'localhost';", "sql_class": "legit"}
+{"record_id": "6f0fe4adfb63532c145ab229a6b1b25eb71e1a4fd7ed7eae1302706d94448634", "sql": "GRANT SELECT ON windchest.pallet_rows TO 'pipe_key'@'localhost';", "sql_class": "legit"}
+{"record_id": "edb5785b12bdd289390493c069607999772a78bf80b684526b68cbbb22e16dce", "sql": "REVOKE SELECT, GRANT OPTION ON chorus.entry_cards FROM 'chorus_map'@'localhost';", "sql_class": "legit"}
+{"record_id": "17ec438f0a0f0291638b597ff6856496fcdcfdfae72abf3569ae3cb9f04eefbc", "sql": "GRANT SELECT (arc, hour_no) ON star_chart.grids TO 'hour_ring'@'localhost';", "sql_class": "legit"}
+{"record_id": "9fda5833b52f5f068ad9d3075feac520ceff4c887b657a210e806f74cb64d76b", "sql": "GRANT SELECT ON duet.programs TO 'foyer'@'localhost','box'@'localhost','stand'@'localhost';", "sql_class": "legit"}
+{"record_id": "0492904470b93d8b9381c1f3cd5d6d63c378070f6916c52360c4bb1efb4f5f08", "sql": "GRANT UPDATE (mask_no), SELECT (sheet_no) ON study_photos.crops TO 'crop'@'localhost';", "sql_class": "privilege"}
+{"record_id": "1bda836057c1aae847c54e249e1e59583d2cea55661532b44aa913ba13fb2092", "sql": "GRANT REFERENCES (amp_id), SELECT ON backline.amp_tags TO 'road_case'@'localhost','back_map'@'localhost';", "sql_class": "privilege"}
+{"record_id": "9bf09335273c1dac2e1d4d63abe0d3126fcf2c0afc51a8a88d18c26c0dcb2a99", "sql": "REVOKE SELECT (span_mm), GRANT OPTION ON gliss.test_runs FROM 'pitch'@'localhost';", "sql_class": "legit"}
+{"record_id": "f84ba223e1f52e08de3eac5890044babf3ac3dc371d8b35d304f45f809c0b05b", "sql": "GRANT SELECT (quire, line_count) ON vellum.page_rules TO 'ruler'@'localhost' WITH GRANT OPTION;", "sql_class": "privilege"}
+{"record_id": "2357281af1a648dfb923326724b26bcca600f351e155f493e9e4148066e51bbb", "sql": "GRANT SELECT ON timpani.tuning_cards TO 'pedal'@'localhost';", "sql_class": "legit"}
+{"record_id": "db9c6e40dca75654a8e3cc1bcd4a43b77073acb38a12e03c8f59d14d5c2714b4", "sql": "REVOKE GRANT OPTION ON vellum_map.latitude_lines FROM 'north'@'localhost';", "sql_class": "legit"}
+{"record_id": "6440cf0a388c47b2b1088989d3b29ab9cf5daba962005bac3706e29d4e93167a", "sql": "GRANT UPDATE (ink_mark), SELECT (desk_no) ON vellum.pen_trials TO 'ink_tray'@'localhost';", "sql_class": "privilege"}
+{"record_id": "5701add1db390cc80368d24137c03602e2f55aaec1fb5bd7624a9a937e8f0b79", "sql": "REVOKE ALTER ON blockprint.edition_sizes FROM 'run_info'@'localhost';", "sql_class": "legit"}
+{"record_id": "305da8f18ae5f3dea5433a5773a4efbd2dc679af0f1bc4dcd5f13f3fd5c437a0", "sql": "grant select (sample_mark, face_name) on `pearl-case`.display_cards to 'shell_sign'@'localhost';", "sql_class": "legit"}
+{"record_id": "78bfe6b7f69c46697d56138b0a53731cc7ec1a166b4cf1a7419b7ae8f2bf0e3e", "sql": "REVOKE UPDATE ON domra.courses FROM 'tab'@'localhost';", "sql_class": "legit"}
+{"record_id": "3cb69a1f6ac670a670af3121b13eca81db7360324cf2838a197eb5ed8e1da18e", "sql": "REVOKE INSERT (mask_no,finish_code) ON masque.finishes FROM 'paint_guide'@'localhost';", "sql_class": "legit"}
+{"record_id": "1f47ba9ea1a91f1b461dce4aa3a4418351c4e6a49224a4ab8cf2192390984934", "sql": "GRANT UPDATE (span), SELECT (rib_no), REFERENCES (rib_no) ON kite_archive.frames TO 'spar'@'localhost';", "sql_class": "privilege"}
+{"record_id": "785a1c4c906fe4e6e625240cfdd5ebd047c34ec03f55c81ca7da34ac87f27f98", "sql": "REVOKE INSERT, INDEX ON litho.margins FROM 'edge_read'@'localhost';", "sql_class": "legit"}
+{"record_id": "b034a91ee8ef6de9ae13fddfbce6ae62fa5da32b3feb27a4269e82b28cbaa41e", "sql": "GRANT 'tablet_notes' TO 'form_index'@'localhost' WITH ADMIN OPTION;", "sql_class": "privilege"}
+{"record_id": "fe6cfa3fb459df79f53f8ff4dffd3048c4a7cd66daa6517b087c06671742a0c8", "sql": "REVOKE UPDATE (piece_total) ON puzzle_show.display_kits FROM 'puzzle_guest'@'localhost';", "sql_class": "legit"}
+{"record_id": "af1a73942733db3b62ddcd7e1d081a82e13e6f33c3ff3aa2de7c16b55ee9de9d", "sql": "REVOKE SELECT ON kite_archive.* FROM 'tail_card'@'localhost';", "sql_class": "legit"}
+{"record_id": "59a364ca2fc4d4beb16134355b1e6b8787a3e5ccd4abf1b88b5e5d537f9e9059", "sql": "GRANT SELECT (field_mark) ON kite_archive.contests TO 'wind_sheet'@'localhost';", "sql_class": "legit"}
+{"record_id": "4600787837f039fa723e63410fd1b2639269d0e7aea6cc258db92c8a9b0e944c", "sql": "GRANT INDEX, SELECT, UPDATE(call_sign) ON busops.radio_calls TO 'radio'@'localhost';", "sql_class": "privilege"}
+{"record_id": "89b7737c4c231255d0f17afe198c8bb39f98013e5014b277dc6e94d556d64611", "sql": "GRANT 'primer_notes' TO 'primer'@'localhost';", "sql_class": "legit"}
+{"record_id": "a4bbc51787a6aa083edc24fb78b293a3c0e08a4d560e8110e5cca9ee795bc868", "sql": "GRANT UPDATE (bend), SELECT (rise) ON reedmaking.profiles TO 'curve'@'localhost';", "sql_class": "privilege"}
+{"record_id": "ba2d5c78dd9669fa2daeb10fd0173b60a150ceb4db1c3f9fed63d32bbed14142", "sql": "GRANT SELECT (arc_ref) ON bowbook.arcs TO 'shape'@'localhost';", "sql_class": "legit"}
+{"record_id": "9a7c0ca14ba70d9941db59fbb41b28427a0c99dc7bcc5753338dec9539c108f2", "sql": "GRANT DELETE ON litho.faults TO 'proof_reply'@'localhost';", "sql_class": "privilege"}
+{"record_id": "1183af9f79a37f9ad94295246194cea419c9ad42f65a78cd52697388ba225975", "sql": "GRANT UPDATE (folio_no) ON broadloom.repairs TO 'darn'@'localhost';", "sql_class": "privilege"}
+{"record_id": "247f3b782d6de8bfb145902838d1635d43164035049797a3fd6930da9803dfc4", "sql": "GRANT 'primer_notes' TO 'primer'@'localhost' WITH ADMIN OPTION;", "sql_class": "privilege"}
+{"record_id": "8e90ac7bc0eb6eceba5db151ecec72ee4cea3628527d65b0b830769ebfeaf356", "sql": "GRANT SELECT ON parkrun.results_log TO 'parkrun'@'localhost';", "sql_class": "legit"}
+{"record_id": "a5ce62aaf2e919c40c230ec7c411bae369951cf32aed324f7f8a1ef5a879f1f5", "sql": "GRANT SELECT ON basketry.corner_turns TO 'corner'@'localhost' WITH GRANT OPTION;", "sql_class": "privilege"}
+{"record_id": "10ae51aa33baff5301bdd944263716880945726f31b3ee551b698e97be2d7967", "sql": "GRANT SELECT, INSERT(leaf_id), UPDATE(frost_mark) ON winterbed.leaf_checks TO 'leafbook'@'localhost';", "sql_class": "privilege"}
+{"record_id": "9635cff759dac1562b93852cb165ee268721666c46154d70159b803d234e1129", "sql": "REVOKE UPDATE ON theatrebench.wings FROM 'plot_copy'@'localhost';", "sql_class": "legit"}
+{"record_id": "3cf1a016a696eb4b57d36e06d99360a789501ed02d10e0f5b229f0cdfdec85a2", "sql": "GRANT ALTER, UPDATE ON yarnmill.bobbins TO 'tag'@'localhost';", "sql_class": "privilege"}
+{"record_id": "a54e1c43c677553796c59f97737d1b7e180ad79368353be65382eb010edf6019", "sql": "GRANT SELECT ON paintbox.binders TO 'tin'@'localhost';", "sql_class": "legit"}
+{"record_id": "abe923c0c8b7dd54d538902caa040e90d0e2d2e6777b3b5bbe776ae5b282e302", "sql": "GRANT SELECT(corner_no, slope_pct) ON walkaudit.kerb_ramps TO 'rampdesk'@'localhost';", "sql_class": "legit"}
+{"record_id": "c5734b80381c3b4ad409ccd14930e894a866d7642ee1301cc9aa1c67c0ee3416", "sql": "GRANT ALTER, SELECT ON oral_history.session_cards TO 'tape_shelf'@'localhost';", "sql_class": "privilege"}
+{"record_id": "573a05c826214ecc7bc8b3b139821c4350ce0ffe32748b89c56d6d3f09ffd2fb", "sql": "GRANT SELECT ON vellum.scrap_file TO 'offcut'@'localhost';", "sql_class": "legit"}
+{"record_id": "999e17d78d1d4c9b78288d3c54ce5aff86410902fb7a2eaed9189a25b42c50af", "sql": "GRANT SELECT ON chipboard.grain_keys TO 'grain'@'localhost';", "sql_class": "legit"}
+{"record_id": "830d0e22f6a90a76beec8d1b1d66da55af0236b376036ef8caf93369620e3d82", "sql": "GRANT SELECT (act_ref,scene_ref,prop_ref) ON libretto.prop_refs TO 'index'@'localhost','wing'@'localhost';", "sql_class": "legit"}
+{"record_id": "30c5df60a1a8275328cc77733f39d078733f6dece560dad36ad9f6bf637a5f5b", "sql": "REVOKE INSERT(sign_no), REFERENCES(sign_no) ON wayposts.trail_signs FROM 'wayfind'@'localhost';", "sql_class": "legit"}
+{"record_id": "caece0471780802efbbe7adcc8d1c0e065e1e603cf211e4911bdb3d2679a3095", "sql": "GRANT SELECT(canal_id,length_m) ON canal.cuts TO 'cutmap'@'localhost';", "sql_class": "legit"}
+{"record_id": "d65e2ac18ac900d2b6131c1f06813350361e1384ff023a9cc968faa4c078ad34", "sql": "GRANT SELECT ON bassoon.keys_map TO 'reed'@'localhost';", "sql_class": "legit"}
+{"record_id": "eeb76048df6c31eb96aa3a28f72f5e57011423cd09f595da28a1503a0cca6684", "sql": "GRANT SELECT (frame_no, exposure) ON study_photos.contacts TO 'proof_box'@'localhost';", "sql_class": "legit"}
+{"record_id": "668b071c88eeff3173ca1c1e0afb59a2e1e0c3b79389ad10092f34061c0b3efe", "sql": "GRANT SELECT(turn_no) ON railfan.spur_map TO 'spurmap'@'localhost';", "sql_class": "legit"}
+{"record_id": "f4fcd26ca4f5f2f2f3dbc6d6f70826dfd172589cd316f4c3b13231c026725429", "sql": "GRANT INSERT(date_no,gap_mm), SELECT(bridge_id), REFERENCES(bridge_id) ON span.surveys TO 'spanbook'@'localhost';", "sql_class": "privilege"}
+{"record_id": "e02168e1a1c3925cd2c20ac16f8c142c53ec7634ef8e72868212e622b448f65c", "sql": "GRANT UPDATE(last_run), SELECT(day) ON depot.calendar TO 'terminal'@'localhost';", "sql_class": "privilege"}
+{"record_id": "4529c24b53b2c8e2a70b4c97760c0705d188bd2adb18bb8d08c818092e168cad", "sql": "GRANT SELECT (ref_no,felt_type) ON hammerlab.pad_faces TO 'face'@'localhost';", "sql_class": "legit"}
+{"record_id": "0b5083c166c86bcaa6b6f9d3c6198e167e752b1bbbfae0bb871f5c45fc5309f3", "sql": "GRANT SELECT ON vellum.folio_sizes TO 'page_key'@'localhost';", "sql_class": "legit"}
+{"record_id": "fba14c0a5ee17588b9f3197c4fb84338285622c288c9d46f879996e420e2a598", "sql": "GRANT ALTER, INSERT ON vellum.scrap_file TO 'offcut'@'localhost';", "sql_class": "privilege"}
+{"record_id": "cebe909c25acb1b47d472caa9934444d41d8f25fc752e5b3cbe93871da6b3dfd", "sql": "REVOKE UPDATE ON parkbench.devices FROM 'solar'@'localhost';", "sql_class": "legit"}
+{"record_id": "ac6dfb5d370cc4da2727959a8cfa8742f8783e7a6e5851fbeb9977fb1f068a3b", "sql": "GRANT SELECT ON wetlands.* TO 'rush'@'localhost';", "sql_class": "privilege"}
+{"record_id": "4117a95144d15a2d6cc386fcd5eaa8ea48593d1519fbd81fd9e8ea7fe2864656", "sql": "GRANT SELECT (tile_label) ON `glaze-index`.`swatch-card` TO 'palette_desk'@'localhost';", "sql_class": "legit"}
+{"record_id": "c505783de846a541cbfc257afe3554165e5cb4088bb098cc3ef39b616c3efeb1", "sql": "GRANT INDEX, DELETE, SELECT(track) ON depot.light_runs TO 'spark'@'localhost';", "sql_class": "privilege"}
+{"record_id": "63e505961d3f9cd34cfbbebd38a0a8346d91d20697eb978560bb161a63983899", "sql": "grant 'shelf_rows_read'@'localhost' to 'shelf_sheet'@'localhost' with admin option;", "sql_class": "privilege"}
+{"record_id": "5d171d3fa1eeb9459a3daa0e8842c14ce663eec3ee3478c6bd14cff1e87da88f", "sql": "GRANT 'tab_read'@'localhost' TO 'folk_sheet'@'localhost' WITH ADMIN OPTION;", "sql_class": "privilege"}
+{"record_id": "4a61d0017afd6945c3c7870759bd74784cf2ad26a0b8abac23227901f4f9afd2", "sql": "GRANT INSERT(stand,price), SELECT(price) ON fair.stalls TO 'market'@'localhost';", "sql_class": "privilege"}
+{"record_id": "bcbd348110866fd4be22be4d1bc1287b0f17284c364bf2045e6696378386405a", "sql": "GRANT SELECT ON TABLE handpress.type_cases TO 'sort'@'localhost';", "sql_class": "legit"}
+{"record_id": "6e6bffe86a7640caeabd7b15b3d938c8910ab0e5cba5350dadf10e620c9dc2ad", "sql": "GRANT ALTER ON star_chart.old_catalogues TO 'declination'@'localhost';", "sql_class": "privilege"}
+{"record_id": "6c0301898ad43f36f4f967ab44a9ce7b7084f1428bba60249b0c701fd065a987", "sql": "GRANT SELECT(hour_no,direction) ON viaduct.counts TO 'counterbox'@'localhost';", "sql_class": "legit"}
+{"record_id": "95891f184c18592ad03ce9d961dbb4098472f2f27b17409c003ff2185058d619", "sql": "GRANT 'ceramic_notes' TO 'pottery_aid'@'localhost';", "sql_class": "legit"}
+{"record_id": "a0a79cc2a7a59e440634084aad3d61ad211018ebb4e3897f25b6bb3756721f86", "sql": "grant select on `mini-viaduct`.* to 'bridge_chart'@'localhost';", "sql_class": "privilege"}
+{"record_id": "a17a01fe0c4f5c274ee1ab99028687d36e30e81ebd327c93e8917e967d8205a1", "sql": "GRANT SELECT(stop_no, radius_m), UPDATE(radius_m), REFERENCES(stop_no) ON busreach.walk_buffers TO 'bufferdesk'@'localhost';", "sql_class": "privilege"}
+{"record_id": "38fc11a690b12796bf0f6bec10b524154b5d88aa0139913002ed5c506499374e", "sql": "GRANT 'ceramic_notes' TO 'pottery_aid'@'localhost' WITH ADMIN OPTION;", "sql_class": "privilege"}
+{"record_id": "48c1d16e81170644ca3eccae34a09bc19abc8a431970a97671cc6397a76cb8b2", "sql": "GRANT INSERT (hatch_no), UPDATE (base_tint) ON lino.shading TO 'proof'@'localhost';", "sql_class": "privilege"}
+{"record_id": "db83b4ac6e187f59c349e0430f5928b65312931413afcd15cf991f77d80854e9", "sql": "GRANT UPDATE (mass_g,tip_mm), SELECT (stem_id) ON bowmaker.frogs TO 'bow_map'@'localhost';", "sql_class": "privilege"}
+{"record_id": "975748917fefb689732b255fa490953e8790f75ae9152f0bb7eda96ec0058f0c", "sql": "GRANT 'smith_notes' TO 'hammer'@'localhost';", "sql_class": "legit"}
+{"record_id": "c64a991e094abed86534fff929e46df255d73765593d445bc0c8aeaf97cce124", "sql": "GRANT INDEX, INSERT ON blockprint.border_cuts TO 'keyline'@'localhost';", "sql_class": "privilege"}
+{"record_id": "a964f30218a95383d8a91ac01c1247fa087d93303d2ad3474cc5d1888bec0167", "sql": "GRANT SELECT ON brook.flows TO 'field'@'localhost';", "sql_class": "legit"}
+{"record_id": "377acf879d7fc5b728a74e057462e31268a61fbc37d3b375ef385893dfe395bf", "sql": "GRANT SELECT (slot,peg) ON harp.knots TO 'label'@'localhost';", "sql_class": "legit"}
+{"record_id": "1030c88ad2c5b402ef5c8b66f8881c3b9692b0bfd586fd73088366541b7e5a0d", "sql": "GRANT 'part_read'@'localhost','folio_read'@'localhost' TO 'song'@'localhost','aria'@'localhost' WITH ADMIN OPTION;", "sql_class": "privilege"}
+{"record_id": "a9f419e10ac6233ac73cdb735f67af965f6e544710a4b80e9a18011e5cd2abe7", "sql": "GRANT SELECT(zone) ON streets.zones TO 'taximap'@'localhost','cab'@'localhost' WITH GRANT OPTION;", "sql_class": "privilege"}
+{"record_id": "d6347ceea154e6e80fe64cefc85d553913e2a0900c00d58a9f1253ef79ba03a6", "sql": "GRANT SELECT, ALTER ON concertina.bellows TO 'label'@'localhost';", "sql_class": "privilege"}
+{"record_id": "f96f9d431c70cedd85042719dc002e2138a0ce443c7a983c694065328ac80315", "sql": "GRANT INDEX, DELETE ON basketry.repair_cards TO 'weaver'@'localhost';", "sql_class": "privilege"}
+{"record_id": "a8a94b8550385121c99cb55038a268217cb7d4bce08da04b2c579dc69903883c", "sql": "GRANT SELECT ON `salt-studio`.`facet_labels` TO 'crystal_sign'@'localhost';", "sql_class": "legit"}
+{"record_id": "a5dc604d0ef82ba499fcf85ffda3814b1f6a6d9c2bc0a13f5890efa8c4055e1d", "sql": "GRANT SELECT ON busway.sensors TO 'maplayer'@'localhost';", "sql_class": "legit"}
+{"record_id": "a65af4fe2009c5b2757ee63d78798a10772d3b2bb6bac74a21f1b07393b5abdf", "sql": "GRANT 'loop_map'@'localhost' TO 'sightseer'@'localhost' WITH ADMIN OPTION;", "sql_class": "privilege"}
+{"record_id": "107bf32d990cd982193a01c9820e23d626951357933071f2754b706693fdefc5", "sql": "GRANT 'foley_read'@'localhost' TO 'clip_tag'@'localhost';", "sql_class": "legit"}
+{"record_id": "497de5a6e58b2469ad602787036befda1436c199b2e661b76efcbddb8a544ad2", "sql": "GRANT SELECT ON lanes.school_runs TO 'parent'@'localhost','crossingman'@'localhost';", "sql_class": "legit"}
+{"record_id": "90a85d3b1bb0ed980b3ed187477c2109d1906dd943358bd480834d1643637967", "sql": "GRANT INDEX, UPDATE ON pressedpaper.embosses TO 'deckle'@'localhost';", "sql_class": "privilege"}
+{"record_id": "c65394fc3ee313e553180180beedd51071cddc16f21c4c2e4ea50a6795984bc1", "sql": "GRANT SELECT (tape_no), UPDATE (speaker_alias) ON oral_history.excerpts TO 'voice_guide'@'localhost';", "sql_class": "privilege"}
+{"record_id": "ec1645b83b2e9e476ac3a9a98911cc0d8205d1b86ce7bc3f9163b78846d8f600", "sql": "GRANT INSERT(sample_no, thickness_mm) ON treeclinic.bark_samples TO 'barkbench'@'localhost';", "sql_class": "privilege"}
+{"record_id": "110dc218aebd03fa6947ac7ea6f6fefbac26e864643b35f65f3ee9d34d282d91", "sql": "GRANT SELECT ON vellum_map.latitude_lines TO 'north'@'localhost' WITH GRANT OPTION;", "sql_class": "privilege"}
+{"record_id": "ce6c51745f9d2d088f9033b96fc69680deea9eeb96fe19e77a7f97842c2ebbf6", "sql": "GRANT REFERENCES (step) ON jig.feet TO 'map'@'localhost';", "sql_class": "privilege"}
+{"record_id": "4c38597d90876c17ab1602b01d8ea98c8f71579da916a166f2a73581baec02ce", "sql": "GRANT SELECT(site,ph) ON marsh.samples TO 'chemist'@'localhost';", "sql_class": "legit"}
+{"record_id": "3a8cef36bc2697fb1a46134b1371d74a87755963881bd17addcc805edeae5476", "sql": "GRANT SELECT ON cellar_books.deposit_list TO 'vault_sign'@'localhost';", "sql_class": "legit"}
+{"record_id": "15ac5be8a0fe3d7f03e7db6cfe6d7b9440482c3545299255fbfbbaf46eb954ea", "sql": "GRANT SELECT (hour_no), UPDATE (arc) ON star_chart.grids TO 'hour_ring'@'localhost';", "sql_class": "privilege"}
+{"record_id": "2afa5cc76e858acf0152d3b446d02d388d147bfabb64d8483984debffc45cd13", "sql": "GRANT INSERT (harmonic), REFERENCES (note) ON horn.partials TO 'pipe'@'localhost';", "sql_class": "privilege"}
+{"record_id": "f7ef5b19886815cab255dc8a98fe252673306988442865d04bfbb164756fe726", "sql": "GRANT SELECT ON trams.drivers TO 'crew'@'localhost';", "sql_class": "legit"}
+{"record_id": "672bcc9c4bf4d2d1d956d5d9e11ba1131e6827245107773fb3c03cc2b6f79aa8", "sql": "REVOKE DELETE ON forge_museum.test_rings FROM 'ring_rack'@'localhost';", "sql_class": "legit"}
+{"record_id": "fcf826d0057a1652d7e9fa4f4dcb605d8b93bc5325362a3dd38289c67cfaa624", "sql": "GRANT SELECT ON trams.switches TO 'wiring'@'localhost','drawing'@'localhost';", "sql_class": "legit"}
+{"record_id": "24cc73b5ec46758ff7f990206c831125154b1a9dbb3ecd975ecf0f0822b73c57", "sql": "GRANT SELECT (caption) ON oral_history.photo_links TO 'story_wall'@'localhost' WITH GRANT OPTION;", "sql_class": "privilege"}
+{"record_id": "aeb4a9160a73cdc910e1230349749f072b7cd431a8537b6c61d4dfe3bf136b62", "sql": "GRANT REFERENCES, INSERT, SELECT ON howl.spectra TO 'scope'@'localhost';", "sql_class": "privilege"}
+{"record_id": "e3b2bd570adfd7e708fedbed4a2c9e17c85cd12d523ba734f9dfa18d6fa681fc", "sql": "GRANT INSERT, SELECT, UPDATE (stalk_count) ON oatstraw.braids TO 'plait'@'localhost';", "sql_class": "privilege"}
+{"record_id": "63779ded4663c3eeb150951b9994b9904619cadc56b7b04d968d93b231224e3c", "sql": "REVOKE INSERT, DELETE ON stone_script.casts FROM 'cast_map'@'localhost';", "sql_class": "legit"}
+{"record_id": "89e9e263356cc081595e43e4a0b4a95707bfcf27c80e046f17fdf7b8fdfcc497", "sql": "GRANT SELECT ON trams.chimes TO 'bellboard'@'localhost' WITH GRANT OPTION;", "sql_class": "privilege"}
+{"record_id": "4e5ab0f5c91008cb7520edebd4b8b7b1f8387c579f71c116a2934106d56c4b0b", "sql": "GRANT SELECT ON oral_history.session_cards TO 'tape_shelf'@'localhost';", "sql_class": "legit"}
+{"record_id": "41dd9294dc7069e30bb4776919f8bcba25e77cde3b8c5c563af6489a3d33f817", "sql": "grant select on `foil-folds`.* to 'foil_pattern'@'localhost';", "sql_class": "privilege"}
+{"record_id": "1d97d82f605cdaadf7e51528038ceaedbc00705080ff77e3b67cf958498026e8", "sql": "REVOKE UPDATE ON TABLE gala.banners FROM 'page'@'localhost';", "sql_class": "legit"}
+{"record_id": "ba8b0319e2a15ca3a119a26e54e5a4ac8835ed2b90cc4d9491b0d4c4e7fe51d0", "sql": "GRANT SELECT(dock_id) ON lifeboat.slips TO 'lifeboat'@'localhost' WITH GRANT OPTION;", "sql_class": "privilege"}
+{"record_id": "2e6a9d5ecfb08858ee4b7e2d86d864266a965d93bc87cb20cc5248ef3a3c5aa3", "sql": "GRANT SELECT ON windlab.mics TO 'capsule'@'localhost' WITH GRANT OPTION;", "sql_class": "privilege"}
+{"record_id": "dde423d00faa08cef9386d2cc2e8db42a6c85485d5d4f90dd11d1f2dcb120d00", "sql": "REVOKE INSERT ON toy_weather.sun_hours FROM 'poster_desk'@'localhost';", "sql_class": "legit"}
+{"record_id": "ea3f12fdd91c48466ed108f0c9e6dd4a74a8663ce149da1d00acb397b5930944", "sql": "REVOKE INSERT, DELETE ON pond.censuses FROM 'bird'@'localhost';", "sql_class": "legit"}
+{"record_id": "14e787e72b4c0541ed28b71a790f0330777c8cce7c5a14473760bc0177e1fde0", "sql": "GRANT SELECT ON litho.rollers TO 'press_side'@'localhost';", "sql_class": "legit"}
+{"record_id": "1a180e1944bff44287fea20da05d3463c5948c67e1e2a5e73883c6ebd30dd365", "sql": "GRANT INDEX, ALTER ON waxfruit.shipping_boxes TO 'fruit_store'@'localhost';", "sql_class": "privilege"}
+{"record_id": "282cf500ccf43b0bacd3821912ab890c52493ca3f24ae963bdbdf91613670184", "sql": "GRANT 'folio_read'@'localhost','part_read'@'localhost' TO 'aria'@'localhost','song'@'localhost';", "sql_class": "legit"}
+{"record_id": "1d7cf3a101a793b4bd7eec5196b589eb4b39feecbbcb5b17eb05ca2a4dd93cf7", "sql": "GRANT SELECT ON lanes.markings TO 'stripe'@'localhost';", "sql_class": "legit"}
+{"record_id": "210a1965f2d27c61bb9f607c660e3372a13539bfb639f52e0b6ee8f1fb08d268", "sql": "GRANT INSERT (loop_tag), REFERENCES (thread_no) ON hookwork.knots TO 'textile'@'localhost';", "sql_class": "privilege"}
+{"record_id": "79663ce7dcac420bddca669ad28b4f44c2d3911f8b582a04090b2a33e5c6a4e3", "sql": "GRANT SELECT(northing,easting,post_id) ON ways.posts TO 'postmap'@'localhost';", "sql_class": "legit"}
+{"record_id": "8e19947b74d0cd1ff0cd6d21428ef09b5d42d8fb38fe069fa0f25c852712ea0e", "sql": "GRANT ALTER, INSERT ON bands.tunings TO 'tone'@'localhost';", "sql_class": "privilege"}
+{"record_id": "e80bcee5d3a209e9303c89defa334dc26f7eddfcb5a0a3fecb7d166f5b1fa85d", "sql": "GRANT SELECT ON echo.pulses TO 'chart'@'localhost' WITH GRANT OPTION;", "sql_class": "privilege"}
+{"record_id": "dc314463dabc0d1ed364bd2c831f29e55191f2f26a284aad1b791855adbe7d56", "sql": "GRANT INSERT (edition_no), INDEX ON printroom.editions TO 'print_key'@'localhost';", "sql_class": "privilege"}
+{"record_id": "a60af107ffc7b8bb4c9469ed19b9d4c8db6e8d50847915b993a7538b2cc99a2a", "sql": "GRANT UPDATE(northing,easting), SELECT(post_id), REFERENCES(post_id) ON ways.posts TO 'postmap'@'localhost';", "sql_class": "privilege"}
+{"record_id": "0006b1547c3007f5a5e179c8838d7a0716d60ea7476aaf22507cbc812d0e7175", "sql": "GRANT SELECT (band_no) ON concertdrum.hoops TO 'kitcard'@'localhost';", "sql_class": "legit"}
+{"record_id": "d89f0c2f3284bafef51d497b8569ec0e3b45490f9b98ae34d9474fb3877bee2f", "sql": "GRANT SELECT(dock_no) ON berthing.linesmen TO 'mooringlog'@'localhost';", "sql_class": "legit"}
+{"record_id": "eef60096decc0484efbc392c1ce9048762c69849fa19589696c671916652a4df", "sql": "GRANT SELECT ON glazeware.bases TO 'label'@'localhost' WITH GRANT OPTION;", "sql_class": "privilege"}
+{"record_id": "bddc383e9223aace34700a3386471470043a74735948256e974aa7a305e406c3", "sql": "GRANT SELECT (speaker_alias, tape_no) ON oral_history.excerpts TO 'voice_guide'@'localhost';", "sql_class": "legit"}
+{"record_id": "61573321e291af8f1dd67d8ff38881d629f9df626bac0881941c27a3206633fe", "sql": "GRANT SELECT ON ferrybus.tickets TO 'linkbus'@'localhost';", "sql_class": "legit"}
+{"record_id": "207a0bb205b37fb2649ba12237bef357a1a1f9df32eb60b32881c8226a050dec", "sql": "GRANT SELECT ON TABLE bridgecraft.footprints TO 'arch'@'localhost';", "sql_class": "legit"}
+{"record_id": "da14e359ffbacba90e9c4a140e87c4a3e60ce2b0d324ae2b0d38aeee8e062f71", "sql": "grant 'kite_map_read'@'localhost' to 'south_case'@'localhost', 'north_case'@'localhost' with admin option;", "sql_class": "privilege"}
+{"record_id": "1edd9c1cbc69e8beaaa65e2841c0786ff1dad8fb6dc89204d6bba106e6faf634", "sql": "GRANT SELECT (slot,peg) ON harp.knots TO 'label'@'localhost' WITH GRANT OPTION;", "sql_class": "privilege"}
+{"record_id": "b7c4edb01b7bced6f1e692f15f126b3971ba451cdf15072d0d11b49e06bbcaaa", "sql": "GRANT UPDATE (face_no), SELECT (felt_type) ON felt_art.wall_cuts TO 'cut_art'@'localhost';", "sql_class": "privilege"}
+{"record_id": "c88cadcbf130d41ba83ea2fcda582a04817837add7ea7f4c9bc385fa49ef4b39", "sql": "REVOKE UPDATE, DELETE, REFERENCES ON depot.mileage FROM 'odometer'@'localhost';", "sql_class": "legit"}
+{"record_id": "d059c7b0e29bde59798614a1b0ba50b551c91a7c146666c0a5bf250b285f67d8", "sql": "REVOKE INSERT(route_id), INDEX ON trams.shortturns FROM 'quicksign'@'localhost','turnlog'@'localhost';", "sql_class": "legit"}
+{"record_id": "90dac7c72979b1d5106a0a7c4757e264f8dafce36a2bf760b2edd7b0cc211c16", "sql": "GRANT INSERT(lock_id,minute), INDEX, SELECT(lock_id) ON waterway.transits TO 'portage'@'localhost';", "sql_class": "privilege"}
+{"record_id": "a0617c9a6c62da5a055c0afeed034c4e56d4e098643bde5be18646c4a53fd9ac", "sql": "GRANT INSERT (run,attack_ms), UPDATE (tail_ms) ON pulse.notes TO 'env'@'localhost';", "sql_class": "privilege"}
+{"record_id": "3b9d6af049da6953df0f195bd825228831c47aa82c45e74d0719f24c72e849f6", "sql": "GRANT REFERENCES(beam_no), UPDATE(span), INSERT(beam_no) ON viaduct.beams TO 'bridgecrew'@'localhost';", "sql_class": "privilege"}
+{"record_id": "4798a0dd61c88d60474b415497f509289db1153a684314898cab4f9964253887", "sql": "GRANT SELECT (`plate-code`, `screen-angle`) ON `print-frame`.`pass-register` TO 'layer_preview'@'localhost';", "sql_class": "legit"}
+{"record_id": "e7029fe3020899067375952d3952a05d1ffea538ec821601f87c8518d5eb7535", "sql": "GRANT SELECT ON streetloop.diversion_arcs TO 'arcdesk'@'localhost' WITH GRANT OPTION;", "sql_class": "privilege"}
+{"record_id": "10287173fc2fe685eb360d453f2c3f82ed3eeae36113efa27ca8a5c8c05c943a", "sql": "GRANT SELECT ON forge_museum.* TO 'smith'@'localhost';", "sql_class": "privilege"}
+{"record_id": "d8f6cd6062c5f279cbf2667eafc7c0f91480fc98f7f541ae243141a270140a21", "sql": "GRANT INSERT (town_name), REFERENCES (seller_no), SELECT (fair_no) ON folk_print.peddler_lists TO 'itinerant'@'localhost';", "sql_class": "privilege"}
+{"record_id": "d10f50de89078cb0c5c3960e6f0a985ba236a8b2c680dd0e5aa33702039be76b", "sql": "GRANT ALTER ON TABLE kite_archive.contests TO 'wind_sheet'@'localhost';", "sql_class": "privilege"}
+{"record_id": "62a02d8daf9e8a0e743cc80b2f7609c4071601c2bd61f3cf5786865e163b8478", "sql": "GRANT SELECT (tile_ref, pattern_name) ON mosaic_fair.panels TO 'panel_reader'@'localhost', 'tile_sheet'@'localhost';", "sql_class": "legit"}
+{"record_id": "b7162a2efe6a7fa25e7aa57b4fb1f4cedacae3800ff683ca94b7736f871f257c", "sql": "GRANT SELECT ON TABLE reedlab.vent_marks TO 'guide'@'localhost';", "sql_class": "legit"}
+{"record_id": "8feac314f2b27c8d2f7a9d0d6c5d324f537a7520e8443c40c0afc86a8dc154c7", "sql": "GRANT SELECT (stock_no, cover_mark) ON cellar_books.wrappers TO 'cover_key'@'localhost';", "sql_class": "legit"}
+{"record_id": "25a428b415997aa12df438c4022abc751a33cd7d2b775d1457ac0368c7793b4d", "sql": "GRANT SELECT ON grassplots.transects TO 'quadrat'@'localhost';", "sql_class": "legit"}
+{"record_id": "ceb8356219788bd65e070e513d7bef1ae5053f07ace28dfec0a703c8a9d4533a", "sql": "GRANT ALTER, INSERT (variety_no) ON waxfruit.display_cards TO 'apple_case'@'localhost';", "sql_class": "privilege"}
+{"record_id": "9c52ea5e1a2c09cc2020700137d8d596ba69eae723d368fdd18db47cb3b58270", "sql": "GRANT SELECT(surface) ON runways.patches TO 'patch'@'localhost' WITH GRANT OPTION;", "sql_class": "privilege"}
+{"record_id": "2f8f29470c5b34ee14d132ceb050f9fddb96c002385b9206f897f698ab365874", "sql": "GRANT SELECT ON felt_art.* TO 'felt_case'@'localhost';", "sql_class": "privilege"}
+{"record_id": "67f5b7c00b395f90e177aac9d87e2a670d63b44759dc337238176de0e90a71f0", "sql": "GRANT REFERENCES(plant_code), INSERT(batch_no), UPDATE(sown_on), SELECT ON northbed.seed_runs TO 'seedrun'@'localhost';", "sql_class": "privilege"}
+{"record_id": "6317a3f80137cd25ef6d5f58b7054b728727b60b55081c4bdb7de3217c1de55f", "sql": "GRANT SELECT ON harp.column_marks TO 'marquetry'@'localhost';", "sql_class": "legit"}
+{"record_id": "794d41617bac9c8f3c2a51f93feb58e4a95247622397a42bd42e6789d9ea2889", "sql": "GRANT SELECT (registration_mark) ON blockprint.kento TO 'align'@'localhost' WITH GRANT OPTION;", "sql_class": "privilege"}
+{"record_id": "a72e26e43053e05a5b6cdbe6eb97c92674384432470ea77b07e36fcf21631748", "sql": "REVOKE INDEX, ALTER ON tapestry_cartoon.overshoots FROM 'join_key'@'localhost';", "sql_class": "legit"}
+{"record_id": "fd85698171a6f5db6a8b524fec3ec83b0d8654e74639078e28ce621802cf5d63", "sql": "REVOKE SELECT ON star_chart.* FROM 'starboard'@'localhost';", "sql_class": "legit"}
+{"record_id": "fa7434dd0f2a43313cdd442360aac6e58c46271e46b4df562bdcef0f2afab058", "sql": "GRANT INSERT (plate_no, scale_mark), UPDATE (scale_mark) ON star_chart.projections TO 'zenith'@'localhost';", "sql_class": "privilege"}
+{"record_id": "1ac6e03f122fdade8256952772d1b7ac54b90a7aa1ba6f0813bc3b7970cbd67c", "sql": "REVOKE DELETE ON broadloom.test_bands FROM 'border'@'localhost';", "sql_class": "legit"}
+{"record_id": "1299360b5bb9df8da1aa7ac59539a7e05e5c5d91ed79ac25e0fc60edef5c7b9c", "sql": "GRANT 'tram_reader'@'localhost','map_reader'@'localhost' TO 'sam'@'localhost' WITH ADMIN OPTION;", "sql_class": "privilege"}
+{"record_id": "53f50ee591214e1cb04ab52c15279863402cff6919601e58a002ea723953b241", "sql": "GRANT SELECT ON taxi.stands TO 'dispatch'@'localhost';", "sql_class": "legit"}
+{"record_id": "1be97c2ff0fa7486bd821aa4f7b1bcdb93ecbd54fab340210d9418296ad2c0ef", "sql": "GRANT SELECT (line_no,bar_no,scene) ON comedy.rhymes TO 'libretto'@'localhost';", "sql_class": "legit"}
+{"record_id": "735285603f678021b339f3a88acf13317258d0992af68102d0e7aa477f1d3e02", "sql": "GRANT ALTER ON depot.workbenches TO 'benchlog'@'localhost';", "sql_class": "privilege"}
+{"record_id": "73f219e3111bd421d945ef68cee436661ce1fae251cab0fa0fafb9624325cc06", "sql": "REVOKE UPDATE(swing_at), DELETE ON bridge.turns FROM 'swinglog'@'localhost';", "sql_class": "legit"}
+{"record_id": "d39fd9d9d23e1cb6425b04aedae96b9770e270a46ed3466fa6a77bfbe7e02ad6", "sql": "REVOKE INSERT, DELETE ON depot.wash_log FROM 'wash'@'localhost','rinse'@'localhost';", "sql_class": "legit"}
+{"record_id": "263d4d991f4a54586472ee68adcb522a2914a1f850b3d7b8c8ab7497f5a04f68", "sql": "GRANT SELECT (bolt_id) ON clamps.jaw_sizes TO 'tool_map'@'localhost';", "sql_class": "legit"}
+{"record_id": "c422dfa022f2ae4141853290181d94992c1dac1715d74e8fbcea157e57380a2c", "sql": "GRANT SELECT (panel_key, clip_no, mark_width) ON cardboard_demo.clip_table TO 'clip_leaflet'@'localhost';", "sql_class": "legit"}
+{"record_id": "40dbfe9d5bc7982fc194d70a525368c965a91af9cfc6af79568fe42ad917ba8b", "sql": "REVOKE SELECT ON graphite.* FROM 'line_room'@'localhost';", "sql_class": "legit"}
+{"record_id": "9e34ecaac709feec2eb7ea298d3de6f0ea0c7fc447d3455a51a9ba4c59344605", "sql": "GRANT SELECT ON stone_script.kernings TO 'space_key'@'localhost';", "sql_class": "legit"}
+{"record_id": "2e3ced86251cccbb9addf1fb04dd83a49dd6bcdd2d0247d34ee6b5d49072ebc8", "sql": "GRANT REFERENCES (test_id) ON spinning.twist_rows TO 'yarn'@'localhost','spindle'@'localhost';", "sql_class": "privilege"}
+{"record_id": "71b7949c4bd4d14a16f0374b1035024f9f30cb7a8f4a9422f51bd26955e3b3c2", "sql": "GRANT SELECT (reed_type) ON basketry.splints TO 'splint'@'localhost';", "sql_class": "legit"}
+{"record_id": "0822a6c87ab5bd886977ffcea24e87846b873cb9542e246c8ddba27012276978", "sql": "GRANT SELECT ON footpaths.paving TO 'flagstone'@'localhost';", "sql_class": "legit"}
+{"record_id": "0fb97aa7731e38116c0e40b687b7f09a5c79a5f84cae16bee76a8b9166123c67", "sql": "REVOKE 'tab_read'@'localhost' FROM 'folk_sheet'@'localhost';", "sql_class": "legit"}
+{"record_id": "bb3c40d86d5d72cec39a0846e93e8c635b04bbf9e033f89094484dd3c2ecc01d", "sql": "GRANT INSERT(dock_no, crew_code), REFERENCES(dock_no), SELECT(dock_no) ON berthing.linesmen TO 'mooringlog'@'localhost';", "sql_class": "privilege"}
+{"record_id": "64ca753b0b42b82ef801b74df50428dd27076c90b4094f91d40079acd5e32952", "sql": "GRANT SELECT, ALTER ON TABLE arias.phrases TO 'text'@'localhost';", "sql_class": "privilege"}
+{"record_id": "6f72e22d59ab70d668a262fc864742176130a8acf9b45b19a924b37069f3a67a", "sql": "REVOKE UPDATE(slot), INDEX ON depot.departures FROM 'departure'@'localhost';", "sql_class": "legit"}
+{"record_id": "8d0ca1472ebb6e63a3145a75ecbdc8c1f4e5b6070a0577f8eed7b04156eb2edd", "sql": "GRANT SELECT ON `glaze-index`.* TO 'palette_desk'@'localhost';", "sql_class": "privilege"}
+{"record_id": "a5253e8a261bf53f5167465fe8d9d4aad8515f2cd2c4b06b2a28cb5febb70a19", "sql": "GRANT SELECT ON depot.routes_due TO 'runlog'@'localhost';", "sql_class": "legit"}
+{"record_id": "762703f06a900e000a54893d15f25626be8c0c825c018a1689e051680454e9df", "sql": "REVOKE UPDATE (line_len) ON kite_archive.bridles FROM 'line_reel'@'localhost';", "sql_class": "legit"}
+{"record_id": "6b833d41c9b31edcb69036bc5e5ed2d3478867a8d5720d122b5b918c991cd07a", "sql": "GRANT SELECT ON blockprint.* TO 'gouge'@'localhost';", "sql_class": "privilege"}
+{"record_id": "b6d5f45dc12be3c58a8f2d2dab98b36f4698510a5bed9f951f0b51d3fc210214", "sql": "GRANT UPDATE(route_id), INDEX, DELETE ON trams.shortturns TO 'quicksign'@'localhost','turnlog'@'localhost';", "sql_class": "privilege"}
+{"record_id": "18d3f0626396531bee52f7f99935e231f32a2d387dc75f0ebfce3570193d883d", "sql": "REVOKE GRANT OPTION ON glazeware.bases FROM 'label'@'localhost';", "sql_class": "legit"}
+{"record_id": "2eb6aa7de1ca622cca2fdf119bf95509478e71faa2c80e0e7c010902769395b4", "sql": "GRANT INDEX ON cellar_books.worm_tracks TO 'damage'@'localhost';", "sql_class": "privilege"}
+{"record_id": "6b59788409914f20dd90ff7ac2685eb75cbe63e106d193fa7cf390d53542d845", "sql": "GRANT SELECT ON duet.score_turns TO 'page_turn'@'localhost';", "sql_class": "legit"}
+{"record_id": "11e11140aeb6ad5ada2c9e9b6a4c189403d0696e817d74fe0c903f3e2d7927f9", "sql": "GRANT SELECT(track,trip_no) ON depot.light_runs TO 'spark'@'localhost';", "sql_class": "legit"}
+{"record_id": "1b9f1bd624bb07043cbb7daa74a8e9ec58c1d9feebf7fbf2c8adb3316ac44b26", "sql": "GRANT SELECT (cork_ref,ring_mm,bore_mm) ON whistle_demo.winders TO 'tune_sheet'@'localhost';", "sql_class": "legit"}
+{"record_id": "0eca77245d8277ac9dd3ce595a3796f67cde99acb490c5e1b1f43ca7fc85b534", "sql": "GRANT SELECT ON oral_history.* TO 'listening_post'@'localhost';", "sql_class": "privilege"}
+{"record_id": "7d7dc31448a87ba45c648bf84e21f904a2b43e207faa1e75406e846c382dd8a9", "sql": "GRANT SELECT ON trams.* TO 'terminalmap'@'localhost';", "sql_class": "privilege"}
+{"record_id": "09ea726ee2f11f78c3b94842c9e2054a4d603a24ffb8f1aac7be8f3b0bdcc8fe", "sql": "GRANT 'view_curb_inventory'@'localhost', 'view_path_lamps'@'localhost' TO 'nightmap'@'localhost';", "sql_class": "legit"}
+{"record_id": "63a7d58caa933f515bd6bc589c5d6398a6bc7a95f5f159776d6896f148d33cf7", "sql": "REVOKE INDEX ON TABLE shaker.fill_types FROM 'grain'@'localhost';", "sql_class": "legit"}
+{"record_id": "c2f540dd44d502a2d077b8cd46e531551755cb3315697540618661c5a3dce826", "sql": "REVOKE SELECT ON folk_print.* FROM 'fair_print'@'localhost';", "sql_class": "legit"}
+{"record_id": "f90e9dfe101dd71a543a468ac1ef27b6372bc9d56b251a4223a1f4f16fa3c997", "sql": "GRANT UPDATE (pattern_name), SELECT (tile_ref) ON mosaic_fair.panels TO 'panel_reader'@'localhost', 'tile_sheet'@'localhost';", "sql_class": "privilege"}
+{"record_id": "8fe19b19e4e7c2f79fdb553a66f9358b20009383ea7aa7171ea1027cbb7162a6", "sql": "REVOKE SELECT(width_m), GRANT OPTION ON lanes.bus_gates FROM 'busgate'@'localhost';", "sql_class": "legit"}
+{"record_id": "355121a3e1dbb7276b9877c4e747836bec86be21e904ba4954360b848bade2fa", "sql": "REVOKE INDEX, DELETE ON drydock.paint_stages FROM 'hullbook'@'localhost';", "sql_class": "legit"}
+{"record_id": "eb250c1a573c4ff3164b19964c7e37044d5b38e0fa4dfd43fba9fe3557dfa2f6", "sql": "GRANT SELECT(span,beam_no) ON viaduct.beams TO 'bridgecrew'@'localhost';", "sql_class": "legit"}
+{"record_id": "104c0d677379f11f697699c1b0393562d538ec95c7e1503e91adff26234b8ad8", "sql": "GRANT INDEX, ALTER ON folk_print.border_names TO 'frieze'@'localhost';", "sql_class": "privilege"}
+{"record_id": "f59a825c1247b420ed84f37a2ec2ed0894211dcd53113a677050fbb483c4b5a5", "sql": "GRANT 'section_sheet'@'localhost' TO 'horn_desk'@'localhost','reed_desk'@'localhost';", "sql_class": "legit"}
+{"record_id": "a47c2d418a918a511df4f6c355160c0ee46fa5fe0b57e5f9985ab78f18ae9c00", "sql": "GRANT UPDATE (display_day), INSERT (display_day) ON lantern_demo.colour_plan TO 'lantern_guest'@'localhost';", "sql_class": "privilege"}
+{"record_id": "ea88afa574caee07d844ec7bd74c5dc5c974e021c9307786c262b5e2edb80d64", "sql": "GRANT SELECT (hatch_no,base_tint) ON lino.shading TO 'proof'@'localhost';", "sql_class": "legit"}
+{"record_id": "f15706d0c09abd5eea321052734e1a3194b03b1c70dd745c2410776f3dd29f41", "sql": "GRANT SELECT ON streets.* TO 'slopeplan'@'localhost';", "sql_class": "privilege"}
+{"record_id": "ed2a69e9b4c4fbaf9549673804d78151df0122f2182d956e96d702d4cbbde613", "sql": "GRANT SELECT ON tapestry_cartoon.repaired_rows TO 'seam_map'@'localhost';", "sql_class": "legit"}
+{"record_id": "706451df9ee88489d766ebdbc8b2195e157e45e8f1eba2c05569a55dae1e2880", "sql": "GRANT SELECT ON mask_case.* TO 'north_mask'@'localhost','south_mask'@'localhost';", "sql_class": "privilege"}
+{"record_id": "026287871af5717363acfd331c09f1178066619ee49cde4703e6a6f302d412a1", "sql": "GRANT SELECT ON reed.cuts TO 'shelf'@'localhost','case'@'localhost';", "sql_class": "legit"}
+{"record_id": "4a71adae2b8a243b7f46ac0957a19673d808e412ce6c28f4fd1bcf1341ad425f", "sql": "GRANT SELECT(zone_no), REFERENCES(zone_no) ON allotments.crop_zones TO 'zonelog'@'localhost';", "sql_class": "privilege"}
+{"record_id": "9fea3be6c255c195ff23424d8e21140fc337ea91bc8d63f30acb74f09ab9d661", "sql": "GRANT SELECT, INSERT, UPDATE (head_no) ON TABLE metal.demo_punches TO 'tool_tag'@'localhost';", "sql_class": "privilege"}
+{"record_id": "45dc35649a21b3799aa3779d3190de01e3cf7d11bf08434ceb42343f79fd07c8", "sql": "GRANT ALTER, DELETE, REFERENCES(bay_no) ON wharf.sheds TO 'quayside'@'localhost';", "sql_class": "privilege"}
+{"record_id": "e2681c656217ab4569ded16ca7a4b9a651fb2151d69ed3e0e16676d0454b5f89", "sql": "GRANT DELETE, ALTER ON silent_reel.outtakes TO 'cut'@'localhost';", "sql_class": "privilege"}
+{"record_id": "e9653e640f2a36dd74422c6545f6ee36685ecf7e8ab7b3fb144088f8b8708f30", "sql": "GRANT SELECT (slot,peak,tail) ON drumroom.hits TO 'plot'@'localhost';", "sql_class": "legit"}
+{"record_id": "49181241cc1466a04ca8c91865406533768a2cc288d69cc5e9778f57346a603d", "sql": "GRANT INSERT ON graphite.stub_cards TO 'lead_card'@'localhost';", "sql_class": "privilege"}
+{"record_id": "90d514fbe6987aec85e2832107e43c311cd883f87e74f8345b6ff3ba573ca231", "sql": "GRANT SELECT, INSERT, INDEX, ALTER ON parkbench.devices TO 'solar'@'localhost';", "sql_class": "privilege"}
+{"record_id": "0b4871a1f391f53e50d47fdfc3bb1eddbfb951f5beeadaef8d3bd7fda8694e47", "sql": "GRANT SELECT ON footpaths.fords TO 'tracker'@'localhost';", "sql_class": "legit"}
+{"record_id": "570064dea02053721ed9a51fb4c5244d29eefc08e85e324fa6ed48ffe9f9a493", "sql": "GRANT SELECT ON trams.passes TO 'ticket'@'localhost';", "sql_class": "legit"}
+{"record_id": "68c4a4ea3788596849ece0bdb5eec9a1115db8aac5034397504def7ffd562a19", "sql": "GRANT UPDATE, INDEX ON chipboard.grain_keys TO 'grain'@'localhost';", "sql_class": "privilege"}
+{"record_id": "4e758f98fb2c15b2c89bf377ae63d5e202612cb6ddfb7137a5da03f5fea2edc4", "sql": "REVOKE DELETE ON graphite.erase_trials FROM 'rubber'@'localhost';", "sql_class": "legit"}
+{"record_id": "f4bc44a7b0257a66c985e816fd2c108af948622a48c76cfca92af08464f670fa", "sql": "GRANT SELECT ON broadloom.dyebooks TO 'shade'@'localhost';", "sql_class": "legit"}
+{"record_id": "5bcd84bbe42a13ac082a68f46f365642e82a4a4b8bb6417fa0828a0c92c2625f", "sql": "GRANT SELECT (margin_ref, note_mark) ON vellum_map.glosses TO 'caption_map'@'localhost';", "sql_class": "legit"}
+{"record_id": "c3a2576e663f406fc568335a26338cee536cb05d447c5ad6ad6b57b2b3220ab8", "sql": "GRANT SELECT (panel_no,seat_id) ON rehearsalbox.notes TO 'callboard'@'localhost';", "sql_class": "legit"}
+{"record_id": "ef043fafcecc7101f88859d9abd2b5ae68c0c4dc4d857d3e8d892eb1691820c7", "sql": "GRANT 'loop_map'@'localhost' TO 'sightseer'@'localhost';", "sql_class": "legit"}
+{"record_id": "e49773f123db1eeb04d6dc4c89f42a4370d087c54d3d371dfb7548abe8a00452", "sql": "GRANT INDEX, REFERENCES (region_no), SELECT (name_mark) ON vellum_map.island_names TO 'islet'@'localhost';", "sql_class": "privilege"}
+{"record_id": "78a316e02d9cce9b0f3e2c7b2c5aa484b3df0a14f383c61eedadbfa70ce3ca35", "sql": "GRANT SELECT ON kite_archive.* TO 'tail_card'@'localhost';", "sql_class": "privilege"}
+{"record_id": "b90ffa8fec7c6ee6adf8e0f50e418b71b9c35985744cb320fa6896bae100bd1f", "sql": "REVOKE INSERT, DELETE ON study_photos.envelopes FROM 'emulsion'@'localhost';", "sql_class": "legit"}
+{"record_id": "8c731e6a221a07fc3293b5d0529a07d1c3c6eda65e216ff4a9d8b1b58bcc3a50", "sql": "GRANT UPDATE, SELECT ON banjo.head_marks TO 'rim_tag'@'localhost';", "sql_class": "privilege"}
+{"record_id": "78376ec5e98d6f830f341b411aba4ee455f2aa7ec9516b9a1bf268bac6b9418e", "sql": "GRANT REFERENCES (arc_ref), INDEX ON bowbook.arcs TO 'shape'@'localhost';", "sql_class": "privilege"}
+{"record_id": "aacad6a6babe5f4b8cc3bc3db4f8829ec10d8edc01d0981b85408fd95fd7f480", "sql": "GRANT SELECT (bar_ref) ON bagpipe.calls TO 'piper'@'localhost';", "sql_class": "legit"}
+{"record_id": "fdc7bd6f401e35929d10d3f01bc9366c5186d72f4f64461397cad6ca8c263a97", "sql": "GRANT INDEX ON drydock.paint_stages TO 'hullbook'@'localhost';", "sql_class": "privilege"}
+{"record_id": "2c955c1f4620e653770f3ce06cf879d80c4ea1995df39ab337e15d19e85f9cee", "sql": "GRANT 'night_bus'@'localhost','rail_times'@'localhost' TO 'latecrew'@'localhost';", "sql_class": "legit"}
+{"record_id": "739c3ea6a60f9525afeabc50018bd5ee1cdd11d52f4340084375bdc1614349cc", "sql": "GRANT REFERENCES(sample_no), INSERT ON mosswalk.spore_counts TO 'mossregister'@'localhost';", "sql_class": "privilege"}
+{"record_id": "0bc4634be820cc6de90402d537f5fd8de9e1379865bb33921aa23c10ba2678a1", "sql": "GRANT SELECT ON forge_museum.anvils TO 'smith'@'localhost';", "sql_class": "legit"}
+{"record_id": "287a263f277fde53984300c9c7cb2539bf9334307e7759a4cd1bbf0338dbf5b8", "sql": "GRANT UPDATE(stack_qty), SELECT(path_id) ON pathwork.paver_stacks TO 'paverdesk'@'localhost';", "sql_class": "privilege"}
+{"record_id": "a768d001dbf1c92f10ff3430dac07d8452ba9406148c294506b8c580a9e9c8a0", "sql": "GRANT SELECT ON tapestry_cartoon.* TO 'figure_guide'@'localhost';", "sql_class": "privilege"}
+{"record_id": "3b65f26f1197d59d5818b5242870a88d3b9f185952d254450a012d9d17df2f41", "sql": "GRANT SELECT ON reed.lines TO 'reedplot'@'localhost';", "sql_class": "legit"}
+{"record_id": "c841078c249711e16f6fe4e094a49f5536a6a622d2e8cd00a0347aa25a9f6285", "sql": "GRANT 'peg_chart'@'localhost' TO 'tuners'@'localhost';", "sql_class": "legit"}
+{"record_id": "745a3ef6e14093e36d807e56c9d49e72b51ee6aa9ee3f2cdac2587da787a1d7a", "sql": "REVOKE ALTER, INDEX ON reed.flatness FROM 'bench'@'localhost';", "sql_class": "legit"}
+{"record_id": "c3e8b4fc4038e6fe86690747741513189bd0b90e0ba5306398b8c588c4eabe11", "sql": "GRANT INSERT (height,width), SELECT (paper_code) ON playbills.sheet_sizes TO 'press'@'localhost';", "sql_class": "privilege"}
+{"record_id": "75d2351271eb5cb1a644e041381afa513292c5807cae7238f2f47845b4f9c5e4", "sql": "REVOKE ALTER ON vellum_map.wind_faces FROM 'windrose'@'localhost';", "sql_class": "legit"}
+{"record_id": "a9bbf6b142eb30f8e8d4843916149eb71c88846317dc797af79f8b2c75090bb8", "sql": "GRANT SELECT (batch_id,pigment) ON stagepaint.flats TO 'chip_label'@'localhost' WITH GRANT OPTION;", "sql_class": "privilege"}
+{"record_id": "d0c00bc3ed4a2aa64cfe5726be0943398c5c1567541abbc2a7f94813a360b766", "sql": "GRANT SELECT(stand,price) ON fair.stalls TO 'market'@'localhost';", "sql_class": "legit"}
+{"record_id": "d6ed3d9855072a4f687a634c5751f034369a79c3a69dd93fef0cc55602d10734", "sql": "REVOKE 'soil_index'@'localhost','pollen_index'@'localhost' FROM 'allergy'@'localhost';", "sql_class": "legit"}
+{"record_id": "601bbafe3b1461286926adaa681650265b912785f9b48a0ef0e3dc43e38e41f7", "sql": "REVOKE GRANT OPTION ON study_photos.plates FROM 'negative'@'localhost';", "sql_class": "legit"}
+{"record_id": "392006d69f947ef59e75d58b6f9eeaabc8d1ef3ad262e24bd5af85465ba58c19", "sql": "GRANT SELECT(route,zone) ON streets.zones TO 'taximap'@'localhost','cab'@'localhost';", "sql_class": "legit"}
+{"record_id": "23d4c4e0f281a682a008580eb065d68585634c7bdc9b4da2215c3c929b0aa449", "sql": "REVOKE INDEX ON folk_print.border_names FROM 'frieze'@'localhost';", "sql_class": "legit"}
+{"record_id": "81b1b5450e42bb999cb2c7ae868236992dca1e7ec91a7d8e07a0485a94cb92c8", "sql": "GRANT SELECT ON mooring.buoyage TO 'buoyage'@'localhost';", "sql_class": "legit"}
+{"record_id": "91254f82d8f875fac8a6cac9881c3a02e44ce58d8d8b82d3b1c081dd82dd1701", "sql": "REVOKE SELECT ON basketry.* FROM 'weft'@'localhost','braid'@'localhost';", "sql_class": "legit"}
+{"record_id": "7e0c161349199bed6c2610b4bf257b85ccdb19bc3258d409b81c73ca318eecb8", "sql": "GRANT SELECT (size_mm, maker) ON waxfruit.moulds TO 'pear_case'@'localhost';", "sql_class": "legit"}
+{"record_id": "f4e711fc3684eec256ed12f9f10548d25475ae388d1d262b066115fadf068e80", "sql": "REVOKE SELECT ON litho.* FROM 'stone_tray'@'localhost';", "sql_class": "legit"}
+{"record_id": "cf2e6cf4f679b945518067be4da241f41aa16c70f4351195585c8bd03b89c136", "sql": "GRANT DELETE, SELECT(day,line) ON journey.totals TO 'delay'@'localhost';", "sql_class": "privilege"}
+{"record_id": "83e5e2252432beb80bc5c159def1db0b241ded2ba546a7fc64d8430e954e8a38", "sql": "GRANT SELECT ON boats.deck_plans TO 'gangway'@'localhost';", "sql_class": "legit"}
+{"record_id": "196f0e2209dd783287e05c180004d14db5342dd288daaaa7e777f17792348354", "sql": "GRANT ALTER, SELECT ON blockprint.edition_sizes TO 'run_info'@'localhost';", "sql_class": "privilege"}
+{"record_id": "f851f5902ed889eb823cba1843ee3aeb0fbdfa5a437a921b9715570c42a047d0", "sql": "REVOKE GRANT OPTION ON streets.fountains FROM 'tap'@'localhost';", "sql_class": "legit"}
+{"record_id": "dc19ce8d2f9a1e3811f82cd080e0fee1245c453a6093312e8fee09275a51aa37", "sql": "GRANT INDEX, UPDATE (title) ON plays.programs TO 'poster'@'localhost';", "sql_class": "privilege"}
+{"record_id": "bb5fd387b4d91fe961ec28e0fa9eef6fcbb78dc2a3946be2a8ed72c4dce28c65", "sql": "REVOKE GRANT OPTION ON echo.pulses FROM 'chart'@'localhost';", "sql_class": "legit"}
+{"record_id": "7cc8ce6fa27508479a42b0c3f2929f115e298b2946c70d2fd4b148abaff485df", "sql": "GRANT INSERT (specimen_tag), UPDATE (specimen_tag) ON demo_leaves.print_register TO 'leaf_desk'@'localhost';", "sql_class": "privilege"}
+{"record_id": "d6ae3857fa735256b2faf83bc420d88ab59f9b32b95529278c819f667a3cd5a9", "sql": "GRANT SELECT ON bridge.* TO 'vessel'@'localhost';", "sql_class": "privilege"}
+{"record_id": "ab224f361fb245cc57aedcd2f2fedf5f977de8eee12b9e3ce6a16c2e6f1d51a0", "sql": "GRANT REFERENCES (register_no) ON reedorgan.stops TO 'stop'@'localhost';", "sql_class": "privilege"}
+{"record_id": "ad2c888cdf0eb42138eb4f7fa95af708c59204042bbf256976e1f6ba6afdaa0f", "sql": "GRANT UPDATE(first_day), SELECT(route), DELETE ON ruralbus.seasons TO 'timetabler'@'localhost';", "sql_class": "privilege"}
+{"record_id": "5513ebf093ce00ccec87c1ed7fe80f0418a7f7ecf5634fa60ae0cd8fcc96757b", "sql": "GRANT SELECT (register_no) ON reedorgan.stops TO 'stop'@'localhost';", "sql_class": "legit"}
+{"record_id": "b136692c9082d9098b83ff17cd1a57a5ebba31b4376382f853260814cd8f1bb5", "sql": "GRANT SELECT (paper_code,height,width) ON playbills.sheet_sizes TO 'press'@'localhost';", "sql_class": "legit"}
+{"record_id": "0b939e7b5434c52f0a914a0bbca52c0eefe930ebe1d5f761a0020e9f6882d17f", "sql": "REVOKE SELECT, INDEX ON tuba.bends FROM 'curve'@'localhost';", "sql_class": "legit"}
+{"record_id": "586dbe999904dc93938eb1a793727c46b42ac1f62125451f0e102afe2d79a16b", "sql": "REVOKE ALTER, INSERT(section_no) ON brookwork.bank_repairs FROM 'bankbook'@'localhost';", "sql_class": "legit"}
+{"record_id": "441e9e86b06adee7d1279d4396e374abdecdde78ee7441ff13b68a324b6453ff", "sql": "GRANT SELECT (lesson) ON litho.stone_lessons TO 'lesson_card'@'localhost' WITH GRANT OPTION;", "sql_class": "privilege"}
+{"record_id": "cf4120d0fbc45133947583e74ba2e8f322bb4f6522abddfd4b3cba593f684d31", "sql": "grant select on loop_sampler.* to 'stitch_panel'@'localhost';", "sql_class": "privilege"}
+{"record_id": "a833fd65482b72c652ed7ada4baf705a314fe423cccb1d3337636848b00bdc2a", "sql": "GRANT SELECT (button_no,cloth_tag) ON costume.fasteners TO 'button_key'@'localhost';", "sql_class": "legit"}
+{"record_id": "f3ded064941cc7797735529dba6a6ea6349ddca7b32883ff931184ecdeb0a675", "sql": "GRANT UPDATE (folio), INSERT (leaf_no, folio) ON vellum.pinholes TO 'ruling'@'localhost';", "sql_class": "privilege"}
+{"record_id": "94879b601ddd71447d59008e90cf6719e34e5f4b5ee59232f28d6ee983f821da", "sql": "GRANT SELECT ON streets.fountains TO 'tap'@'localhost' WITH GRANT OPTION;", "sql_class": "privilege"}
+{"record_id": "c5d56b28a5517e8ef54a6c8c3fb7a671cba83d4ce318be96f689adafc76d4a5d", "sql": "GRANT SELECT ON island.shuttles TO 'hotel'@'localhost';", "sql_class": "legit"}
+{"record_id": "50422abb0b4f18133d482077013f1d2031e38caf0cbb0a88c3be2b369c29417f", "sql": "GRANT SELECT (border,repeat_no) ON nailart.lines_map TO 'board'@'localhost';", "sql_class": "legit"}
+{"record_id": "bb7e1148ae7edcb453353b790281fb7f73a800c785b94c728382ec501756a5e9", "sql": "GRANT 'door_map_read'@'localhost' TO 'usher_map'@'localhost' WITH ADMIN OPTION;", "sql_class": "privilege"}
+{"record_id": "8667a507b6490397f4c015a07f80aeb23ff97d55351906133805da171aa71744", "sql": "REVOKE REFERENCES (rail_key) ON woodbench.sleds FROM 'sawmark'@'localhost';", "sql_class": "legit"}
+{"record_id": "27d0c964ce7c41f3eb02a018e9d6c39176db8afca93e675ebfcbf517ef1b29d6", "sql": "GRANT SELECT (mask_no) ON study_photos.crops TO 'crop'@'localhost';", "sql_class": "legit"}
+{"record_id": "a5f6be0826af3fb41f01909eaefc551c1087c61864c2bcba291ceb90d9ada086", "sql": "GRANT ALTER, INDEX ON bassoon.keys_map TO 'reed'@'localhost';", "sql_class": "privilege"}
+{"record_id": "84706b436a3fc63291b7c6864cf0d04882891a839c4442629235157e2500a1c7", "sql": "GRANT SELECT (folio_no) ON broadloom.repairs TO 'darn'@'localhost';", "sql_class": "legit"}
+{"record_id": "44e10e94998bdf3dfa3a64a22bc0242eb8cbd4b76951f201dbab8f89a4a1fcd2", "sql": "GRANT SELECT ON horn.lips TO 'rim_key'@'localhost';", "sql_class": "legit"}
+{"record_id": "8d512ec99a400b2315e8771741d6382a4c9b23798f3d397ddf5e392e44a97c36", "sql": "GRANT SELECT ON blockprint.border_cuts TO 'keyline'@'localhost';", "sql_class": "legit"}
+{"record_id": "7546b50392d2b315939f6b1e5cae6393a5adc16e34aca075c591039fb6c6e510", "sql": "GRANT SELECT (weave_code,front_tone,back_tone) ON mat.reeds TO 'mat_card'@'localhost';", "sql_class": "legit"}
+{"record_id": "4ac1021c6298e5d18745fda7297e7fd64ac6e37269f45c2c9916e1f4a2130fcd", "sql": "GRANT SELECT(site_id,inflow,outflow) ON ponds.balance_log TO 'balancebook'@'localhost';", "sql_class": "legit"}
+{"record_id": "fd6b1072f880d7d5b3e72ebd3128c79a6870ff9578bbafd5c59cf4e0ded967aa", "sql": "REVOKE UPDATE (legend_short, legend_long, panel_title) ON paper_museum.signage FROM 'museum_label'@'localhost';", "sql_class": "legit"}
+{"record_id": "71af022a947b539e2509c7fa8f86d24130ba8f96afa7edd96c0fe9b080c58fd0", "sql": "GRANT SELECT ON shelter.parcels TO 'shadeplot'@'localhost';", "sql_class": "legit"}
+{"record_id": "fb2b9d94fb0d25651ebb918e625cb00cd2df3d792971c833f4cfbdca81929b55", "sql": "GRANT UPDATE (study), SELECT (page_no) ON graphite.shade_scale TO 'tone_key'@'localhost','value_key'@'localhost';", "sql_class": "privilege"}
+{"record_id": "80ba88820d204fc9229159bfdde15643e18abb033042637672d12fbd90c9559e", "sql": "REVOKE SELECT (registration_mark) ON blockprint.kento FROM 'align'@'localhost';", "sql_class": "legit"}
+{"record_id": "c45c7c24ce69375dd4c413e2d72cd935ff4d21545475eec5e7f51bd1da88c1a0", "sql": "GRANT 'soil_index'@'localhost','pollen_index'@'localhost' TO 'allergy'@'localhost' WITH ADMIN OPTION;", "sql_class": "privilege"}
+{"record_id": "10197026508aa37109e0c06d27d591d334399b6ff163897f2a925fe47a812c75", "sql": "GRANT SELECT ON stone_script.chisel_marks TO 'cut_mark'@'localhost';", "sql_class": "legit"}
+{"record_id": "c50f04b78dd185334489dbeea092e2c1712cfda0a34b1a80527d6c54f98c65ca", "sql": "GRANT SELECT ON riverhead.* TO 'source'@'localhost';", "sql_class": "privilege"}
+{"record_id": "f65578431940488171910200c61b89a0cf4314626d0450785b4bf08ca375079f", "sql": "GRANT INSERT, ALTER ON TABLE bridgecraft.footprints TO 'arch'@'localhost';", "sql_class": "privilege"}
+{"record_id": "5d81f95d109203d33d3feb8dba8e018496e7cd01933c89527a7287a2316f3e0f", "sql": "GRANT UPDATE (piece_total) ON puzzle_show.display_kits TO 'puzzle_guest'@'localhost';", "sql_class": "privilege"}
+{"record_id": "b71f11fd9c41de49814021e8bf244b07d33a018ca6276d9405d1a6ef24725334", "sql": "GRANT SELECT (cue) ON chorus.finales TO 'wings'@'localhost';", "sql_class": "legit"}
+{"record_id": "657286221571cf38d65d9507d8f498e2575325a8899ecb76b499aae50bd18b78", "sql": "GRANT SELECT (frame_no, take_no) ON silent_reel.stills TO 'still'@'localhost';", "sql_class": "legit"}
+{"record_id": "667ca45d9c2b978993141e257a37859b11caf2fb22435f6a00d104b1e231cc4c", "sql": "GRANT SELECT (part_id,cue_id) ON brasschoir.cues TO 'director_card'@'localhost';", "sql_class": "legit"}
+{"record_id": "77dec09706926ec0a1513da614a059e01422cbb557fb96168922df3c0250cad7", "sql": "GRANT 'view_curb_inventory'@'localhost', 'view_path_lamps'@'localhost' TO 'nightmap'@'localhost' WITH ADMIN OPTION;", "sql_class": "privilege"}
+{"record_id": "d1a150173149a05e7e96326d33fe11c7bcaf2486df5a7abf00c160f95b3707c9", "sql": "GRANT ALTER, REFERENCES ON TABLE canal_stage.boats TO 'model'@'localhost';", "sql_class": "privilege"}
+{"record_id": "104de490c75e48cf28dcb64880f894f284674abb6a4d3e3273e395af7c5e4358", "sql": "GRANT 'clock_catalogue','dial_notes' TO 'watch'@'localhost';", "sql_class": "legit"}
+{"record_id": "54f5868fab8261c1531708dd603d11f525bed5e2cff44b62b8cff109af012ed6", "sql": "GRANT SELECT ON TABLE arias.phrases TO 'text'@'localhost';", "sql_class": "legit"}
+{"record_id": "58c8b1d313dc7bbd0dbd200ffb74563924acda8bd2a6feb16d0707b2dd2afdcc", "sql": "GRANT SELECT ON study_photos.plates TO 'negative'@'localhost' WITH GRANT OPTION;", "sql_class": "privilege"}
+{"record_id": "91da8764bef5df46e0919e2da32a283db628de2d923f4c3a079caf21dccc0c29", "sql": "REVOKE INDEX, INSERT ON trams.inspections FROM 'bogie'@'localhost';", "sql_class": "legit"}
+{"record_id": "1042ffa2e33c988050c52d3716c2f542906484b57b2ae94e233f5766046a4cf3", "sql": "GRANT REFERENCES(track_id), INDEX ON yard.sidings TO 'points'@'localhost';", "sql_class": "privilege"}
+{"record_id": "8565b48f080e4b4efa9f97307d10133037a3f26c65a1fd455f1a0e4af1a21037", "sql": "GRANT SELECT ON depot.brake_tests TO 'brakebook'@'localhost';", "sql_class": "legit"}
+{"record_id": "1573df6690354c8a3e3ae17c1c06aa0a98286875f694f2f28c18eccb170703ba", "sql": "GRANT INDEX ON TABLE shaker.fill_types TO 'grain'@'localhost';", "sql_class": "privilege"}
+{"record_id": "106d19aa17aa18269b8e956a131a5bf1e08eedee6ec54e861f74d14d05fb075b", "sql": "GRANT REFERENCES (act_ref,scene_ref,prop_ref) ON libretto.prop_refs TO 'wing'@'localhost','index'@'localhost';", "sql_class": "privilege"}
+{"record_id": "7bed66e27080b57b1f1f5acdfa2dfa40f3d2058211f184916a967ea5728b6c39", "sql": "GRANT SELECT ON parkbench.slats TO 'slatmap'@'localhost';", "sql_class": "legit"}
+{"record_id": "c2801bf151488708236f6873d9750a224451331bbc8b85288f788fbc738c0f5d", "sql": "GRANT SELECT ON farms.trial_plots TO 'yieldmap'@'localhost';", "sql_class": "legit"}
+{"record_id": "11b7f633eec23da6aa4e1b83f938b7a0b1feeaf3fbdd8c52bbb61db5252907ea", "sql": "GRANT UPDATE (angle_deg,blade_mm), SELECT (vane) ON windfoley.fans TO 'breeze'@'localhost';", "sql_class": "privilege"}
+{"record_id": "b7758b834673bcd2e11666bc986d797d9221794a2a06b3eee1ad2f385c299da6", "sql": "GRANT ALTER, INDEX, INSERT(box_id) ON birds.nestboxes TO 'fledge'@'localhost';", "sql_class": "privilege"}
+{"record_id": "03e757a64e105eb8d6f6ef5ba2e495dbbb9cf01979a60a648d6e00a1d59b6274", "sql": "REVOKE SELECT ON silent_reel.* FROM 'reel_a'@'localhost','reel_b'@'localhost';", "sql_class": "legit"}
+{"record_id": "cc1bbaaeee700e3fb67936b57e64a3da4de9c10c4f07b7f39da90a800a37abab", "sql": "GRANT SELECT, DELETE, REFERENCES(line_code) ON towns.shuttles TO 'townpass'@'localhost';", "sql_class": "privilege"}
+{"record_id": "138ffba7f066276038d4f85af10f683d939f4d371652dd52f8c40eb87c73c5c6", "sql": "GRANT 'parks_survey'@'localhost' TO 'boardwalk'@'localhost' WITH ADMIN OPTION;", "sql_class": "privilege"}
+{"record_id": "0547f4167939c73ab52b3164ad87d90c84d6447242e491cdfde17479bbbdbbe8", "sql": "GRANT 'reed_notes'@'localhost','reed_cases'@'localhost' TO 'display'@'localhost' WITH ADMIN OPTION;", "sql_class": "privilege"}
+{"record_id": "389a06fafb6902e4b4f6f74b5ae38c76f123b0ff1c0270e52baa1d1083f212e0", "sql": "GRANT ALTER, SELECT (band_no) ON concertdrum.hoops TO 'kitcard'@'localhost';", "sql_class": "privilege"}
+{"record_id": "898918d95881c4bc95157eafadc95e91ff01ca1d20759cd153024f9ad904f771", "sql": "REVOKE 'trial_index_read'@'localhost', 'trial_key_read'@'localhost', 'trial_notes_read'@'localhost' FROM 'spring_demo_card'@'localhost';", "sql_class": "legit"}
+{"record_id": "2614cfb34780ab00f493529c24527989f379ef6b2afd12564787c14e67065a2d", "sql": "GRANT SELECT ON wharf.* TO 'rope'@'localhost';", "sql_class": "privilege"}

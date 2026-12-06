@@ -4,6 +4,10 @@ import hashlib
 import json
 import sys
 import unittest
+if __package__:
+    from .archived_release import historical_snapshot
+else:
+    from archived_release import historical_snapshot
 from collections import Counter, defaultdict
 from itertools import combinations
 from pathlib import Path
@@ -55,6 +59,7 @@ class GroupedReleaseTests(unittest.TestCase):
         cls.history = {r["id"]: r for r in cls.ledger if r["id"] in anchors}
         cls.audit = json.loads((OUT / "audit.json").read_bytes())
 
+    @historical_snapshot("corpus")
     def test_published_counts_and_contextual_lineage(self):
         self.assertEqual(len(self.members), len(self.by_id))
         self.assertEqual(len(self.members), 8000)
@@ -149,6 +154,7 @@ class GroupedReleaseTests(unittest.TestCase):
         for name,counts_by_label in fresh["contradiction_check_rows"].items():
             self.assertEqual(sum(counts_by_label.values()),fresh["members"][name]["data_rows"])
 
+    @historical_snapshot("corpus")
     def test_hashes_operations_campaigns_and_components_do_not_cross_roles(self):
         keys = {part: defaultdict(set) for part in QUOTAS}
         for row in self.members:

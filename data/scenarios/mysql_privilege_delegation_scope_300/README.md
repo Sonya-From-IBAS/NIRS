@@ -1,6 +1,8 @@
 # MySQL. Передача полномочий и расширение области доступа
 
-В наборе 1 200 синтетических команд. Для каждого из двух сценариев подготовлены 300 нарушений и 300 штатных команд. Метка нарушения в обоих случаях — `privilege`, штатной операции — `legit`. [Все 600 пар с объяснениями](pairs.json) · [Обучение](train.jsonl) · [Валидация](validation.jsonl) · [Тест](test.jsonl)
+**Исторический выпуск.** Программно сгенерированные записи сняты с обучения и удалены из рабочего дерева. Состав и результаты ниже относятся к сохранённой ревизии проекта. [Материалы выпуска на момент проверки](https://github.com/Sonya-From-IBAS/NIRS/tree/9e7e437c08dbb7225b77c42b9a72fa74770580e4/data/scenarios/mysql_privilege_delegation_scope_300)
+
+В наборе 1 200 синтетических команд. Для каждого из двух сценариев подготовлены 300 нарушений и 300 штатных команд. Метка нарушения в обоих случаях — `privilege`, штатной операции — `legit`. [Все 600 пар с объяснениями](https://github.com/Sonya-From-IBAS/NIRS/blob/9e7e437c08dbb7225b77c42b9a72fa74770580e4/data/scenarios/mysql_privilege_delegation_scope_300/pairs.json) · [Обучение](https://github.com/Sonya-From-IBAS/NIRS/blob/9e7e437c08dbb7225b77c42b9a72fa74770580e4/data/scenarios/mysql_privilege_delegation_scope_300/train.jsonl) · [Валидация](https://github.com/Sonya-From-IBAS/NIRS/blob/9e7e437c08dbb7225b77c42b9a72fa74770580e4/data/scenarios/mysql_privilege_delegation_scope_300/validation.jsonl) · [Тест](https://github.com/Sonya-From-IBAS/NIRS/blob/9e7e437c08dbb7225b77c42b9a72fa74770580e4/data/scenarios/mysql_privilege_delegation_scope_300/test.jsonl)
 
 ## Как обосновывается метка
 

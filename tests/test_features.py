@@ -25,7 +25,8 @@ from normalize import normalize_sql, sql_views
 class FeatureTests(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
-        cls.records = [json.loads(line) for line in (ROOT / "data/scenarios/corpus_v1.jsonl").read_text(encoding="utf-8").splitlines()]
+        fixture = ROOT / "tests/fixtures/contract_examples.json"
+        cls.records = json.loads(fixture.read_bytes())["records"]
 
     def test_lexer_and_raw_view_preserve_all_bytes_and_unicode(self):
         query = "  SELECT имя, '/* literal */' FROM таблица\r\n/* note */ WHERE n=1;  "
@@ -98,8 +99,7 @@ class FeatureTests(unittest.TestCase):
         self.assertEqual(projected['context']['policy'], {'availability': 'unknown', 'value': None})
 
     def test_consistent_sql_and_policy_renaming_preserves_masked_representation(self):
-        # Exercise multiple families, all dialects and raw/obfuscated parents.
-        for record in self.records[::17]:
+        for record in self.records:
             original = prepare_input(record)
             renamed = renamed_input(original)
             self.assertEqual(original.sql['masked'], renamed.sql['masked'], record['observation_id'])

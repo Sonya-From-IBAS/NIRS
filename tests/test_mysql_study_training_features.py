@@ -3,6 +3,10 @@ import gzip
 import json
 import sys
 import unittest
+if __package__:
+    from .archived_release import historical_snapshot
+else:
+    from archived_release import historical_snapshot
 from pathlib import Path
 
 
@@ -12,6 +16,7 @@ from mysql_study_training_features import (BASE_FEATURE_NAMES, JOURNAL_FEATURE_N
                                           study_contract_key, study_features, training_contracts)
 
 
+@historical_snapshot("corpus")
 class StudyTrainingFeatures(unittest.TestCase):
     @classmethod
     def setUpClass(cls):

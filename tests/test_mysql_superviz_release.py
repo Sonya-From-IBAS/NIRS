@@ -4,6 +4,10 @@ import hashlib
 import json
 import sys
 import unittest
+if __package__:
+    from .archived_release import historical_snapshot
+else:
+    from archived_release import historical_snapshot
 from collections import Counter, defaultdict
 from itertools import combinations
 from pathlib import Path
@@ -53,6 +57,7 @@ class SupervizReleaseTests(unittest.TestCase):
         cls.roles = list(read_csv(RELEASE / "source_roles.csv.gz"))
         cls.audit = json.loads((RELEASE / "audit.json").read_bytes())
 
+    @historical_snapshot("corpus")
     def test_selected_ids_and_classes_preserve_contextual_release(self):
         members = {r["id"]: r for r in self.members}
         self.assertEqual(len(members), len(self.members))
@@ -132,6 +137,7 @@ class SupervizReleaseTests(unittest.TestCase):
                     pool[r["label"]].add(r["operation"])
             self.assertEqual(set(distribution["legit"]), pool["legit"] & pool["sqli"])
 
+    @historical_snapshot("corpus")
     def test_raw_normalized_and_structural_inputs_do_not_cross_partitions(self):
         keys = {part: defaultdict(set) for part in PARTS}
         selected_ids = {r["id"] for r in self.members if r["source"] == PUBLIC}

@@ -1,0 +1,4 @@
+# The audit hashes and the lineage refer to the authored bytes.
+*.json -text
+*.jsonl -text
+*.sqlpairs -text

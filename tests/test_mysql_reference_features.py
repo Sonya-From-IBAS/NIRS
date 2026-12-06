@@ -2,6 +2,10 @@ import copy
 import json
 import sys
 import unittest
+if __package__:
+    from .archived_release import historical_snapshot
+else:
+    from archived_release import historical_snapshot
 from pathlib import Path
 
 
@@ -10,6 +14,7 @@ sys.path.insert(0, str(ROOT / "src"))
 from mysql_reference_features import REFERENCE_FEATURE_NAMES, reference_features
 
 
+@historical_snapshot("obfuscation")
 class ReferenceFeatureTests(unittest.TestCase):
     @classmethod
     def setUpClass(cls):

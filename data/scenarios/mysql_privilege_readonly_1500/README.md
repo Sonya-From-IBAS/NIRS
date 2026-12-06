@@ -1,6 +1,8 @@
 # MySQL. 1 500 нарушений режима «только чтение» и 1 500 штатных команд
 
-[Только добавленные 1 800 запросов](additions.jsonl) · [Все 1 500 пар с объяснениями](pairs.json) · [Промпт с заданием на расширение](../../../docs/prompts/mysql_privilege_dataset_v2_ru.md)
+**Исторический выпуск.** Программно сгенерированные записи сняты с обучения и удалены из рабочего дерева. Состав и результаты ниже относятся к сохранённой ревизии проекта. [Материалы выпуска на момент проверки](https://github.com/Sonya-From-IBAS/NIRS/tree/9e7e437c08dbb7225b77c42b9a72fa74770580e4/data/scenarios/mysql_privilege_readonly_1500)
+
+[Только добавленные 1 800 запросов](https://github.com/Sonya-From-IBAS/NIRS/blob/9e7e437c08dbb7225b77c42b9a72fa74770580e4/data/scenarios/mysql_privilege_readonly_1500/additions.jsonl) · [Все 1 500 пар с объяснениями](https://github.com/Sonya-From-IBAS/NIRS/blob/9e7e437c08dbb7225b77c42b9a72fa74770580e4/data/scenarios/mysql_privilege_readonly_1500/pairs.json) · [Промпт с заданием на расширение](../../../docs/prompts/mysql_privilege_dataset_v2_ru.md)
 
 [Разведочный анализ 3 000 команд: различия классов, подсказки генератора и границы теста](../../../results/mysql_privilege_readonly_1500_eda/README.md)
 
@@ -10,9 +12,9 @@
 
 | Выборка | Исходных пар v2 | Добавлено пар | Всего `privilege` | Всего `legit` | Строк в файле |
 |---|---:|---:|---:|---:|---:|
-| [Обучение](train.jsonl) | 420 | 630 | 1 050 | 1 050 | 2 100 |
-| [Валидация](validation.jsonl) | 60 | 90 | 150 | 150 | 300 |
-| [Тест](test.jsonl) | 120 | 180 | 300 | 300 | 600 |
+| [Обучение](https://github.com/Sonya-From-IBAS/NIRS/blob/9e7e437c08dbb7225b77c42b9a72fa74770580e4/data/scenarios/mysql_privilege_readonly_1500/train.jsonl) | 420 | 630 | 1 050 | 1 050 | 2 100 |
+| [Валидация](https://github.com/Sonya-From-IBAS/NIRS/blob/9e7e437c08dbb7225b77c42b9a72fa74770580e4/data/scenarios/mysql_privilege_readonly_1500/validation.jsonl) | 60 | 90 | 150 | 150 | 300 |
+| [Тест](https://github.com/Sonya-From-IBAS/NIRS/blob/9e7e437c08dbb7225b77c42b9a72fa74770580e4/data/scenarios/mysql_privilege_readonly_1500/test.jsonl) | 120 | 180 | 300 | 300 | 600 |
 | **Всего** | **600** | **900** | **1 500** | **1 500** | **3 000** |
 
 Каждая строка полных файлов содержит `record_id`, вход модели `sql` и целевое поле `sql_class`. Три полных файла уже включают всю добавку. Когда исходные 1 200 записей v2 уже импортированы, для дозагрузки достаточно одного `additions.jsonl`. В нём также указаны `pair_id` и `split`.

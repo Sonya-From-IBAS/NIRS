@@ -1,6 +1,10 @@
 import copy
 import sys
 import unittest
+if __package__:
+    from .archived_release import historical_snapshot
+else:
+    from archived_release import historical_snapshot
 from collections import Counter
 from pathlib import Path
 from tempfile import TemporaryDirectory
@@ -12,6 +16,7 @@ import prepare_mysql_study_training as study
 from mysql_study_training_features import study_contract_key, study_features, training_contracts
 
 
+@historical_snapshot("corpus")
 class StudyTrainingCohortTests(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
