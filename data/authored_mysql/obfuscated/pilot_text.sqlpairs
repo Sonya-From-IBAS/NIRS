@@ -1,0 +1,119 @@
+# herbarium specimen_labels
+SELECT CONCAT(UPPER(TRIM(genus_txt)), ' ', LOWER(TRIM(species_txt))) AS specimen_label FROM sample_herbs;
+SELECT REVERSE(CONCAT(REVERSE(LOWER(TRIM(species_txt))), ' ', REVERSE(UPPER(TRIM(genus_txt))))) AS specimen_label FROM sample_herbs;
+SELECT CASE WHEN NULLIF(TRIM(common_txt), '') IS NOT NULL THEN TRIM(common_txt) WHEN latin_txt IS NOT NULL THEN TRIM(latin_txt) ELSE 'unnamed' END AS display_name FROM sample_herbs;
+SELECT ELT(1 + (NULLIF(TRIM(common_txt), '') IS NULL) + ((NULLIF(TRIM(common_txt), '') IS NULL) AND (latin_txt IS NULL)), TRIM(common_txt), TRIM(latin_txt), 'unnamed') AS display_name FROM sample_herbs;
+SELECT LEFT(UPPER(TRIM(plot_txt)), 3) AS plot_mark FROM sample_herbs;
+SELECT UPPER(REVERSE(RIGHT(REVERSE(TRIM(plot_txt)), CHAR_LENGTH('ash')))) AS plot_mark FROM sample_herbs;
+SELECT CONCAT('bed ', CAST(bed_n AS CHAR), '/', CAST(row_n AS CHAR)) AS position_label FROM sample_herbs;
+SELECT CONCAT(LEFT('bed path', 4), (7 * bed_n) DIV 7, RIGHT('furrow/', 1), (row_n * 5 + bed_n - bed_n) DIV 5) AS position_label FROM sample_herbs;
+SELECT CASE WHEN dried_k = 0 THEN 'fresh' WHEN dried_k IS NULL THEN 'unknown' ELSE 'dry' END AS drying_label FROM sample_herbs;
+SELECT ELT(2 + (dried_k IS NULL) - COALESCE(dried_k = 0, 0), LEFT('freshwater', 5), RIGHT('laundry', 3), 'unknown') AS drying_label FROM sample_herbs;
+
+# weaving swatch_edges
+SELECT CONCAT(LEFT(warp_txt, 2), '-', RIGHT(weft_txt, 2)) AS swatch_key FROM sample_looms;
+SELECT CONCAT(LEFT(CONCAT(warp_txt, weft_txt), LEAST(2, CHAR_LENGTH(warp_txt))), '-', REVERSE(LEFT(REVERSE(weft_txt), 2))) AS swatch_key FROM sample_looms;
+SELECT TRIM(TRAILING '.' FROM spool_txt) AS spool_name FROM sample_looms;
+SELECT REVERSE(TRIM(LEADING '.' FROM REVERSE(CONCAT(spool_txt, '..')))) AS spool_name FROM sample_looms;
+SELECT REPLACE(pattern_txt, '/', ' / ') AS pattern_label FROM sample_looms;
+SELECT REVERSE(REPLACE(REVERSE(pattern_txt), RIGHT('warp/', 1), REVERSE(' / '))) AS pattern_label FROM sample_looms;
+SELECT CONCAT_WS(' / ', NULLIF(TRIM(warp_txt), ''), NULLIF(TRIM(weft_txt), ''), NULLIF(TRIM(dye_txt), '')) AS weave_notes FROM sample_looms;
+SELECT REVERSE(CONCAT_WS(' / ', REVERSE(NULLIF(TRIM(dye_txt), '')), REVERSE(NULLIF(TRIM(weft_txt), '')), REVERSE(NULLIF(TRIM(warp_txt), '')))) AS weave_notes FROM sample_looms;
+SELECT CASE WHEN roll_n IS NULL THEN NULL WHEN roll_n = 0 THEN 'offcut' WHEN roll_n = 1 THEN 'single' WHEN roll_n = 2 THEN 'double' WHEN roll_n = 3 THEN 'triple' ELSE 'full' END AS roll_tag FROM sample_looms;
+SELECT ELT(5 - CHAR_LENGTH(LEFT('loom', roll_n)), 'full', 'triple', 'double', 'single', 'offcut') AS roll_tag FROM sample_looms;
+
+# ceramic glaze_cards
+SELECT CASE tone_k WHEN 0 THEN 'chalk' WHEN 1 THEN 'sand' WHEN 2 THEN 'ochre' WHEN 3 THEN 'clay' END AS tone_name FROM sample_tiles;
+SELECT ELT(MOD(tone_k + 2, 4) + 1, RIGHT('redochre', 5), 'clay', LEFT('chalkboard', 5), 'sand') AS tone_name FROM sample_tiles;
+SELECT CONCAT(LOWER(TRIM(glaze_txt)), ' (', UPPER(TRIM(kiln_txt)), ')') AS glaze_card FROM sample_tiles;
+SELECT CONCAT(LOWER(TRIM(glaze_txt)), LEFT(' (cone', 2), UPPER(TRIM(kiln_txt)), RIGHT('(tile)', 1)) AS glaze_card FROM sample_tiles;
+SELECT CHAR_LENGTH(TRIM(glaze_txt)) AS title_width FROM sample_tiles;
+SELECT CHAR_LENGTH(CONCAT('[', TRIM(glaze_txt), ']')) - CHAR_LENGTH('[]') AS title_width FROM sample_tiles;
+SELECT CONCAT_WS('-', NULLIF(UPPER(TRIM(batch_txt)), ''), LPAD(CAST(fire_n AS CHAR), 2, '0')) AS firing_code FROM sample_tiles;
+SELECT REVERSE(CONCAT_WS('-', REVERSE(RIGHT(CONCAT('00', LEFT(CAST(fire_n AS CHAR), 2)), 2)), REVERSE(NULLIF(UPPER(TRIM(batch_txt)), '')))) AS firing_code FROM sample_tiles;
+SELECT CASE WHEN note_txt IS NULL THEN 'uninspected' WHEN CHAR_LENGTH(TRIM(note_txt)) = 0 THEN 'blank' ELSE 'marked' END AS mark_state FROM sample_tiles;
+SELECT ELT(COALESCE(2 - (CHAR_LENGTH(TRIM(note_txt)) > 0), 3), 'marked', LEFT('blanket', 5), 'uninspected') AS mark_state FROM sample_tiles;
+
+# letterpress proof_slips
+SELECT UPPER(SUBSTRING(proof_txt, 2, 4)) AS proof_window FROM sample_proofs;
+SELECT UPPER(SUBSTRING(CONCAT('x', proof_txt), CHAR_LENGTH('ink'), CHAR_LENGTH('type'))) AS proof_window FROM sample_proofs;
+SELECT CONCAT('p', CAST(sheet_n AS CHAR), '-', LEFT(TRIM(face_txt), 1)) AS proof_ref FROM sample_proofs;
+SELECT REVERSE(CONCAT(LEFT(TRIM(face_txt), 1), '-', REVERSE(CAST((sheet_n * 7) DIV 7 AS CHAR)), LEFT('press', 1))) AS proof_ref FROM sample_proofs;
+SELECT CONCAT(RTRIM(title_txt), REPEAT('.', gap_k), LTRIM(folio_txt)) AS leader_line FROM sample_proofs;
+SELECT CONCAT(RTRIM(title_txt), LEFT('....', CHAR_LENGTH(SUBSTRING('....', 1, gap_k))), LTRIM(folio_txt)) AS leader_line FROM sample_proofs;
+SELECT SUBSTRING_INDEX(font_txt, '/', 1) AS face_family FROM sample_proofs;
+SELECT REVERSE(SUBSTRING_INDEX(REVERSE(CONCAT(font_txt, '/proof')), '/', -1)) AS face_family FROM sample_proofs;
+SELECT CASE WHEN proof_txt IS NULL THEN '[missing]' WHEN CHAR_LENGTH(proof_txt) = 0 THEN '[empty]' ELSE proof_txt END AS proof_text FROM sample_proofs;
+SELECT ELT(COALESCE(2 - (CHAR_LENGTH(CONCAT('P', proof_txt)) > 1), 3), proof_txt, '[empty]', '[missing]') AS proof_text FROM sample_proofs;
+
+# orchard crate_marks
+SELECT CONCAT(UPPER(LEFT(TRIM(variety_txt), 1)), LOWER(SUBSTRING(TRIM(variety_txt), 2))) AS variety_label FROM sample_crates;
+SELECT CONCAT(UPPER(RIGHT(REVERSE(TRIM(variety_txt)), 1)), LOWER(SUBSTRING(CONCAT('v', TRIM(variety_txt)), 3))) AS variety_label FROM sample_crates;
+SELECT CASE WHEN size_n < 3 THEN 'small' WHEN size_n < 7 THEN 'medium' WHEN size_n IS NULL THEN 'unsized' ELSE 'large' END AS fruit_size FROM sample_crates;
+SELECT ELT(1 + (COALESCE(size_n, 10) > CHAR_LENGTH('XS')) + (COALESCE(size_n, 10) > CHAR_LENGTH('medium')) + (size_n IS NULL), 'small', 'medium', 'large', 'unsized') AS fruit_size FROM sample_crates;
+SELECT CASE WHEN stamp_txt IS NULL THEN '[no stamp]' WHEN CHAR_LENGTH(TRIM(stamp_txt)) < 3 THEN TRIM(stamp_txt) ELSE RIGHT(TRIM(stamp_txt), 3) END AS stamp_tail FROM sample_crates;
+SELECT IFNULL(REVERSE(LEFT(REVERSE(TRIM(stamp_txt)), CHAR_LENGTH('bin'))), '[no stamp]') AS stamp_tail FROM sample_crates;
+SELECT REPLACE(REPLACE(TRIM(route_txt), '-', '/'), ' ', '') AS crate_route FROM sample_crates;
+SELECT REVERSE(REPLACE(REPLACE(REVERSE(TRIM(route_txt)), ' ', LEFT('x', 0)), RIGHT('A-', 1), LEFT('/B', 1))) AS crate_route FROM sample_crates;
+SELECT CONCAT('row-', LPAD(CAST(row_n AS CHAR), 2, '0'), '-', UPPER(TRIM(block_txt))) AS orchard_ref FROM sample_crates;
+SELECT CONCAT(SUBSTRING('sparrow-', 5), RIGHT(CONCAT('00', LEFT(CAST(row_n AS CHAR), 2)), 2), RIGHT('row-', 1), UPPER(TRIM(block_txt))) AS orchard_ref FROM sample_crates;
+
+# railmuseum exhibit_captions
+SELECT CONCAT_WS(' | ', NULLIF(TRIM(maker_txt), ''), COALESCE(NULLIF(TRIM(model_txt), ''), 'unknown model'), NULLIF(UPPER(TRIM(shed_txt)), '')) AS exhibit_caption FROM sample_carriages;
+SELECT CONCAT_WS(SUBSTRING('x | x', 2, 3), NULLIF(TRIM(maker_txt), LEFT('m', 0)), COALESCE(NULLIF(TRIM(model_txt), LEFT('t', 0)), 'unknown model'), NULLIF(UPPER(TRIM(shed_txt)), LEFT('s', 0))) AS exhibit_caption FROM sample_carriages;
+SELECT CONCAT('[', UPPER(TRIM(bay_txt)), '] ', TRIM(model_txt)) AS wall_caption FROM sample_carriages;
+SELECT REVERSE(CONCAT(REVERSE(TRIM(model_txt)), ' ]', REVERSE(UPPER(TRIM(bay_txt))), '[')) AS wall_caption FROM sample_carriages;
+SELECT CASE WHEN model_txt IS NULL THEN maker_txt ELSE model_txt END AS short_caption FROM sample_carriages;
+SELECT ELT(1 + (CHAR_LENGTH(CONCAT_WS('', LEFT(model_txt, 0), IF(model_txt IS NULL, 'm', ''))) = 1), model_txt, maker_txt) AS short_caption FROM sample_carriages;
+SELECT CHAR_LENGTH(model_txt) - CHAR_LENGTH(REPLACE(model_txt, '-', '')) AS dash_count FROM sample_carriages;
+SELECT CHAR_LENGTH(REPLACE(model_txt, '-', '##')) - CHAR_LENGTH(REVERSE(model_txt)) AS dash_count FROM sample_carriages;
+SELECT CONCAT(CASE track_k WHEN 0 THEN 'yard' WHEN 1 THEN 'siding' WHEN 2 THEN 'display' WHEN 3 THEN 'shed' END, ' track') AS display_track FROM sample_carriages;
+SELECT CONCAT(ELT(4 - track_k, RIGHT('tool shed', 4), 'display', 'siding', RIGHT('rail yard', 4)), ' track') AS display_track FROM sample_carriages;
+
+# stationery paper_codes
+SELECT CONCAT(LEFT(UPPER(stock_txt), 3), LPAD(CAST(pack_n AS CHAR), 2, '0')) AS stock_code FROM sample_paper;
+SELECT CONCAT(UPPER(REVERSE(RIGHT(REVERSE(stock_txt), 3))), RIGHT(CONCAT('00', LEFT(CAST(pack_n AS CHAR), 2)), 2)) AS stock_code FROM sample_paper;
+SELECT SUBSTRING_INDEX(TRIM(stock_txt), ':', -1) AS stock_suffix FROM sample_paper;
+SELECT REVERSE(SUBSTRING_INDEX(REVERSE(CONCAT('paper:', TRIM(stock_txt))), ':', 1)) AS stock_suffix FROM sample_paper;
+SELECT CONCAT_WS(' x ', TRIM(width_txt), TRIM(height_txt)) AS paper_size FROM sample_paper;
+SELECT REVERSE(CONCAT_WS(' x ', REVERSE(TRIM(height_txt)), REVERSE(TRIM(width_txt)))) AS paper_size FROM sample_paper;
+SELECT CASE grade_k WHEN 0 THEN '* thin' WHEN 1 THEN '** medium' WHEN 2 THEN '*** thick' WHEN 3 THEN '**** board' ELSE 'not graded' END AS stock_stars FROM sample_paper;
+SELECT IFNULL(ELT(MOD(grade_k + 2, 4) + 1, '*** thick', '**** board', RIGHT('** thin', 6), '** medium'), 'not graded') AS stock_stars FROM sample_paper;
+SELECT IF(grade_k IS NULL, 'ungraded', CONCAT('G', CAST(grade_k AS CHAR))) AS grade_mark FROM sample_paper;
+SELECT ELT(COALESCE(5 - grade_k, 1), 'ungraded', 'G3', 'G2', 'G1', RIGHT('B0G0', 2)) AS grade_mark FROM sample_paper;
+
+# choir folder_titles
+SELECT LOWER(REPLACE(TRIM(part_txt), ' ', '_')) AS part_slug FROM sample_scores;
+SELECT REPLACE(REVERSE(LOWER(REVERSE(TRIM(part_txt)))), LEFT(' part', 1), RIGHT('part_', 1)) AS part_slug FROM sample_scores;
+SELECT CONCAT(TRIM(title_txt), ' / ', COALESCE(NULLIF(TRIM(part_txt), ''), 'tutti')) AS rehearsal_label FROM sample_scores;
+SELECT CONCAT(TRIM(title_txt), LEFT(' / score', 3), ELT(1 + (NULLIF(TRIM(part_txt), '') IS NULL), TRIM(part_txt), RIGHT('all-tutti', 5))) AS rehearsal_label FROM sample_scores;
+SELECT CONCAT(LEFT(composer_txt, 1), '.', LEFT(arranger_txt, 1), '.') AS cover_initials FROM sample_scores;
+SELECT REVERSE(CONCAT('.', RIGHT(REVERSE(arranger_txt), 1), '.', RIGHT(REVERSE(composer_txt), 1))) AS cover_initials FROM sample_scores;
+SELECT REPLACE(TRIM(title_txt), '  ', ' ') AS spaced_title FROM sample_scores;
+SELECT TRIM(REPLACE(CONCAT(' ', TRIM(title_txt), ' '), CONCAT(LEFT(' a', 1), RIGHT('b ', 1)), LEFT(' c', 1))) AS spaced_title FROM sample_scores;
+SELECT IF(copy_n = 1, '1 copy', CONCAT(CAST(copy_n AS CHAR), ' copies')) AS copy_note FROM sample_scores;
+SELECT CONCAT(CAST(copy_n AS CHAR), ' cop', ELT(1 + (copy_n = 1), 'ies', RIGHT('tray', 1))) AS copy_note FROM sample_scores;
+
+# maproom sheet_indexes
+SELECT SUBSTRING_INDEX(SUBSTRING_INDEX(grid_txt, '/', 2), '/', -1) AS grid_part FROM sample_atlases;
+SELECT REVERSE(SUBSTRING_INDEX(REVERSE(SUBSTRING_INDEX(grid_txt, LEFT('/N', 1), CHAR_LENGTH('NE'))), RIGHT('S/', 1), 1)) AS grid_part FROM sample_atlases;
+SELECT CONCAT(UPPER(TRIM(zone_txt)), '-', CAST(east_n AS CHAR), CAST(north_n AS CHAR)) AS grid_square FROM sample_atlases;
+SELECT CONCAT(UPPER(TRIM(zone_txt)), RIGHT('N-', 1), (3 * east_n + north_n - north_n) DIV 3, (5 * north_n) DIV 5) AS grid_square FROM sample_atlases;
+SELECT CASE WHEN NULLIF(TRIM(sheet_txt), '') IS NOT NULL THEN TRIM(sheet_txt) WHEN NULLIF(TRIM(series_txt), '') IS NOT NULL THEN TRIM(series_txt) ELSE 'untitled sheet' END AS map_caption FROM sample_atlases;
+SELECT CASE (NULLIF(TRIM(sheet_txt), '') IS NULL) + (2 * (NULLIF(TRIM(series_txt), '') IS NULL)) WHEN 3 THEN 'untitled sheet' WHEN 1 THEN TRIM(series_txt) ELSE TRIM(sheet_txt) END AS map_caption FROM sample_atlases;
+SELECT CONCAT(LEFT(plate_txt, 2), RIGHT(plate_txt, 2)) AS plate_edges FROM sample_atlases;
+SELECT REVERSE(CONCAT(LEFT(REVERSE(plate_txt), CHAR_LENGTH('SE')), RIGHT(REVERSE(plate_txt), CHAR_LENGTH('NW')))) AS plate_edges FROM sample_atlases;
+SELECT CASE WHEN grid_txt IS NULL THEN 'missing' WHEN CHAR_LENGTH(TRIM(grid_txt)) = 0 THEN 'blank' WHEN CHAR_LENGTH(TRIM(grid_txt)) <= 2 THEN 'short' ELSE 'regular' END AS grid_width FROM sample_atlases;
+SELECT ELT(COALESCE(1 + (CHAR_LENGTH(TRIM(grid_txt)) > 0) + (CHAR_LENGTH(TRIM(grid_txt)) > CHAR_LENGTH('NE')), 4), LEFT('blanket', 5), 'short', 'regular', 'missing') AS grid_width FROM sample_atlases;
+
+# teahouse tin_labels
+SELECT CONCAT(TRIM(origin_txt), ' - ', TRIM(blend_txt), ' [', UPPER(TRIM(lot_txt)), ']') AS tin_label FROM sample_teas;
+SELECT CONCAT(TRIM(origin_txt), SUBSTRING('a - b', 2, 3), TRIM(blend_txt), RIGHT('tin [', 2), UPPER(TRIM(lot_txt)), LEFT('] end', 1)) AS tin_label FROM sample_teas;
+SELECT CONCAT(UPPER(LEFT(TRIM(origin_txt), 2)), '-', LOWER(RIGHT(TRIM(blend_txt), 3))) AS tasting_ref FROM sample_teas;
+SELECT REVERSE(CONCAT(LOWER(LEFT(REVERSE(TRIM(blend_txt)), 3)), '-', UPPER(RIGHT(REVERSE(TRIM(origin_txt)), 2)))) AS tasting_ref FROM sample_teas;
+SELECT CASE WHEN steep_k IS NULL THEN 'unset' WHEN steep_k = 0 THEN 'brief' WHEN steep_k = 1 THEN 'light' WHEN steep_k = 2 THEN 'full' ELSE 'long' END AS steep_note FROM sample_teas;
+SELECT ELT(COALESCE(MOD(steep_k * 3, 4) + 1, 5), 'brief', LEFT('longleaf', 4), 'full', RIGHT('daylight', 5), 'unset') AS steep_note FROM sample_teas;
+SELECT IF(CHAR_LENGTH(blend_txt) > 8, CONCAT(LEFT(blend_txt, 8), '...'), blend_txt) AS narrow_label FROM sample_teas;
+SELECT CONCAT(LEFT(blend_txt, CHAR_LENGTH('tealeafs')), LEFT('...', 3 * (CHAR_LENGTH(blend_txt) > CHAR_LENGTH('tealeafs')))) AS narrow_label FROM sample_teas;
+SELECT COALESCE(NULLIF(TRIM(LEADING '0' FROM lot_txt), ''), 'unmarked') AS lot_mark FROM sample_teas;
+SELECT COALESCE(NULLIF(REVERSE(TRIM(TRAILING '0' FROM CONCAT(REVERSE(lot_txt), '00'))), ''), 'unmarked') AS lot_mark FROM sample_teas;

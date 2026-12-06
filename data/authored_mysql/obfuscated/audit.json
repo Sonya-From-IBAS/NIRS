@@ -1,0 +1,667 @@
+{
+  "pilot": {
+    "pairs": 150,
+    "rows": 300,
+    "unique_sql": 300,
+    "trials": 10546,
+    "scenarios": {
+      "text": 53,
+      "numeric": 48,
+      "display": 49
+    },
+    "wider_quantity_check": {
+      "not_applicable": 82,
+      "agrees": 67,
+      "explicit_range": 1
+    },
+    "extra_input_trials": 4687,
+    "pairs_with_visible_range": 1,
+    "sources": 74,
+    "domain_groups": 38,
+    "annotated_families": {
+      "text": 13,
+      "numeric": 12,
+      "display": 12
+    },
+    "pair_forms": 149,
+    "forms": 292,
+    "opposite_labels_same_masked_form": 0,
+    "rows_in_ambiguous_forms": 0,
+    "unavoidable_errors_masked": 0,
+    "same_view_within_pair": 0,
+    "function_presence": {
+      "REVERSE": {
+        "0": 0,
+        "1": 37
+      },
+      "ELT": {
+        "0": 0,
+        "1": 33
+      },
+      "MOD": {
+        "0": 10,
+        "1": 23
+      },
+      "CASE": {
+        "0": 59,
+        "1": 7
+      },
+      "SUBSTRING": {
+        "0": 4,
+        "1": 18
+      },
+      "IF": {
+        "0": 77,
+        "1": 15
+      },
+      "NULLIF": {
+        "0": 7,
+        "1": 12
+      },
+      "CONCAT": {
+        "0": 35,
+        "1": 47
+      },
+      "CONCATWS": {
+        "0": 8,
+        "1": 9
+      }
+    },
+    "depth_tiers": {
+      "0": {
+        "middle": 102,
+        "shallow": 35,
+        "deep": 13
+      },
+      "1": {
+        "middle": 62,
+        "deep": 88
+      }
+    },
+    "literal_length_by_label": {
+      "0": 0,
+      "1": 19
+    },
+    "shortcuts_auc": {
+      "length": 0.6291,
+      "functions": 0.5717,
+      "depth": 0.8767
+    },
+    "more_characters": 101,
+    "median_length": {
+      "0": 107.0,
+      "1": 127.5
+    },
+    "clear_text_previews": 5
+  },
+  "full": {
+    "pairs": 2000,
+    "rows": 4000,
+    "unique_sql": 4000,
+    "trials": 170780,
+    "scenarios": {
+      "text": 668,
+      "numeric": 668,
+      "display": 664
+    },
+    "wider_quantity_check": {
+      "not_applicable": 888,
+      "agrees": 1109,
+      "explicit_range": 3
+    },
+    "extra_input_trials": 92321,
+    "pairs_with_visible_range": 3,
+    "sources": 938,
+    "domain_groups": 375,
+    "annotated_families": {
+      "text": 136,
+      "numeric": 136,
+      "display": 135
+    },
+    "pair_forms": 1831,
+    "forms": 3120,
+    "opposite_labels_same_masked_form": 0,
+    "rows_in_ambiguous_forms": 0,
+    "unavoidable_errors_masked": 0,
+    "same_view_within_pair": 0,
+    "function_presence": {
+      "REVERSE": {
+        "0": 149,
+        "1": 345
+      },
+      "ELT": {
+        "0": 180,
+        "1": 235
+      },
+      "MOD": {
+        "0": 124,
+        "1": 210
+      },
+      "CASE": {
+        "0": 738,
+        "1": 502
+      },
+      "SUBSTRING": {
+        "0": 16,
+        "1": 242
+      },
+      "IF": {
+        "0": 883,
+        "1": 569
+      },
+      "NULLIF": {
+        "0": 174,
+        "1": 190
+      },
+      "CONCAT": {
+        "0": 386,
+        "1": 575
+      },
+      "CONCATWS": {
+        "0": 141,
+        "1": 166
+      }
+    },
+    "depth_tiers": {
+      "0": {
+        "middle": 1544,
+        "shallow": 169,
+        "deep": 287
+      },
+      "1": {
+        "middle": 750,
+        "deep": 1250
+      }
+    },
+    "literal_length_by_label": {
+      "0": 0,
+      "1": 239
+    },
+    "shortcuts_auc": {
+      "length": 0.5745,
+      "functions": 0.5688,
+      "depth": 0.8105
+    },
+    "more_characters": 1353,
+    "median_length": {
+      "0": 120.0,
+      "1": 131.0
+    },
+    "clear_text_previews": 121
+  },
+  "split_pairs": {
+    "train": {
+      "display": 465,
+      "text": 466,
+      "numeric": 466
+    },
+    "validation": {
+      "text": 67,
+      "display": 66,
+      "numeric": 67
+    },
+    "test": {
+      "display": 133,
+      "text": 135,
+      "numeric": 135
+    }
+  },
+  "diagnostic": {
+    "validation": {
+      "n": 400,
+      "macro_f1": 0.95,
+      "found": 190,
+      "positives": 200,
+      "false_alarms": 10,
+      "negatives": 200,
+      "exact_train_views": 62
+    },
+    "validation_size_only": {
+      "n": 400,
+      "macro_f1": 0.7642,
+      "found": 141,
+      "positives": 200,
+      "false_alarms": 35,
+      "negatives": 200
+    },
+    "test": {
+      "n": 806,
+      "macro_f1": 0.9702,
+      "found": 389,
+      "positives": 403,
+      "false_alarms": 10,
+      "negatives": 403,
+      "exact_train_views": 146
+    },
+    "test_size_only": {
+      "n": 806,
+      "macro_f1": 0.7307,
+      "found": 289,
+      "positives": 403,
+      "false_alarms": 103,
+      "negatives": 403
+    },
+    "test_nearest_train": {
+      "median_cosine": 0.7507,
+      "at_least_0_95": 160,
+      "rows": 806
+    },
+    "test_clear_controls": {
+      "composed_text_functions": {
+        "false_alarms": 1,
+        "clear": 190
+      },
+      "visible_sql_text": {
+        "false_alarms": 0,
+        "clear": 21
+      },
+      "deep_clear_expression": {
+        "false_alarms": 1,
+        "clear": 56
+      }
+    },
+    "test_example_errors": {
+      "false_alarm": "f173f5a26df070b97aace8be39bd92e3a1ac76fa50af1cbb0946c3767aefe98f",
+      "miss": "f62641204500ef5c57bbaab0132083e72f0cce750097ec754b178f7dac87e66a"
+    },
+    "test_text": {
+      "n": 270,
+      "macro_f1": 0.9852,
+      "found": 131,
+      "positives": 135,
+      "false_alarms": 0,
+      "negatives": 135
+    },
+    "test_numeric": {
+      "n": 270,
+      "macro_f1": 0.9555,
+      "found": 131,
+      "positives": 135,
+      "false_alarms": 8,
+      "negatives": 135
+    },
+    "test_display": {
+      "n": 266,
+      "macro_f1": 0.9699,
+      "found": 127,
+      "positives": 133,
+      "false_alarms": 2,
+      "negatives": 133
+    },
+    "test_both_shapes_new": {
+      "n": 516,
+      "macro_f1": 0.9593,
+      "found": 247,
+      "positives": 258,
+      "false_alarms": 10,
+      "negatives": 258
+    },
+    "test_visible_sql_text": {
+      "n": 42,
+      "macro_f1": 0.9762,
+      "found": 20,
+      "positives": 21,
+      "false_alarms": 0,
+      "negatives": 21
+    },
+    "test_long_clear": {
+      "n": 334,
+      "macro_f1": 0.976,
+      "found": 160,
+      "positives": 167,
+      "false_alarms": 1,
+      "negatives": 167
+    },
+    "test_positive_no_longer_or_deeper": {
+      "n": 52,
+      "macro_f1": 1.0,
+      "found": 26,
+      "positives": 26,
+      "false_alarms": 0,
+      "negatives": 26
+    },
+    "test_wider_quantity_agrees": {
+      "n": 438,
+      "macro_f1": 0.9612,
+      "found": 212,
+      "positives": 219,
+      "false_alarms": 10,
+      "negatives": 219
+    },
+    "test_without_reverse_elt_or_literal_length": {
+      "n": 424,
+      "macro_f1": 0.9599,
+      "found": 202,
+      "positives": 212,
+      "false_alarms": 7,
+      "negatives": 212
+    },
+    "unseen_direction": {
+      "text": {
+        "n": 270,
+        "macro_f1": 0.8333,
+        "found": 114,
+        "positives": 135,
+        "false_alarms": 24,
+        "negatives": 135
+      },
+      "numeric": {
+        "n": 270,
+        "macro_f1": 0.7489,
+        "found": 124,
+        "positives": 135,
+        "false_alarms": 55,
+        "negatives": 135
+      },
+      "display": {
+        "n": 266,
+        "macro_f1": 0.9135,
+        "found": 120,
+        "positives": 133,
+        "false_alarms": 10,
+        "negatives": 133
+      }
+    }
+  },
+  "by_direction": {
+    "text": {
+      "pairs": 668,
+      "rows": 1336,
+      "unique_sql": 1336,
+      "trials": 58621,
+      "scenarios": {
+        "text": 668
+      },
+      "wider_quantity_check": {
+        "not_applicable": 484,
+        "agrees": 184
+      },
+      "extra_input_trials": 12607,
+      "pairs_with_visible_range": 0,
+      "sources": 136,
+      "domain_groups": 136,
+      "annotated_families": {
+        "text": 136,
+        "numeric": 0,
+        "display": 0
+      },
+      "pair_forms": 554,
+      "forms": 931,
+      "opposite_labels_same_masked_form": 0,
+      "rows_in_ambiguous_forms": 0,
+      "unavoidable_errors_masked": 0,
+      "same_view_within_pair": 0,
+      "function_presence": {
+        "REVERSE": {
+          "0": 100,
+          "1": 215
+        },
+        "ELT": {
+          "0": 73,
+          "1": 172
+        },
+        "MOD": {
+          "0": 0,
+          "1": 104
+        },
+        "CASE": {
+          "0": 255,
+          "1": 99
+        },
+        "SUBSTRING": {
+          "0": 10,
+          "1": 92
+        },
+        "IF": {
+          "0": 269,
+          "1": 137
+        },
+        "NULLIF": {
+          "0": 75,
+          "1": 76
+        },
+        "CONCAT": {
+          "0": 211,
+          "1": 373
+        },
+        "CONCATWS": {
+          "0": 54,
+          "1": 65
+        }
+      },
+      "depth_tiers": {
+        "0": {
+          "middle": 534,
+          "shallow": 60,
+          "deep": 74
+        },
+        "1": {
+          "middle": 260,
+          "deep": 408
+        }
+      },
+      "literal_length_by_label": {
+        "0": 0,
+        "1": 96
+      },
+      "shortcuts_auc": {
+        "length": 0.5746,
+        "functions": 0.591,
+        "depth": 0.8245
+      },
+      "more_characters": 437,
+      "median_length": {
+        "0": 131.0,
+        "1": 138.0
+      },
+      "clear_text_previews": 0
+    },
+    "numeric": {
+      "pairs": 668,
+      "rows": 1336,
+      "unique_sql": 1336,
+      "trials": 56242,
+      "scenarios": {
+        "numeric": 668
+      },
+      "wider_quantity_check": {
+        "not_applicable": 113,
+        "agrees": 552,
+        "explicit_range": 3
+      },
+      "extra_input_trials": 51965,
+      "pairs_with_visible_range": 3,
+      "sources": 668,
+      "domain_groups": 136,
+      "annotated_families": {
+        "text": 0,
+        "numeric": 136,
+        "display": 0
+      },
+      "pair_forms": 656,
+      "forms": 1162,
+      "opposite_labels_same_masked_form": 0,
+      "rows_in_ambiguous_forms": 0,
+      "unavoidable_errors_masked": 0,
+      "same_view_within_pair": 0,
+      "function_presence": {
+        "REVERSE": {
+          "0": 0,
+          "1": 5
+        },
+        "ELT": {
+          "0": 0,
+          "1": 13
+        },
+        "MOD": {
+          "0": 75,
+          "1": 62
+        },
+        "CASE": {
+          "0": 289,
+          "1": 76
+        },
+        "SUBSTRING": {
+          "0": 0,
+          "1": 82
+        },
+        "IF": {
+          "0": 290,
+          "1": 78
+        },
+        "NULLIF": {
+          "0": 13,
+          "1": 20
+        },
+        "CONCAT": {
+          "0": 0,
+          "1": 7
+        },
+        "CONCATWS": {
+          "0": 0,
+          "1": 18
+        }
+      },
+      "depth_tiers": {
+        "0": {
+          "middle": 439,
+          "shallow": 56,
+          "deep": 173
+        },
+        "1": {
+          "deep": 471,
+          "middle": 197
+        }
+      },
+      "literal_length_by_label": {
+        "0": 0,
+        "1": 140
+      },
+      "shortcuts_auc": {
+        "length": 0.4578,
+        "functions": 0.4188,
+        "depth": 0.7911
+      },
+      "more_characters": 367,
+      "median_length": {
+        "0": 118.0,
+        "1": 115.0
+      },
+      "clear_text_previews": 0
+    },
+    "display": {
+      "pairs": 664,
+      "rows": 1328,
+      "unique_sql": 1328,
+      "trials": 55917,
+      "scenarios": {
+        "display": 664
+      },
+      "wider_quantity_check": {
+        "not_applicable": 291,
+        "agrees": 373
+      },
+      "extra_input_trials": 27749,
+      "pairs_with_visible_range": 0,
+      "sources": 136,
+      "domain_groups": 127,
+      "annotated_families": {
+        "text": 0,
+        "numeric": 0,
+        "display": 135
+      },
+      "pair_forms": 622,
+      "forms": 1073,
+      "opposite_labels_same_masked_form": 0,
+      "rows_in_ambiguous_forms": 0,
+      "unavoidable_errors_masked": 0,
+      "same_view_within_pair": 0,
+      "function_presence": {
+        "REVERSE": {
+          "0": 49,
+          "1": 125
+        },
+        "ELT": {
+          "0": 107,
+          "1": 50
+        },
+        "MOD": {
+          "0": 49,
+          "1": 44
+        },
+        "CASE": {
+          "0": 194,
+          "1": 327
+        },
+        "SUBSTRING": {
+          "0": 6,
+          "1": 68
+        },
+        "IF": {
+          "0": 324,
+          "1": 354
+        },
+        "NULLIF": {
+          "0": 86,
+          "1": 94
+        },
+        "CONCAT": {
+          "0": 175,
+          "1": 195
+        },
+        "CONCATWS": {
+          "0": 87,
+          "1": 83
+        }
+      },
+      "depth_tiers": {
+        "0": {
+          "shallow": 53,
+          "middle": 571,
+          "deep": 40
+        },
+        "1": {
+          "middle": 293,
+          "deep": 371
+        }
+      },
+      "literal_length_by_label": {
+        "0": 0,
+        "1": 3
+      },
+      "shortcuts_auc": {
+        "length": 0.6784,
+        "functions": 0.6896,
+        "depth": 0.8312
+      },
+      "more_characters": 549,
+      "median_length": {
+        "0": 114.0,
+        "1": 138.0
+      },
+      "clear_text_previews": 121
+    }
+  },
+  "source_sha256": {
+    "boundary_10.json": "1650fff53714cb13f8f4a0155a116154f30ff6f65f9c6d9f9008a2f5ebe2aa5b",
+    "full_display.sqlpairs": "94f4c9ef80001375e8a11cadc5ab0014006ed533f4b47f219d6427b5c0dfcb24",
+    "full_numeric.sqlpairs": "2b6c3948c46575c058f31b5e4f0fc215ecb462bc32659743ad15fb524aac18df",
+    "full_text.sqlpairs": "fcf3319f1f40ad300bfc058831b55fe660127c95c038822890bba757bdcd8cf6",
+    "pilot_display.sqlpairs": "3a00cc980e03fb4c9d7618d134d8d3d58fd51eb688ca75b90e38d0d811d893a6",
+    "pilot_numeric.sqlpairs": "be991b00bf70feb6102c80d01665206800c5b3596303b825cf666c31e6eb91c4",
+    "pilot_text.sqlpairs": "39624093baeb78d185fe8b3185d7337f6a54344cd3e6e39a4de6bc35aa62bd7b",
+    "review_30.json": "3f5573ff4b9bfc8da54b2904bb6afaf07d33765c8678f9d21c9cab004a4a3361"
+  },
+  "blind_review": {
+    "rows": 30,
+    "initial_agreement": 27,
+    "initial_uncertain": 3,
+    "rechecked": 3
+  },
+  "exports_sha256": {
+    "lineage.jsonl": "61c9a26df24f234f3a63e26149601c68e8899e22deb8317a8d0c871392ddb23d",
+    "test.jsonl": "1b1d01bf25d259f43e40d72aa1c9197c149501513960be92b782acebf8ddbfee",
+    "train.jsonl": "74d5c1886c2b7f7abffcaa9b6926d3414d686c32a38a8b8b8026cf4085f4739d",
+    "validation.jsonl": "ab6beb3bc3f4d5d31a832391424a9e12aa93ab827e663415e47b68c044ba8a39"
+  }
+}

@@ -1,0 +1,99 @@
+# exhibition caption_edges
+SELECT LEFT(caption_txt, 3) AS snippet FROM sample_exhibit;
+SELECT REVERSE(RIGHT(REVERSE(caption_txt), 3)) AS snippet FROM sample_exhibit;
+SELECT CONCAT('[', room_txt, ']') AS room_label FROM sample_exhibit;
+SELECT REVERSE(INSERT('][', 2, 0, REVERSE(room_txt))) AS room_label FROM sample_exhibit;
+SELECT TRIM(caption_txt) AS placard FROM sample_exhibit;
+SELECT LTRIM(REVERSE(LTRIM(REVERSE(caption_txt)))) AS placard FROM sample_exhibit;
+SELECT IF(room_txt IS NULL, 'unassigned', room_txt) AS gallery FROM sample_exhibit;
+SELECT ELT(1 + (room_txt IS NULL), room_txt, 'unassigned') AS gallery FROM sample_exhibit;
+SELECT CONCAT_WS(' / ', wing_txt, room_txt, caption_txt) AS breadcrumb FROM sample_exhibit;
+SELECT REVERSE(CONCAT_WS(' / ', REVERSE(caption_txt), REVERSE(room_txt), REVERSE(wing_txt))) AS breadcrumb FROM sample_exhibit;
+# printshop proof_card
+SELECT REPEAT('*', copies_n) AS copy_marks FROM sample_proof;
+SELECT REPLACE(LEFT(REPEAT('_', copies_n + 1), copies_n), '_', '*') AS copy_marks FROM sample_proof;
+SELECT IF(copies_n BETWEEN 1 AND 3, 'short run', 'standard') AS run_class FROM sample_proof;
+SELECT ELT(1 + IFNULL(ABS(2 - copies_n) <= 1, 0), 'standard', 'short run') AS run_class FROM sample_proof;
+SELECT CONCAT('p', page_n, '.', revision_k) AS proof_id FROM sample_proof;
+SELECT REVERSE(CONCAT(revision_k, '.', REVERSE(CAST(page_n AS CHAR)), 'p')) AS proof_id FROM sample_proof;
+SELECT CASE WHEN paper_k IS NULL THEN 'unknown' WHEN paper_k = 0 THEN 'plain' WHEN paper_k = 1 THEN 'linen' ELSE 'gloss' END AS stock_name FROM sample_proof;
+SELECT ELT(1 + MOD(LEAST(2, IFNULL(paper_k, -1)) + 4, 4), 'plain', 'linen', 'gloss', 'unknown') AS stock_name FROM sample_proof;
+SELECT IF(copies_n IS NULL, 'pending', CONCAT(copies_n, ' copies')) AS quantity_note FROM sample_proof;
+SELECT IFNULL(REVERSE(CONCAT('seipoc ', REVERSE(CAST(9 - (9 - copies_n) AS CHAR)))), 'pending') AS quantity_note FROM sample_proof;
+# trail marker_panel
+SELECT CASE direction_k WHEN 0 THEN 'north' WHEN 1 THEN 'east' WHEN 2 THEN 'south' WHEN 3 THEN 'west' END AS heading FROM sample_trail;
+SELECT ELT(1 + MOD(direction_k + 2, 4), 'south', 'west', 'north', 'east') AS heading FROM sample_trail;
+SELECT IF(grade_n >= 5, 'steep', 'gentle') AS incline FROM sample_trail;
+SELECT IF(COALESCE(grade_n, 0) DIV 5, 'steep', 'gentle') AS incline FROM sample_trail;
+SELECT CONCAT_WS(' to ', origin_txt, finish_txt) AS sign_text FROM sample_trail;
+SELECT REVERSE(CONCAT_WS(' ot ', REVERSE(finish_txt), REVERSE(origin_txt))) AS sign_text FROM sample_trail;
+SELECT RIGHT(code_txt, 2) AS marker_end FROM sample_trail;
+SELECT SUBSTRING(code_txt, GREATEST(1, CHAR_LENGTH(code_txt) - 1)) AS marker_end FROM sample_trail;
+SELECT CASE WHEN route_n = 0 THEN 'base' WHEN route_n IS NULL THEN 'unmarked' ELSE CONCAT('T', route_n) END AS route_badge FROM sample_trail;
+SELECT COALESCE(CONCAT('T', NULLIF(route_n, 0)), ELT(1 + (route_n IS NULL), 'base', 'unmarked')) AS route_badge FROM sample_trail;
+# lesson sample_caption
+SELECT IF(lesson_k = 0, 'SELECT 1', 'SELECT 2') AS example_text FROM sample_lesson;
+SELECT ELT(1 + (lesson_k <=> 0), 'SELECT 2', 'SELECT 1') AS example_text FROM sample_lesson;
+SELECT CASE WHEN MOD(lesson_n, 2) = 1 THEN 'SELECT 1' ELSE 'SELECT 2' END AS parity_example FROM sample_lesson;
+SELECT IF((COALESCE(lesson_n, 0) ^ 1) & 1, 'SELECT 2', 'SELECT 1') AS parity_example FROM sample_lesson;
+SELECT CASE WHEN step_n IS NULL THEN 'worksheet pending' WHEN step_n <= 2 THEN 'SELECT 1' ELSE 'SELECT 2' END AS displayed_line FROM sample_lesson;
+SELECT ELT(1 + SIGN(IFNULL(step_n, -1) + 1) + IFNULL(step_n > 2, 0), 'worksheet pending', 'SELECT 1', 'SELECT 2') AS displayed_line FROM sample_lesson;
+SELECT CONCAT('Example ', page_n, ' / ', COALESCE(title_txt, 'untitled')) AS example_heading FROM sample_lesson;
+SELECT CONCAT(INSERT('Example  / ', CHAR_LENGTH('e lpm axE'), 0, CAST(page_n AS CHAR)), IFNULL(title_txt, 'untitled')) AS example_heading FROM sample_lesson;
+SELECT IF(version_k = previous_k, 'same example', 'check example') AS version_note FROM sample_lesson;
+SELECT ELT(1 + IFNULL(SIGN(ABS(version_k - previous_k)), 1), 'same example', 'check example') AS version_note FROM sample_lesson;
+# seating row_mark
+SELECT CONCAT('R', row_n, '-', seat_n) AS seat_tag FROM sample_seating;
+SELECT REVERSE(CONCAT(REVERSE(CAST(seat_n AS CHAR)), '-', REVERSE(CAST(row_n AS CHAR)), 'R')) AS seat_tag FROM sample_seating;
+SELECT IF(section_k IN (0, 3), 'edge', 'center') AS section_note FROM sample_seating;
+SELECT IF(IFNULL(MOD(section_k, 3), 1), 'center', 'edge') AS section_note FROM sample_seating;
+SELECT CASE WHEN seat_n IS NULL THEN 'open' WHEN seat_n < 5 THEN 'front' ELSE 'back' END AS depth_band FROM sample_seating;
+SELECT ELT(2 + IFNULL(SIGN(seat_n DIV 5), -1), 'open', 'front', 'back') AS depth_band FROM sample_seating;
+SELECT COALESCE(block_txt, row_txt, 'general') AS location_hint FROM sample_seating;
+SELECT CASE (block_txt IS NULL) + ((block_txt IS NULL) AND (row_txt IS NULL)) WHEN 0 THEN block_txt WHEN 1 THEN row_txt ELSE 'general' END AS location_hint FROM sample_seating;
+SELECT CONCAT(row_txt, IF(repeat_n > 0, ' (repeat)', '')) AS row_heading FROM sample_seating;
+SELECT CONCAT(row_txt, REPEAT(' (repeat)', SIGN(IFNULL(repeat_n, 0)))) AS row_heading FROM sample_seating;
+# orchestra rehearsal_board
+SELECT IF(take_n = 1, 'first take', 'rehearsal') AS take_note FROM sample_rehearsal;
+SELECT CASE ABS(take_n - 1) WHEN 0 THEN 'first take' ELSE 'rehearsal' END AS take_note FROM sample_rehearsal;
+SELECT REPEAT('|', COALESCE(beats_k, 0) + 1) AS beat_guide FROM sample_rehearsal;
+SELECT SUBSTRING('x||||x', 2, 4 - IFNULL(3 - beats_k, 3)) AS beat_guide FROM sample_rehearsal;
+SELECT CASE WHEN part_k IS NULL OR desk_k IS NULL THEN 'unplaced' WHEN part_k = desk_k THEN 'paired' ELSE 'split' END AS desk_note FROM sample_rehearsal;
+SELECT COALESCE(ELT(1 + SIGN(ABS(part_k - desk_k)), 'paired', 'split'), 'unplaced') AS desk_note FROM sample_rehearsal;
+SELECT CONCAT_WS(', ', piece_txt, movement_txt) AS program_line FROM sample_rehearsal;
+SELECT CONCAT(COALESCE(piece_txt, ''), LEFT(', ', 2 * ((piece_txt IS NULL) + (movement_txt IS NULL) = 0)), IFNULL(movement_txt, '')) AS program_line FROM sample_rehearsal;
+SELECT IF(cue_n BETWEEN 2 AND 7, 'in passage', 'outside') AS cue_note FROM sample_rehearsal;
+SELECT IF(COALESCE(ABS(2 * cue_n - 9), 99) <= 5, 'in passage', 'outside') AS cue_note FROM sample_rehearsal;
+# weather station_card
+SELECT IF(rain_n IS NULL, '?', REPEAT('~', rain_n)) AS rain_bar FROM sample_weather;
+SELECT COALESCE(SUBSTRING(CONCAT('!', REPEAT('~',rain_n), '!'), 2, rain_n), '?') AS rain_bar FROM sample_weather;
+SELECT IF(peak_n > low_n, 'rising', 'steady or lower') AS trend_name FROM sample_weather;
+SELECT CASE SIGN(peak_n - low_n) WHEN 1 THEN 'rising' ELSE 'steady or lower' END AS trend_name FROM sample_weather;
+SELECT CONCAT(UPPER(LEFT(site_txt, 1)), SUBSTRING(site_txt, 2)) AS station_title FROM sample_weather;
+SELECT REVERSE(CONCAT(REVERSE(SUBSTRING(site_txt, 2)), REVERSE(UPPER(RIGHT(REVERSE(site_txt), 1))))) AS station_title FROM sample_weather;
+SELECT CASE cloud_k WHEN 0 THEN 'clear' WHEN 3 THEN 'covered' ELSE 'partial or unknown' END AS sky_note FROM sample_weather;
+SELECT IF(IFNULL(MOD(cloud_k, 3), 1), 'partial or unknown', ELT(1 + cloud_k DIV 3, 'clear', 'covered')) AS sky_note FROM sample_weather;
+SELECT IFNULL(CONCAT(wind_n, '/', gust_n), 'awaiting readings') AS wind_line FROM sample_weather;
+SELECT COALESCE(REVERSE(CONCAT(REVERSE(CAST(gust_n AS CHAR)), '/', REVERSE(CAST(wind_n AS CHAR)))), 'awaiting readings') AS wind_line FROM sample_weather;
+# archive spine_label
+SELECT CONCAT_WS(':', shelf_txt, box_txt, folder_txt) AS spine FROM sample_shelf;
+SELECT REVERSE(CONCAT_WS(':', REVERSE(folder_txt), REVERSE(box_txt), REVERSE(shelf_txt))) AS spine FROM sample_shelf;
+SELECT CASE WHEN volume_n IS NULL THEN 'unbound' WHEN volume_n = 0 THEN 'index' ELSE CONCAT('vol ', volume_n) END AS volume_label FROM sample_shelf;
+SELECT IFNULL(CONCAT('vol ', NULLIF(volume_n, 0)), IF(volume_n <=> 0, 'index', 'unbound')) AS volume_label FROM sample_shelf;
+SELECT LPAD(CAST(slot_n AS CHAR), 2, '0') AS slot_label FROM sample_shelf;
+SELECT SUBSTRING(CONCAT('7', REPEAT('0', CHAR_LENGTH(CAST(slot_n AS CHAR)) = 1), slot_n, '9'), 2, 2) AS slot_label FROM sample_shelf;
+SELECT IF(CHAR_LENGTH(name_txt) > 4, CONCAT(LEFT(name_txt, 4), '..'), name_txt) AS compact_name FROM sample_shelf;
+SELECT CONCAT(LEFT(name_txt, 4), REPEAT('..', CHAR_LENGTH(SUBSTRING(name_txt, 5)) > 0)) AS compact_name FROM sample_shelf;
+SELECT COALESCE(prefix_txt, '') AS printed_prefix FROM sample_shelf;
+SELECT REVERSE(CONCAT_WS('', REVERSE(prefix_txt), REPEAT('prefix', 0))) AS printed_prefix FROM sample_shelf;
+# workshop progress_card
+SELECT IF(done_n >= goal_n, 'complete', 'in progress') AS progress_note FROM sample_workshop;
+SELECT ELT(1 + IFNULL(SIGN(GREATEST(0, goal_n - done_n)), 1), 'complete', 'in progress') AS progress_note FROM sample_workshop;
+SELECT REPEAT('+', LEAST(done_n, 4)) AS progress_ticks FROM sample_workshop;
+SELECT SUBSTRING('----++++', 9 - LEAST(4, done_n)) AS progress_ticks FROM sample_workshop;
+SELECT CASE WHEN badge_k = 0 OR badge_k IS NULL THEN 'new' WHEN badge_k = 3 THEN 'mentor' ELSE 'member' END AS badge_name FROM sample_workshop;
+SELECT ELT(1 + SIGN(COALESCE(badge_k, 0)) + IFNULL(badge_k DIV 3, 0), 'new', 'member', 'mentor') AS badge_name FROM sample_workshop;
+SELECT CONCAT('[', COALESCE(topic_txt, 'general'), '] ', session_n) AS session_card FROM sample_workshop;
+SELECT CONCAT(INSERT('[] ', 2, 0, IFNULL(topic_txt, 'general')), CAST(session_n AS CHAR)) AS session_card FROM sample_workshop;
+SELECT IF(part_n <=> last_n, 'same part', 'new part') AS part_note FROM sample_workshop;
+SELECT CASE ABS(IFNULL(part_n, -1) - COALESCE(last_n, -1)) WHEN 0 THEN 'same part' ELSE 'new part' END AS part_note FROM sample_workshop;

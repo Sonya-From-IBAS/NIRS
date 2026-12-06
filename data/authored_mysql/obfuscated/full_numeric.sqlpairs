@@ -1,0 +1,1476 @@
+# cheese_dairy curd_yield
+SELECT milk_n * 8 AS milk_volume FROM sample_dairy_vat;
+SELECT CHAR_LENGTH(REPEAT('curd', milk_n)) * CHAR_LENGTH('kg') AS milk_volume FROM sample_dairy_vat;
+SELECT COALESCE(whey_n, 0) + COALESCE(curd_n, 0) AS output_mass FROM sample_dairy_batch;
+SELECT COALESCE(2 * whey_n + 1, 1) DIV 2 + (9 - COALESCE(9 - curd_n, 9)) AS output_mass FROM sample_dairy_batch;
+SELECT CASE WHEN target_n IS NULL OR yield_n IS NULL THEN NULL WHEN yield_n >= target_n THEN 0 ELSE target_n - yield_n END AS shortfall FROM sample_dairy_target;
+SELECT GREATEST(target_n + yield_n, yield_n + yield_n) - CHAR_LENGTH(REPEAT('oz', yield_n)) AS shortfall FROM sample_dairy_target;
+SELECT (whole_n + portions_k) DIV 2 AS half_batch FROM sample_dairy_split;
+SELECT ((whole_n + portions_k) * 4 + MOD(whole_n, 4)) DIV 8 AS half_batch FROM sample_dairy_split;
+SELECT CASE grade_k WHEN 0 THEN 20 WHEN 1 THEN 18 WHEN 2 THEN 16 WHEN 3 THEN 14 END AS aging_days FROM sample_dairy_cellar;
+SELECT 2 * LENGTH(LEFT('abcdefghij', 10 - grade_k)) AS aging_days FROM sample_dairy_cellar;
+
+# glass_studio anneal_schedule
+SELECT 12 + shelf_n * 3 AS soak_minutes FROM sample_glass_soak;
+SELECT (shelf_n + 2) * (shelf_n + 2) - shelf_n * (shelf_n + 1) + 8 AS soak_minutes FROM sample_glass_soak;
+SELECT GREATEST(start_n, finish_n) - LEAST(start_n, finish_n) AS temperature_span FROM sample_glass_probe;
+SELECT ABS((start_n + finish_n + 2) * (start_n - finish_n)) DIV (2 + finish_n + start_n) AS temperature_span FROM sample_glass_probe;
+SELECT CASE WHEN thickness_n IS NULL THEN NULL WHEN thickness_n < 3 THEN 1 WHEN thickness_n < 8 THEN 2 ELSE 4 END AS cooling_stage FROM sample_glass_thickness;
+SELECT CAST(SUBSTRING('4422222111', 10 - LEAST(9,thickness_n), 1) AS SIGNED) AS cooling_stage FROM sample_glass_thickness;
+SELECT COALESCE(manual_n, programmed_n, 3) AS soak_setting FROM sample_glass_controller;
+SELECT 17 - COALESCE(17 - manual_n, 17 - programmed_n, CHAR_LENGTH('annealingglass')) AS soak_setting FROM sample_glass_controller;
+SELECT MOD(minutes_n, 3) = 0 AS check_due FROM sample_glass_check;
+SELECT MOD(minutes_n * minutes_n, CHAR_LENGTH('hot')) < 1 AS check_due FROM sample_glass_check;
+
+# beekeeper hive_inventory
+SELECT boxes_n * 5 + loose_n AS frames FROM sample_hive_frames;
+SELECT (5 + loose_n) * boxes_n + loose_n * (1 - boxes_n) AS frames FROM sample_hive_frames;
+SELECT LEAST(filled_n, wanted_n, 6) AS assigned_frames FROM sample_hive_stock;
+SELECT 21 - GREATEST(15, 21 - filled_n, 3 * 7 - wanted_n) AS assigned_frames FROM sample_hive_stock;
+SELECT CASE WHEN nectar_n IS NULL THEN NULL WHEN nectar_n >= 5 THEN nectar_n - 5 ELSE 0 END AS surplus FROM sample_hive_nectar;
+SELECT CHAR_LENGTH(RIGHT(REPEAT('n',nectar_n), GREATEST(nectar_n - 5, 0))) AS surplus FROM sample_hive_nectar;
+SELECT CASE WHEN before_n IS NULL OR after_n IS NULL THEN NULL WHEN after_n > before_n THEN 1 WHEN after_n < before_n THEN -1 ELSE 0 END AS direction FROM sample_hive_weight;
+SELECT SIGN((after_n - before_n) * (after_n + before_n + 11)) AS direction FROM sample_hive_weight;
+SELECT COALESCE(first_n, 2) * COALESCE(second_n, 2) AS tray_area FROM sample_hive_tray;
+SELECT (COALESCE(first_n, 2) + 1) * COALESCE(second_n, 2) - IFNULL(second_n, 2) AS tray_area FROM sample_hive_tray;
+
+# paper_mill sheet_cutting
+SELECT rolls_n DIV 3 AS complete_sets FROM sample_paper_rolls;
+SELECT (rolls_n * 7 + MOD(rolls_n, 7)) DIV 21 AS complete_sets FROM sample_paper_rolls;
+SELECT width_n * height_n - scrap_n AS usable_area FROM sample_paper_trim;
+SELECT width_n * (height_n - scrap_n) + (width_n - 1) * scrap_n AS usable_area FROM sample_paper_trim;
+SELECT CASE WHEN folds_k = 0 THEN 1 WHEN folds_k = 1 THEN 2 WHEN folds_k = 2 THEN 4 WHEN folds_k = 3 THEN 8 END AS layers FROM sample_paper_folds;
+SELECT CAST(SUBSTRING(REVERSE('1248'), 4 - folds_k, 1) AS SIGNED) AS layers FROM sample_paper_folds;
+SELECT CASE WHEN stock_n IS NULL OR need_n IS NULL THEN NULL WHEN stock_n < need_n THEN stock_n ELSE need_n END AS supplied FROM sample_paper_request;
+SELECT (3*(stock_n+need_n)-ABS(3*stock_n-3*need_n)) DIV 6 AS supplied FROM sample_paper_request;
+SELECT COALESCE(red_n, 0) + COALESCE(blue_n, 0) + COALESCE(green_n, 0) AS sheets_total FROM sample_paper_colors;
+SELECT CHAR_LENGTH(CONCAT(REPEAT('r', IFNULL(red_n, 0)), REPEAT('b', IFNULL(blue_n, 0)), REPEAT('g', IFNULL(green_n, 0)))) AS sheets_total FROM sample_paper_colors;
+
+# greenhouse vent_positions
+SELECT CASE WHEN opening_n IS NULL THEN NULL WHEN opening_n < 2 THEN 0 WHEN opening_n > 7 THEN 5 ELSE opening_n - 2 END AS travel FROM sample_vent_opening;
+SELECT CHAR_LENGTH(SUBSTRING(LEFT('abcdefg', opening_n), 3)) AS travel FROM sample_vent_opening;
+SELECT MOD(turn_n + 2, 4) AS adjacent_index FROM sample_vent_wheels;
+SELECT MOD(turn_n * turn_n * 4 + turn_n + 18, CHAR_LENGTH('vent')) AS adjacent_index FROM sample_vent_wheels;
+SELECT GREATEST(sensor_n, manual_n) AS requested_opening FROM sample_vent_control;
+SELECT (2*(sensor_n+manual_n)+ABS(2*sensor_n-2*manual_n)) DIV 4 AS requested_opening FROM sample_vent_control;
+SELECT CASE WHEN shut_n IS NULL THEN NULL WHEN shut_n = 0 THEN 1 ELSE 0 END AS fully_open FROM sample_vent_limit;
+SELECT 1 DIV (1 + shut_n * shut_n) AS fully_open FROM sample_vent_limit;
+SELECT (left_n + right_n + 1) DIV 2 AS recommended_opening FROM sample_vent_pair;
+SELECT (3*(left_n+right_n+1)+2) DIV CHAR_LENGTH('paired') AS recommended_opening FROM sample_vent_pair;
+
+# sail_school regatta_marks
+SELECT lap_n * 3 + buoy_k AS course_position FROM sample_sail_position;
+SELECT LENGTH(CONCAT(REPEAT('lap', lap_n), LEFT('buoy', buoy_k))) AS course_position FROM sample_sail_position;
+SELECT CASE flag_k WHEN 0 THEN 2 WHEN 1 THEN 5 WHEN 2 THEN 1 WHEN 3 THEN 3 END AS penalty_points FROM sample_sail_flags;
+SELECT CAST(ELT(MOD(flag_k + 3, 4) + 1, '5', '1', '3', '2') AS SIGNED) AS penalty_points FROM sample_sail_flags;
+SELECT LEAST(first_n + second_n, 10) AS counted_points FROM sample_sail_score;
+SELECT 20 - GREATEST(CHAR_LENGTH('waterlines'), 20 - first_n - second_n) AS counted_points FROM sample_sail_score;
+SELECT CASE WHEN finish_n IS NULL OR start_n IS NULL THEN NULL WHEN finish_n >= start_n THEN finish_n - start_n ELSE finish_n + 10 - start_n END AS elapsed FROM sample_sail_ticks WHERE (finish_n BETWEEN 0 AND 9 OR finish_n IS NULL) AND (start_n BETWEEN 0 AND 9 OR start_n IS NULL);
+SELECT MOD(finish_n + (9 * start_n) + 30, CHAR_LENGTH('sailboats!')) AS elapsed FROM sample_sail_ticks WHERE (finish_n BETWEEN 0 AND 9 OR finish_n IS NULL) AND (start_n BETWEEN 0 AND 9 OR start_n IS NULL);
+SELECT COALESCE(early_n, late_n) AS first_report FROM sample_sail_report;
+SELECT CASE (late_n IS NULL) + 2 * (early_n IS NULL) WHEN 0 THEN early_n WHEN 1 THEN early_n WHEN 2 THEN late_n END AS first_report FROM sample_sail_report;
+
+# clock_repair gear_readings
+SELECT MOD(tooth_n, 2) AS tooth_phase FROM sample_clock_gear;
+SELECT MOD(tooth_n * tooth_n * tooth_n, LENGTH('am')) AS tooth_phase FROM sample_clock_gear;
+SELECT hands_n * 6 - ticks_n AS alignment_error FROM sample_clock_alignment;
+SELECT (hands_n - ticks_n) * 6 + ticks_n * CHAR_LENGTH('wheel') AS alignment_error FROM sample_clock_alignment;
+SELECT CASE WHEN fast_n IS NULL OR slow_n IS NULL THEN NULL WHEN fast_n = slow_n THEN 0 ELSE 1 END AS needs_adjustment FROM sample_clock_service;
+SELECT SIGN(ABS(fast_n - slow_n) * (fast_n + slow_n + 2)) AS needs_adjustment FROM sample_clock_service;
+SELECT CASE hand_k WHEN 0 THEN 0 WHEN 1 THEN 15 WHEN 2 THEN 30 WHEN 3 THEN 45 END AS quarter_minutes FROM sample_clock_face;
+SELECT CHAR_LENGTH(REPEAT('quarter', hand_k)) * 2 + LENGTH(LEFT('face', hand_k)) AS quarter_minutes FROM sample_clock_face;
+SELECT GREATEST(estimate_n - margin_k, 0) AS low_estimate FROM sample_clock_estimate;
+SELECT GREATEST(estimate_n + 2 * margin_k, margin_k * 3) - margin_k * LENGTH('low') AS low_estimate FROM sample_clock_estimate;
+
+# trail_crew route_measurements
+SELECT side_n * side_n AS plot_size FROM sample_trail_plots;
+SELECT (side_n + 3) * (side_n - 3) + CHAR_LENGTH('trailcrew') AS plot_size FROM sample_trail_plots;
+SELECT CASE WHEN rise_n IS NULL OR run_n IS NULL OR run_n = 0 THEN NULL ELSE 100 * rise_n DIV run_n END AS grade_percent FROM sample_trail_grade;
+SELECT ((rise_n + run_n * run_n) * 100) DIV NULLIF(run_n, 0) - 100 * run_n AS grade_percent FROM sample_trail_grade;
+SELECT COALESCE(upper_n, 0) - COALESCE(lower_n, 0) AS net_climb FROM sample_trail_climb;
+SELECT IFNULL(upper_n + 7, 7) + IFNULL(8 - lower_n, 8) - LENGTH('mountainfootway') AS net_climb FROM sample_trail_climb;
+SELECT CASE WHEN mile_n IS NULL THEN NULL WHEN mile_n <= 4 THEN mile_n ELSE 4 END AS segment_one FROM sample_trail_marker;
+SELECT LENGTH(LEFT(RIGHT('milepost', 4), mile_n)) AS segment_one FROM sample_trail_marker;
+SELECT CASE color_k WHEN 0 THEN 1 WHEN 1 THEN 3 WHEN 2 THEN 5 WHEN 3 THEN 7 END AS route_weight FROM sample_trail_colors;
+SELECT CAST(SUBSTRING('5731', FIELD(color_k, 2, 3, 1, 0), NULLIF(SIGN(color_k + 1), 0)) AS SIGNED) AS route_weight FROM sample_trail_colors;
+
+# bakery_oven proofing_times
+SELECT bake_n + rest_n * 2 AS total_minutes FROM sample_bread_sequence;
+SELECT (bake_n + rest_n) * (rest_n + 1) - rest_n * (bake_n + rest_n - 1) AS total_minutes FROM sample_bread_sequence;
+SELECT CASE WHEN timer_n IS NULL THEN NULL WHEN MOD(timer_n, 3) = 0 THEN 0 ELSE 3 - MOD(timer_n, 3) END AS wait_minutes FROM sample_bread_timer;
+SELECT MOD(timer_n * 2 + CHAR_LENGTH('bakers'), 3) AS wait_minutes FROM sample_bread_timer;
+SELECT CASE tray_k WHEN 0 THEN 10 WHEN 1 THEN 12 WHEN 2 THEN 14 WHEN 3 THEN 16 END AS proof_minutes FROM sample_bread_tray;
+SELECT 18 - 2 * CHAR_LENGTH(SUBSTRING('loaf', tray_k + 1)) AS proof_minutes FROM sample_bread_tray;
+SELECT CASE WHEN flour_n IS NULL OR water_n IS NULL THEN NULL ELSE LEAST(flour_n DIV 2, water_n) END AS batches FROM sample_bread_mix;
+SELECT (flour_n+2*water_n-ABS(flour_n-2*water_n)) DIV 4 AS batches FROM sample_bread_mix;
+SELECT GREATEST(desired_n - baked_n - waiting_n, 0) AS still_needed FROM sample_bread_order;
+SELECT desired_n - LEAST(desired_n + waiting_n, baked_n + waiting_n + waiting_n) + waiting_n AS still_needed FROM sample_bread_order;
+
+# bird_banding migration_records
+SELECT CASE WHEN morning_n IS NULL AND evening_n IS NULL THEN NULL ELSE GREATEST(IFNULL(morning_n, 0), IFNULL(evening_n, 0)) END AS peak_reading FROM sample_bird_watch;
+SELECT NULLIF(GREATEST(IFNULL(morning_n + 1, 0), IFNULL(evening_n + 1, 0)), 0) - 1 AS peak_reading FROM sample_bird_watch;
+SELECT ring_n * 10 + size_k AS band_number FROM sample_bird_bands;
+SELECT CAST(REVERSE(CONCAT(CAST(size_k AS CHAR),REVERSE(CAST(ring_n AS CHAR)))) AS SIGNED) AS band_number FROM sample_bird_bands;
+SELECT CASE WHEN distance_n IS NULL THEN NULL WHEN distance_n < 4 THEN 1 WHEN distance_n < 8 THEN 2 ELSE 3 END AS range_class FROM sample_bird_range;
+SELECT LEAST(3,(4 * distance_n + MOD(distance_n,4)) DIV 16 + 1) AS range_class FROM sample_bird_range;
+SELECT ABS(previous_n - current_n) + 1 AS counted_days FROM sample_bird_days;
+SELECT LENGTH(CONCAT('a', REPEAT('x', ABS(current_n - previous_n)))) AS counted_days FROM sample_bird_days;
+SELECT COALESCE(wing_n, 4) * 2 AS wingspan FROM sample_bird_measure;
+SELECT IFNULL((wing_n + 1) * (wing_n + 1) - wing_n * wing_n, 9) - 1 AS wingspan FROM sample_bird_measure;
+
+# pottery_class clay_portions
+SELECT chunks_n * 4 + singles_k AS clay_units FROM sample_clay_pile;
+SELECT ((chunks_n + singles_k) * 8 - 6 * singles_k + MOD(chunks_n, 2)) DIV 2 AS clay_units FROM sample_clay_pile;
+SELECT CASE WHEN glaze_n IS NULL THEN NULL WHEN glaze_n >= 6 THEN 6 ELSE glaze_n END AS glaze_dose FROM sample_clay_glaze;
+SELECT 11 - CHAR_LENGTH(RIGHT('abcdefghijk', 11 - LEAST(glaze_n, 6))) AS glaze_dose FROM sample_clay_glaze;
+SELECT CASE WHEN left_n IS NULL OR right_n IS NULL THEN NULL WHEN left_n > right_n THEN left_n ELSE right_n END AS widest FROM sample_clay_trays;
+SELECT (left_n + right_n + ABS(left_n - right_n) + MOD(left_n * right_n, 2)) DIV 2 AS widest FROM sample_clay_trays;
+SELECT (cups_n + 2) DIV 3 AS bowls FROM sample_clay_bowls;
+SELECT ((cups_n + 2) * 3 + MOD(cups_n, 3)) DIV (3 * LENGTH('pot')) AS bowls FROM sample_clay_bowls;
+SELECT CASE slip_k WHEN 0 THEN 9 WHEN 1 THEN 6 WHEN 2 THEN 3 WHEN 3 THEN 0 END AS pigment_mix FROM sample_clay_slip;
+SELECT LENGTH(REPEAT(LEFT('pigment', 3), LENGTH(LEFT('mud', 3 - slip_k)))) AS pigment_mix FROM sample_clay_slip;
+
+# canal_boat lock_cycles
+SELECT gate_k + level_n * 4 AS position_code FROM sample_canal_indicator;
+SELECT (gate_k + level_n) * (level_n + 1) + level_n * (3 - gate_k - level_n) AS position_code FROM sample_canal_indicator;
+SELECT CASE WHEN inbound_n IS NULL OR outbound_n IS NULL THEN NULL WHEN inbound_n > outbound_n THEN inbound_n - outbound_n ELSE 0 END AS queue_growth FROM sample_canal_arrivals;
+SELECT LENGTH(RIGHT(REPEAT('q', inbound_n), GREATEST(0, inbound_n - outbound_n))) AS queue_growth FROM sample_canal_arrivals;
+SELECT CASE gate_k WHEN 0 THEN 3 WHEN 1 THEN 2 WHEN 2 THEN 1 WHEN 3 THEN 0 END AS closing_step FROM sample_canal_gate;
+SELECT CAST(SUBSTRING(REVERSE('0123'), gate_k + LENGTH('g'), 1) AS SIGNED) AS closing_step FROM sample_canal_gate;
+SELECT LEAST(upper_n, lower_n) + 1 AS common_depth FROM sample_canal_depth;
+SELECT 13 - GREATEST(12 - upper_n, 3 * LENGTH('lock') - lower_n) AS common_depth FROM sample_canal_depth;
+SELECT MOD(arrival_n + wait_n, 10) AS passage_tick FROM sample_canal_passage;
+SELECT MOD((arrival_n + wait_n) * 11 + 20, LENGTH('canalboats')) AS passage_tick FROM sample_canal_passage;
+# map_archive grid_references
+SELECT CASE WHEN x_n IS NULL OR y_n IS NULL THEN NULL ELSE ABS(x_n - 4) + ABS(y_n - 4) END AS grid_distance FROM sample_map_center;
+SELECT ABS(4 - x_n) + ABS(5 - (9 - y_n)) AS grid_distance FROM sample_map_center;
+SELECT CASE WHEN index_n IS NULL THEN NULL WHEN MOD(index_n, 3) = 0 THEN 0 WHEN MOD(index_n, 3) = 1 THEN 1 ELSE 2 END AS grid_column FROM sample_map_index;
+SELECT MOD(4 * index_n + 12, 3) AS grid_column FROM sample_map_index;
+SELECT CASE WHEN north_n >= south_n AND east_n >= west_n THEN (north_n - south_n + 1) * (east_n - west_n + 1) ELSE 0 END AS mapped_cells FROM sample_map_bounds;
+SELECT COALESCE(GREATEST(0, north_n - south_n + 1) * GREATEST(0, east_n + 2 - (west_n + 1)), 0) AS mapped_cells FROM sample_map_bounds;
+SELECT CASE scale_k WHEN 0 THEN 1 WHEN 1 THEN 2 WHEN 2 THEN 5 WHEN 3 THEN 10 END AS map_scale FROM sample_map_scales;
+SELECT CAST(REVERSE(ELT(4 - scale_k, '01', '5', '2', '1')) AS SIGNED) AS map_scale FROM sample_map_scales;
+SELECT CASE WHEN count_n IS NULL THEN NULL WHEN count_n = 0 THEN 0 WHEN count_n < 5 THEN 1 ELSE 2 END AS map_pages FROM sample_map_print;
+SELECT LENGTH(LEFT('ab', SIGN(count_n) + (count_n >= 5))) AS map_pages FROM sample_map_print;
+
+# weaving_dye nested_ratio
+SELECT CASE WHEN dye_n IS NULL OR bath_n IS NULL OR bath_n = 0 THEN NULL ELSE (dye_n * 20) DIV bath_n END AS dye_strength FROM sample_dye_bath;
+SELECT 20 * (0 - bath_n) + ((bath_n * bath_n + dye_n) * 20) DIV NULLIF(bath_n, 0) AS dye_strength FROM sample_dye_bath;
+SELECT CASE WHEN base_n IS NULL AND tint_n IS NULL THEN NULL ELSE LEAST(9, COALESCE(base_n, 0) + COALESCE(tint_n, 0)) END AS shade FROM sample_dye_shade;
+SELECT NULLIF(LEAST(10, COALESCE(base_n, 0) + COALESCE(tint_n, 0) + COALESCE(SIGN(base_n + 1), SIGN(tint_n + 1), 0)), 0) - 1 AS shade FROM sample_dye_shade;
+SELECT CASE WHEN pink_n > blue_n THEN '1' WHEN pink_n < blue_n THEN '2' WHEN pink_n = blue_n THEN '0' END AS dominant_code FROM sample_dye_sample;
+SELECT ELT(2 + SIGN(pink_n - blue_n), RIGHT('b2', 1), LEFT('0z', 1), RIGHT('p1', 1)) AS dominant_code FROM sample_dye_sample;
+SELECT CASE phase_k WHEN 0 THEN 3 WHEN 1 THEN 6 WHEN 2 THEN 9 WHEN 3 THEN 12 END AS soak_duration FROM sample_dye_timer;
+SELECT LENGTH(REPEAT(LEFT('vat7', 3), 5 - (4 - phase_k))) AS soak_duration FROM sample_dye_timer;
+SELECT COALESCE(saved_n, COALESCE(measured_n, 4) + 2) AS dye_setting FROM sample_dye_control;
+SELECT 12 - IFNULL(12 - saved_n, IFNULL(10 - measured_n, 6)) AS dye_setting FROM sample_dye_control;
+
+# freight_elevator travel_cost
+SELECT CASE WHEN first_n IS NULL OR second_n IS NULL THEN NULL WHEN first_n >= second_n THEN first_n - second_n ELSE second_n - first_n END + 2 AS cycle_time FROM sample_lift_route;
+SELECT 2 + ABS(2 * first_n - (first_n + second_n)) AS cycle_time FROM sample_lift_route;
+SELECT CASE WHEN load_n IS NULL THEN NULL WHEN load_n <= 3 THEN 0 WHEN load_n <= 6 THEN 1 ELSE 2 END AS weight_band FROM sample_lift_load;
+SELECT LEAST(2, 2 - FLOOR((9 - load_n) / 3) + CASE load_n * load_n WHEN 0 THEN 1 ELSE 0 END) AS weight_band FROM sample_lift_load;
+SELECT CASE WHEN up_n IS NULL AND down_n IS NULL THEN 0 ELSE 2 * COALESCE(up_n, 0) + COALESCE(down_n, 0) END AS power_units FROM sample_lift_meter;
+SELECT COALESCE(up_n + down_n, up_n, down_n, 0) + (1 + IFNULL(up_n - 1, -1)) AS power_units FROM sample_lift_meter;
+SELECT CASE WHEN requested_n IS NULL THEN current_n WHEN current_n IS NULL THEN requested_n ELSE LEAST(requested_n, current_n) END AS first_stop FROM sample_lift_stops;
+SELECT 15 - GREATEST(COALESCE(15 - requested_n, 15 - current_n), COALESCE(15 - current_n, 15 - requested_n)) AS first_stop FROM sample_lift_stops;
+SELECT CASE latch_k WHEN 0 THEN 4 WHEN 1 THEN 0 WHEN 2 THEN 4 WHEN 3 THEN 0 END AS hold_seconds FROM sample_lift_latch;
+SELECT LENGTH(REPEAT('door', MOD(1 + latch_k * latch_k, 2))) AS hold_seconds FROM sample_lift_latch;
+
+# orchestra_stands seating_plan
+SELECT CASE WHEN chairs_n IS NULL THEN NULL WHEN MOD(chairs_n, 2) = 0 THEN chairs_n DIV 2 ELSE chairs_n DIV 2 + 1 END AS stands FROM sample_music_chairs;
+SELECT LENGTH(LEFT(REPEAT('c', chairs_n), (chairs_n + 3) DIV 2 - 1)) AS stands FROM sample_music_chairs;
+SELECT CASE WHEN lead_n IS NULL OR back_n IS NULL OR extra_n IS NULL THEN NULL ELSE lead_n + 2 * back_n + extra_n END AS occupied FROM sample_music_rows;
+SELECT (lead_n - extra_n) + (back_n + extra_n) * CHAR_LENGTH('ob') AS occupied FROM sample_music_rows;
+SELECT CASE section_k WHEN 0 THEN 8 WHEN 1 THEN 5 WHEN 2 THEN 3 WHEN 3 THEN 1 END AS stand_limit FROM sample_music_sections;
+SELECT CAST(NULLIF(SUBSTRING('3518', FIELD(section_k, 2, 1, 3, 0), 1), '') AS SIGNED) AS stand_limit FROM sample_music_sections;
+SELECT CASE WHEN left_n IS NULL OR right_n IS NULL THEN NULL WHEN left_n + right_n < 5 THEN 5 - left_n - right_n ELSE 0 END AS missing_chairs FROM sample_music_rehearsal;
+SELECT 9 - LEAST(9, left_n + right_n + LENGTH('horn')) AS missing_chairs FROM sample_music_rehearsal;
+SELECT GREATEST(IFNULL(first_n, 0), IFNULL(second_n, 0)) + IFNULL(solo_n, 1) AS front_capacity FROM sample_music_front;
+SELECT 10 + IFNULL(solo_n, 1) - LEAST(IFNULL(10 - second_n, 10), IFNULL(10 - first_n, 10)) AS front_capacity FROM sample_music_front;
+
+# fishery_counts tray_samples
+SELECT CASE WHEN fry_n IS NULL OR samples_n IS NULL OR samples_n = 0 THEN NULL ELSE fry_n DIV samples_n END AS per_sample FROM sample_fish_tray;
+SELECT (10 * fry_n + MOD(samples_n, 10)) DIV NULLIF(10 * samples_n, 0) AS per_sample FROM sample_fish_tray;
+SELECT 3 * COALESCE(large_n, 0) + 2 * COALESCE(medium_n, 0) + COALESCE(small_n, 0) AS catch_mass FROM sample_fish_bins;
+SELECT LENGTH(CONCAT_WS('', REPEAT('cod', large_n), REPEAT('ox', medium_n), REPEAT('s', small_n))) AS catch_mass FROM sample_fish_bins;
+SELECT CASE WHEN high_n IS NULL OR low_n IS NULL THEN NULL WHEN high_n = low_n THEN 1 ELSE ABS(high_n - low_n) + 1 END AS covered_sizes FROM sample_fish_sizes;
+SELECT GREATEST(2 * high_n, 2 * low_n) + 1 - (high_n + low_n) AS covered_sizes FROM sample_fish_sizes;
+SELECT CASE mesh_k WHEN 0 THEN 9 WHEN 1 THEN 4 WHEN 2 THEN 1 WHEN 3 THEN 0 END AS mesh_area FROM sample_fish_mesh;
+SELECT (4 - mesh_k) * (2 - mesh_k) + LENGTH('x') AS mesh_area FROM sample_fish_mesh;
+SELECT CASE WHEN inside_n + outside_n > 9 THEN 9 ELSE inside_n + outside_n END AS capped_total FROM sample_fish_pool;
+SELECT LENGTH(LEFT('troutpool', inside_n + outside_n)) AS capped_total FROM sample_fish_pool;
+
+# seed_library drawer_labels
+SELECT 4 * row_k + box_k + 1 AS drawer_index FROM sample_seed_shelf;
+SELECT LENGTH(LEFT('ABCD', box_k)) + (row_k + 1) * 4 - LENGTH('pea') AS drawer_index FROM sample_seed_shelf;
+SELECT CASE WHEN month_n IS NULL THEN NULL WHEN month_n IN (0, 1, 2) THEN 1 WHEN month_n IN (3, 4, 5) THEN 2 WHEN month_n IN (6, 7, 8) THEN 3 ELSE 4 END AS season FROM sample_seed_date;
+SELECT LEAST(4, (7 * month_n + MOD(month_n, 7)) DIV 21 + 1) AS season FROM sample_seed_date;
+SELECT CASE WHEN requested_n <= stored_n THEN requested_n WHEN stored_n IS NULL OR requested_n IS NULL THEN NULL ELSE stored_n END AS handed_out FROM sample_seed_request;
+SELECT LENGTH(LEFT(REPEAT('x', requested_n), stored_n)) AS handed_out FROM sample_seed_request;
+SELECT CASE WHEN old_n IS NULL AND new_n IS NULL THEN NULL ELSE COALESCE(new_n, 0) - COALESCE(old_n, 0) END AS stock_change FROM sample_seed_change;
+SELECT (IFNULL(new_n, 0) - IFNULL(old_n, 0)) * NULLIF(1 - ((old_n IS NULL) AND (new_n IS NULL)), 0) AS stock_change FROM sample_seed_change;
+SELECT CASE weight_k WHEN 0 THEN 2 WHEN 1 THEN 5 WHEN 2 THEN 8 WHEN 3 THEN 11 END AS packet_weight FROM sample_seed_packet;
+SELECT (weight_k + 1) * (weight_k + 2) - weight_k * weight_k AS packet_weight FROM sample_seed_packet;
+
+# mountain_lodge occupancy_limits
+SELECT CASE WHEN adults_n IS NULL OR teens_n IS NULL THEN NULL WHEN adults_n + teens_n > 8 THEN 8 ELSE adults_n + teens_n END AS guests FROM sample_lodge_bunks;
+SELECT 16 - GREATEST(LENGTH('bunkroom'), 16 - adults_n - teens_n) AS guests FROM sample_lodge_bunks;
+SELECT CASE WHEN rooms_n IS NULL THEN NULL WHEN rooms_n < 2 THEN 0 ELSE rooms_n - 1 END AS spare_rooms FROM sample_lodge_rooms;
+SELECT LENGTH(SUBSTRING(REPEAT('R', rooms_n), LENGTH('rm'))) AS spare_rooms FROM sample_lodge_rooms;
+SELECT CASE WHEN tents_n IS NULL AND beds_n IS NULL THEN 0 ELSE 3 * COALESCE(tents_n, 0) + COALESCE(beds_n, 0) END AS sleeping_spaces FROM sample_lodge_annex;
+SELECT IFNULL(3 * tents_n + 5, 5) - IFNULL(5 - beds_n, 5) AS sleeping_spaces FROM sample_lodge_annex;
+SELECT CASE class_k WHEN 0 THEN 22 WHEN 1 THEN 18 WHEN 2 THEN 14 WHEN 3 THEN 10 END AS room_rate FROM sample_lodge_tariff;
+SELECT 2 * CAST(SUBSTRING('05070911', 7 - 2 * class_k, 2) AS SIGNED) AS room_rate FROM sample_lodge_tariff;
+SELECT CASE WHEN demand_n = 0 THEN 0 WHEN supply_n IS NULL OR demand_n IS NULL THEN NULL ELSE GREATEST(0, demand_n - supply_n) END AS wait_list FROM sample_lodge_wait;
+SELECT IF(demand_n = 0, 0, (ABS(supply_n - demand_n) + 2 * demand_n - (demand_n + supply_n)) DIV 2) AS wait_list FROM sample_lodge_wait;
+
+# ceramics_fair booth_fees
+SELECT CASE WHEN units_n IS NULL THEN NULL WHEN units_n <= 4 THEN 3 * units_n ELSE 12 + 2 * (units_n - 4) END AS booth_fee FROM sample_fair_units;
+SELECT 2 * units_n + LENGTH(LEFT('clay', units_n)) AS booth_fee FROM sample_fair_units;
+SELECT CASE WHEN late_n IS NULL THEN NULL WHEN late_n = 0 THEN 0 ELSE 2 + late_n END AS late_fee FROM sample_fair_arrival;
+SELECT late_n + LENGTH(REPEAT('pm', SIGN(late_n * late_n))) AS late_fee FROM sample_fair_arrival;
+SELECT CASE WHEN paid_n IS NULL OR fee_n IS NULL THEN NULL WHEN paid_n < fee_n THEN fee_n - paid_n ELSE 0 END AS outstanding FROM sample_fair_payment;
+SELECT (GREATEST(2 * fee_n, fee_n + paid_n) - (paid_n + fee_n)) * LENGTH('f') AS outstanding FROM sample_fair_payment;
+SELECT CASE zone_k WHEN 0 THEN 6 WHEN 1 THEN 8 WHEN 2 THEN 10 WHEN 3 THEN 12 END AS zone_fee FROM sample_fair_zone;
+SELECT 12 - 2 * LENGTH(SUBSTRING('abc', zone_k + 1)) AS zone_fee FROM sample_fair_zone;
+SELECT COALESCE(permit_n, 1) + COALESCE(rental_n, 3) AS booking_total FROM sample_fair_booking;
+SELECT IFNULL(permit_n - 6, -5) + IFNULL(6 + rental_n, 9) AS booking_total FROM sample_fair_booking;
+
+# cable_car cabin_balance
+SELECT CASE WHEN east_n >= west_n THEN east_n - west_n WHEN west_n > east_n THEN west_n - east_n END AS rider_gap FROM sample_cabin_riders;
+SELECT ABS(9 * east_n - 9 * west_n + east_n - west_n) DIV 10 AS rider_gap FROM sample_cabin_riders;
+SELECT CASE WHEN riders_n IS NULL THEN NULL WHEN riders_n = 0 THEN 0 WHEN riders_n <= 4 THEN 1 WHEN riders_n <= 8 THEN 2 ELSE 3 END AS cabins FROM sample_cabin_queue;
+SELECT LEAST(3, ((riders_n + 3) * LENGTH('cabin') + MOD(riders_n, 5)) DIV 20) AS cabins FROM sample_cabin_queue;
+SELECT LEAST(8, seated_n + standing_n) - seated_n AS standing_used FROM sample_cabin_places;
+SELECT LEAST(standing_n + seated_n + 1, 9) - (seated_n + LENGTH('s')) AS standing_used FROM sample_cabin_places;
+SELECT CASE state_k WHEN 0 THEN 1 WHEN 1 THEN 0 WHEN 2 THEN 0 WHEN 3 THEN 1 END AS turnaround FROM sample_cabin_state;
+SELECT ABS(2 * state_k - 3) DIV CHAR_LENGTH('up') AS turnaround FROM sample_cabin_state;
+SELECT CASE WHEN uphill_n IS NULL THEN downhill_n WHEN downhill_n IS NULL THEN uphill_n ELSE (uphill_n + downhill_n) DIV 2 END AS typical_load FROM sample_cabin_load;
+SELECT (IFNULL(2 * uphill_n, 2 * downhill_n) + IFNULL(2 * downhill_n, 2 * uphill_n) + 1) DIV 4 AS typical_load FROM sample_cabin_load;
+
+# ice_rink lane_intervals
+SELECT CASE WHEN lap_n IS NULL THEN NULL WHEN MOD(lap_n, 3) = 0 THEN 1 WHEN MOD(lap_n, 3) = 1 THEN 2 ELSE 3 END AS lane_cycle FROM sample_rink_laps;
+SELECT LENGTH(ELT(MOD(lap_n * 4, 3) + 1, 'a', 'bb', 'ccc')) AS lane_cycle FROM sample_rink_laps;
+SELECT CASE WHEN rest_n IS NULL OR skate_n IS NULL THEN NULL ELSE skate_n * 2 + rest_n END AS active_minutes FROM sample_rink_session;
+SELECT (skate_n + rest_n) * (skate_n + 1) + skate_n * (1 - skate_n - rest_n) AS active_minutes FROM sample_rink_session;
+SELECT MOD(MOD(end_n, 10) - MOD(start_n, 10) + 10, 10) AS split_ticks FROM sample_rink_clock;
+SELECT MOD(100 + end_n + 19 * start_n, 10) AS split_ticks FROM sample_rink_clock;
+SELECT CASE WHEN qual_n >= limit_n THEN 1 WHEN qual_n < limit_n THEN 0 END AS qualifies FROM sample_rink_times;
+SELECT SIGN(GREATEST(0, qual_n - limit_n + 1) * (11 + limit_n)) AS qualifies FROM sample_rink_times;
+SELECT CASE mark_k WHEN 0 THEN 1 WHEN 1 THEN 4 WHEN 2 THEN 7 WHEN 3 THEN 10 END AS marker_offset FROM sample_rink_markers;
+SELECT CHAR_LENGTH(CONCAT(REPEAT('ice', mark_k), LEFT('marker', 1))) AS marker_offset FROM sample_rink_markers;
+# river_gauge flood_marks
+SELECT LEAST(9, GREATEST(1, COALESCE(read_n, spare_n, 1))) AS posted_level FROM sample_river_board;
+SELECT CASE COALESCE(read_n, spare_n, 0) WHEN 0 THEN 1 ELSE 10 - GREATEST(1, 10 - COALESCE(read_n, spare_n)) END AS posted_level FROM sample_river_board;
+SELECT GREATEST(0, LEAST(high_n, 8) - GREATEST(low_n, 2)) AS marked_span FROM sample_river_span;
+SELECT LENGTH(SUBSTRING(LEFT('12345678', high_n), GREATEST(low_n, 2) + 1)) AS marked_span FROM sample_river_span;
+SELECT IFNULL(ROUND((COALESCE(note_n, read_n) + read_n) / 2, 0), 0) AS rounded_stage FROM sample_river_average;
+SELECT COALESCE(10 - FLOOR((20 - IFNULL(note_n, read_n) - read_n) / 2), 0) AS rounded_stage FROM sample_river_average;
+SELECT GREATEST(0, LEAST(9, base_n + rain_n) - base_n) AS level_gain FROM sample_river_gain;
+SELECT CASE WHEN rain_n + base_n > 9 THEN LENGTH(SUBSTRING('123456789', base_n + 1)) ELSE rain_n + 0 * base_n END AS level_gain FROM sample_river_gain;
+SELECT IFNULL(CEILING(GREATEST(0, target_n - water_n) / 3), 0) AS remaining_steps FROM sample_river_steps;
+SELECT 3 - LEAST(3, IFNULL(FLOOR((9 + water_n - target_n) / 3), 3)) AS remaining_steps FROM sample_river_steps;
+
+# rug_loom edge_profiles
+SELECT IFNULL(LEAST(thread_n, GREATEST(0, width_n - 2)), 0) AS inner_threads FROM sample_rug_edges;
+SELECT COALESCE(LENGTH(LEFT(SUBSTRING(REPEAT('r', width_n), 3), thread_n)), 0) AS inner_threads FROM sample_rug_edges;
+SELECT COALESCE(ABS(first_n - second_n), ABS(first_n - backup_n), 0) AS tension_difference FROM sample_rug_tension;
+SELECT ABS(IFNULL(first_n - COALESCE(second_n, backup_n), 0)) * CASE MOD(backup_n, 2) WHEN 0 THEN 1 ELSE 1 END AS tension_difference FROM sample_rug_tension;
+SELECT GREATEST(1, (COALESCE(strands_n, 1) + 2) DIV 3) AS bundles FROM sample_rug_bundles;
+SELECT CASE COALESCE(strands_n, 0) DIV 4 WHEN 0 THEN 1 ELSE (COALESCE(strands_n, 1) * 2 + 5) DIV 6 END AS bundles FROM sample_rug_bundles;
+SELECT COALESCE(LEAST(left_n, right_n), left_n, right_n, 0) AS narrow_border FROM sample_rug_border;
+SELECT CASE (left_n IS NULL) + 2 * (right_n IS NULL) WHEN 3 THEN 0 WHEN 2 THEN left_n WHEN 1 THEN right_n ELSE -GREATEST(-right_n, -left_n) END AS narrow_border FROM sample_rug_border;
+SELECT LEAST(6, ABS(COALESCE(warp_n, 0) - COALESCE(weft_n, 0))) AS drift FROM sample_rug_drift;
+SELECT LENGTH(LEFT('weaver', ABS(IFNULL(9 - warp_n, 9) - IFNULL(9 - weft_n, 9)))) AS drift FROM sample_rug_drift;
+
+# theater_costume size_fitting
+SELECT GREATEST(0, COALESCE(waist_n, 0) + COALESCE(ease_k, 1) - 2) AS cut_size FROM sample_costume_cut;
+SELECT CASE WHEN 2 > IFNULL(waist_n, 0) + IFNULL(ease_k, 1) THEN 0 ELSE IFNULL(waist_n + 4, 4) + IFNULL(ease_k - 6, -5) END AS cut_size FROM sample_costume_cut;
+SELECT LEAST(8, GREATEST(2, COALESCE(hem_n, 4))) AS hem_length FROM sample_costume_hem;
+SELECT CASE LEAST(IFNULL(hem_n, 4), 8) DIV 2 WHEN 0 THEN 2 WHEN 4 THEN 8 ELSE MOD(IFNULL(hem_n, 4) + 20, 10) END AS hem_length FROM sample_costume_hem;
+SELECT COALESCE(ROUND((first_n + second_n) / 2, 0), first_n, second_n) AS fitted_length FROM sample_costume_fit;
+SELECT CASE WHEN first_n * second_n IS NULL THEN COALESCE(first_n, second_n) ELSE 9 - FLOOR((18 - first_n - second_n) / 2) END AS fitted_length FROM sample_costume_fit;
+SELECT IFNULL(CEILING((buttons_n + spares_k) / 4), 0) AS button_cards FROM sample_costume_buttons;
+SELECT IFNULL(3 - FLOOR((12 - buttons_n - spares_k) / LENGTH('card')), 0) AS button_cards FROM sample_costume_buttons;
+SELECT GREATEST(0, LEAST(9, length_n + extra_k) - length_n) AS extension FROM sample_costume_sleeve;
+SELECT GREATEST(0, LEAST(extra_k, 9 - length_n)) + CASE WHEN extra_k > length_n THEN length_n - length_n ELSE 0 END AS extension FROM sample_costume_sleeve;
+
+# rescue_shelter feeding_chart
+SELECT COALESCE(LEAST(target_n, dry_n + wet_n), 0) AS food_served FROM sample_pet_food;
+SELECT CASE WHEN target_n * dry_n * wet_n IS NULL THEN 0 ELSE 18 - GREATEST(18 - target_n, 18 - wet_n - dry_n) END AS food_served FROM sample_pet_food;
+SELECT GREATEST(1, CEILING(COALESCE(pets_n, 0) / 3)) AS dishes FROM sample_pet_dishes;
+SELECT CASE IFNULL(pets_n, 0) WHEN 0 THEN 1 ELSE 3 - FLOOR((9 - pets_n) / LENGTH('pet')) END AS dishes FROM sample_pet_dishes;
+SELECT COALESCE(GREATEST(breakfast_n, supper_n), breakfast_n, supper_n, 2) AS largest_meal FROM sample_pet_meals;
+SELECT CASE GREATEST(IFNULL(breakfast_n, -1), IFNULL(supper_n, -1)) + 1 WHEN 0 THEN 2 ELSE 10 - LEAST(IFNULL(10 - breakfast_n, 11), IFNULL(10 - supper_n, 11)) END AS largest_meal FROM sample_pet_meals;
+SELECT LEAST(7, GREATEST(2, COALESCE(age_n, 2))) - 1 AS chart_row FROM sample_pet_age;
+SELECT CASE WHEN age_n >= 7 THEN 6 WHEN age_n > 2 THEN LENGTH(LEFT('1234567', age_n - 1)) ELSE 1 END AS chart_row FROM sample_pet_age;
+SELECT NULLIF(GREATEST(0, goal_n - COALESCE(fed_n, 0)), 0) AS positive_remainder FROM sample_pet_goal;
+SELECT CASE WHEN goal_n > IFNULL(fed_n, 0) THEN (2 * goal_n - IFNULL(fed_n, 0)) - goal_n END AS positive_remainder FROM sample_pet_goal;
+
+# wool_cooperative clip_grades
+SELECT LEAST(9, COALESCE(first_n, 0) + COALESCE(second_n, 0)) AS pooled_wool FROM sample_wool_clip;
+SELECT LENGTH(LEFT('shearings', LENGTH(CONCAT_WS('', REPEAT('a', first_n), REPEAT('b', second_n))))) AS pooled_wool FROM sample_wool_clip;
+SELECT CEILING(ABS(first_n - last_n) / 2) AS half_spread FROM sample_wool_spread;
+SELECT CASE WHEN last_n > first_n THEN 5 - FLOOR((10 + first_n - last_n) / 2) ELSE (first_n - last_n + 1) DIV 2 END AS half_spread FROM sample_wool_spread;
+SELECT IFNULL(LEAST(4, GREATEST(0, yield_n - 2)), 0) AS premium_bales FROM sample_wool_premium;
+SELECT IFNULL(LENGTH(SUBSTRING(LEFT('abcdef', yield_n), LENGTH('ram'))), 0) AS premium_bales FROM sample_wool_premium;
+SELECT COALESCE(first_n, second_n, 3) + COALESCE(extra_k, 1) AS recorded_weight FROM sample_wool_scale;
+SELECT CASE WHEN first_n IS NULL AND second_n IS NULL THEN IFNULL(extra_k + 3, 4) ELSE 8 + COALESCE(first_n, second_n) - IFNULL(8 - extra_k, 7) END AS recorded_weight FROM sample_wool_scale;
+SELECT GREATEST(0, 3 * COALESCE(good_n, 0) - COALESCE(loss_n, 0)) AS graded_units FROM sample_wool_grades;
+SELECT LENGTH(SUBSTRING(REPEAT('ram', IFNULL(good_n, 0)), IFNULL(loss_n, 0) + 1)) AS graded_units FROM sample_wool_grades;
+
+# baking_school lesson_timings
+SELECT IFNULL(ROUND((mix_n + bake_n + rest_n) / 3, 0), 0) AS mean_phase FROM sample_lesson_phase;
+SELECT CASE WHEN mix_n * bake_n * rest_n IS NULL THEN 0 ELSE ((mix_n + bake_n + rest_n) * 2 + 3) DIV 6 END AS mean_phase FROM sample_lesson_phase;
+SELECT LEAST(9, GREATEST(0, COALESCE(plan_n, 6) - COALESCE(done_n, 0))) AS remaining_work FROM sample_lesson_plan;
+SELECT LENGTH(SUBSTRING(REPEAT('x', IFNULL(plan_n, 6)), IFNULL(done_n, 0) + 1, LENGTH('worksheet'))) AS remaining_work FROM sample_lesson_plan;
+SELECT GREATEST(1, CEILING((COALESCE(bowls_n, 0) + COALESCE(pans_n, 0)) / 5)) AS sink_loads FROM sample_lesson_wash;
+SELECT CASE WHEN IFNULL(bowls_n, 0) + IFNULL(pans_n, 0) <= 5 THEN 1 ELSE 4 - FLOOR((20 - IFNULL(bowls_n, 0) - IFNULL(pans_n, 0)) / 5) END AS sink_loads FROM sample_lesson_wash;
+SELECT LEAST(GREATEST(0, goal_n - tried_n), spare_k) AS extra_tries FROM sample_lesson_tries;
+SELECT LENGTH(LEFT(SUBSTRING(REPEAT('t', goal_n), tried_n + 1), spare_k)) AS extra_tries FROM sample_lesson_tries;
+SELECT COALESCE(ABS(first_n - next_n), 2) + IFNULL(cool_k, 1) AS pause_ticks FROM sample_lesson_pause;
+SELECT CASE WHEN first_n + next_n IS NULL THEN 3 + IFNULL(cool_k - 1, 0) ELSE ABS(first_n - next_n) + IFNULL(cool_k + 2, 3) - 2 END AS pause_ticks FROM sample_lesson_pause;
+
+# dune_survey sampling_depth
+SELECT LEAST(7, GREATEST(1, COALESCE(probe_n, backup_n, 1))) AS used_depth FROM sample_dune_depth;
+SELECT CASE LEAST(7, COALESCE(probe_n, backup_n, 0)) DIV 7 WHEN 1 THEN 7 ELSE GREATEST(1, 9 - COALESCE(9 - probe_n, 9 - backup_n, 9)) END AS used_depth FROM sample_dune_depth;
+SELECT IFNULL(CEILING(GREATEST(0, end_n - begin_n) / 2), 0) AS layers FROM sample_dune_layers;
+SELECT LENGTH(REPEAT('d', IFNULL(GREATEST(0, (3 * end_n - 3 * begin_n + 5) DIV 6), 0))) AS layers FROM sample_dune_layers;
+SELECT NULLIF(LEAST(9, IFNULL(upper_n, 0) + IFNULL(lower_n, 0)), 0) AS positive_total FROM sample_dune_core;
+SELECT CASE WHEN IFNULL(upper_n, 0) + IFNULL(lower_n, 0) > 0 THEN 12 - GREATEST(3, 12 - IFNULL(upper_n, 0) - IFNULL(lower_n, 0)) END AS positive_total FROM sample_dune_core;
+SELECT ROUND((COALESCE(first_n, 3) + COALESCE(last_n, 3)) / 2, 0) AS nominal_size FROM sample_dune_grains;
+SELECT 10 - FLOOR((IFNULL(10 - last_n, 7) + IFNULL(10 - first_n, 7)) / 2) AS nominal_size FROM sample_dune_grains;
+SELECT COALESCE(GREATEST(0, root_n - cap_k), root_n, 0) AS root_extension FROM sample_dune_roots;
+SELECT CASE (root_n IS NULL) + 2 * (cap_k IS NULL) WHEN 0 THEN GREATEST(root_n, cap_k) - cap_k WHEN 2 THEN root_n ELSE 0 END AS root_extension FROM sample_dune_roots;
+
+# boardgame_club table_scoring
+SELECT LEAST(12, COALESCE(tokens_n, 0) + 2 * COALESCE(bonus_k, 0)) AS final_score FROM sample_game_tokens;
+SELECT 15 - GREATEST(3, 15 - IFNULL(tokens_n, 0) - LENGTH(REPEAT('xx', IFNULL(bonus_k, 0)))) AS final_score FROM sample_game_tokens;
+SELECT GREATEST(0, LEAST(9, start_n + moves_n) - start_n) AS used_moves FROM sample_game_moves;
+SELECT CASE WHEN moves_n + start_n >= 10 THEN LENGTH(LEFT('abcdefghi', 9 - start_n)) ELSE moves_n + start_n - start_n END AS used_moves FROM sample_game_moves;
+SELECT ROUND((GREATEST(first_n, second_n) + third_n) / 2, 0) AS play_rating FROM sample_game_rating;
+SELECT 9 - FLOOR((LEAST(9 - first_n, 9 - second_n) + 9 - third_n) / 2) AS play_rating FROM sample_game_rating;
+SELECT COALESCE(LEAST(roll_n, target_n), roll_n, 0) AS counted_roll FROM sample_game_roll;
+SELECT CASE WHEN roll_n IS NULL THEN 0 ELSE LENGTH(LEFT(REPEAT('d', roll_n), IFNULL(target_n, roll_n + 11))) END AS counted_roll FROM sample_game_roll;
+SELECT IFNULL(CEILING(ABS(red_n - blue_n) / 3), 1) AS bonus_rounds FROM sample_game_rounds;
+SELECT CASE WHEN red_n + blue_n IS NULL THEN 1 ELSE 3 - FLOOR((9 - ABS(blue_n - red_n)) / 3) END AS bonus_rounds FROM sample_game_rounds;
+
+# flower_market stem_pricing
+SELECT NULLIF(LEAST(8, COALESCE(short_n, 0) + COALESCE(tall_n, 0)), 0) AS billed_stems FROM sample_flower_bill;
+SELECT NULLIF(LENGTH(LEFT('sunshine', IFNULL(short_n, 0) + IFNULL(tall_n, 0))), 0) AS billed_stems FROM sample_flower_bill;
+SELECT GREATEST(0, COALESCE(price_n, 4) - LEAST(3, COALESCE(coupon_n, 0))) AS net_price FROM sample_flower_price;
+SELECT CASE WHEN IFNULL(price_n, 4) < LEAST(3, IFNULL(coupon_n, 0)) THEN 0 ELSE IFNULL(price_n + 3, 7) - LEAST(6, IFNULL(coupon_n + 3, 3)) END AS net_price FROM sample_flower_price;
+SELECT CEILING((IFNULL(roses_n, 0) + IFNULL(iris_n, 0)) / 4) AS bunches FROM sample_flower_bunch;
+SELECT 5 - FLOOR((IFNULL(10 - roses_n, 10) + IFNULL(10 - iris_n, 10)) / 4) AS bunches FROM sample_flower_bunch;
+SELECT COALESCE(GREATEST(long_n - trim_k, 0), long_n, 0) AS sell_length FROM sample_flower_trim;
+SELECT LENGTH(SUBSTRING(REPEAT('f', IFNULL(long_n, 0)), LENGTH(LEFT('abc', IFNULL(trim_k, 0))) + 1)) AS sell_length FROM sample_flower_trim;
+SELECT ROUND((COALESCE(price_n, 0) + COALESCE(fee_k, 0)) / 2, 0) AS split_price FROM sample_flower_share;
+SELECT CASE WHEN price_n IS NULL THEN (IFNULL(fee_k, 0) + 1) DIV 2 ELSE (2 * price_n + 2 * IFNULL(fee_k, 0) + 3) DIV 4 END AS split_price FROM sample_flower_share;
+
+# tennis_camp ball_rotation
+SELECT GREATEST(0, LEAST(9, stock_n + fresh_k) - stock_n) AS usable_new FROM sample_tennis_stock;
+SELECT LENGTH(LEFT(REPEAT('b', fresh_k), 9 - stock_n)) AS usable_new FROM sample_tennis_stock;
+SELECT COALESCE(CEILING(ABS(court_n - next_n) / 2), 0) AS walks FROM sample_tennis_courts;
+SELECT IFNULL(5 - FLOOR((10 - ABS(court_n - next_n)) / LENGTH('ft')), 0) AS walks FROM sample_tennis_courts;
+SELECT LEAST(5, GREATEST(1, COALESCE(skill_n, 2))) AS drill_level FROM sample_tennis_level;
+SELECT CASE LEAST(5, IFNULL(skill_n, 2)) DIV 5 WHEN 1 THEN 5 ELSE GREATEST(LENGTH('a'), IFNULL(skill_n, 2)) END AS drill_level FROM sample_tennis_level;
+SELECT IFNULL(ROUND((first_n + second_n + COALESCE(third_n, 0)) / 3, 0), 0) AS accuracy FROM sample_tennis_accuracy;
+SELECT CASE WHEN first_n * second_n IS NULL THEN 0 ELSE (2 * (first_n + second_n + IFNULL(third_n, 0)) + 3) DIV 6 END AS accuracy FROM sample_tennis_accuracy;
+SELECT GREATEST(0, COALESCE(target_n, 6) - COALESCE(done_n, 0) - COALESCE(extra_k, 0)) AS drills_left FROM sample_tennis_drills;
+SELECT LENGTH(SUBSTRING(REPEAT('d', IFNULL(target_n, 6)), 1 + IFNULL(done_n, 0) + IFNULL(extra_k, 0))) AS drills_left FROM sample_tennis_drills;
+# school_canteen portion_planning
+SELECT (COALESCE(pupils_n, 0) + COALESCE(staff_n, 0) + 2) DIV 3 AS soup_pots FROM sample_lunch_soup;
+SELECT 6 - FLOOR((18 - IFNULL(pupils_n, 0) - IFNULL(staff_n, 0)) / LENGTH('pot')) AS soup_pots FROM sample_lunch_soup;
+SELECT LEAST(IFNULL(plates_n, 0), 2 * IFNULL(trays_n, 0) + IFNULL(spare_k, 0)) AS ready_places FROM sample_lunch_places;
+SELECT LENGTH(LEFT(REPEAT('p', IFNULL(plates_n, 0)), LENGTH(CONCAT_WS('', REPEAT('tt', trays_n), REPEAT('s', spare_k))))) AS ready_places FROM sample_lunch_places;
+SELECT IFNULL(LEAST(bread_n, GREATEST(0, orders_n - wraps_n)), 0) AS bread_needed FROM sample_lunch_bread;
+SELECT CASE WHEN orders_n + wraps_n IS NULL THEN 0 ELSE LEAST(IFNULL(bread_n, 0), GREATEST(orders_n + wraps_n, 2 * wraps_n) - 2 * wraps_n) END AS bread_needed FROM sample_lunch_bread;
+SELECT 2 * LEAST(hot_n, cold_n) + GREATEST(0, hot_n - cold_n) AS paired_servings FROM sample_lunch_mix;
+SELECT hot_n + LEAST(hot_n + 7, cold_n + LENGTH('canteen')) - 7 AS paired_servings FROM sample_lunch_mix;
+SELECT ROUND((COALESCE(cash_n, 0) + 2 * COALESCE(card_n, 0)) / 3, 0) AS till_average FROM sample_lunch_till;
+SELECT (IFNULL(2 * cash_n, 0) + IFNULL(card_n * 4, 0) + LENGTH('pay')) DIV 6 AS till_average FROM sample_lunch_till;
+
+# toy_train junction_settings
+SELECT MOD(COALESCE(track_k, 0) + COALESCE(steps_n, 1), 4) AS switch_position FROM sample_train_switch;
+SELECT MOD(IFNULL(5 * track_k, 0) + IFNULL(steps_n + 8, 9), 4) AS switch_position FROM sample_train_switch;
+SELECT COALESCE(LEAST(engine_n, car_n, 6), 0) AS towing_limit FROM sample_train_limit;
+SELECT CASE WHEN engine_n * car_n IS NULL THEN 0 ELSE LENGTH(LEFT(LEFT('engine', car_n), engine_n)) END AS towing_limit FROM sample_train_limit;
+SELECT GREATEST(0, CEILING((delay_n - buffer_k) / 2)) AS skipped_slots FROM sample_train_delay;
+SELECT CASE WHEN delay_n < buffer_k THEN 0 ELSE (2 * delay_n - 2 * buffer_k + 3) DIV 4 END AS skipped_slots FROM sample_train_delay;
+SELECT GREATEST(0, COALESCE(load_n, 0) - 2 * COALESCE(wagons_k, 0)) AS leftover FROM sample_train_wagons;
+SELECT LENGTH(SUBSTRING(REPEAT('x', IFNULL(load_n, 0)), LENGTH(REPEAT('ww', IFNULL(wagons_k, 0))) + 1)) AS leftover FROM sample_train_wagons;
+SELECT IFNULL(ABS(LEAST(front_n, 7) - LEAST(back_n, 7)), 0) AS axle_spread FROM sample_train_axles;
+SELECT IFNULL(ABS(GREATEST(2, 9 - front_n) - GREATEST(2, 9 - back_n)), 0) AS axle_spread FROM sample_train_axles;
+
+# cheese_market tasting_scores
+SELECT ROUND((COALESCE(aroma_n, 0) + COALESCE(taste_n, 0) + COALESCE(body_n, 0)) / 3, 0) AS tasting_mean FROM sample_cheese_tasting;
+SELECT (LENGTH(CONCAT_WS('', REPEAT('a', aroma_n), REPEAT('t', taste_n), REPEAT('b', body_n))) + 1) DIV 3 AS tasting_mean FROM sample_cheese_tasting;
+SELECT LEAST(10, GREATEST(0, COALESCE(base_n, 5) + IFNULL(bonus_k, 0) - IFNULL(loss_k, 0))) AS panel_score FROM sample_cheese_panel;
+SELECT LENGTH(LEFT('assessment', GREATEST(0, IFNULL(base_n - 5, 0) + 5 + IFNULL(bonus_k - 3, -3) + IFNULL(3 - loss_k, 3)))) AS panel_score FROM sample_cheese_panel;
+SELECT COALESCE(LEAST(rank_n, reserve_n), rank_n, reserve_n, 9) AS winning_rank FROM sample_cheese_rank;
+SELECT 9 - GREATEST(COALESCE(9 - rank_n, 9 - reserve_n, 0), COALESCE(9 - reserve_n, 9 - rank_n, 0)) AS winning_rank FROM sample_cheese_rank;
+SELECT 3 * LEAST(first_n, 2) + 2 * GREATEST(0, first_n - 2) AS vote_weight FROM sample_cheese_votes;
+SELECT first_n + first_n + LENGTH(LEFT('ab', first_n)) AS vote_weight FROM sample_cheese_votes;
+SELECT IFNULL(ROUND((GREATEST(high_n, low_n) - LEAST(high_n, low_n)) / 2, 0), 0) AS score_margin FROM sample_cheese_range;
+SELECT IFNULL(5 - FLOOR((10 - ABS(high_n - low_n)) / 2), 0) AS score_margin FROM sample_cheese_range;
+
+# hiking_club compass_checks
+SELECT MOD(COALESCE(heading_k, 0) + 4 - COALESCE(offset_k, 0), 4) AS corrected_heading FROM sample_hike_compass;
+SELECT MOD(IFNULL(heading_k + 12, 12) + IFNULL(3 * offset_k, 0), LENGTH('west')) AS corrected_heading FROM sample_hike_compass;
+SELECT LEAST(ABS(a_n - b_n), 10 - ABS(a_n - b_n)) AS shortest_arc FROM sample_hike_dials;
+SELECT 5 - ABS(5 - LENGTH(REPEAT('d', ABS(b_n - a_n)))) AS shortest_arc FROM sample_hike_dials;
+SELECT ROUND((GREATEST(0, east_n - west_n) + GREATEST(0, north_n - south_n)) / 2, 0) AS average_gain FROM sample_hike_route;
+SELECT (GREATEST(east_n, west_n) + GREATEST(north_n, south_n) + 3 - (west_n + south_n + 2)) DIV 2 AS average_gain FROM sample_hike_route;
+SELECT COALESCE(NULLIF(reading_n, 0), NULLIF(backup_n, 0), 1) AS chosen_bearing FROM sample_hike_bearing;
+SELECT CASE WHEN IFNULL(reading_n * reading_n, 0) > 0 THEN reading_n WHEN IFNULL(backup_n * backup_n, 0) > 0 THEN backup_n ELSE 1 END AS chosen_bearing FROM sample_hike_bearing;
+SELECT GREATEST(1, CEILING((COALESCE(miles_n, 0) + COALESCE(detour_k, 0)) / 4)) AS map_stops FROM sample_hike_stops;
+SELECT GREATEST(1, 3 - FLOOR((IFNULL(9 - miles_n, 9) + IFNULL(3 - detour_k, 3)) / 4)) AS map_stops FROM sample_hike_stops;
+
+# linocut_workshop print_runs
+SELECT COALESCE(LEAST(paper_n, GREATEST(0, wanted_n - done_n)), 0) AS remaining_prints FROM sample_lino_order;
+SELECT IFNULL(LENGTH(LEFT(SUBSTRING(REPEAT('p', wanted_n), done_n + 1), paper_n)), 0) AS remaining_prints FROM sample_lino_order;
+SELECT LEAST(9, COALESCE(dark_n, 0) + 2 * COALESCE(light_k, 0)) AS tone_index FROM sample_lino_ink;
+SELECT CASE WHEN IFNULL(dark_n, 0) + IFNULL(light_k, 0) * 2 > 9 THEN LENGTH('blackinks') ELSE IFNULL(dark_n - 3, -3) + IFNULL(2 * light_k + 3, 3) END AS tone_index FROM sample_lino_ink;
+SELECT ABS(LEAST(left_n, 6) - LEAST(right_n, 6)) AS trim_delta FROM sample_lino_trim;
+SELECT ABS(LENGTH(LEFT('cutter', right_n)) - LENGTH(LEFT('blocks', left_n))) AS trim_delta FROM sample_lino_trim;
+SELECT COALESCE(ROUND((original_n + reprint_n) / 2, 0), original_n, reprint_n, 0) AS typical_run FROM sample_lino_runs;
+SELECT CASE WHEN original_n IS NULL THEN IFNULL(reprint_n, 0) WHEN reprint_n IS NULL THEN original_n ELSE 10 - FLOOR((20 - original_n - reprint_n) / 2) END AS typical_run FROM sample_lino_runs;
+SELECT IFNULL(CEILING((layers_n + sheets_k) / 3), 0) AS drying_racks FROM sample_lino_racks;
+SELECT IFNULL(4 - FLOOR((12 - layers_n - sheets_k) / LENGTH('dry')), 0) AS drying_racks FROM sample_lino_racks;
+
+# theater_lights dimmer_cues
+SELECT ROUND((COALESCE(warm_n, 4) + COALESCE(cool_n, 4)) / 2, 0) AS neutral_level FROM sample_light_mix;
+SELECT 9 - FLOOR((IFNULL(9 - warm_n, 5) + IFNULL(9 - cool_n, 5)) / 2) AS neutral_level FROM sample_light_mix;
+SELECT LEAST(9, GREATEST(0, IFNULL(start_n, 0) + IFNULL(rise_k, 0) - IFNULL(fall_k, 0))) AS end_level FROM sample_light_ramp;
+SELECT CHAR_LENGTH(LEFT('spotlight', GREATEST(0, IFNULL(start_n + 2, 2) + IFNULL(rise_k, 0) - IFNULL(fall_k + 2, 2)))) AS end_level FROM sample_light_ramp;
+SELECT MOD(COALESCE(cue_k, 0) + COALESCE(skip_k, 0) + 1, 4) AS next_cue FROM sample_light_cues;
+SELECT MOD(9 + IFNULL(5 * cue_k, 0) + IFNULL(skip_k, 0), LENGTH('glow')) AS next_cue FROM sample_light_cues;
+SELECT GREATEST(0, LEAST(target_n, 8) - COALESCE(level_n, 0)) AS fade_up FROM sample_light_fade;
+SELECT LENGTH(SUBSTRING(LEFT('luminary', target_n), IFNULL(level_n + 1, 1))) AS fade_up FROM sample_light_fade;
+SELECT COALESCE(LEAST(main_n, standby_n), main_n, standby_n) AS dimmest FROM sample_light_pair;
+SELECT 14 - GREATEST(COALESCE(14 - main_n, 14 - standby_n), COALESCE(14 - standby_n, 14 - main_n)) AS dimmest FROM sample_light_pair;
+
+# compost_station bin_cycles
+SELECT GREATEST(0, COALESCE(cap_n, 6) - COALESCE(food_n, 0) - COALESCE(leaves_n, 0)) AS free_capacity FROM sample_compost_bin;
+SELECT LENGTH(SUBSTRING(REPEAT('c', IFNULL(cap_n, 6)), 1 + LENGTH(CONCAT_WS('', REPEAT('f', food_n), REPEAT('l', leaves_n))))) AS free_capacity FROM sample_compost_bin;
+SELECT LEAST(3, CEILING(COALESCE(waste_n, 0) / 3)) AS filled_bins FROM sample_compost_waste;
+SELECT CASE IFNULL(waste_n, 0) WHEN 0 THEN 0 ELSE LEAST(3, 4 - FLOOR((12 - waste_n) / 3)) END AS filled_bins FROM sample_compost_waste;
+SELECT ABS(IFNULL(before_n, 0) - IFNULL(after_n, 0)) AS mass_shift FROM sample_compost_scale;
+SELECT ABS(IFNULL(17 - before_n, 17) - IFNULL(17 - after_n, 17)) AS mass_shift FROM sample_compost_scale;
+SELECT MOD(COALESCE(turns_n, 0) + COALESCE(offset_k, 0), 3) AS turning_team FROM sample_compost_turn;
+SELECT CASE MOD(IFNULL(turns_n, 0) + IFNULL(offset_k * 4, 0) + 1, 3) WHEN 0 THEN 2 WHEN 1 THEN 0 ELSE 1 END AS turning_team FROM sample_compost_turn;
+SELECT GREATEST(0, LEAST(moist_n, 7) - GREATEST(dry_n, 1)) AS wet_range FROM sample_compost_moist;
+SELECT LENGTH(SUBSTRING(LEFT('abcdefg', moist_n), 1 + GREATEST(dry_n, LENGTH('d')))) AS wet_range FROM sample_compost_moist;
+
+# print_binding signatures
+SELECT CEILING((COALESCE(body_n, 0) + COALESCE(insert_n, 0) + 2) / 4) AS folded_sheets FROM sample_bind_sheets;
+SELECT (IFNULL(2 * body_n + 1, 1) + IFNULL(2 * insert_n + 1, 1) + 9) DIV 8 AS folded_sheets FROM sample_bind_sheets;
+SELECT GREATEST(0, LEAST(8, pages_n) - COALESCE(skip_k, 0)) AS kept_pages FROM sample_bind_pages;
+SELECT LENGTH(SUBSTRING(LEFT('notebook', pages_n), 1 + IFNULL(skip_k, 0))) AS kept_pages FROM sample_bind_pages;
+SELECT IFNULL(ABS(LEAST(top_n, 6) - GREATEST(bottom_n, 2)), 1) AS fold_offset FROM sample_bind_fold;
+SELECT IFNULL(ABS(GREATEST(4, 10 - top_n) - LEAST(8, 10 - bottom_n)), 1) AS fold_offset FROM sample_bind_fold;
+SELECT LEAST(9, COALESCE(stitched_n, 0) + COALESCE(glued_n, 0)) DIV 2 AS paired_books FROM sample_bind_pairs;
+SELECT LENGTH(LEFT('123456789', IFNULL(stitched_n, 0) + IFNULL(glued_n, 0))) DIV LENGTH('bk') AS paired_books FROM sample_bind_pairs;
+SELECT COALESCE(NULLIF(repair_n, 0), NULLIF(default_n, 0), 2) AS thread_length FROM sample_bind_thread;
+SELECT CASE SIGN(IFNULL(repair_n, 0)) + 2 * SIGN(IFNULL(default_n, 0)) WHEN 0 THEN 2 WHEN 2 THEN default_n ELSE repair_n END AS thread_length FROM sample_bind_thread;
+
+# ferry_cafe table_inventory
+SELECT CEILING((COALESCE(cups_n, 0) + 2 * COALESCE(pots_k, 0)) / 3) AS tray_loads FROM sample_ferry_trays;
+SELECT 5 - FLOOR((IFNULL(9 - cups_n, 9) + 2 * IFNULL(3 - pots_k, 3)) / 3) AS tray_loads FROM sample_ferry_trays;
+SELECT LEAST(GREATEST(0, passengers_n - crew_k), COALESCE(seats_n, 0)) AS public_seats FROM sample_ferry_seating;
+SELECT LENGTH(LEFT(SUBSTRING(REPEAT('s', passengers_n), crew_k + 1), IFNULL(seats_n, 0))) AS public_seats FROM sample_ferry_seating;
+SELECT GREATEST(0, IFNULL(stock_n, 0) - IFNULL(bad_k, 0)) + IFNULL(new_n, 0) AS good_cups FROM sample_ferry_cups;
+SELECT IFNULL(new_n + 5, 5) + GREATEST(IFNULL(stock_n, 0) - IFNULL(bad_k, 0), 0) - LENGTH('china') AS good_cups FROM sample_ferry_cups;
+SELECT ROUND((COALESCE(in_n, 0) + COALESCE(out_n, 0) + COALESCE(mid_n, 0)) / 3, 0) AS usual_guests FROM sample_ferry_flow;
+SELECT (2 * (IFNULL(9 - (9 - in_n), 0) + IFNULL(out_n, 0) + IFNULL(mid_n, 0)) + 3) DIV 6 AS usual_guests FROM sample_ferry_flow;
+SELECT COALESCE(LEAST(open_n + covered_k, 9), open_n, covered_k, 0) AS usable_tables FROM sample_ferry_tables;
+SELECT CASE WHEN open_n * covered_k IS NULL THEN IFNULL(open_n, IFNULL(covered_k, 0)) ELSE LENGTH(LEFT('cafetable', open_n + covered_k)) END AS usable_tables FROM sample_ferry_tables;
+
+# garden_rail platform_queue
+SELECT MOD(IFNULL(platform_k, 1) + IFNULL(trains_n, 0), 4) AS arrival_platform FROM sample_rail_platform;
+SELECT MOD(IFNULL(9 * platform_k, 9) + IFNULL(5 * trains_n, 0), LENGTH('rail')) AS arrival_platform FROM sample_rail_platform;
+SELECT LEAST(9, GREATEST(0, IFNULL(waiting_n, 0) + IFNULL(on_n, 0) - IFNULL(off_n, 0))) AS on_board FROM sample_rail_board;
+SELECT LEAST(9, LENGTH(SUBSTRING(CONCAT_WS('', REPEAT('q', waiting_n), REPEAT('x', on_n)), IFNULL(off_n + 1, 1)))) AS on_board FROM sample_rail_board;
+SELECT COALESCE(CEILING(GREATEST(0, end_n - begin_n) / 3), 0) AS travel_blocks FROM sample_rail_distance;
+SELECT CASE WHEN end_n > begin_n THEN 3 - FLOOR((9 + begin_n - end_n) / 3) ELSE 0 END AS travel_blocks FROM sample_rail_distance;
+SELECT LEAST(COALESCE(first_n, 4), COALESCE(last_n, 4), 6) AS safe_load FROM sample_rail_load;
+SELECT 8 - GREATEST(IFNULL(8 - first_n, 4), IFNULL(8 - last_n, 4), LENGTH('kg')) AS safe_load FROM sample_rail_load;
+SELECT ROUND((COALESCE(left_n, 1) + 2 * COALESCE(right_n, 1)) / 3, 0) AS weighted_delay FROM sample_rail_delay;
+SELECT (LENGTH(REPEAT('l', IFNULL(left_n, 1))) + LENGTH(REPEAT('rr', IFNULL(right_n, 1))) + 1) DIV 3 AS weighted_delay FROM sample_rail_delay;
+# robotics_club wheel_geometry
+SELECT (left_n + right_n) * (left_n + right_n) AS squared_travel FROM sample_robot_travel;
+SELECT (left_n - right_n) * (left_n - right_n) + 4 * left_n * right_n AS squared_travel FROM sample_robot_travel;
+SELECT ABS(2 * left_n - 2 * right_n) AS heading_error FROM sample_robot_heading;
+SELECT 2 * ABS((left_n + right_n + 1) * (left_n - right_n)) DIV (left_n + right_n + 1) AS heading_error FROM sample_robot_heading;
+SELECT ROUND((left_n + right_n) / 2, 0) * rounds_k AS rounded_steps FROM sample_robot_steps;
+SELECT rounds_k * (10 - FLOOR((20 - right_n - left_n) / 2)) AS rounded_steps FROM sample_robot_steps;
+SELECT SIGN(COALESCE(left_n, 0) - COALESCE(right_n, 0)) AS turn_direction FROM sample_robot_turn;
+SELECT CASE SIGN(IFNULL(9 - left_n, 9) - IFNULL(9 - right_n, 9)) WHEN -1 THEN 1 WHEN 0 THEN 0 ELSE -1 END AS turn_direction FROM sample_robot_turn;
+SELECT ABS(x_n - 3) * ABS(x_n - 3) + ABS(y_n - 3) * ABS(y_n - 3) AS radius_squared FROM sample_robot_radius;
+SELECT x_n * (x_n - 6) + y_n * (y_n - 6) + LENGTH('sixplusfourpluseight') - 2 AS radius_squared FROM sample_robot_radius;
+
+# tile_mosaic checker_raster
+SELECT MOD(row_n + col_n, 2) AS square_color FROM sample_mosaic_color;
+SELECT CASE MOD(row_n * row_n - col_n * col_n, 2) WHEN 0 THEN 0 WHEN 1 THEN 1 WHEN -1 THEN 1 END AS square_color FROM sample_mosaic_color;
+SELECT (row_k DIV 2) * 2 + (col_k DIV 2) AS quadrant FROM sample_mosaic_quad;
+SELECT CAST(SUBSTRING('00112233', 4 * (row_k DIV 2) + col_k + 1, 1) AS SIGNED) AS quadrant FROM sample_mosaic_quad;
+SELECT IFNULL(2 * width_n + 2 * height_n + 4, 0) AS border_tiles FROM sample_mosaic_border;
+SELECT IFNULL((width_n + 2) * (height_n + 2) - height_n * width_n + MOD(width_n, 1), 0) AS border_tiles FROM sample_mosaic_border;
+SELECT GREATEST(0, width_n - 2) * GREATEST(0, height_n - 2) AS inner_tiles FROM sample_mosaic_interior;
+SELECT LENGTH(SUBSTRING(REPEAT('w', width_n), 3)) * LENGTH(SUBSTRING(REPEAT('h', height_n), 3)) AS inner_tiles FROM sample_mosaic_interior;
+SELECT IF(MOD(turn_k, 2) = 0, width_n, height_n) AS shown_width FROM sample_mosaic_turn;
+SELECT CASE COALESCE(MOD(turn_k * turn_k, 2), 1) WHEN 0 THEN width_n ELSE height_n END AS shown_width FROM sample_mosaic_turn;
+
+# luthier fret_spacing
+SELECT (end_n - begin_n) * (end_n - begin_n) AS span_squared FROM sample_lute_span;
+SELECT (end_n + begin_n) * (end_n + begin_n) - 4 * begin_n * end_n AS span_squared FROM sample_lute_span;
+SELECT GREATEST(0, fret_n - 1) * fret_n DIV 2 AS preceding_marks FROM sample_lute_marks;
+SELECT ((2 * fret_n - 1) * (2 * fret_n - 1) - 1) DIV 8 AS preceding_marks FROM sample_lute_marks;
+SELECT MOD(IFNULL(note_n, 0) + IFNULL(shift_k, 0), 7) AS named_note FROM sample_lute_notes;
+SELECT MOD(IFNULL(8 * note_n, 0) + IFNULL(15 * shift_k, 0) + 21, LENGTH('strings')) AS named_note FROM sample_lute_notes;
+SELECT LEAST(ABS(first_n - second_n), 3) AS permitted_shift FROM sample_lute_shift;
+SELECT CASE ABS(first_n - second_n) DIV 3 WHEN 0 THEN ABS(2 * second_n - (first_n + second_n)) ELSE 3 + 0 * (first_n + second_n) END AS permitted_shift FROM sample_lute_shift;
+SELECT COALESCE(CEILING((bass_n + treble_n) / 2), bass_n, treble_n, 0) AS bridge_height FROM sample_lute_bridge;
+SELECT ((IFNULL(bass_n, IFNULL(treble_n, 0)) + IFNULL(treble_n, IFNULL(bass_n, 0))) * 3 + LENGTH('peg')) DIV 6 AS bridge_height FROM sample_lute_bridge;
+
+# carillon bell_sequences
+SELECT MOD(strike_n, 4) + 1 AS bell_position FROM sample_bell_strike;
+SELECT CASE MOD(strike_n + 7, 4) WHEN 0 THEN 2 WHEN 1 THEN 3 WHEN 2 THEN 4 WHEN 3 THEN 1 END AS bell_position FROM sample_bell_strike;
+SELECT ABS(first_k - second_k) * (1 + IFNULL(steps_n, 0)) AS adjustment FROM sample_bell_space;
+SELECT ABS((first_k - second_k) * IFNULL(steps_n + 3, 3) - (first_k - second_k) * 2) AS adjustment FROM sample_bell_space;
+SELECT CASE tempo_k WHEN 0 THEN 30 WHEN 1 THEN 45 WHEN 2 THEN 60 WHEN 3 THEN 75 END AS beats_per_minute FROM sample_bell_tempo;
+SELECT LENGTH(ELT(4 - tempo_k, '12345', '1234', '123', '12')) * 15 AS beats_per_minute FROM sample_bell_tempo;
+SELECT MOD(whole_n * 4 + half_n * 2 + beats_k, 4) AS trailing_beats FROM sample_bell_meter;
+SELECT MOD(whole_n * whole_n * 4 + 6 * half_n + beats_k, LENGTH('bell')) AS trailing_beats FROM sample_bell_meter;
+SELECT GREATEST(0, COALESCE(wanted_n, 0) - COALESCE(done_n, 0)) DIV 2 AS remaining_pairs FROM sample_bell_practice;
+SELECT LENGTH(SUBSTRING(REPEAT('s', IFNULL(wanted_n, 0)), IFNULL(done_n + 1, 1))) DIV LENGTH('ss') AS remaining_pairs FROM sample_bell_practice;
+
+# cabinet_shop drawer_fronts
+SELECT width_n * height_n + width_n * side_k AS board_area FROM sample_drawer_board;
+SELECT (height_n + side_k) * (width_n + 1) - (side_k + height_n) AS board_area FROM sample_drawer_board;
+SELECT CEILING((width_n + 2 * trim_k) / 2) AS half_width FROM sample_drawer_trim;
+SELECT (width_n * 3 + 6 * trim_k + 4) DIV LENGTH('drawer') AS half_width FROM sample_drawer_trim;
+SELECT (side_n + 1) * (side_n + 1) - side_n * side_n AS enlarged_area FROM sample_drawer_square;
+SELECT LENGTH(CONCAT(REPEAT('sq', side_n), RIGHT('oak', 1))) AS enlarged_area FROM sample_drawer_square;
+SELECT GREATEST(0, COALESCE(wanted_n, 0) - LEAST(held_n, used_n)) AS parts_due FROM sample_drawer_parts;
+SELECT CASE WHEN held_n * used_n IS NULL THEN NULL ELSE GREATEST(0, IFNULL(wanted_n, 0) + GREATEST(9 - held_n, 9 - used_n) - 9) END AS parts_due FROM sample_drawer_parts;
+SELECT ROUND((front_n * 2 + back_n) / 3, 0) AS depth_estimate FROM sample_drawer_depth;
+SELECT 9 - FLOOR((2 * (9 - front_n) + (9 - back_n) + 1) / 3) AS depth_estimate FROM sample_drawer_depth;
+
+# sailing_chart tide_offsets
+SELECT MOD(COALESCE(hour_n, 0) + 12 - COALESCE(offset_k, 0), 12) AS chart_hour FROM sample_tide_time;
+SELECT MOD(IFNULL(13 * hour_n, 0) + IFNULL(11 * offset_k, 0), LENGTH('tidalcurrent')) AS chart_hour FROM sample_tide_time;
+SELECT ABS(first_n - last_n) DIV 2 AS half_range FROM sample_tide_range;
+SELECT CASE WHEN first_n < last_n THEN (3 * last_n - 3 * first_n + MOD(last_n, 3)) DIV 6 ELSE ABS(last_n - first_n) DIV 2 END AS half_range FROM sample_tide_range;
+SELECT LEAST(9, COALESCE(base_n, 0) + CEILING(COALESCE(swell_n, 0) / 2)) AS chart_height FROM sample_tide_swell;
+SELECT 9 - GREATEST(0, IFNULL(9 - base_n, 9) - (5 - FLOOR(IFNULL(10 - swell_n, 10) / 2))) AS chart_height FROM sample_tide_swell;
+SELECT CASE phase_k WHEN 0 THEN -2 WHEN 1 THEN 0 WHEN 2 THEN 2 WHEN 3 THEN 0 END AS tide_adjustment FROM sample_tide_phase;
+SELECT 2 - ABS(LENGTH('am') - phase_k) * 2 AS tide_adjustment FROM sample_tide_phase;
+SELECT ROUND((first_n + second_n + third_n) / 3, 0) AS mean_level FROM sample_tide_mean;
+SELECT 9 - FLOOR((28 - first_n - second_n - third_n) / LENGTH('bay')) AS mean_level FROM sample_tide_mean;
+
+# seedling_trays triangular_rows
+SELECT rows_n * (rows_n + 1) DIV 2 AS plant_sites FROM sample_seedling_sites;
+SELECT ((rows_n + 2) * (rows_n - 1) + LENGTH('ox')) DIV 2 AS plant_sites FROM sample_seedling_sites;
+SELECT (top_n + base_n) * levels_k DIV 2 AS tray_face FROM sample_seedling_face;
+SELECT ((top_n - base_n) * levels_k + 2 * levels_k * base_n + MOD(levels_k, 1)) DIV 2 AS tray_face FROM sample_seedling_face;
+SELECT LEAST(8, COALESCE(sprouts_n, 0)) - LEAST(2, COALESCE(sprouts_n, 0)) AS middle_starts FROM sample_seedling_starts;
+SELECT LENGTH(SUBSTRING(LEFT('12345678', IFNULL(sprouts_n, 0)), LENGTH('row'))) AS middle_starts FROM sample_seedling_starts;
+SELECT MOD(row_n * 3 + cell_k, 5) AS water_cycle FROM sample_seedling_water;
+SELECT MOD(8 * row_n + 6 * cell_k + LENGTH('water'), 5) AS water_cycle FROM sample_seedling_water;
+SELECT COALESCE(NULLIF(spacing_n, 0), NULLIF(default_k, 0), 1) * (count_n - 1) AS row_span FROM sample_seedling_span;
+SELECT CASE WHEN IFNULL(spacing_n, 0) > 0 THEN spacing_n * count_n - spacing_n ELSE GREATEST(1, IFNULL(default_k, 0)) * (count_n - 1) END AS row_span FROM sample_seedling_span;
+
+# planetarium orbit_tables
+SELECT MOD(day_n + 2 * ring_k, 6) AS orbit_phase FROM sample_orbit_days;
+SELECT MOD(7 * day_n + 8 * ring_k + 18, LENGTH('planet')) AS orbit_phase FROM sample_orbit_days;
+SELECT ABS(x_n - 5) + ABS(y_n - 5) AS grid_radius FROM sample_orbit_grid;
+SELECT GREATEST(5, x_n) + GREATEST(5, y_n) - LEAST(10 - 5, x_n) - LEAST(2 + 3, y_n) AS grid_radius FROM sample_orbit_grid;
+SELECT LEAST(9, ABS(begin_n - end_n) + 1) AS viewing_slots FROM sample_orbit_watch;
+SELECT LENGTH(LEFT('telescope', ABS(begin_n - end_n) + LENGTH('h'))) AS viewing_slots FROM sample_orbit_watch;
+SELECT ROUND((distance_n + 2 * reserve_n) / 3, 0) AS display_radius FROM sample_orbit_display;
+SELECT (distance_n - reserve_n + 3 * reserve_n + 1) DIV LENGTH('sun') AS display_radius FROM sample_orbit_display;
+SELECT IFNULL(CEILING((passes_n + extra_k) / 3), 0) AS chart_sets FROM sample_orbit_charts;
+SELECT CASE WHEN passes_n + extra_k IS NULL THEN 0 ELSE 4 - FLOOR((12 - extra_k - passes_n) / 3) END AS chart_sets FROM sample_orbit_charts;
+
+# whistle_factory pitch_grades
+SELECT SIGN(ABS(tone_n - target_n)) AS off_pitch FROM sample_whistle_pitch;
+SELECT CASE (tone_n - target_n) * (target_n - tone_n) WHEN 0 THEN 0 ELSE SIGN(ABS(tone_n - target_n)) END AS off_pitch FROM sample_whistle_pitch;
+SELECT LEAST(5, ABS(low_n - high_n)) * 2 AS range_units FROM sample_whistle_range;
+SELECT LENGTH(REPEAT('hz', LENGTH(LEFT('notes', ABS(low_n - high_n))))) AS range_units FROM sample_whistle_range;
+SELECT GREATEST(0, LEAST(raw_n, 9) - COALESCE(loss_k, 0)) AS kept_pitch FROM sample_whistle_loss;
+SELECT CASE WHEN raw_n > IFNULL(loss_k, 0) THEN 12 - IFNULL(loss_k, 0) - GREATEST(3, 12 - raw_n) ELSE 0 * raw_n END AS kept_pitch FROM sample_whistle_loss;
+SELECT COALESCE(ROUND((tone_n + backup_n) / 2, 0), tone_n, backup_n) AS reference_pitch FROM sample_whistle_reference;
+SELECT (IFNULL(tone_n, backup_n) * 4 + IFNULL(backup_n, tone_n) * 4 + 7) DIV 8 AS reference_pitch FROM sample_whistle_reference;
+SELECT CASE lip_k WHEN 0 THEN 1 WHEN 1 THEN 4 WHEN 2 THEN 9 WHEN 3 THEN 16 END AS chamber_area FROM sample_whistle_lip;
+SELECT lip_k * (lip_k + LENGTH('hz')) + 1 AS chamber_area FROM sample_whistle_lip;
+
+# book_cart shelf_order
+SELECT COALESCE(aisle_k, 0) * 10 + COALESCE(slot_n, 0) AS shelf_number FROM sample_book_shelf WHERE (slot_n BETWEEN 0 AND 9 OR slot_n IS NULL);
+SELECT CAST(CONCAT(IFNULL(aisle_k, 0), REVERSE(CAST(IFNULL(slot_n, 0) AS CHAR))) AS SIGNED) AS shelf_number FROM sample_book_shelf WHERE (slot_n BETWEEN 0 AND 9 OR slot_n IS NULL);
+SELECT MOD(index_n + COALESCE(shift_k, 1), 5) AS color_group FROM sample_book_index;
+SELECT MOD(11 * index_n + IFNULL(6 * shift_k, 6), LENGTH('books')) AS color_group FROM sample_book_index;
+SELECT LEAST(9, GREATEST(0, available_n - reserved_n) + IFNULL(returns_k, 0)) AS available_today FROM sample_book_returns;
+SELECT LENGTH(LEFT('bookstock', GREATEST(available_n + reserved_n, 2 * reserved_n) - 2 * reserved_n + IFNULL(returns_k, 0))) AS available_today FROM sample_book_returns;
+SELECT (LEAST(width_n, 6) + LEAST(height_n, 6) + 1) DIV 2 AS typical_size FROM sample_book_size;
+SELECT 6 - ((GREATEST(0, 6 - width_n) + GREATEST(0, 6 - height_n)) DIV 2) AS typical_size FROM sample_book_size;
+SELECT CEILING((COALESCE(hard_n, 0) + COALESCE(soft_n, 0) + 1) / 4) AS cart_rows FROM sample_book_cart;
+SELECT 5 - FLOOR((19 - IFNULL(hard_n, 0) - IFNULL(soft_n, 0)) / LENGTH('cart')) AS cart_rows FROM sample_book_cart;
+# school_tournament pairing_counts
+SELECT COALESCE(players_n * GREATEST(players_n - 1, 0) DIV 2, 0) AS possible_games FROM sample_round_robin;
+SELECT IFNULL(((2 * players_n - 1) * (2 * players_n - 1) - 1) DIV 8, 0) AS possible_games FROM sample_round_robin;
+SELECT COALESCE(LEAST(home_n, away_n), 0) + COALESCE(spares_k, 0) AS matched_teams FROM sample_match_board;
+SELECT IFNULL((home_n + away_n - ABS(away_n - home_n)) DIV 2, 0) + LENGTH(REPEAT('s', IFNULL(spares_k, 0))) AS matched_teams FROM sample_match_board;
+SELECT CEILING(COALESCE(players_n, 0) / 2) + CEILING(COALESCE(coaches_n, 0) / 2) AS bench_pairs FROM sample_match_benches;
+SELECT (IFNULL(4 * players_n, 0) + 7) DIV 8 + (IFNULL(6 * coaches_n, 0) + 11) DIV 12 AS bench_pairs FROM sample_match_benches;
+SELECT MOD(COALESCE(turn_n, 0) + COALESCE(court_k, 0), 4) AS referee_group FROM sample_match_rotation;
+SELECT CASE MOD(IFNULL(turn_n, 0) + IFNULL(5 * court_k, 0) + 2, 4) WHEN 0 THEN 2 WHEN 1 THEN 3 WHEN 2 THEN 0 ELSE 1 END AS referee_group FROM sample_match_rotation;
+SELECT points_n + LEAST(points_n, bonus_k) AS doubled_points FROM sample_match_bonus;
+SELECT 2 * points_n - GREATEST(points_n + bonus_k, 2 * bonus_k) + 2 * bonus_k AS doubled_points FROM sample_match_bonus;
+
+# chocolate_shop bar_sections
+SELECT IFNULL(GREATEST(0, width_n - 1) * height_n + GREATEST(0, height_n - 1), 0) AS snap_lines FROM sample_choc_grid;
+SELECT IFNULL(LENGTH(SUBSTRING(REPEAT('w', width_n), 2)) * height_n + LENGTH(SUBSTRING(REPEAT('h', height_n), 2)), 0) AS snap_lines FROM sample_choc_grid;
+SELECT MOD(COALESCE(pieces_n, 0), 6) AS single_pieces FROM sample_choc_wrap;
+SELECT MOD(IFNULL(pieces_n, 0) * 7 + LENGTH('cocoas'), 6) AS single_pieces FROM sample_choc_wrap;
+SELECT (IFNULL(dark_n, 0) + 2 * IFNULL(milk_n, 0) + 3 * IFNULL(white_n, 0)) DIV 6 AS complete_boxes FROM sample_choc_box;
+SELECT LENGTH(CONCAT_WS('', REPEAT('d', dark_n), REPEAT('mm', milk_n), REPEAT('www', white_n))) DIV LENGTH('cacao!') AS complete_boxes FROM sample_choc_box;
+SELECT GREATEST(0, LEAST(order_n, baked_n + spare_k)) AS filled_order FROM sample_choc_order;
+SELECT CASE WHEN order_n < baked_n + spare_k THEN order_n ELSE baked_n + spare_k + (order_n - order_n) END AS filled_order FROM sample_choc_order;
+SELECT ROUND((COALESCE(first_n, 1) + COALESCE(second_n, 1)) / 2, 0) * 3 AS sample_weight FROM sample_choc_sample;
+SELECT 3 * ((IFNULL(first_n - 2, -1) + IFNULL(second_n + 4, 5) - 1) DIV 2) AS sample_weight FROM sample_choc_sample;
+
+# swimming_pool session_tiles
+SELECT width_n * height_n - GREATEST(0, width_n - 2) * GREATEST(0, height_n - 2) AS edge_tiles FROM sample_pool_tiles;
+SELECT width_n * height_n - LENGTH(SUBSTRING(REPEAT('x', width_n), 3)) * LENGTH(SUBSTRING(REPEAT('y', height_n), 3)) AS edge_tiles FROM sample_pool_tiles;
+SELECT CEILING(COALESCE(swimmers_n, 0) / 4) + COALESCE(private_k, 0) AS needed_lanes FROM sample_pool_lanes;
+SELECT (IFNULL(3 * swimmers_n, 0) + 11) DIV 12 + LENGTH(LEFT('lane', IFNULL(private_k, 0))) AS needed_lanes FROM sample_pool_lanes;
+SELECT CASE WHEN units_n <= 4 THEN 2 * units_n WHEN units_n > 4 THEN 8 + units_n - 4 END AS entrance_units FROM sample_pool_pass;
+SELECT units_n + LENGTH(LEFT('swim', units_n)) AS entrance_units FROM sample_pool_pass;
+SELECT IFNULL(ABS(LEAST(target_n, 12) - LEAST(actual_n, 12)), 0) AS pace_gap FROM sample_pool_pace;
+SELECT IFNULL(ABS(GREATEST(0, 12 - target_n) - GREATEST(0, 12 - actual_n)), 0) AS pace_gap FROM sample_pool_pace;
+SELECT (COALESCE(laps_n, 0) DIV 2) * 3 + MOD(COALESCE(laps_n, 0), 2) AS pool_credits FROM sample_pool_laps;
+SELECT (3 * IFNULL(laps_n, 0) + MOD(IFNULL(laps_n, 0), 1)) DIV LENGTH('yd') AS pool_credits FROM sample_pool_laps;
+
+# archery_club target_weights
+SELECT GREATEST(0, 10 - ABS(center_n - hit_n)) AS ring_value FROM sample_target_arrow;
+SELECT LENGTH(LEFT('bulls-eyes', GREATEST(0, 10 - ABS((center_n + hit_n) - 2 * hit_n)))) AS ring_value FROM sample_target_arrow;
+SELECT ROUND((COALESCE(first_n, 0) + 2 * COALESCE(last_n, 0)) / 3, 0) AS weighted_round FROM sample_target_round;
+SELECT (IFNULL(2 * first_n, 0) + 4 * IFNULL(last_n, 0) + LENGTH('bow')) DIV 6 AS weighted_round FROM sample_target_round;
+SELECT LEAST(each_n * arrows_k, cap_n) AS capped_score FROM sample_target_cap;
+SELECT CASE WHEN each_n * arrows_k < cap_n THEN each_n * arrows_k ELSE cap_n + each_n * arrows_k - arrows_k * each_n END AS capped_score FROM sample_target_cap;
+SELECT COALESCE(GREATEST(first_n, second_n), first_n, second_n, 0) - COALESCE(penalty_k, 0) AS best_adjusted FROM sample_target_best;
+SELECT GREATEST(IFNULL(first_n + 5, 5), IFNULL(second_n + 5, 5)) - IFNULL(5 + penalty_k, 5) AS best_adjusted FROM sample_target_best;
+SELECT CASE band_k WHEN 0 THEN 10 WHEN 1 THEN 8 WHEN 2 THEN 6 WHEN 3 THEN 4 END AS outer_score FROM sample_target_band;
+SELECT 2 * LENGTH(SUBSTRING('arrow', band_k + 1)) AS outer_score FROM sample_target_band;
+
+# library_sale tiered_bundles
+SELECT COALESCE(books_n, 0) DIV 3 * 5 + MOD(COALESCE(books_n, 0), 3) * 2 AS total_price FROM sample_sale_books;
+SELECT 2 * IFNULL(books_n, 0) - (IFNULL(7 * books_n, 0) + 2) DIV 21 AS total_price FROM sample_sale_books;
+SELECT GREATEST(0, COALESCE(request_n, 0) - COALESCE(held_n, 0)) DIV 4 AS unfilled_bundles FROM sample_sale_hold;
+SELECT LENGTH(SUBSTRING(REPEAT('b', IFNULL(request_n, 0)), IFNULL(held_n, 0) + 1)) DIV LENGTH('book') AS unfilled_bundles FROM sample_sale_hold;
+SELECT LEAST(10, COALESCE(adult_n, 0) + COALESCE(child_n, 0)) * 3 AS ticket_total FROM sample_sale_entry;
+SELECT 30 - 3 * GREATEST(0, 10 - IFNULL(adult_n, 0) - IFNULL(child_n, 0)) AS ticket_total FROM sample_sale_entry;
+SELECT COALESCE(CEILING((hard_n + soft_n) / 5), 0) AS shelf_crates FROM sample_sale_crates;
+SELECT CASE WHEN hard_n * soft_n IS NULL THEN 0 ELSE (3 * hard_n + 3 * soft_n + 14) DIV 15 END AS shelf_crates FROM sample_sale_crates;
+SELECT NULLIF(GREATEST(0, COALESCE(price_n, 0) - COALESCE(paid_n, 0)), 0) AS amount_owed FROM sample_sale_debt;
+SELECT CASE WHEN IFNULL(price_n, 0) > IFNULL(paid_n, 0) THEN IFNULL(2 * price_n, 0) - IFNULL(price_n, 0) - IFNULL(paid_n, 0) END AS amount_owed FROM sample_sale_debt;
+
+# weaving_class pattern_repeats
+SELECT MOD(tally_n + 3 * COALESCE(row_k, 0), 5) AS pattern_index FROM sample_loom_pattern;
+SELECT MOD(6 * tally_n + IFNULL(8 * row_k, 0), LENGTH('weave')) AS pattern_index FROM sample_loom_pattern;
+SELECT GREATEST(0, COALESCE(length_n, 0) - 2 * COALESCE(fringe_k, 0)) AS woven_length FROM sample_loom_fringe;
+SELECT LENGTH(SUBSTRING(REPEAT('w', IFNULL(length_n, 0)), 1 + LENGTH(REPEAT('ff', IFNULL(fringe_k, 0))))) AS woven_length FROM sample_loom_fringe;
+SELECT COALESCE(NULLIF(warp_n, 0), NULLIF(weft_n, 0), 1) AS base_threads FROM sample_loom_threads;
+SELECT CASE SIGN(IFNULL(warp_n, 0)) + 2 * SIGN(IFNULL(weft_n, 0)) WHEN 0 THEN 1 WHEN 2 THEN weft_n ELSE warp_n END AS base_threads FROM sample_loom_threads;
+SELECT LEAST(4, CEILING(COALESCE(stripes_n, 0) / 2)) AS palette_size FROM sample_loom_palette;
+SELECT LENGTH(LEFT('silk', (IFNULL(3 * stripes_n, 0) + 5) DIV 6)) AS palette_size FROM sample_loom_palette;
+SELECT COALESCE(GREATEST(0, (ends_n - missed_n) * width_k), 0) AS sound_cells FROM sample_loom_cells;
+SELECT COALESCE((GREATEST(ends_n + missed_n, 2 * missed_n) - missed_n - missed_n) * width_k, 0) AS sound_cells FROM sample_loom_cells;
+
+# nursery_school bead_counting
+SELECT 2 * COALESCE(pairs_n, 0) + 3 * COALESCE(triples_n, 0) + COALESCE(loose_k, 0) AS total_beads FROM sample_bead_box;
+SELECT LENGTH(CONCAT_WS('', REPEAT('pp', pairs_n), REPEAT('ttt', triples_n), REPEAT('s', loose_k))) AS total_beads FROM sample_bead_box;
+SELECT MOD(COALESCE(index_n, 0) + COALESCE(offset_k, 0), 3) AS bead_color FROM sample_bead_pattern;
+SELECT MOD(IFNULL(index_n * 4, 0) + IFNULL(offset_k * 7, 0) + LENGTH('red'), 3) AS bead_color FROM sample_bead_pattern;
+SELECT GREATEST(0, goal_n - COALESCE(red_n, 0) - COALESCE(blue_n, 0)) AS beads_needed FROM sample_bead_goal;
+SELECT goal_n - LEAST(goal_n + IFNULL(red_n, 0), 2 * IFNULL(red_n, 0) + IFNULL(blue_n, 0)) + IFNULL(red_n, 0) AS beads_needed FROM sample_bead_goal;
+SELECT ROUND((COALESCE(first_n, 0) + COALESCE(last_n, 0)) / 2, 0) AS mean_beads FROM sample_bead_round;
+SELECT (IFNULL(5 * first_n, 0) + IFNULL(last_n * 5, 0) + 7) DIV 10 AS mean_beads FROM sample_bead_round;
+SELECT LEAST(2 * knots_k + 1, COALESCE(strands_n, 0)) AS filled_strands FROM sample_bead_strands;
+SELECT LENGTH(LEFT(REPEAT('x', IFNULL(strands_n, 0)), (knots_k + 1) * (knots_k + 1) - knots_k * knots_k)) AS filled_strands FROM sample_bead_strands;
+
+# garden_crowd ballot_weights
+SELECT LEAST(3, COALESCE(first_n, 0)) * 2 + GREATEST(0, COALESCE(first_n, 0) - 3) AS vote_units FROM sample_crowd_voting;
+SELECT IFNULL(first_n + LENGTH(LEFT('yes', first_n)), 0) AS vote_units FROM sample_crowd_voting;
+SELECT IFNULL(ABS(yes_n - no_n), 0) + IFNULL(blank_k, 0) AS count_spread FROM sample_crowd_margin;
+SELECT IFNULL(GREATEST(2 * yes_n, 2 * no_n) - yes_n - no_n, 0) + IFNULL(blank_k + 3, 3) - 3 AS count_spread FROM sample_crowd_margin;
+SELECT COALESCE(ROUND((early_n + late_n) / 2, 0), early_n, late_n, 0) AS typical_turnout FROM sample_crowd_turnout;
+SELECT (2 * COALESCE(early_n, late_n, 0) + 2 * COALESCE(late_n, early_n, 0) + LENGTH('yes')) DIV 4 AS typical_turnout FROM sample_crowd_turnout;
+SELECT CASE WHEN for_n IS NULL OR against_n IS NULL THEN NULL WHEN for_n > against_n THEN 1 WHEN for_n < against_n THEN -1 ELSE 0 END AS result_sign FROM sample_crowd_result;
+SELECT SIGN((for_n + against_n + 1) * (for_n - against_n)) AS result_sign FROM sample_crowd_result;
+SELECT COALESCE((valid_n * 100) DIV NULLIF(total_n, 0), 0) AS valid_percent FROM sample_crowd_share;
+SELECT IFNULL(100 * (valid_n + total_n) DIV NULLIF(total_n, 0) - LENGTH('hundredths') * 10, 0) AS valid_percent FROM sample_crowd_share;
+
+# station_kiosk carton_totals
+SELECT full_n * 12 + COALESCE(half_n, 0) * 6 + COALESCE(single_n, 0) AS items_in_stock FROM sample_kiosk_stock;
+SELECT 6 * (full_n + IFNULL(half_n, 0)) + 6 * full_n + IFNULL(single_n - 4, -4) + 4 AS items_in_stock FROM sample_kiosk_stock;
+SELECT MOD(COALESCE(orders_n, 0) + COALESCE(reserve_k, 0), 6) AS loose_orders FROM sample_kiosk_orders;
+SELECT CASE MOD(IFNULL(orders_n, 0) + IFNULL(reserve_k, 0) + 3, 6) WHEN 0 THEN 3 WHEN 1 THEN 4 WHEN 2 THEN 5 WHEN 3 THEN 0 WHEN 4 THEN 1 ELSE 2 END AS loose_orders FROM sample_kiosk_orders;
+SELECT LEAST(COALESCE(sold_n, 0), COALESCE(fee_n, 0)) DIV 2 AS shared_fee FROM sample_kiosk_fee;
+SELECT (IFNULL(sold_n, 0) + IFNULL(fee_n, 0) - ABS(IFNULL(sold_n, 0) - IFNULL(fee_n, 0))) DIV 4 AS shared_fee FROM sample_kiosk_fee;
+SELECT CEILING((COALESCE(cans_n, 0) + COALESCE(boxes_n, 0)) / 6) AS bag_count FROM sample_kiosk_bags;
+SELECT (IFNULL(cans_n + 7, 7) + IFNULL(boxes_n - 2, -2)) DIV LENGTH('basket') AS bag_count FROM sample_kiosk_bags;
+SELECT GREATEST(0, target_n - GREATEST(0, ready_n - rejects_k)) AS extra_items FROM sample_kiosk_target;
+SELECT target_n - LEAST(target_n, LENGTH(SUBSTRING(REPEAT('i', ready_n), rejects_k + 1))) AS extra_items FROM sample_kiosk_target;
+
+# village_band instrument_parts
+SELECT GREATEST(0, COALESCE(needed_n, 0) - 2 * COALESCE(pairs_n, 0)) AS spare_parts FROM sample_band_need;
+SELECT GREATEST(IFNULL(needed_n, 0) + IFNULL(pairs_n, 0), 3 * IFNULL(pairs_n, 0)) - IFNULL(3 * pairs_n, 0) AS spare_parts FROM sample_band_need;
+SELECT COALESCE(ROUND((bass_n + lead_n + drums_n) / 3, 0), 0) AS mean_section FROM sample_band_section;
+SELECT IFNULL((2 * (bass_n + lead_n + drums_n) + LENGTH('gig')) DIV 6, 0) AS mean_section FROM sample_band_section;
+SELECT CASE part_k WHEN 0 THEN 6 WHEN 1 THEN 2 WHEN 2 THEN 8 WHEN 3 THEN 4 END AS default_count FROM sample_band_part;
+SELECT 2 * LENGTH(ELT(4 - part_k, 'cd', 'abcd', 'x', 'abc')) AS default_count FROM sample_band_part;
+SELECT LEAST(8, COALESCE(filled_n, 0)) + GREATEST(0, COALESCE(missing_n, 0) - 3) AS accounted_parts FROM sample_band_inventory;
+SELECT LENGTH(LEFT('clarinet', IFNULL(filled_n, 0))) + LENGTH(SUBSTRING(REPEAT('m', IFNULL(missing_n, 0)), 4)) AS accounted_parts FROM sample_band_inventory;
+SELECT GREATEST(1, CEILING(COALESCE(sheets_n, 0) / 3)) * (1 + COALESCE(extra_k, 0)) AS score_copies FROM sample_band_scores;
+SELECT GREATEST(1, (4 * IFNULL(sheets_n, 0) + 11) DIV 12) * IFNULL(extra_k + 1, 1) AS score_copies FROM sample_band_scores;
+# loom_controller shuttle_flags
+SELECT CASE step_k WHEN 0 THEN 2 WHEN 1 THEN 3 WHEN 2 THEN 0 WHEN 3 THEN 1 END AS opposite_phase FROM sample_shuttle_phase;
+SELECT (step_k ^ 1) ^ (LENGTH('abc')) AS opposite_phase FROM sample_shuttle_phase;
+SELECT MOD(COALESCE(row_n, 0), 2) + 2 * MOD(COALESCE(col_n, 0), 2) AS weave_square FROM sample_shuttle_square;
+SELECT ((IFNULL(row_n, 0) | 2) & 1) + 2 * ((IFNULL(col_n, 0) | 4) & 1) AS weave_square FROM sample_shuttle_square;
+SELECT GREATEST(0, LEAST(exit_n, target_n) - entry_n) AS accepted_rows FROM sample_shuttle_rows;
+SELECT CASE WHEN exit_n + target_n <= 2 * target_n THEN GREATEST(0, exit_n - entry_n) ELSE GREATEST(0, target_n - entry_n) + 0 * exit_n END AS accepted_rows FROM sample_shuttle_rows;
+SELECT COALESCE(ROUND((open_n + closed_n) / 2, 0), 1) AS normal_width FROM sample_shuttle_width;
+SELECT IFNULL(((open_n + closed_n + 1) | 1) DIV 2, 1) AS normal_width FROM sample_shuttle_width;
+SELECT LEAST(6, COALESCE(reeds_n, 0) DIV 2) AS spare_pairs FROM sample_shuttle_reeds;
+SELECT LENGTH(LEFT('reeder', (IFNULL(reeds_n, 0) | 1) DIV 2)) AS spare_pairs FROM sample_shuttle_reeds;
+
+# map_room fold_panels
+SELECT CASE orientation_k WHEN 0 THEN 0 WHEN 1 THEN 3 WHEN 2 THEN 2 WHEN 3 THEN 1 END AS reverse_orientation FROM sample_fold_direction;
+SELECT CASE (orientation_k ^ 3) WHEN 0 THEN 1 WHEN 2 THEN 3 WHEN 1 THEN 2 WHEN 3 THEN 0 END AS reverse_orientation FROM sample_fold_direction;
+SELECT LEAST(9, COALESCE(width_n, 0) + COALESCE(margin_k, 1)) DIV 3 AS map_panels FROM sample_fold_panels;
+SELECT LENGTH(LEFT('longitude', IFNULL(width_n - 1, -1) + IFNULL(margin_k + 1, 2))) DIV 3 AS map_panels FROM sample_fold_panels;
+SELECT ROUND((COALESCE(east_n, 0) + COALESCE(west_n, 0)) / 2, 0) + 1 AS central_sheet FROM sample_fold_sheet;
+SELECT (2 * IFNULL(east_n, 0) + 2 * IFNULL(west_n, 0) + LENGTH('atlases')) DIV 4 AS central_sheet FROM sample_fold_sheet;
+SELECT COALESCE(NULLIF(primary_k, 0), NULLIF(alternate_k, 0), 2) AS selected_fold FROM sample_fold_choice;
+SELECT CASE FIELD(primary_k, 3, 1, 2) WHEN 0 THEN COALESCE(NULLIF(alternate_k, 0), 2) ELSE primary_k END AS selected_fold FROM sample_fold_choice;
+SELECT GREATEST(0, width_n * height_n - width_n * border_k) AS usable_grid FROM sample_fold_grid;
+SELECT width_n * LENGTH(SUBSTRING(REPEAT('g', height_n), 1 + border_k)) AS usable_grid FROM sample_fold_grid;
+
+# chess_class tournament_pairings
+SELECT COALESCE((players_n * (players_n - 1)) DIV 2, 0) * COALESCE(rounds_k, 1) AS match_slots FROM sample_chess_matches;
+SELECT IFNULL((players_n * players_n - players_n + MOD(players_n, 2)) DIV 2, 0) * IFNULL(rounds_k, 1) AS match_slots FROM sample_chess_matches;
+SELECT MOD(COALESCE(round_n, 0) + COALESCE(board_n, 0), 2) AS first_color FROM sample_chess_color;
+SELECT ((IFNULL(round_n, 0) ^ IFNULL(board_n, 0)) | 2) & 1 AS first_color FROM sample_chess_color;
+SELECT GREATEST(0, first_n - second_n) + GREATEST(0, third_n - fourth_n) AS net_advances FROM sample_chess_advances;
+SELECT (ABS(first_n - second_n) + ABS(third_n - fourth_n) + first_n + third_n - (second_n + fourth_n)) DIV 2 AS net_advances FROM sample_chess_advances;
+SELECT IFNULL((wins_n * 2 + draws_n) DIV NULLIF(games_n, 0), 0) AS points_per_game FROM sample_chess_round;
+SELECT IFNULL((wins_n * 2 + draws_n + games_n * 7) DIV NULLIF(games_n, 0) - LENGTH('bishops'), 0) AS points_per_game FROM sample_chess_round;
+SELECT GREATEST(1, CEILING(COALESCE(players_n, 0) / 4)) AS reserve_boards FROM sample_chess_boards;
+SELECT CASE WHEN IFNULL(players_n, 0) <= 4 THEN 1 ELSE (players_n * 3 + 11) DIV 12 END AS reserve_boards FROM sample_chess_boards;
+
+# bicycle_workshop wheel_service
+SELECT COALESCE(LEAST(front_n, rear_n), front_n, rear_n, 0) * 2 AS matched_spokes FROM sample_wheel_spokes;
+SELECT CASE WHEN front_n + rear_n IS NULL THEN 2 * COALESCE(front_n, rear_n, 0) ELSE front_n + rear_n - ABS(front_n - rear_n) END AS matched_spokes FROM sample_wheel_spokes;
+SELECT CASE position_k WHEN 0 THEN 3 WHEN 1 THEN 0 WHEN 2 THEN 1 WHEN 3 THEN 2 END AS prior_mark FROM sample_wheel_mark;
+SELECT (position_k + LENGTH('bearing')) & 3 AS prior_mark FROM sample_wheel_mark;
+SELECT CEILING((COALESCE(rims_n, 0) + COALESCE(hubs_n, 0) + 1) / 3) AS padded_sets FROM sample_wheel_sets;
+SELECT (LENGTH(CONCAT_WS('', REPEAT('r', rims_n), REPEAT('h', hubs_n))) + 3) DIV LENGTH('rim') AS padded_sets FROM sample_wheel_sets;
+SELECT LEAST(GREATEST(0, recent_n - initial_n), 5) AS allowed_drift FROM sample_wheel_drift;
+SELECT LENGTH(LEFT('axles', LENGTH(SUBSTRING(REPEAT('c', recent_n), initial_n + 1)))) AS allowed_drift FROM sample_wheel_drift;
+SELECT COALESCE(ROUND((left_n + right_n) / 2, 0), 0) - COALESCE(goal_n, 0) AS average_error FROM sample_wheel_true;
+SELECT IFNULL(((left_n + right_n + 1) | LENGTH('x')) DIV 2, 0) + IFNULL(0 - goal_n, 0) AS average_error FROM sample_wheel_true;
+
+# train_museum signal_sequence
+SELECT CASE aspect_k WHEN 0 THEN 8 WHEN 1 THEN 6 WHEN 2 THEN 4 WHEN 3 THEN 2 END AS dwell_time FROM sample_signal_dwell;
+SELECT LENGTH(REPEAT('go', (aspect_k ^ 3) + 1)) AS dwell_time FROM sample_signal_dwell;
+SELECT MOD(COALESCE(tick_n, 0) DIV 2 + COALESCE(phase_k, 0), 4) AS signal_cycle FROM sample_signal_clock;
+SELECT ((IFNULL(tick_n, 0) >> 1) + 5 * IFNULL(phase_k, 0)) & LENGTH('red') AS signal_cycle FROM sample_signal_clock;
+SELECT GREATEST(0, wait_n - LEAST(hold_n, 3)) AS effective_wait FROM sample_signal_wait;
+SELECT CASE WHEN wait_n < LEAST(hold_n, 3) THEN 0 ELSE wait_n - LENGTH(LEFT('red', hold_n)) END AS effective_wait FROM sample_signal_wait;
+SELECT ROUND((COALESCE(up_n, 0) + COALESCE(down_n, 0) + COALESCE(yard_n, 0)) / 3, 0) AS mean_queue FROM sample_signal_queue;
+SELECT (IFNULL(3 * up_n, 0) + IFNULL(3 * down_n, 0) + IFNULL(3 * yard_n, 0) + LENGTH('green')) DIV 9 AS mean_queue FROM sample_signal_queue;
+SELECT CASE WHEN switched_n IS NULL OR planned_n IS NULL THEN NULL WHEN switched_n = planned_n THEN 1 ELSE 0 END AS as_planned FROM sample_signal_plan;
+SELECT CASE SIGN(ABS(switched_n - planned_n) * (switched_n + planned_n + 1)) WHEN 0 THEN 1 WHEN 1 THEN 0 END AS as_planned FROM sample_signal_plan;
+
+# kiln_workshop ramp_intervals
+SELECT GREATEST(0, CEILING((target_n - current_n) / 3)) AS climb_intervals FROM sample_fire_ramp;
+SELECT (LENGTH(SUBSTRING(REPEAT('h', target_n), current_n + 1)) + 2) DIV 3 AS climb_intervals FROM sample_fire_ramp;
+SELECT LEAST(12, COALESCE(base_n, 5) + 2 * COALESCE(extra_k, 0)) AS hold_time FROM sample_fire_hold;
+SELECT 15 - GREATEST(3, IFNULL(15 - base_n, 10) - LENGTH(REPEAT('tt', IFNULL(extra_k, 0)))) AS hold_time FROM sample_fire_hold;
+SELECT MOD(COALESCE(cycle_n, 0) + 1, 4) AS next_stage FROM sample_fire_cycle;
+SELECT CASE ((IFNULL(cycle_n, 0) + 3) & 3) WHEN 2 THEN 0 WHEN 1 THEN 3 WHEN 0 THEN 2 ELSE 1 END AS next_stage FROM sample_fire_cycle;
+SELECT COALESCE(LEAST(up_n, down_n), 0) + COALESCE(soak_n, 0) AS common_minutes FROM sample_fire_profile;
+SELECT IFNULL((up_n + down_n - ABS(up_n - down_n)) DIV 2, 0) + IFNULL(soak_n + 4, 4) - 4 AS common_minutes FROM sample_fire_profile;
+SELECT GREATEST(0, COALESCE(limit_n, 0) - GREATEST(top_n, bottom_n)) AS remaining_headroom FROM sample_fire_limit;
+SELECT LEAST(LENGTH(SUBSTRING(REPEAT('t', IFNULL(limit_n, 0)), top_n + 1)), LENGTH(SUBSTRING(REPEAT('b', IFNULL(limit_n, 0)), bottom_n + 1))) AS remaining_headroom FROM sample_fire_limit;
+
+# piano_studio practice_plan
+SELECT 3 * LEAST(bars_n, 4) + 2 * GREATEST(0, bars_n - 4) AS drill_beats FROM sample_piano_bars;
+SELECT 2 * bars_n + LENGTH(LEFT('keys', bars_n)) AS drill_beats FROM sample_piano_bars;
+SELECT MOD(COALESCE(start_k, 0) + COALESCE(notes_n, 0), 4) AS final_finger FROM sample_piano_fingers;
+SELECT ((IFNULL(start_k, 0) + IFNULL(notes_n, 0)) | 4) & LENGTH('key') AS final_finger FROM sample_piano_fingers;
+SELECT GREATEST(0, COALESCE(required_n, 0) - LEAST(COALESCE(left_n, 0), COALESCE(right_n, 0))) AS paired_drills_due FROM sample_piano_hands;
+SELECT GREATEST(0, IFNULL(required_n + 5, 5) - LEAST(IFNULL(left_n + 5, 5), IFNULL(right_n + 5, 5))) AS paired_drills_due FROM sample_piano_hands;
+SELECT ROUND((slow_n * 2 + fast_n) / 3, 0) AS practice_tempo FROM sample_piano_tempo;
+SELECT (slow_n + fast_n + slow_n + LENGTH('b')) DIV LENGTH('bpm') AS practice_tempo FROM sample_piano_tempo;
+SELECT COALESCE(NULLIF(bar_n, 0), NULLIF(mark_n, 0), 1) AS resume_bar FROM sample_piano_resume;
+SELECT CASE WHEN IFNULL(bar_n * bar_n, 0) > 0 THEN bar_n ELSE GREATEST(1, IFNULL(mark_n, 0)) END AS resume_bar FROM sample_piano_resume;
+
+# orchard_audit fruit_grading
+SELECT GREATEST(0, COALESCE(picked_n, 0) - COALESCE(bad_n, 0)) DIV 3 AS retail_packs FROM sample_pear_sort;
+SELECT LENGTH(SUBSTRING(REPEAT('p', IFNULL(picked_n, 0)), IFNULL(bad_n + 1, 1))) DIV LENGTH('box') AS retail_packs FROM sample_pear_sort;
+SELECT LEAST(8, GREATEST(1, COALESCE(size_n, 2))) + COALESCE(rank_k, 0) AS size_points FROM sample_pear_score;
+SELECT CASE WHEN IFNULL(size_n, 2) > 8 THEN 8 WHEN IFNULL(size_n, 2) = 0 THEN 1 ELSE IFNULL(size_n + 1, 3) - 1 END + IFNULL(rank_k, 0) AS size_points FROM sample_pear_score;
+SELECT (COALESCE(large_n, 0) * 3 + COALESCE(small_n, 0) + 1) DIV 2 AS packed_weight FROM sample_pear_weight;
+SELECT (IFNULL(6 * large_n, 0) + IFNULL(2 * small_n, 0) + LENGTH('box')) DIV 4 AS packed_weight FROM sample_pear_weight;
+SELECT CASE quality_k WHEN 0 THEN 3 WHEN 1 THEN 9 WHEN 2 THEN 6 WHEN 3 THEN 12 END AS lot_bonus FROM sample_pear_bonus;
+SELECT 3 * FIELD(quality_k, 0, 2, 1, 3) + 0 * quality_k AS lot_bonus FROM sample_pear_bonus;
+SELECT COALESCE(LEAST(sweet_n, color_n), 0) + COALESCE(shape_k, 0) AS taste_index FROM sample_pear_index;
+SELECT IFNULL(LENGTH(LEFT(REPEAT('s', sweet_n), color_n)), 0) + LENGTH(LEFT('peel', IFNULL(shape_k, 0))) AS taste_index FROM sample_pear_index;
+
+# cycling_club route_segments
+SELECT ABS(first_n - second_n) + ABS(second_n - third_n) AS cumulative_change FROM sample_ride_elevation;
+SELECT GREATEST(first_n, second_n) + GREATEST(second_n, third_n) - LEAST(first_n + 2, second_n + 2) - LEAST(second_n, third_n) + 2 AS cumulative_change FROM sample_ride_elevation;
+SELECT MOD(COALESCE(lap_n, 0) DIV 4 + COALESCE(team_k, 0), 4) AS marshal_slot FROM sample_ride_team;
+SELECT ((IFNULL(lap_n, 0) >> 2) + IFNULL(team_k * 9, 0)) & 3 AS marshal_slot FROM sample_ride_team;
+SELECT COALESCE(ABS(LEAST(start_n, 8) - LEAST(finish_n, 8)), 0) AS clipped_distance FROM sample_ride_distance;
+SELECT IFNULL(ABS(LENGTH(LEFT('roadside', start_n)) - LENGTH(LEFT('roadside', finish_n))), 0) AS clipped_distance FROM sample_ride_distance;
+SELECT LEAST(4, CEILING(COALESCE(stops_n, 0) / 3)) AS stop_allowance FROM sample_ride_stops;
+SELECT LENGTH(LEFT('ride', (IFNULL(stops_n * 4, 0) + 11) DIV 12)) AS stop_allowance FROM sample_ride_stops;
+SELECT GREATEST(0, target_n - COALESCE(done_n, 0) - COALESCE(extra_k, 1)) AS unfinished FROM sample_ride_goal;
+SELECT target_n - LEAST(target_n + IFNULL(done_n, 0), 2 * IFNULL(done_n, 0) + IFNULL(extra_k, 1)) + IFNULL(done_n, 0) AS unfinished FROM sample_ride_goal;
+
+# rug_auction lot_accounting
+SELECT COALESCE(LEAST(bid_n, asking_n), 0) * COALESCE(lots_k, 1) AS batch_amount FROM sample_auction_bid;
+SELECT CASE WHEN bid_n + asking_n IS NULL THEN 0 ELSE (bid_n + asking_n - ABS(bid_n - asking_n)) * IFNULL(lots_k, 1) DIV 2 END AS batch_amount FROM sample_auction_bid;
+SELECT CEILING((COALESCE(roll_n, 0) + COALESCE(mat_n, 0)) / 4) + COALESCE(odd_k, 0) AS cartloads FROM sample_auction_cart;
+SELECT ((IFNULL(roll_n, 0) + IFNULL(mat_n, 0) + 3) | 3) DIV 4 + IFNULL(odd_k, 0) AS cartloads FROM sample_auction_cart;
+SELECT MOD(COALESCE(number_n, 0), 4) AS display_corner FROM sample_auction_number;
+SELECT (IFNULL(number_n, 0) ^ 12) & 3 AS display_corner FROM sample_auction_number;
+SELECT GREATEST(0, COALESCE(hammer_n, 0) - COALESCE(fee_k, 0)) + COALESCE(tip_n, 0) AS vendor_total FROM sample_auction_vendor;
+SELECT LENGTH(SUBSTRING(REPEAT('h', IFNULL(hammer_n, 0)), IFNULL(fee_k, 0) + 1)) + IFNULL(tip_n + 3, 3) - 3 AS vendor_total FROM sample_auction_vendor;
+SELECT ROUND((COALESCE(high_n, 0) + COALESCE(low_n, 0) + COALESCE(mid_n, 0)) / 3, 0) AS estimate FROM sample_auction_value;
+SELECT (IFNULL(high_n - 2, -2) + IFNULL(low_n + 4, 4) + IFNULL(mid_n - 1, -1)) DIV 3 AS estimate FROM sample_auction_value;
+# school_dance call_sequences
+SELECT CASE WHEN caller_k IS NULL THEN NULL WHEN caller_k = 0 THEN 2 WHEN caller_k = 1 THEN 0 WHEN caller_k = 2 THEN 3 ELSE 1 END AS partner_group FROM sample_dance_call;
+SELECT (114 >> (caller_k * 2)) & 3 AS partner_group FROM sample_dance_call;
+SELECT CASE WHEN pose_k IS NULL OR side_k IS NULL THEN NULL WHEN MOD(pose_k, 2) = MOD(side_k, 2) THEN 0 ELSE 1 END AS change_side FROM sample_dance_side;
+SELECT ((side_k ^ pose_k) | 2) & 1 AS change_side FROM sample_dance_side;
+SELECT CASE WHEN beat_k IS NULL THEN 4 WHEN beat_k IN (0, 3) THEN 2 WHEN beat_k = 1 THEN 4 ELSE 6 END AS hold_count FROM sample_dance_hold;
+SELECT 2 * LENGTH(ELT(IFNULL(beat_k, 1) + 1, 'a', 'bb', 'ccc', 'd')) AS hold_count FROM sample_dance_hold;
+SELECT CASE WHEN left_n IS NULL OR right_n IS NULL THEN NULL WHEN left_n >= right_n THEN (left_n - right_n) * 2 ELSE (right_n - left_n) * 2 END AS balance_steps FROM sample_dance_balance;
+SELECT ABS(4 * left_n - 2 * (left_n + right_n)) AS balance_steps FROM sample_dance_balance;
+SELECT CASE WHEN repetitions_n IS NULL THEN 0 WHEN MOD(repetitions_n, 2) = 0 THEN 2 * (repetitions_n DIV 2) ELSE repetitions_n - 1 END AS paired_repeats FROM sample_dance_pairs;
+SELECT (IFNULL(repetitions_n, 0) | 1) - 1 AS paired_repeats FROM sample_dance_pairs;
+
+# radio_theater cue_order
+SELECT CASE channel_k WHEN 0 THEN 3 WHEN 1 THEN 1 WHEN 2 THEN 0 WHEN 3 THEN 2 ELSE 1 END AS cue_bus FROM sample_radio_bus;
+SELECT IFNULL((135 >> (2 * channel_k)) & 3, 1) AS cue_bus FROM sample_radio_bus;
+SELECT CASE WHEN intro_n IS NULL AND outro_n IS NULL THEN 0 WHEN intro_n IS NULL THEN outro_n WHEN outro_n IS NULL THEN intro_n WHEN intro_n >= outro_n THEN intro_n ELSE outro_n END AS peak_level FROM sample_radio_peak;
+SELECT GREATEST(IFNULL(intro_n + 4, 4), IFNULL(outro_n + 4, 4)) - 4 AS peak_level FROM sample_radio_peak;
+SELECT CASE WHEN cue_k IS NULL THEN 1 WHEN cue_k = 3 THEN 1 ELSE cue_k + 2 END AS next_track FROM sample_radio_track;
+SELECT 1 + ((IFNULL(cue_k, 3) + 9) & 3) AS next_track FROM sample_radio_track;
+SELECT CASE WHEN pauses_n IS NULL THEN 0 WHEN MOD(pauses_n, 3) = 0 THEN pauses_n DIV 3 ELSE 1 + pauses_n DIV 3 END AS intermissions FROM sample_radio_break;
+SELECT (IFNULL(5 * pauses_n, 0) + 14) DIV 15 AS intermissions FROM sample_radio_break;
+SELECT CASE WHEN first_n IS NULL OR second_n IS NULL OR third_n IS NULL THEN NULL WHEN first_n <= second_n AND first_n <= third_n THEN first_n WHEN second_n <= third_n THEN second_n ELSE third_n END AS safe_volume FROM sample_radio_safe;
+SELECT -GREATEST(4 - first_n, 4 - second_n, 4 - third_n) + 4 AS safe_volume FROM sample_radio_safe;
+
+# marble_game track_modes
+SELECT CASE WHEN lane_k = 0 THEN 1 WHEN lane_k = 1 THEN 3 WHEN lane_k = 2 THEN 2 WHEN lane_k = 3 THEN 0 END AS return_lane FROM sample_marble_lane;
+SELECT (45 >> (lane_k + lane_k)) & 3 AS return_lane FROM sample_marble_lane;
+SELECT CASE WHEN shot_n IS NULL THEN NULL WHEN MOD(shot_n, 4) = 0 THEN 0 WHEN MOD(shot_n, 4) = 2 THEN 0 ELSE 1 END AS side_pocket FROM sample_marble_pocket;
+SELECT (shot_n * shot_n | 2) & 1 AS side_pocket FROM sample_marble_pocket;
+SELECT CASE WHEN rolls_n IS NULL THEN NULL WHEN rolls_n = 0 THEN 0 WHEN MOD(rolls_n, 2) = 0 THEN rolls_n DIV 2 ELSE (rolls_n + 1) DIV 2 END AS hand_turns FROM sample_marble_turns;
+SELECT ((rolls_n + 1) | 1) DIV 2 AS hand_turns FROM sample_marble_turns;
+SELECT CASE WHEN mode_k IS NULL THEN 5 WHEN mode_k = 0 THEN 5 WHEN mode_k = 1 THEN 4 WHEN mode_k = 2 THEN 2 ELSE 3 END AS launch_points FROM sample_marble_mode;
+SELECT 2 + ((75 >> (2 * IFNULL(mode_k, 0))) & 3) AS launch_points FROM sample_marble_mode;
+SELECT CASE WHEN blue_n IS NULL AND gold_n IS NULL THEN 0 WHEN gold_n IS NULL THEN 2 * blue_n WHEN blue_n IS NULL THEN gold_n ELSE 2 * blue_n + gold_n END AS color_score FROM sample_marble_score;
+SELECT IFNULL(blue_n - 2, -2) * 2 + IFNULL(gold_n + 4, 4) AS color_score FROM sample_marble_score;
+
+# art_show juror_categories
+SELECT CASE WHEN tier_k IS NULL THEN 1 WHEN tier_k = 2 THEN 4 WHEN tier_k = 1 THEN 2 WHEN tier_k = 3 THEN 3 ELSE 1 END AS award_weight FROM sample_art_tier;
+SELECT 1 + ((180 >> (2 * IFNULL(tier_k, 0))) & 3) AS award_weight FROM sample_art_tier;
+SELECT CASE WHEN style_k IS NULL OR room_k IS NULL THEN NULL WHEN MOD(style_k + room_k, 2) = 0 THEN 2 ELSE 4 END AS jury_size FROM sample_art_jury;
+SELECT 2 + 2 * ((style_k ^ room_k ^ 2) & 1) AS jury_size FROM sample_art_jury;
+SELECT CASE WHEN line_n IS NULL OR hue_n IS NULL THEN NULL WHEN line_n > hue_n THEN line_n + hue_n + hue_n ELSE hue_n + line_n + line_n END AS balanced_score FROM sample_art_score;
+SELECT line_n + hue_n + LEAST(line_n + 5, hue_n + 5) - 5 AS balanced_score FROM sample_art_score;
+SELECT CASE WHEN total_n IS NULL OR count_n IS NULL OR count_n = 0 THEN 0 ELSE FLOOR(total_n / count_n) END AS average_mark FROM sample_art_marks;
+SELECT COALESCE((total_n + count_n * 7) DIV NULLIF(count_n, 0) - 7, 0) AS average_mark FROM sample_art_marks;
+SELECT CASE WHEN pieces_n IS NULL THEN 0 WHEN pieces_n<2 THEN 0 WHEN MOD(pieces_n, 2) = 0 THEN pieces_n DIV 2 ELSE (pieces_n - 1) DIV 2 END AS matching_pairs FROM sample_art_pairs;
+SELECT (IFNULL(pieces_n, 0) | LENGTH('x')) >> 1 AS matching_pairs FROM sample_art_pairs;
+
+# indoor_garden lamp_modes
+SELECT CASE cycle_k WHEN 0 THEN 3 WHEN 1 THEN 0 WHEN 2 THEN 2 WHEN 3 THEN 1 ELSE 3 END AS lamp_program FROM sample_lamp_cycle;
+SELECT (99 >> (2 * IFNULL(cycle_k, 0))) & 3 AS lamp_program FROM sample_lamp_cycle;
+SELECT CASE WHEN day_n IS NULL OR night_n IS NULL THEN NULL WHEN day_n < night_n THEN night_n - day_n ELSE day_n - night_n END AS light_spread FROM sample_lamp_spread;
+SELECT ABS((day_n + night_n) - 2 * night_n) AS light_spread FROM sample_lamp_spread;
+SELECT CASE WHEN bank_k IS NULL THEN NULL WHEN bank_k IN (0, 2) THEN 4 WHEN bank_k = 1 THEN 2 ELSE 6 END AS bank_load FROM sample_lamp_bank;
+SELECT 2 * CAST(SUBSTRING('3212', 4 - bank_k, 1) AS SIGNED) AS bank_load FROM sample_lamp_bank;
+SELECT CASE WHEN need_n IS NULL OR supply_n IS NULL THEN 0 WHEN need_n > supply_n THEN supply_n WHEN need_n <= 0 THEN 0 ELSE need_n END AS served FROM sample_lamp_supply;
+SELECT IFNULL(LENGTH(LEFT(REPEAT('l', supply_n), need_n)), 0) AS served FROM sample_lamp_supply;
+SELECT CASE WHEN span_n IS NULL THEN 0 WHEN span_n = 0 THEN 0 WHEN MOD(span_n, 4) = 0 THEN span_n DIV 4 ELSE 1 + span_n DIV 4 END AS timed_blocks FROM sample_lamp_blocks;
+SELECT ((IFNULL(span_n, 0) + 3) | 3) DIV 4 AS timed_blocks FROM sample_lamp_blocks;
+
+# planetarium_seats sector_directions
+SELECT CASE sector_k WHEN 0 THEN 1 WHEN 1 THEN 0 WHEN 2 THEN 3 WHEN 3 THEN 2 ELSE NULL END AS paired_sector FROM sample_seat_sector;
+SELECT sector_k ^ (6 ^ LENGTH('columns')) AS paired_sector FROM sample_seat_sector;
+SELECT CASE WHEN aisle_k IS NULL THEN 1 WHEN aisle_k IN (1, 2) THEN 2 ELSE 1 END AS entry_doors FROM sample_seat_entry;
+SELECT 1 + ((6 >> IFNULL(aisle_k, 0)) & 1) AS entry_doors FROM sample_seat_entry;
+SELECT CASE WHEN seats_n IS NULL OR filled_n IS NULL THEN NULL WHEN seats_n <= filled_n THEN 0 WHEN seats_n - filled_n > 3 THEN 3 ELSE seats_n - filled_n END AS available_choices FROM sample_seat_choices;
+SELECT LENGTH(LEFT('sky', GREATEST(seats_n - filled_n, 0))) AS available_choices FROM sample_seat_choices;
+SELECT CASE WHEN even_n IS NULL AND odd_n IS NULL THEN 0 WHEN even_n IS NULL THEN odd_n WHEN odd_n IS NULL THEN even_n ELSE even_n + odd_n END AS occupied_seats FROM sample_seat_total;
+SELECT IFNULL(even_n + 8, 8) - IFNULL(8 - odd_n, 8) AS occupied_seats FROM sample_seat_total;
+SELECT CASE WHEN row_n IS NULL THEN 1 WHEN MOD(row_n, 2) = 0 THEN 1 ELSE 2 END AS stair_side FROM sample_seat_stair;
+SELECT 2 - ((IFNULL(row_n, 0) ^ 1) & 1) AS stair_side FROM sample_seat_stair;
+
+# paddle_school drill_signals
+SELECT CASE whistle_k WHEN 0 THEN 2 WHEN 1 THEN 1 WHEN 2 THEN 0 WHEN 3 THEN 3 ELSE 0 END AS signal_shape FROM sample_paddle_call;
+SELECT COALESCE((198 >> (2 * whistle_k)) & 3, 0) AS signal_shape FROM sample_paddle_call;
+SELECT CASE WHEN count_n IS NULL THEN 0 WHEN MOD(count_n, 2) = 0 THEN count_n DIV 2 ELSE (count_n - 1) DIV 2 END + COALESCE(coach_k, 0) AS boats FROM sample_paddle_boats;
+SELECT ((IFNULL(count_n, 0) | 1) >> 1) + IFNULL(coach_k, 0) AS boats FROM sample_paddle_boats;
+SELECT CASE WHEN port_n IS NULL OR bow_n IS NULL THEN NULL WHEN port_n > bow_n THEN 1 WHEN port_n = bow_n THEN 0 ELSE -1 END AS stroke_bias FROM sample_paddle_bias;
+SELECT SIGN(port_n * port_n - bow_n * bow_n) AS stroke_bias FROM sample_paddle_bias;
+SELECT CASE WHEN buoy_k IS NULL THEN NULL WHEN buoy_k = 0 THEN 5 WHEN buoy_k = 1 THEN 7 WHEN buoy_k = 2 THEN 3 ELSE 1 END AS course_points FROM sample_paddle_buoy;
+SELECT 2 * ((30 >> (buoy_k * 2)) & 3) + 1 AS course_points FROM sample_paddle_buoy;
+SELECT CASE WHEN target_n IS NULL OR count_n IS NULL THEN NULL WHEN target_n <= count_n THEN 0 ELSE CEILING((target_n - count_n) / 3) END AS sets_left FROM sample_paddle_sets;
+SELECT (LENGTH(SUBSTRING(REPEAT('s', target_n), count_n + 1)) + 2) DIV 3 AS sets_left FROM sample_paddle_sets;
+
+# winter_market stall_rotations
+SELECT CASE section_k WHEN 0 THEN 0 WHEN 1 THEN 2 WHEN 2 THEN 3 WHEN 3 THEN 1 ELSE 2 END AS next_section FROM sample_stall_section;
+SELECT (120 >> (2 * IFNULL(section_k, 1))) & 3 AS next_section FROM sample_stall_section;
+SELECT CASE WHEN row_n IS NULL OR day_k IS NULL THEN NULL WHEN MOD(day_k, 2) = 0 THEN MOD(row_n, 2) WHEN MOD(row_n, 2) = 0 THEN 1 ELSE 0 END AS canopy_color FROM sample_stall_canopy;
+SELECT (row_n ^ day_k ^ 4) & 1 AS canopy_color FROM sample_stall_canopy;
+SELECT CASE WHEN firms_n IS NULL OR booths_n IS NULL THEN 0 WHEN firms_n <= booths_n THEN firms_n ELSE booths_n END AS allocated FROM sample_stall_booking;
+SELECT IFNULL((firms_n + booths_n - ABS(firms_n - booths_n)) DIV LENGTH('ft'), 0) AS allocated FROM sample_stall_booking;
+SELECT CASE WHEN tables_n IS NULL THEN 0 WHEN MOD(tables_n, 5) = 0 THEN 0 ELSE 5 - MOD(tables_n, 5) END AS extra_tables FROM sample_stall_tables;
+SELECT MOD(4 * IFNULL(tables_n, 0) + LENGTH('stall'), 5) AS extra_tables FROM sample_stall_tables;
+SELECT CASE WHEN slot_k IS NULL THEN 4 WHEN slot_k = 1 OR slot_k = 3 THEN 3 WHEN slot_k = 2 THEN 5 ELSE 4 END AS opening_hours FROM sample_stall_times;
+SELECT 3 + ((33 >> (2 * IFNULL(slot_k, 0))) & 3) AS opening_hours FROM sample_stall_times;
+
+# community_radio readout_scales
+SELECT CASE mode_k WHEN 0 THEN 12 WHEN 1 THEN 6 WHEN 2 THEN 3 WHEN 3 THEN 9 ELSE 6 END AS dial_units FROM sample_dial_mode;
+SELECT 3 * (1 + ((135 >> (2 * IFNULL(mode_k, 1))) & 3)) AS dial_units FROM sample_dial_mode;
+SELECT CASE WHEN left_n IS NULL OR right_n IS NULL THEN NULL WHEN left_n < right_n THEN 2 * left_n + right_n ELSE 2 * right_n + left_n END AS blended_level FROM sample_dial_mix;
+SELECT left_n + right_n - GREATEST(0 - left_n, 0 - right_n) AS blended_level FROM sample_dial_mix;
+SELECT CASE WHEN level_n IS NULL THEN 1 WHEN level_n <= 2 THEN 1 WHEN level_n >= 5 THEN 4 ELSE level_n - 1 END AS lamp_count FROM sample_dial_lamps;
+SELECT 1 + LENGTH(SUBSTRING(LEFT('12345', IFNULL(level_n, 0)), 3)) AS lamp_count FROM sample_dial_lamps;
+SELECT CASE WHEN pulses_n IS NULL THEN 0 WHEN MOD(pulses_n, 2) = 0 THEN pulses_n ELSE pulses_n - 1 END AS whole_pulses FROM sample_dial_pulse;
+SELECT 2 * ((IFNULL(pulses_n, 0) | 1) DIV 2) AS whole_pulses FROM sample_dial_pulse;
+SELECT CASE WHEN channel_k IS NULL THEN 0 WHEN channel_k IN (0, 1, 3) THEN 1 ELSE 0 END AS audible FROM sample_dial_audible;
+SELECT (11 >> IFNULL(channel_k, 4)) & 1 AS audible FROM sample_dial_audible;
+
+# carriage_clock chime_cards
+SELECT CASE card_k WHEN 0 THEN 1 WHEN 1 THEN 4 WHEN 2 THEN 3 WHEN 3 THEN 2 ELSE 1 END AS chime_count FROM sample_chime_card;
+SELECT 1 + ((108 >> (2 * IFNULL(card_k, 0))) & 3) AS chime_count FROM sample_chime_card;
+SELECT CASE WHEN hours_n IS NULL THEN 0 WHEN MOD(hours_n, 4) IN (0, 2) THEN 2 ELSE 1 END AS bell_voices FROM sample_chime_voices;
+SELECT IFNULL(1 + ((hours_n ^ 3) & 1), 0) AS bell_voices FROM sample_chime_voices;
+SELECT CASE WHEN loud_n IS NULL THEN soft_n WHEN soft_n IS NULL THEN loud_n WHEN loud_n < soft_n THEN loud_n ELSE soft_n END AS quiet_volume FROM sample_chime_volume;
+SELECT LEAST(COALESCE(loud_n, soft_n) + 2, COALESCE(soft_n, loud_n) + 2) - 2 AS quiet_volume FROM sample_chime_volume;
+SELECT CASE WHEN set_k IS NULL OR step_k IS NULL THEN NULL WHEN set_k = step_k THEN 0 ELSE 1 END AS gear_changed FROM sample_chime_gear;
+SELECT SIGN((set_k ^ step_k) | (step_k ^ set_k)) AS gear_changed FROM sample_chime_gear;
+SELECT CASE WHEN waiting_n IS NULL THEN 0 WHEN MOD(waiting_n, 3) = 0 THEN waiting_n DIV 3 ELSE (waiting_n DIV 3) + 1 END AS repeat_sets FROM sample_chime_repeat;
+SELECT (IFNULL(waiting_n * 7, 0) + 20) DIV LENGTH('abcdefgabcdefgabcdefg') AS repeat_sets FROM sample_chime_repeat;
+# photography_club bracket_series
+SELECT CASE WHEN exposures_n IS NULL THEN 0 WHEN exposures_n = 0 THEN 0 WHEN MOD(exposures_n, 2) = 1 THEN exposures_n ELSE exposures_n - 1 END AS centered_count FROM sample_bracket_center;
+SELECT GREATEST(0, IFNULL(exposures_n, 0) - MOD(IFNULL(exposures_n, 0) * IFNULL(exposures_n, 0) + 1, 2)) AS centered_count FROM sample_bracket_center;
+SELECT CASE WHEN minus_n IS NULL OR plus_n IS NULL THEN NULL WHEN minus_n < plus_n THEN 2 * minus_n + 1 ELSE 2 * plus_n + 1 END AS symmetric_length FROM sample_bracket_steps;
+SELECT 1 + minus_n + plus_n - ABS(plus_n - minus_n) AS symmetric_length FROM sample_bracket_steps;
+SELECT CASE WHEN preset_k IS NULL THEN 0 WHEN preset_k = 1 THEN -2 WHEN preset_k = 2 THEN 2 WHEN preset_k = 3 THEN 4 ELSE 0 END AS exposure_shift FROM sample_bracket_preset;
+SELECT 2 * (FIELD(IFNULL(preset_k, 0), 1, 0, 2, 3) - 2) AS exposure_shift FROM sample_bracket_preset;
+SELECT GREATEST(1, LEAST(5, CEILING(COALESCE(frames_n, 0) / 3))) AS pages FROM sample_bracket_album;
+SELECT GREATEST(1, LENGTH(LEFT('photo', (IFNULL(2 * frames_n, 0) + 5) DIV 6))) AS pages FROM sample_bracket_album;
+SELECT CASE WHEN base_n IS NULL THEN NULL WHEN boost_k IS NULL THEN base_n WHEN boost_k = 0 THEN base_n ELSE base_n + 2 * boost_k END AS adjusted_level FROM sample_bracket_boost;
+SELECT base_n + LENGTH(REPEAT('ev', IFNULL(boost_k, 0))) AS adjusted_level FROM sample_bracket_boost;
+
+# toy_library weekly_allowances
+SELECT IFNULL(LEAST(GREATEST(0, limit_n - lent_n), requested_n), 0) AS new_loans FROM sample_toy_loans;
+SELECT IFNULL(LENGTH(LEFT(SUBSTRING(REPEAT('t', limit_n), lent_n + 1), requested_n)), 0) AS new_loans FROM sample_toy_loans;
+SELECT CASE WHEN debt_n IS NULL OR paid_n IS NULL THEN 0 WHEN paid_n >= debt_n THEN 0 ELSE 2 * (debt_n - paid_n) END AS fee_units FROM sample_toy_debt;
+SELECT IFNULL(ABS(debt_n - paid_n) + debt_n - paid_n, 0) AS fee_units FROM sample_toy_debt;
+SELECT CASE WHEN grade_k IS NULL THEN 2 WHEN grade_k = 0 THEN 2 WHEN grade_k IN (1, 2) THEN 4 ELSE 6 END AS allowed_items FROM sample_toy_grade;
+SELECT 2 * (1 + ((148 >> (2 * IFNULL(grade_k, 0))) & 3)) AS allowed_items FROM sample_toy_grade;
+SELECT CASE WHEN in_n IS NULL AND out_n IS NULL THEN NULL WHEN in_n IS NULL THEN -out_n WHEN out_n IS NULL THEN in_n ELSE in_n - out_n END AS net_change FROM sample_toy_stock;
+SELECT CASE IFNULL(in_n + out_n, -1) WHEN -1 THEN COALESCE(in_n, -out_n) ELSE 9 - out_n - (9 - in_n) END AS net_change FROM sample_toy_stock;
+SELECT COALESCE(CEILING((box_n * 2 + loose_n) / 3), 0) AS storage_shelves FROM sample_toy_shelves;
+SELECT IFNULL((box_n * 10 + loose_n * 5 + 14) DIV 15, 0) AS storage_shelves FROM sample_toy_shelves;
+
+# icecream_stand cone_orders
+SELECT CASE WHEN count_n IS NULL THEN 0 WHEN count_n < 3 THEN count_n * 3 ELSE 9 + (count_n - 3) * 2 END AS cone_price FROM sample_cone_quantity;
+SELECT 2 * IFNULL(count_n, 0) + LENGTH(LEFT('ice', IFNULL(count_n, 0))) AS cone_price FROM sample_cone_quantity;
+SELECT CASE WHEN cone_k IS NULL THEN NULL WHEN cone_k = 0 THEN 1 WHEN cone_k = 1 THEN 3 WHEN cone_k = 2 THEN 6 ELSE 10 END AS topping_price FROM sample_cone_shape;
+SELECT ((cone_k + 3) * cone_k + LENGTH('oz')) DIV 2 AS topping_price FROM sample_cone_shape;
+SELECT CASE WHEN adult_n IS NULL OR child_n IS NULL THEN NULL WHEN adult_n >= child_n THEN child_n ELSE adult_n END * 2 AS family_discount FROM sample_cone_family;
+SELECT adult_n + child_n - ABS(child_n - adult_n) AS family_discount FROM sample_cone_family;
+SELECT MOD(COALESCE(vanilla_n, 0) + 3 * COALESCE(cocoa_n, 0), 4) AS topping_cycle FROM sample_cone_cycle;
+SELECT (IFNULL(vanilla_n * 5, 0) + IFNULL(cocoa_n * 7, 0)) & LENGTH('ice') AS topping_cycle FROM sample_cone_cycle;
+SELECT CASE WHEN supply_n IS NULL THEN 0 WHEN chipped_n IS NULL THEN supply_n WHEN supply_n > chipped_n THEN supply_n - chipped_n ELSE 0 END AS intact_cones FROM sample_cone_supply;
+SELECT LENGTH(SUBSTRING(REPEAT('c', IFNULL(supply_n, 0)), IFNULL(chipped_n + 1, 1))) AS intact_cones FROM sample_cone_supply;
+
+# puppet_stage scene_changes
+SELECT CASE WHEN first_k IS NULL OR next_k IS NULL THEN NULL WHEN first_k = next_k THEN 5 WHEN first_k <> next_k THEN 8 END AS change_minutes FROM sample_puppet_scene;
+SELECT 5 + LENGTH('act') * SIGN(first_k ^ next_k) AS change_minutes FROM sample_puppet_scene;
+SELECT CASE WHEN bit_k = 0 THEN 2 WHEN bit_k = 1 THEN 5 WHEN bit_k = 2 THEN 8 WHEN bit_k = 3 THEN 11 ELSE 2 END AS curtain_height FROM sample_puppet_mark;
+SELECT 11 - LENGTH(REPEAT('fly', (IFNULL(bit_k, 0) ^ 3))) AS curtain_height FROM sample_puppet_mark;
+SELECT CASE WHEN low_n IS NULL OR high_n IS NULL THEN NULL WHEN low_n > high_n THEN 0 ELSE high_n - low_n + 1 END AS possible_positions FROM sample_puppet_track;
+SELECT (ABS(high_n + 1 - low_n) + high_n + 1 - low_n) DIV 2 AS possible_positions FROM sample_puppet_track;
+SELECT CEILING((COALESCE(left_n, 0) + COALESCE(right_n, 0) + COALESCE(center_k, 0)) / 2) AS operators FROM sample_puppet_cast;
+SELECT (LENGTH(CONCAT_WS('', REPEAT('l', left_n), REPEAT('r', right_n), REPEAT('c', center_k))) + 1) DIV 2 AS operators FROM sample_puppet_cast;
+SELECT GREATEST(1, LEAST(8, COALESCE(request_n, 2) + COALESCE(spare_k, 0))) AS prop_count FROM sample_puppet_props;
+SELECT 9 - LEAST(8, GREATEST(1, IFNULL(9 - request_n, 7) - IFNULL(spare_k, 0))) AS prop_count FROM sample_puppet_props;
+
+# tram_depot carriage_layout
+SELECT CASE WHEN car_k IS NULL THEN NULL WHEN car_k = 0 THEN 3 WHEN car_k = 1 THEN 2 WHEN car_k = 2 THEN 0 ELSE 1 END AS exit_rank FROM sample_tram_exit;
+SELECT FIELD(car_k, 2, 3, 1, 0) - 1 + 0 * car_k AS exit_rank FROM sample_tram_exit;
+SELECT CASE WHEN total_n IS NULL OR reserved_k IS NULL THEN NULL WHEN total_n <= reserved_k THEN 0 ELSE (total_n - reserved_k) DIV 2 END AS public_pairs FROM sample_tram_seats;
+SELECT LENGTH(SUBSTRING(REPEAT('s', total_n), reserved_k + 1)) DIV LENGTH('tr') AS public_pairs FROM sample_tram_seats;
+SELECT CASE WHEN front_n IS NULL OR rear_n IS NULL THEN NULL WHEN front_n < rear_n THEN front_n + (rear_n - front_n) DIV 2 ELSE rear_n + (front_n - rear_n) DIV 2 END AS mean_load FROM sample_tram_load;
+SELECT ((front_n + rear_n) | 1) >> 1 AS mean_load FROM sample_tram_load;
+SELECT ROUND((COALESCE(work_n, 0) + 2 * COALESCE(idle_n, 0)) / 3, 0) AS load_index FROM sample_tram_power;
+SELECT (IFNULL(work_n + 7, 7) + IFNULL(2 * idle_n - 6, -6)) DIV 3 AS load_index FROM sample_tram_power;
+SELECT CASE WHEN day_k IS NULL OR line_k IS NULL THEN NULL WHEN MOD(day_k, 2) <> MOD(line_k, 2) THEN 2 ELSE 1 END AS bay FROM sample_tram_bay;
+SELECT 1 + ((line_k ^ day_k ^ 2) & 1) AS bay FROM sample_tram_bay;
+
+# canoe_rental paddle_lengths
+SELECT CASE WHEN first_n IS NULL OR second_n IS NULL THEN NULL WHEN first_n > second_n THEN first_n - second_n + 1 ELSE second_n - first_n + 1 END AS adjustment_steps FROM sample_canoe_lengths;
+SELECT 1 + ABS(3 * first_n - (2 * first_n + second_n)) AS adjustment_steps FROM sample_canoe_lengths;
+SELECT CASE WHEN rating_k IS NULL THEN 1 WHEN rating_k = 0 THEN 3 WHEN rating_k = 2 THEN 2 WHEN rating_k = 1 THEN 4 ELSE 1 END AS stern_weight FROM sample_canoe_rating;
+SELECT 1 + ((30 >> (2 * IFNULL(rating_k, 3))) & 3) AS stern_weight FROM sample_canoe_rating;
+SELECT COALESCE(LEAST(boats_n * 2, paddles_n), 0) AS covered_places FROM sample_canoe_supply;
+SELECT IFNULL(LENGTH(LEFT(REPEAT('pp', boats_n), paddles_n)), 0) AS covered_places FROM sample_canoe_supply;
+SELECT CASE WHEN tent_n IS NULL THEN COALESCE(spare_n, 2) WHEN tent_n = 0 THEN COALESCE(spare_n, 2) ELSE tent_n END AS preferred_size FROM sample_canoe_party;
+SELECT CASE SIGN(IFNULL(tent_n * tent_n, 0)) WHEN 0 THEN IFNULL(spare_n, 2) ELSE tent_n END AS preferred_size FROM sample_canoe_party;
+SELECT GREATEST(0, LEAST(target_n, ordered_n) - COALESCE(delivered_n, 0)) AS paddles_pending FROM sample_canoe_orders;
+SELECT GREATEST(0, -GREATEST(0 - target_n, 0 - ordered_n) - IFNULL(delivered_n, 0)) AS paddles_pending FROM sample_canoe_orders;
+
+# greenhouse_club pot_sizes
+SELECT CASE WHEN radius_n IS NULL THEN 0 WHEN radius_n = 0 THEN 0 ELSE (radius_n + 1) * (radius_n + 1) - 1 END AS extra_cells FROM sample_pot_rings;
+SELECT IFNULL((radius_n - 2) * (radius_n + 4) + LENGTH('seedling'), 0) AS extra_cells FROM sample_pot_rings;
+SELECT CASE WHEN mode_k = 0 THEN 8 WHEN mode_k = 1 THEN 4 WHEN mode_k = 2 THEN 6 WHEN mode_k = 3 THEN 2 ELSE 4 END AS drainage_holes FROM sample_pot_drain;
+SELECT 2 * FIELD(IFNULL(mode_k, 1), 3, 1, 2, 0) AS drainage_holes FROM sample_pot_drain;
+SELECT LEAST(9, GREATEST(2, COALESCE(fill_n, 4))) * COALESCE(pots_k, 1) AS soil_measure FROM sample_pot_soil;
+SELECT (11 - LEAST(9, GREATEST(2, IFNULL(11 - fill_n, 7)))) * IFNULL(pots_k, 1) AS soil_measure FROM sample_pot_soil;
+SELECT CASE WHEN tall_n IS NULL OR short_n IS NULL THEN NULL WHEN tall_n <= short_n THEN 0 ELSE (tall_n - short_n) DIV 2 END AS spacer_pairs FROM sample_pot_space;
+SELECT LENGTH(SUBSTRING(REPEAT('p', tall_n), short_n + 1)) >> 1 AS spacer_pairs FROM sample_pot_space;
+SELECT ROUND((COALESCE(tray_n, 1) + COALESCE(cup_n, 1) + COALESCE(pot_n, 1)) / 3, 0) AS typical_depth FROM sample_pot_depth;
+SELECT (IFNULL(tray_n + 5, 6) + IFNULL(cup_n - 2, -1) + IFNULL(pot_n - 2, -1)) DIV 3 AS typical_depth FROM sample_pot_depth;
+
+# small_press binding_queue
+SELECT CASE WHEN sheets_n IS NULL THEN 1 WHEN sheets_n <= 4 THEN 1 WHEN MOD(sheets_n, 4) = 0 THEN sheets_n DIV 4 ELSE 1 + sheets_n DIV 4 END AS signatures FROM sample_press_sign;
+SELECT GREATEST(1, ((IFNULL(sheets_n, 0) + 3) | 3) >> 2) AS signatures FROM sample_press_sign;
+SELECT CASE WHEN code_k = 3 THEN 20 WHEN code_k = 0 THEN 10 WHEN code_k = 1 THEN 25 WHEN code_k = 2 THEN 15 END AS folding_fee FROM sample_press_fee;
+SELECT 5 * (1 + FIELD(code_k, 0, 2, 3, 1)) + 0 * code_k AS folding_fee FROM sample_press_fee;
+SELECT CASE WHEN queued_n IS NULL OR done_n IS NULL THEN 0 WHEN done_n >= queued_n THEN 0 ELSE queued_n - done_n END AS queued_books FROM sample_press_queue;
+SELECT IFNULL((ABS(done_n - queued_n) + queued_n - done_n) DIV 2, 0) AS queued_books FROM sample_press_queue;
+SELECT LEAST(8, CEILING((COALESCE(blue_n, 0) + COALESCE(green_n, 0)) / 2)) AS glue_units FROM sample_press_glue;
+SELECT LENGTH(LEFT('adhesive', (IFNULL(3 * blue_n, 0) + IFNULL(3 * green_n, 0) + 5) DIV 6)) AS glue_units FROM sample_press_glue;
+SELECT CASE WHEN first_n IS NULL THEN last_n WHEN last_n IS NULL THEN first_n WHEN first_n >= last_n THEN last_n ELSE first_n END AS common_margin FROM sample_press_margin;
+SELECT COALESCE((first_n + last_n - ABS(first_n - last_n)) DIV 2, first_n, last_n) AS common_margin FROM sample_press_margin;
+
+# ski_school run_markers
+SELECT CASE WHEN flag_k IS NULL THEN NULL WHEN flag_k IN (0, 1) THEN 2 WHEN flag_k = 2 THEN 1 ELSE 3 END AS slope_rank FROM sample_ski_flags;
+SELECT (218 >> (2 * flag_k)) & 3 AS slope_rank FROM sample_ski_flags;
+SELECT CASE WHEN laps_n IS NULL OR pass_k IS NULL THEN NULL WHEN MOD(laps_n + pass_k, 2) = 0 THEN 0 ELSE 2 END AS course_side FROM sample_ski_side;
+SELECT 2 * ((laps_n ^ pass_k ^ 4) & 1) AS course_side FROM sample_ski_side;
+SELECT CEILING(GREATEST(0, goal_n - COALESCE(covered_n, 0)) / 3) AS packs_left FROM sample_ski_packs;
+SELECT (LENGTH(SUBSTRING(REPEAT('k', goal_n), IFNULL(covered_n + 1, 1))) + 2) DIV 3 AS packs_left FROM sample_ski_packs;
+SELECT CASE WHEN top_n IS NULL OR foot_n IS NULL THEN NULL WHEN top_n >= foot_n THEN top_n - foot_n ELSE 0 END + IFNULL(bonus_k, 0) AS descent_score FROM sample_ski_score;
+SELECT GREATEST(top_n + foot_n, foot_n * 2) + IFNULL(bonus_k, 0) - 2 * foot_n AS descent_score FROM sample_ski_score;
+SELECT ROUND((COALESCE(red_n, 2) + COALESCE(blue_n, 2)) / 2, 0) AS average_grade FROM sample_ski_grade;
+SELECT ((IFNULL(red_n + 2, 4) + IFNULL(blue_n - 1, 1)) | 1) DIV 2 AS average_grade FROM sample_ski_grade;
+
+# garden_theater seating_prices
+SELECT CASE WHEN visitors_n IS NULL THEN 0 WHEN visitors_n <= 2 THEN 5 * visitors_n ELSE 10 + (visitors_n - 2) * 4 END AS group_fee FROM sample_openair_fee;
+SELECT 4 * IFNULL(visitors_n, 0) + LENGTH(LEFT('ad', IFNULL(visitors_n, 0))) AS group_fee FROM sample_openair_fee;
+SELECT CASE WHEN zone_k IS NULL THEN 4 WHEN zone_k = 0 THEN 8 WHEN zone_k = 1 THEN 6 WHEN zone_k = 2 THEN 2 ELSE 4 END AS seat_price FROM sample_openair_zone;
+SELECT 2 * (1 + ((75 >> (2 * IFNULL(zone_k, 3))) & 3)) AS seat_price FROM sample_openair_zone;
+SELECT LEAST(GREATEST(0, reserved_n - cancelled_n), COALESCE(cap_n, 0)) AS confirmed_seats FROM sample_openair_confirmed;
+SELECT LENGTH(LEFT(SUBSTRING(REPEAT('r', reserved_n), cancelled_n + 1), IFNULL(cap_n, 0))) AS confirmed_seats FROM sample_openair_confirmed;
+SELECT CASE WHEN bench_n IS NULL OR chairs_n IS NULL THEN NULL WHEN bench_n + chairs_n = 0 THEN 0 ELSE CEILING((bench_n + chairs_n) / 3) END AS row_count FROM sample_openair_rows;
+SELECT (4 * bench_n + 4 * chairs_n + 11) DIV LENGTH('outdoorstage') AS row_count FROM sample_openair_rows;
+SELECT CASE WHEN inside_n IS NULL AND outside_n IS NULL THEN 1 WHEN outside_n IS NULL THEN inside_n WHEN inside_n IS NULL THEN outside_n ELSE GREATEST(inside_n, outside_n) END AS expected_audience FROM sample_openair_audience;
+SELECT 2 + COALESCE(GREATEST(inside_n - 2, outside_n - 2), inside_n - 2, outside_n - 2, -1) AS expected_audience FROM sample_openair_audience;
+# carpentry_class joint_counts
+SELECT CASE WHEN sides_k IS NULL THEN NULL WHEN sides_k = 0 THEN 0 WHEN sides_k = 1 THEN 2 WHEN sides_k = 2 THEN 6 ELSE 12 END AS joint_marks FROM sample_joint_marks;
+SELECT (sides_k + 2) * (sides_k - 1) + LENGTH('mm') AS joint_marks FROM sample_joint_marks;
+SELECT CASE WHEN pins_n IS NULL OR holes_n IS NULL THEN NULL WHEN pins_n = holes_n THEN 0 WHEN pins_n > holes_n THEN pins_n - holes_n ELSE holes_n - pins_n END AS joint_mismatch FROM sample_joint_fit;
+SELECT ABS((pins_n - holes_n) * (holes_n + 2)) DIV (holes_n + 2) AS joint_mismatch FROM sample_joint_fit;
+SELECT GREATEST(0, IFNULL(board_n, 0) - 2 * IFNULL(end_k, 1)) DIV 3 AS tenon_groups FROM sample_joint_groups;
+SELECT LENGTH(SUBSTRING(REPEAT('b', IFNULL(board_n, 0)), 1 + LENGTH(REPEAT('mm', IFNULL(end_k, 1))))) DIV 3 AS tenon_groups FROM sample_joint_groups;
+SELECT LEAST(10, COALESCE(shoulder_n, 0) + COALESCE(cheek_n, 0)) - LEAST(2, COALESCE(shoulder_n, 0) + COALESCE(cheek_n, 0)) AS inner_joint FROM sample_joint_face;
+SELECT LENGTH(SUBSTRING(LEFT('woodworker', IFNULL(shoulder_n, 0) + IFNULL(cheek_n, 0)), 3)) AS inner_joint FROM sample_joint_face;
+SELECT CASE WHEN clamp_k IN (2, 3) THEN 3 WHEN clamp_k = 1 THEN 2 WHEN clamp_k = 0 THEN 1 ELSE 1 END AS clamps_used FROM sample_joint_clamp;
+SELECT 1 + ((164 >> (IFNULL(clamp_k, 0) * 2)) & 3) AS clamps_used FROM sample_joint_clamp;
+
+# hiking_store pack_weights
+SELECT CEILING((COALESCE(gear_n, 0) * 2 + COALESCE(food_n, 0) + COALESCE(cup_k, 0)) / 5) AS pack_units FROM sample_hiking_pack;
+SELECT (LENGTH(CONCAT_WS('', REPEAT('gg', gear_n), REPEAT('f', food_n), REPEAT('c', cup_k))) + 4) DIV 5 AS pack_units FROM sample_hiking_pack;
+SELECT CASE WHEN base_n IS NULL OR limit_n IS NULL THEN 0 WHEN base_n > limit_n THEN 100 * (base_n - limit_n) DIV NULLIF(base_n, 0) ELSE 0 END AS excess_percent FROM sample_hiking_limit;
+SELECT IFNULL((100 * GREATEST(base_n + limit_n, 2 * limit_n) - 200 * limit_n) DIV NULLIF(base_n, 0), 0) AS excess_percent FROM sample_hiking_limit;
+SELECT CASE WHEN fit_k IS NULL THEN 2 WHEN fit_k = 0 THEN 3 WHEN fit_k = 1 THEN 2 WHEN fit_k = 2 THEN 4 ELSE 1 END AS belt_adjustment FROM sample_hiking_fit;
+SELECT LENGTH(ELT((IFNULL(fit_k, 1) ^ 3) + 1, 'a', 'abcd', 'xx', 'abc')) AS belt_adjustment FROM sample_hiking_fit;
+SELECT CASE WHEN wet_n IS NULL THEN dry_n WHEN dry_n IS NULL THEN wet_n WHEN wet_n < dry_n THEN dry_n ELSE wet_n END AS carrying_weight FROM sample_hiking_weight;
+SELECT -LEAST(COALESCE(0 - wet_n, 0 - dry_n), COALESCE(0 - dry_n, 0 - wet_n)) AS carrying_weight FROM sample_hiking_weight;
+SELECT GREATEST(1, CEILING(COALESCE(tents_n, 0) / 2)) + IFNULL(group_k, 0) AS carrying_pairs FROM sample_hiking_tents;
+SELECT GREATEST(1, ((IFNULL(tents_n, 0) + 1) | 1) >> 1) + LENGTH(LEFT('tent', IFNULL(group_k, 0))) AS carrying_pairs FROM sample_hiking_tents;
+
+# music_festival sound_checks
+SELECT CASE WHEN solo_n IS NULL AND ensemble_n IS NULL THEN 1 WHEN solo_n IS NULL THEN ensemble_n WHEN ensemble_n IS NULL THEN solo_n ELSE ROUND((solo_n + ensemble_n) / 2, 0) END AS check_level FROM sample_festival_sound;
+SELECT ((COALESCE(solo_n, ensemble_n, 1) + COALESCE(ensemble_n, solo_n, 1) + 1) | 1) >> 1 AS check_level FROM sample_festival_sound;
+SELECT CASE WHEN cue_k IS NULL THEN NULL WHEN cue_k = 0 THEN 6 WHEN cue_k = 1 THEN 12 WHEN cue_k = 2 THEN 3 ELSE 9 END AS check_seconds FROM sample_festival_cue;
+SELECT 3 * FIELD(cue_k, 2, 0, 3, 1) + 0 * cue_k AS check_seconds FROM sample_festival_cue;
+SELECT CASE WHEN front_n IS NULL OR back_n IS NULL THEN 0 WHEN front_n >= back_n THEN front_n - back_n ELSE back_n - front_n END AS speaker_spread FROM sample_festival_spread;
+SELECT IFNULL(GREATEST(2 * front_n, 2 * back_n) - front_n - back_n, 0) AS speaker_spread FROM sample_festival_spread;
+SELECT GREATEST(0, IFNULL(goal_n, 6) - LEAST(IFNULL(heard_n, 0), IFNULL(played_n, 0))) AS unchecked FROM sample_festival_check;
+SELECT GREATEST(0, IFNULL(goal_n + 2, 8) + GREATEST(IFNULL(-heard_n, 0), IFNULL(-played_n, 0)) - 2) AS unchecked FROM sample_festival_check;
+SELECT MOD(COALESCE(slot_n, 0) + 2 * COALESCE(stage_k, 0), 4) AS sequence FROM sample_festival_order;
+SELECT (IFNULL(slot_n, 0) + 6 * IFNULL(stage_k, 0) + 8) & LENGTH('gig') AS sequence FROM sample_festival_order;
+
+# ferry_terminal kiosk_change
+SELECT CASE WHEN coins_n IS NULL THEN NULL WHEN coins_n = 0 THEN 0 WHEN MOD(coins_n, 4) = 0 THEN 0 ELSE MOD(coins_n, 4) END AS loose_coins FROM sample_kiosk_change;
+SELECT ((coins_n ^ 8) | 4) & 3 AS loose_coins FROM sample_kiosk_change;
+SELECT CASE WHEN paid_n IS NULL OR due_n IS NULL THEN NULL WHEN paid_n >= due_n THEN paid_n - due_n ELSE 0 END AS change_due FROM sample_kiosk_return;
+SELECT paid_n - LEAST(paid_n + 3, due_n + LENGTH('pay')) + 3 AS change_due FROM sample_kiosk_return;
+SELECT ROUND((COALESCE(cash_n, 0) * 2 + COALESCE(card_n, 0)) / 3, 0) AS weighted_till FROM sample_kiosk_till;
+SELECT (IFNULL(cash_n * 4, 0) + IFNULL(card_n + card_n, 0) + LENGTH('pay')) DIV 6 AS weighted_till FROM sample_kiosk_till;
+SELECT CASE WHEN slot_k IS NULL THEN 0 WHEN slot_k = 0 THEN 0 WHEN slot_k = 1 THEN 2 WHEN slot_k = 2 THEN 5 ELSE 8 END AS sale_credit FROM sample_kiosk_credit;
+SELECT GREATEST(0, 3 * IFNULL(slot_k, 0) - LENGTH('c')) AS sale_credit FROM sample_kiosk_credit;
+SELECT LEAST(6, COALESCE(paid_n, 0) DIV 2) + COALESCE(stamp_k, 0) AS stamp_total FROM sample_kiosk_stamps;
+SELECT LENGTH(LEFT('ticket', (IFNULL(paid_n, 0) | 1) >> 1)) + IFNULL(stamp_k, 0) AS stamp_total FROM sample_kiosk_stamps;
+
+# playground_club relay_scores
+SELECT CASE WHEN time_n IS NULL OR best_n IS NULL THEN NULL WHEN time_n <= best_n THEN 0 ELSE CEILING((time_n - best_n) / 4) END AS time_penalty FROM sample_relay_clock;
+SELECT (LENGTH(SUBSTRING(REPEAT('t', time_n), best_n + 1)) + 3) >> 2 AS time_penalty FROM sample_relay_clock;
+SELECT CASE WHEN rank_k IS NULL THEN 0 WHEN rank_k = 0 THEN 9 WHEN rank_k = 1 THEN 6 WHEN rank_k = 2 THEN 3 ELSE 0 END AS place_points FROM sample_relay_place;
+SELECT LENGTH(REPEAT('run', IFNULL(rank_k, 3) ^ 3)) AS place_points FROM sample_relay_place;
+SELECT GREATEST(0, LEAST(raw_n, 12) - IFNULL(missed_k, 0) * 2) AS clean_points FROM sample_relay_clean;
+SELECT LENGTH(SUBSTRING(LEFT('relaycontest', raw_n), LENGTH(REPEAT('mm', IFNULL(missed_k, 0))) + 1)) AS clean_points FROM sample_relay_clean;
+SELECT CASE WHEN carry_n IS NULL AND sprint_n IS NULL THEN 0 WHEN carry_n IS NULL THEN sprint_n WHEN sprint_n IS NULL THEN 2 * carry_n ELSE 2 * carry_n + sprint_n END AS effort_index FROM sample_relay_effort;
+SELECT 2 * IFNULL(carry_n + 4, 4) - IFNULL(8 - sprint_n, 8) AS effort_index FROM sample_relay_effort;
+SELECT LEAST(first_n, second_n) + LEAST(second_n, third_n) AS tandem_points FROM sample_relay_tandem;
+SELECT (first_n + 2 * second_n + third_n - ABS(first_n - second_n) - ABS(second_n - third_n)) DIV 2 AS tandem_points FROM sample_relay_tandem;
+
+# tea_house pot_service
+SELECT CASE WHEN cups_n IS NULL OR pot_k IS NULL THEN NULL WHEN pot_k = 0 THEN cups_n WHEN pot_k = 1 THEN 2 * cups_n WHEN pot_k = 2 THEN 3 * cups_n ELSE 4 * cups_n END AS service_units FROM sample_tea_pot;
+SELECT cups_n * LENGTH(LEFT('leaf', 5 - (4 - pot_k))) AS service_units FROM sample_tea_pot;
+SELECT ROUND((COALESCE(black_n, 0) + COALESCE(green_n, 0) + COALESCE(herbal_n, 0)) / 3, 0) AS mean_orders FROM sample_tea_orders;
+SELECT (IFNULL(black_n + 2, 2) + IFNULL(green_n + 2, 2) + IFNULL(herbal_n - 3, -3)) DIV LENGTH('tea') AS mean_orders FROM sample_tea_orders;
+SELECT CASE WHEN brew_k IS NULL THEN 3 WHEN brew_k IN (0, 2) THEN 2 WHEN brew_k = 1 THEN 5 ELSE 3 END AS steep_time FROM sample_tea_brew;
+SELECT 2 + ((76 >> (2 * IFNULL(brew_k, 3))) & 3) AS steep_time FROM sample_tea_brew;
+SELECT GREATEST(0, target_n - COALESCE(served_n, 0)) + IFNULL(extra_k, 0) AS servings_due FROM sample_tea_service;
+SELECT GREATEST(target_n + IFNULL(served_n, 0), 2 * IFNULL(served_n, 0)) - 2 * IFNULL(served_n, 0) + IFNULL(extra_k + 2, 2) - 2 AS servings_due FROM sample_tea_service;
+SELECT CASE WHEN capacity_n IS NULL OR cups_n IS NULL OR capacity_n = 0 THEN 0 ELSE CEILING(cups_n / capacity_n) END AS pots_needed FROM sample_tea_capacity;
+SELECT IFNULL((cups_n + 3 * capacity_n - 1) DIV NULLIF(capacity_n, 0) - 2, 0) AS pots_needed FROM sample_tea_capacity;
+
+# garden_path stepping_stones
+SELECT CASE WHEN length_n IS NULL OR gap_k IS NULL THEN NULL WHEN gap_k = 0 THEN NULL ELSE FLOOR(length_n / gap_k) + 1 END AS stone_count FROM sample_path_stones;
+SELECT (length_n + 3 * gap_k) DIV NULLIF(gap_k, 0) - 2 AS stone_count FROM sample_path_stones;
+SELECT CASE WHEN turn_k IS NULL THEN 1 WHEN turn_k = 0 THEN 0 WHEN turn_k = 1 THEN 2 WHEN turn_k = 2 THEN 1 ELSE 3 END AS stone_color FROM sample_path_turn;
+SELECT (216 >> (2 * IFNULL(turn_k, 2))) & 3 AS stone_color FROM sample_path_turn;
+SELECT GREATEST(0, COALESCE(needed_n, 0) - 2 * COALESCE(pairs_n, 0)) + COALESCE(edge_k, 0) AS loose_needed FROM sample_path_loose;
+SELECT LENGTH(SUBSTRING(REPEAT('s', IFNULL(needed_n, 0)), 1 + LENGTH(REPEAT('pp', IFNULL(pairs_n, 0))))) + IFNULL(edge_k, 0) AS loose_needed FROM sample_path_loose;
+SELECT CASE WHEN x_n IS NULL OR y_n IS NULL THEN NULL WHEN x_n >= y_n THEN x_n - y_n ELSE y_n - x_n END DIV 2 AS gap_pairs FROM sample_path_gap;
+SELECT ABS(x_n * (y_n + 1) - (x_n + 1) * y_n) DIV 2 AS gap_pairs FROM sample_path_gap;
+SELECT LEAST(4, COALESCE(wide_n, 0)) * COALESCE(rows_n, 0) + COALESCE(extra_k, 0) AS front_section FROM sample_path_front;
+SELECT LENGTH(REPEAT(LEFT('walk', IFNULL(wide_n, 0)), IFNULL(rows_n, 0))) + IFNULL(extra_k, 0) AS front_section FROM sample_path_front;
+
+# nursery_sale tray_discounts
+SELECT CASE WHEN plants_n IS NULL THEN 0 WHEN plants_n <= 5 THEN 4 * plants_n ELSE 20 + 3 * (plants_n - 5) END AS amount FROM sample_plant_sale;
+SELECT IFNULL(3 * plants_n + LENGTH(LEFT('plant', plants_n)), 0) AS amount FROM sample_plant_sale;
+SELECT COALESCE(CEILING(GREATEST(0, ordered_n - picked_n) / 2), 0) AS half_trays_due FROM sample_plant_order;
+SELECT IFNULL((LENGTH(SUBSTRING(REPEAT('p', ordered_n), picked_n + 1)) + 1) >> 1, 0) AS half_trays_due FROM sample_plant_order;
+SELECT CASE WHEN tier_k IS NULL THEN 0 WHEN tier_k = 0 THEN 2 WHEN tier_k = 1 THEN 1 WHEN tier_k = 2 THEN 3 ELSE 0 END AS bonus_plants FROM sample_plant_tiers;
+SELECT (54 >> (2 * IFNULL(tier_k, 3))) & 3 AS bonus_plants FROM sample_plant_tiers;
+SELECT GREATEST(0, COALESCE(grown_n, 0) - COALESCE(lost_n, 0)) * COALESCE(pots_k, 1) AS filled_pots FROM sample_plant_pots;
+SELECT LENGTH(REPEAT(SUBSTRING(REPEAT('p', IFNULL(grown_n, 0)), IFNULL(lost_n, 0) + 1), IFNULL(pots_k, 1))) AS filled_pots FROM sample_plant_pots;
+SELECT CASE WHEN fee_n IS NULL THEN credit_n WHEN credit_n IS NULL THEN fee_n ELSE LEAST(fee_n, credit_n) END AS usable_credit FROM sample_plant_credit;
+SELECT COALESCE(-GREATEST(11 - fee_n, 11 - credit_n) + 11, fee_n, credit_n) AS usable_credit FROM sample_plant_credit;
+
+# bicycle_rental timed_blocks
+SELECT CASE WHEN hours_n IS NULL THEN 0 WHEN hours_n = 0 THEN 0 WHEN hours_n <= 3 THEN 2 * hours_n ELSE 6 + hours_n - 3 END AS hourly_charge FROM sample_cycle_hours;
+SELECT IFNULL(hours_n, 0) + LENGTH(LEFT('hrs', IFNULL(hours_n, 0))) AS hourly_charge FROM sample_cycle_hours;
+SELECT CASE WHEN type_k IS NULL THEN 3 WHEN type_k = 0 THEN 4 WHEN type_k = 1 THEN 2 WHEN type_k = 2 THEN 5 ELSE 3 END AS rental_deposit FROM sample_cycle_type;
+SELECT 1 + FIELD(IFNULL(type_k, 3), 1, 3, 0, 2) AS rental_deposit FROM sample_cycle_type;
+SELECT LEAST(10, CEILING((COALESCE(hips_n, 0) + COALESCE(arms_n, 0)) / 2)) AS handle_setting FROM sample_cycle_fit;
+SELECT LENGTH(LEFT('handlebars', ((IFNULL(hips_n, 0) + IFNULL(arms_n, 0) + 1) | 1) DIV 2)) AS handle_setting FROM sample_cycle_fit;
+SELECT CASE WHEN start_n IS NULL OR end_n IS NULL THEN NULL WHEN start_n > end_n THEN 0 ELSE end_n - start_n END + IFNULL(wait_k, 0) AS billed_ticks FROM sample_cycle_billing;
+SELECT LENGTH(SUBSTRING(REPEAT('t', end_n), start_n + 1)) + IFNULL(wait_k + 3, 3) - 3 AS billed_ticks FROM sample_cycle_billing;
+SELECT IFNULL(ROUND((current_n * 2 + last_n) / 3, 0), 1) AS typical_duration FROM sample_cycle_duration;
+SELECT IFNULL((4 * current_n + 2 * last_n + LENGTH('min')) DIV 6, 1) AS typical_duration FROM sample_cycle_duration;
+
+# school_band chair_order
+SELECT CASE WHEN seat_k IS NULL THEN NULL WHEN seat_k = 0 THEN 4 WHEN seat_k = 1 THEN 1 WHEN seat_k = 2 THEN 3 ELSE 2 END AS chair_rank FROM sample_chair_rank;
+SELECT FIELD(seat_k, 1, 3, 2, 0) + seat_k * 0 AS chair_rank FROM sample_chair_rank;
+SELECT CASE WHEN request_n IS NULL THEN 0 WHEN backing_n IS NULL THEN request_n WHEN backing_n >= request_n THEN 0 ELSE request_n - backing_n END AS chairs_to_add FROM sample_chair_order;
+SELECT LENGTH(SUBSTRING(REPEAT('c', IFNULL(request_n, 0)), IFNULL(backing_n + 1, 1))) AS chairs_to_add FROM sample_chair_order;
+SELECT GREATEST(1, CEILING((COALESCE(flutes_n, 0) + COALESCE(horns_n, 0)) / 3)) AS music_stands FROM sample_chair_stands;
+SELECT GREATEST(1, (IFNULL(2 * flutes_n, 0) + IFNULL(2 * horns_n, 0) + 5) DIV 6) AS music_stands FROM sample_chair_stands;
+SELECT CASE WHEN left_n IS NULL OR right_n IS NULL THEN NULL WHEN left_n < right_n THEN 2 * left_n ELSE 2 * right_n END AS paired_players FROM sample_chair_pairs;
+SELECT (left_n + right_n) - ABS((left_n + right_n) - 2 * right_n) AS paired_players FROM sample_chair_pairs;
+SELECT ROUND((COALESCE(open_n, 0) + COALESCE(booked_n, 0) + COALESCE(held_n, 0)) / 3, 0) AS mean_row FROM sample_chair_rows;
+SELECT (IFNULL(open_n + 4, 4) + IFNULL(booked_n - 8, -8) + IFNULL(held_n + 5, 5)) DIV 3 AS mean_row FROM sample_chair_rows;
+# school_circus balance_disks
+SELECT CASE WHEN stack_n IS NULL THEN 0 WHEN stack_n <= 1 THEN 0 WHEN MOD(stack_n, 2) = 0 THEN stack_n DIV 2 ELSE (stack_n - 1) DIV 2 END AS complete_pairs FROM sample_circus_disks;
+SELECT ((IFNULL(stack_n, 0) | 1) ^ 1) DIV 2 AS complete_pairs FROM sample_circus_disks;
+SELECT CASE WHEN pole_n IS NULL OR rope_n IS NULL THEN NULL WHEN pole_n > rope_n THEN 1 WHEN pole_n < rope_n THEN -1 ELSE 0 END AS tilt FROM sample_circus_balance;
+SELECT SIGN(pole_n * (pole_n + 1) - rope_n * (rope_n + 1)) AS tilt FROM sample_circus_balance;
+SELECT GREATEST(0, COALESCE(goal_n, 0) - LEAST(10, COALESCE(practice_n, 0))) AS tricks_due FROM sample_circus_tricks;
+SELECT LENGTH(SUBSTRING(REPEAT('g', IFNULL(goal_n, 0)), LENGTH(LEFT('rehearsals', IFNULL(practice_n, 0))) + 1)) AS tricks_due FROM sample_circus_tricks;
+SELECT CASE mode_k WHEN 0 THEN 5 WHEN 1 THEN 7 WHEN 2 THEN 4 WHEN 3 THEN 6 ELSE 5 END AS routine_length FROM sample_circus_modes;
+SELECT 3 + FIELD(IFNULL(mode_k, 0), 2, 0, 3, 1) AS routine_length FROM sample_circus_modes;
+SELECT ROUND((COALESCE(left_n, 1) + COALESCE(right_n, 1)) / 2, 0) AS center_mark FROM sample_circus_center;
+SELECT (IFNULL(7 * left_n, 7) + IFNULL(7 * right_n, 7) + 10) DIV 14 AS center_mark FROM sample_circus_center;
+
+# toy_shop puzzle_boxes
+SELECT CEILING((COALESCE(flat_n, 0) + 3 * COALESCE(cube_n, 0)) / 4) AS shipping_boxes FROM sample_puzzle_ship;
+SELECT (LENGTH(CONCAT_WS('', REPEAT('f', flat_n), REPEAT('ccc', cube_n))) + 3) >> 2 AS shipping_boxes FROM sample_puzzle_ship;
+SELECT CASE WHEN edge_n IS NULL OR inner_n IS NULL THEN 0 WHEN edge_n + inner_n <= 3 THEN edge_n + inner_n ELSE 3 END AS sample_count FROM sample_puzzle_sample;
+SELECT IFNULL(LENGTH(LEFT('toy', edge_n + inner_n)), 0) AS sample_count FROM sample_puzzle_sample;
+SELECT CASE WHEN label_k IS NULL THEN NULL WHEN label_k = 0 THEN 3 WHEN label_k = 1 THEN 12 WHEN label_k = 2 THEN 6 ELSE 9 END AS puzzle_group FROM sample_puzzle_group;
+SELECT 3 * FIELD(label_k, 0, 2, 3, 1) + 0 * label_k AS puzzle_group FROM sample_puzzle_group;
+SELECT GREATEST(0, COALESCE(target_n, 5) - 2 * COALESCE(paired_n, 0)) AS unpaired_pieces FROM sample_puzzle_pairs;
+SELECT LENGTH(SUBSTRING(REPEAT('s', IFNULL(target_n, 5)), 1 + (IFNULL(paired_n, 0) << 1))) AS unpaired_pieces FROM sample_puzzle_pairs;
+SELECT CASE WHEN x_n IS NULL OR y_n IS NULL THEN NULL WHEN x_n = 0 OR y_n = 0 THEN 0 ELSE x_n * y_n END AS piece_count FROM sample_puzzle_grid;
+SELECT ((x_n + y_n) * x_n - x_n * x_n) AS piece_count FROM sample_puzzle_grid;
+
+# aquarium_club water_change
+SELECT COALESCE(LEAST(current_n, GREATEST(0, target_n - filled_n)), 0) AS buckets_needed FROM sample_tank_fill;
+SELECT IFNULL(LENGTH(LEFT(SUBSTRING(REPEAT('w', target_n), filled_n + 1), current_n)), 0) AS buckets_needed FROM sample_tank_fill;
+SELECT CASE WHEN tank_k = 0 THEN 8 WHEN tank_k = 1 THEN 4 WHEN tank_k = 2 THEN 12 WHEN tank_k = 3 THEN 16 ELSE 8 END AS tank_measure FROM sample_tank_size;
+SELECT 4 * (1 + ((225 >> (2 * IFNULL(tank_k, 0))) & 3)) AS tank_measure FROM sample_tank_size;
+SELECT ROUND((COALESCE(warm_n, 2) + COALESCE(cool_n, 2) * 2) / 3, 0) AS mix_level FROM sample_tank_mix;
+SELECT (IFNULL(warm_n - 3, -1) + IFNULL(2 * cool_n + 4, 8)) DIV LENGTH('tap') AS mix_level FROM sample_tank_mix;
+SELECT CASE WHEN bucket_n IS NULL OR scoop_n IS NULL THEN NULL WHEN scoop_n = 0 THEN NULL ELSE bucket_n DIV scoop_n END AS full_scoops FROM sample_tank_scoops;
+SELECT (bucket_n + scoop_n * LENGTH('tank')) DIV NULLIF(scoop_n, 0) - 4 AS full_scoops FROM sample_tank_scoops;
+SELECT IFNULL(ABS(LEAST(high_n, 10) - LEAST(low_n, 10)), 0) + IFNULL(extra_k, 0) AS level_allowance FROM sample_tank_meter;
+SELECT IFNULL(ABS(GREATEST(0, 10 - high_n) - GREATEST(0, 10 - low_n)), 0) + IFNULL(extra_k + 2, 2) - 2 AS level_allowance FROM sample_tank_meter;
+
+# rowing_race staggered_starts
+SELECT CASE WHEN wave_k IS NULL THEN 0 WHEN wave_k = 0 THEN 0 WHEN wave_k = 1 THEN 6 WHEN wave_k = 2 THEN 3 ELSE 9 END AS start_delay FROM sample_row_wave;
+SELECT 3 * ((216 >> (2 * IFNULL(wave_k, 0))) & 3) AS start_delay FROM sample_row_wave;
+SELECT CASE WHEN boat_n IS NULL OR lane_k IS NULL THEN NULL WHEN MOD(boat_n, 2) = MOD(lane_k, 2) THEN 1 ELSE 0 END AS inside_start FROM sample_row_lane;
+SELECT ((boat_n ^ lane_k ^ 1) | 8) & 1 AS inside_start FROM sample_row_lane;
+SELECT GREATEST(0, COALESCE(last_n, 0) - COALESCE(first_n, 0)) + IFNULL(hold_k, 0) AS elapsed_ticks FROM sample_row_clock;
+SELECT LENGTH(SUBSTRING(REPEAT('t', IFNULL(last_n, 0)), IFNULL(first_n, 0) + 1)) + LENGTH(LEFT('hold', IFNULL(hold_k, 0))) AS elapsed_ticks FROM sample_row_clock;
+SELECT CASE WHEN stroke_n IS NULL THEN 0 WHEN MOD(stroke_n, 4) = 0 THEN stroke_n DIV 4 ELSE CEILING(stroke_n / 4) END AS stroke_sets FROM sample_row_strokes;
+SELECT ((IFNULL(stroke_n, 0) + 3) | LENGTH('oar')) >> 2 AS stroke_sets FROM sample_row_strokes;
+SELECT ROUND((port_n + star_n + COALESCE(spare_n, 0)) / 3, 0) AS typical_power FROM sample_row_power;
+SELECT (port_n * 4 + star_n * 4 + IFNULL(4 * spare_n, 0) + LENGTH('oarlock')) DIV 12 AS typical_power FROM sample_row_power;
+
+# fabric_shop bolt_cuts
+SELECT CASE WHEN bolt_n IS NULL OR order_n IS NULL THEN 0 WHEN bolt_n <= order_n THEN 0 ELSE bolt_n - order_n END AS remnant FROM sample_fabric_remnant;
+SELECT IFNULL(bolt_n - LEAST(bolt_n + 6, order_n + 6) + LENGTH('cotton'), 0) AS remnant FROM sample_fabric_remnant;
+SELECT LEAST(9, COALESCE(red_n, 0) + COALESCE(blue_n, 0) + COALESCE(gold_k, 1)) AS thread_colors FROM sample_fabric_colors;
+SELECT LENGTH(LEFT('dyecharts', IFNULL(red_n - 1, -1) + IFNULL(blue_n, 0) + IFNULL(gold_k + 1, 2))) AS thread_colors FROM sample_fabric_colors;
+SELECT CASE type_k WHEN 0 THEN 9 WHEN 1 THEN 3 WHEN 2 THEN 12 WHEN 3 THEN 6 ELSE 3 END AS cut_fee FROM sample_fabric_fee;
+SELECT 3 * FIELD(IFNULL(type_k, 1), 1, 3, 0, 2) AS cut_fee FROM sample_fabric_fee;
+SELECT CEILING(GREATEST(0, length_n - COALESCE(trim_k, 0)) / 3) AS panel_count FROM sample_fabric_panels;
+SELECT (LENGTH(SUBSTRING(REPEAT('f', length_n), 1 + IFNULL(trim_k, 0))) + LENGTH('cm')) DIV 3 AS panel_count FROM sample_fabric_panels;
+SELECT COALESCE(LEAST(request_n, available_n), request_n, available_n, 0) AS cut_length FROM sample_fabric_cut;
+SELECT CASE WHEN request_n + available_n IS NULL THEN COALESCE(request_n, available_n, 0) ELSE (request_n + available_n - ABS(request_n - available_n)) DIV 2 END AS cut_length FROM sample_fabric_cut;
+
+# gallery_shop poster_stacks
+SELECT CASE WHEN prints_n IS NULL THEN 0 WHEN prints_n < 4 THEN 0 ELSE FLOOR(prints_n / 4) END AS full_stacks FROM sample_poster_stacks;
+SELECT ((IFNULL(prints_n, 0) | 3) ^ 3) >> 2 AS full_stacks FROM sample_poster_stacks;
+SELECT GREATEST(0, COALESCE(wanted_n, 0) - COALESCE(local_n, 0) - 2 * IFNULL(packs_k, 0)) AS order_extra FROM sample_poster_extra;
+SELECT LENGTH(SUBSTRING(REPEAT('p', IFNULL(wanted_n, 0)), 1 + LENGTH(CONCAT_WS('', REPEAT('l', local_n), REPEAT('pp', packs_k))))) AS order_extra FROM sample_poster_extra;
+SELECT CASE WHEN stock_k IS NULL THEN 2 WHEN stock_k = 0 THEN 4 WHEN stock_k = 1 THEN 3 WHEN stock_k = 2 THEN 1 ELSE 2 END AS paper_class FROM sample_poster_paper;
+SELECT 1 + ((75 >> (2 * IFNULL(stock_k, 3))) & 3) AS paper_class FROM sample_poster_paper;
+SELECT ROUND((COALESCE(cost_n, 0) + COALESCE(price_n, 0)) / 2, 0) AS midpoint_price FROM sample_poster_price;
+SELECT ((IFNULL(cost_n + 3, 3) + IFNULL(price_n - 2, -2)) | LENGTH('p')) >> 1 AS midpoint_price FROM sample_poster_price;
+SELECT CASE WHEN wide_n IS NULL OR tall_n IS NULL THEN NULL WHEN wide_n <= tall_n THEN wide_n * 3 + tall_n ELSE tall_n * 3 + wide_n END AS frame_quote FROM sample_poster_quote;
+SELECT 2 * (wide_n + tall_n) - ABS(wide_n - tall_n) AS frame_quote FROM sample_poster_quote;
+
+# bird_club feeder_rotations
+SELECT CASE WHEN day_k IS NULL THEN NULL WHEN day_k = 0 THEN 2 WHEN day_k = 1 THEN 0 WHEN day_k = 2 THEN 1 ELSE 3 END AS feeder_side FROM sample_feeder_day;
+SELECT (210 >> (2 * day_k)) & LENGTH('owl') AS feeder_side FROM sample_feeder_day;
+SELECT CEILING((COALESCE(seed_n, 0) * 2 + COALESCE(grain_n, 0)) / 3) AS scoop_count FROM sample_feeder_grain;
+SELECT (LENGTH(CONCAT_WS('', REPEAT('ss', seed_n), REPEAT('g', grain_n))) + 2) DIV 3 AS scoop_count FROM sample_feeder_grain;
+SELECT GREATEST(0, COALESCE(max_n, 0) - LEAST(COALESCE(left_n, 0) + COALESCE(right_n, 0), 7)) AS room_left FROM sample_feeder_room;
+SELECT LENGTH(SUBSTRING(REPEAT('x', IFNULL(max_n, 0)), 1 + LENGTH(LEFT('feeding', IFNULL(left_n, 0) + IFNULL(right_n, 0))))) AS room_left FROM sample_feeder_room;
+SELECT CASE WHEN near_n IS NULL OR far_n IS NULL THEN NULL WHEN near_n = far_n THEN 0 WHEN near_n > far_n THEN 2 ELSE 1 END AS visible_side FROM sample_feeder_view;
+SELECT CAST(ELT(2 + SIGN(near_n * near_n - far_n * far_n), '1', '0', '2') AS SIGNED) AS visible_side FROM sample_feeder_view;
+SELECT COALESCE(ROUND((early_n + late_n) / 2, 0), early_n, late_n, 1) AS sample_size FROM sample_feeder_sample;
+SELECT (COALESCE(early_n, late_n, 1) * 6 + COALESCE(late_n, early_n, 1) * 6 + 9) DIV 12 AS sample_size FROM sample_feeder_sample;
+
+# tea_garden picker_shares
+SELECT CASE WHEN first_n IS NULL OR last_n IS NULL THEN NULL WHEN first_n >= last_n THEN last_n + (first_n - last_n) DIV 2 ELSE first_n + (last_n - first_n) DIV 2 END AS mean_weight FROM sample_tea_weights;
+SELECT ((first_n + last_n) | LENGTH('g')) DIV 2 AS mean_weight FROM sample_tea_weights;
+SELECT CASE WHEN basket_k IS NULL THEN 4 WHEN basket_k = 0 THEN 4 WHEN basket_k = 1 THEN 8 WHEN basket_k = 2 THEN 2 ELSE 6 END AS picker_quota FROM sample_tea_baskets;
+SELECT 2 * FIELD(IFNULL(basket_k, 0), 2, 0, 3, 1) AS picker_quota FROM sample_tea_baskets;
+SELECT GREATEST(0, IFNULL(quota_n, 0) - IFNULL(leaf_n, 0) - IFNULL(bud_n, 0)) DIV 2 AS unfinished_pairs FROM sample_tea_quota;
+SELECT LENGTH(SUBSTRING(REPEAT('q', IFNULL(quota_n, 0)), 1 + IFNULL(leaf_n, 0) + IFNULL(bud_n, 0))) >> 1 AS unfinished_pairs FROM sample_tea_quota;
+SELECT LEAST(8, 2 * COALESCE(bud_k, 0) + COALESCE(leaf_n, 0)) AS grade_index FROM sample_tea_grades;
+SELECT 11 - GREATEST(3, 11 - IFNULL(leaf_n, 0) - LENGTH(REPEAT('bb', IFNULL(bud_k, 0)))) AS grade_index FROM sample_tea_grades;
+SELECT CEILING(COALESCE(morning_n, 0) / 4) + CEILING(COALESCE(evening_n, 0) / 4) AS weighing_rounds FROM sample_tea_rounds;
+SELECT ((IFNULL(morning_n, 0) + 3) | 3) DIV 4 + ((IFNULL(evening_n, 0) + 3) | 3) DIV 4 AS weighing_rounds FROM sample_tea_rounds;
+
+# drama_school line_rehearsals
+SELECT CASE WHEN scene_k IS NULL THEN 1 WHEN scene_k IN (0, 2) THEN 3 WHEN scene_k = 1 THEN 1 ELSE 2 END AS voice_group FROM sample_drama_scene;
+SELECT 1 + ((98 >> (2 * IFNULL(scene_k, 1))) & 3) AS voice_group FROM sample_drama_scene;
+SELECT ROUND((COALESCE(recalled_n, 0) * 2 + COALESCE(prompted_n, 0)) / 3, 0) AS recall_score FROM sample_drama_recall;
+SELECT (IFNULL(2 * recalled_n + 8, 8) + IFNULL(prompted_n - 7, -7)) DIV LENGTH('act') AS recall_score FROM sample_drama_recall;
+SELECT CASE WHEN parts_n IS NULL THEN 1 WHEN parts_n = 0 THEN 1 WHEN MOD(parts_n, 2) = 0 THEN parts_n DIV 2 ELSE parts_n DIV 2 + 1 END AS acting_pairs FROM sample_drama_pairs;
+SELECT GREATEST(1, ((IFNULL(parts_n, 0) + 1) | 1) >> 1) AS acting_pairs FROM sample_drama_pairs;
+SELECT COALESCE(ABS(LEAST(first_n, 5) - LEAST(second_n, 5)), 0) AS script_spread FROM sample_drama_spread;
+SELECT IFNULL(ABS(LENGTH(LEFT('lines', first_n)) - LENGTH(LEFT('parts', second_n))), 0) AS script_spread FROM sample_drama_spread;
+SELECT CASE WHEN pages_n IS NULL OR cue_n IS NULL THEN NULL WHEN cue_n >= pages_n THEN 0 ELSE pages_n - cue_n END + IFNULL(encore_k, 1) AS remaining_pages FROM sample_drama_pages;
+SELECT LENGTH(SUBSTRING(REPEAT('p', pages_n), cue_n + 1)) + IFNULL(encore_k + 4, 5) - 4 AS remaining_pages FROM sample_drama_pages;
+
+# walking_tour group_sizes
+SELECT CASE WHEN guests_n IS NULL THEN 0 WHEN guides_k IS NULL THEN guests_n ELSE guests_n + 2 * guides_k END AS team_units FROM sample_tour_units;
+SELECT IFNULL(guests_n + LENGTH(REPEAT('gg', IFNULL(guides_k, 0))), 0) AS team_units FROM sample_tour_units;
+SELECT LEAST(10, CEILING((IFNULL(adult_n, 0) + IFNULL(child_n, 0)) / 3)) AS ticket_sheets FROM sample_tour_tickets;
+SELECT LENGTH(LEFT('tourpasses', (IFNULL(adult_n * 2, 0) + IFNULL(2 * child_n, 0) + 5) DIV 6)) AS ticket_sheets FROM sample_tour_tickets;
+SELECT CASE WHEN path_k IS NULL THEN 2 WHEN path_k = 0 THEN 1 WHEN path_k = 1 THEN 2 WHEN path_k = 2 THEN 4 ELSE 3 END AS route_level FROM sample_tour_path;
+SELECT FIELD(IFNULL(path_k, 1), 0, 1, 3, 2) AS route_level FROM sample_tour_path;
+SELECT GREATEST(0, COALESCE(total_n, 0) - COALESCE(absent_n, 0)) + COALESCE(late_k, 0) AS present_guests FROM sample_tour_present;
+SELECT GREATEST(IFNULL(total_n, 0) + IFNULL(absent_n, 0), 2 * IFNULL(absent_n, 0)) + IFNULL(late_k, 0) - 2 * IFNULL(absent_n, 0) AS present_guests FROM sample_tour_present;
+SELECT ROUND((COALESCE(walk_n, 1) + COALESCE(rest_n, 1) * 2) / 3, 0) AS pace_index FROM sample_tour_pace;
+SELECT (IFNULL(walk_n + 3, 4) + IFNULL(2 * rest_n - 2, 0)) DIV LENGTH('kmh') AS pace_index FROM sample_tour_pace;
+
+# fairground_train station_visits
+SELECT CASE WHEN mode_k IS NULL THEN 0 WHEN mode_k IN (0, 3) THEN 1 WHEN mode_k = 1 THEN 3 ELSE 2 END AS visit_rank FROM sample_fairtrain_mode;
+SELECT IFNULL((109 >> (2 * mode_k)) & 3, 0) AS visit_rank FROM sample_fairtrain_mode;
+SELECT CASE WHEN board_n IS NULL OR exit_n IS NULL THEN NULL WHEN board_n >= exit_n THEN board_n - exit_n ELSE 0 END + IFNULL(through_n, 0) AS net_passengers FROM sample_fairtrain_flow;
+SELECT LENGTH(SUBSTRING(REPEAT('p', board_n), exit_n + 1)) + IFNULL(through_n - 3, -3) + 3 AS net_passengers FROM sample_fairtrain_flow;
+SELECT CEILING((COALESCE(ride_n, 0) + COALESCE(wait_n, 0)) / 5) AS time_tokens FROM sample_fairtrain_time;
+SELECT (IFNULL(ride_n + 9, 9) + IFNULL(wait_n - 5, -5)) DIV LENGTH('track') AS time_tokens FROM sample_fairtrain_time;
+SELECT LEAST(6, COALESCE(admit_n, 0) DIV 2) * IFNULL(trips_k, 1) AS group_fare FROM sample_fairtrain_fare;
+SELECT LENGTH(REPEAT(LEFT('riders', (IFNULL(admit_n, 0) | 1) DIV 2), IFNULL(trips_k, 1))) AS group_fare FROM sample_fairtrain_fare;
+SELECT CASE WHEN start_k IS NULL OR stop_k IS NULL THEN NULL WHEN start_k = stop_k THEN 4 WHEN start_k <> stop_k THEN 6 END AS boarding_minutes FROM sample_fairtrain_stops;
+SELECT 4 + LENGTH('in') * SIGN(stop_k ^ start_k) AS boarding_minutes FROM sample_fairtrain_stops;
+
+# kiln_gallery sample_displays
+SELECT CASE WHEN finish_k IS NULL THEN NULL WHEN finish_k = 0 THEN 5 WHEN finish_k = 1 THEN 2 WHEN finish_k = 2 THEN 4 ELSE 3 END AS glaze_order FROM sample_display_glaze;
+SELECT 1 + FIELD(finish_k, 1, 3, 2, 0) + finish_k - finish_k AS glaze_order FROM sample_display_glaze;
+SELECT ROUND((COALESCE(wide_n, 0) + COALESCE(deep_n, 0) + COALESCE(tall_n, 0)) / 3, 0) AS display_size FROM sample_display_size;
+SELECT (IFNULL(wide_n - 1, -1) + IFNULL(deep_n + 3, 3) + IFNULL(tall_n - 1, -1)) DIV LENGTH('cm3') AS display_size FROM sample_display_size;
+SELECT COALESCE(LEAST(GREATEST(0, open_n - used_n), requested_n), 0) AS cases_available FROM sample_display_cases;
+SELECT IFNULL(LENGTH(LEFT(SUBSTRING(REPEAT('c', open_n), used_n + 1), requested_n)), 0) AS cases_available FROM sample_display_cases;
+SELECT CASE WHEN vases_n IS NULL THEN 1 WHEN vases_n <= 2 THEN 1 ELSE CEILING(vases_n / 2) END AS plinths FROM sample_display_vases;
+SELECT GREATEST(1, (IFNULL(7 * vases_n, 0) + 13) DIV 14) AS plinths FROM sample_display_vases;
+SELECT GREATEST(0, LEAST(height_n, 9) - 2) * COALESCE(shelf_k, 1) AS visible_height FROM sample_display_height;
+SELECT LENGTH(REPEAT(SUBSTRING(LEFT('pedestals', height_n), 3), IFNULL(shelf_k, 1))) AS visible_height FROM sample_display_height;
+# school_observatory star_counts
+SELECT CASE WHEN north_n IS NULL AND south_n IS NULL THEN 0 WHEN north_n IS NULL THEN south_n WHEN south_n IS NULL THEN north_n ELSE north_n + south_n END AS counted_stars FROM sample_star_count;
+SELECT LENGTH(CONCAT_WS('', REPEAT('n', north_n), REPEAT('s', south_n))) AS counted_stars FROM sample_star_count;
+SELECT CASE WHEN sky_k IS NULL THEN 0 WHEN sky_k = 1 THEN 3 WHEN sky_k = 2 THEN 1 WHEN sky_k = 3 THEN 2 ELSE 0 END AS visibility_level FROM sample_star_sky;
+SELECT (156 >> (2 * IFNULL(sky_k, 0))) & 3 AS visibility_level FROM sample_star_sky;
+SELECT COALESCE(ROUND((early_n + late_n + dawn_n) / 3, 0), 0) AS mean_visible FROM sample_star_watch;
+SELECT IFNULL((early_n * 5 + late_n * 5 + dawn_n * 5 + LENGTH('nightly')) DIV 15, 0) AS mean_visible FROM sample_star_watch;
+SELECT LEAST(10, GREATEST(0, target_n - COALESCE(done_n, 0))) AS next_targets FROM sample_star_plan;
+SELECT LENGTH(LEFT('starfinder', SIGN(LENGTH('star')) * GREATEST(0, target_n - IFNULL(done_n, 0)))) AS next_targets FROM sample_star_plan;
+SELECT CASE WHEN code_k IS NULL OR count_n IS NULL THEN NULL WHEN MOD(code_k + count_n, 2) = 0 THEN 1 ELSE 3 END AS chart_page FROM sample_star_page;
+SELECT 1 + 2 * ((code_k ^ count_n ^ 6) & 1) AS chart_page FROM sample_star_page;
+
+# boardwalk_cafe table_turns
+SELECT CASE WHEN diners_n IS NULL THEN 0 WHEN diners_n = 0 THEN 0 WHEN MOD(diners_n, 3) = 0 THEN diners_n DIV 3 ELSE 1 + diners_n DIV 3 END AS table_turns FROM sample_cafe_diners;
+SELECT (IFNULL(8 * diners_n, 0) + 23) DIV 24 AS table_turns FROM sample_cafe_diners;
+SELECT CASE WHEN tent_k IS NULL THEN NULL WHEN tent_k = 0 THEN 2 WHEN tent_k = 1 THEN 5 WHEN tent_k = 2 THEN 3 ELSE 4 END AS seating_order FROM sample_cafe_tent;
+SELECT FIELD(tent_k, 0, 2, 3, 1) + 1 + 0 * tent_k AS seating_order FROM sample_cafe_tent;
+SELECT LEAST(8, COALESCE(tables_n, 0) + 2 * COALESCE(extra_k, 0)) DIV 2 AS service_pairs FROM sample_cafe_service;
+SELECT LENGTH(LEFT('waitress', IFNULL(tables_n, 0) + LENGTH(REPEAT('tt', IFNULL(extra_k, 0))))) >> 1 AS service_pairs FROM sample_cafe_service;
+SELECT CASE WHEN booked_n IS NULL OR arrived_n IS NULL THEN NULL WHEN arrived_n >= booked_n THEN 0 ELSE booked_n - arrived_n END AS expected_late FROM sample_cafe_bookings;
+SELECT GREATEST(booked_n + arrived_n, 2 * arrived_n) - LENGTH(REPEAT('aa', arrived_n)) AS expected_late FROM sample_cafe_bookings;
+SELECT ROUND((COALESCE(open_n, 0) * 2 + COALESCE(patio_n, 0)) / 3, 0) AS daily_index FROM sample_cafe_open;
+SELECT (IFNULL(2 * open_n - 4, -4) + IFNULL(patio_n + 5, 5)) DIV LENGTH('day') AS daily_index FROM sample_cafe_open;
+
+# theater_school prop_storage
+SELECT CASE WHEN rack_n IS NULL OR peg_n IS NULL THEN NULL WHEN rack_n = peg_n THEN 1 WHEN rack_n < peg_n THEN 0 ELSE 2 END AS placement_side FROM sample_prop_rack;
+SELECT 1 + SIGN(rack_n * rack_n - peg_n * peg_n) AS placement_side FROM sample_prop_rack;
+SELECT CASE WHEN label_k IS NULL THEN 2 WHEN label_k IN (0, 2) THEN 4 WHEN label_k = 1 THEN 2 ELSE 6 END AS shelf_depth FROM sample_prop_labels;
+SELECT 2 * LENGTH(ELT(4 - IFNULL(label_k, 1), 'abc', 'xx', 'a', 'zz')) AS shelf_depth FROM sample_prop_labels;
+SELECT COALESCE(CEILING((count_n + spare_k) / 4), 0) + 1 AS storage_bins FROM sample_prop_bins;
+SELECT 1 + IFNULL(((count_n + spare_k + 3) | 3) DIV 4, 0) AS storage_bins FROM sample_prop_bins;
+SELECT LEAST(GREATEST(0, held_n - broken_n), COALESCE(need_n, 0)) AS issued FROM sample_prop_issued;
+SELECT LENGTH(LEFT(SUBSTRING(REPEAT('k', held_n), broken_n + 1), IFNULL(need_n, 0))) AS issued FROM sample_prop_issued;
+SELECT CASE WHEN borrowed_n IS NULL AND returned_n IS NULL THEN 0 WHEN borrowed_n IS NULL THEN -returned_n WHEN returned_n IS NULL THEN borrowed_n ELSE borrowed_n - returned_n END AS on_loan FROM sample_prop_loans;
+SELECT IFNULL(borrowed_n + 11, 11) - IFNULL(returned_n + LENGTH('theaterprop'), 11) AS on_loan FROM sample_prop_loans;
+
+# makers_fair booth_keys
+SELECT CASE WHEN zone_k IS NULL OR group_k IS NULL THEN NULL WHEN MOD(zone_k, 2) = MOD(group_k, 2) THEN 2 ELSE 1 END AS entry_gate FROM sample_maker_gate;
+SELECT 1 + ((zone_k ^ group_k ^ 5) & 1) AS entry_gate FROM sample_maker_gate;
+SELECT GREATEST(0, COALESCE(stock_n, 0) - 2 * COALESCE(used_k, 0)) DIV 3 AS bundles_left FROM sample_maker_bundles;
+SELECT LENGTH(SUBSTRING(REPEAT('s', IFNULL(stock_n, 0)), 1 + LENGTH(REPEAT('uu', IFNULL(used_k, 0))))) DIV LENGTH('bag') AS bundles_left FROM sample_maker_bundles;
+SELECT CASE WHEN stamp_k IS NULL THEN 4 WHEN stamp_k = 0 THEN 6 WHEN stamp_k = 1 THEN 8 WHEN stamp_k = 2 THEN 2 ELSE 4 END AS coupon_value FROM sample_maker_coupon;
+SELECT 2 * FIELD(IFNULL(stamp_k, 3), 2, 3, 0, 1) AS coupon_value FROM sample_maker_coupon;
+SELECT CASE WHEN kits_n IS NULL OR buyers_n IS NULL THEN NULL WHEN kits_n <= buyers_n THEN kits_n ELSE buyers_n END * COALESCE(unit_k, 1) AS takings FROM sample_maker_sales;
+SELECT (kits_n + buyers_n - ABS(kits_n - buyers_n)) * IFNULL(unit_k, 1) DIV 2 AS takings FROM sample_maker_sales;
+SELECT ROUND((COALESCE(desk_n, 0) + COALESCE(hall_n, 0)) / 2, 0) AS mean_requests FROM sample_maker_tally;
+SELECT ((IFNULL(desk_n - 1, -1) + IFNULL(hall_n + 2, 2)) | LENGTH('m')) DIV 2 AS mean_requests FROM sample_maker_tally;
+
+# park_tram track_check
+SELECT CASE WHEN crossing_k IS NULL THEN NULL WHEN crossing_k = 0 THEN 3 WHEN crossing_k = 1 THEN 0 WHEN crossing_k = 2 THEN 1 ELSE 2 END AS crossing_code FROM sample_park_crossing;
+SELECT (147 >> (2 * crossing_k)) & LENGTH('way') AS crossing_code FROM sample_park_crossing;
+SELECT GREATEST(0, COALESCE(plan_n, 4) - LEAST(COALESCE(done_n, 0) + COALESCE(extra_k, 0), 9)) AS checks_due FROM sample_park_checks;
+SELECT LENGTH(SUBSTRING(REPEAT('c', IFNULL(plan_n, 4)), 1 + LENGTH(LEFT('checklist', IFNULL(done_n, 0) + IFNULL(extra_k, 0))))) AS checks_due FROM sample_park_checks;
+SELECT CASE WHEN east_n IS NULL OR west_n IS NULL THEN NULL WHEN east_n = 0 AND west_n = 0 THEN 0 ELSE (east_n + west_n) DIV 2 END AS mean_track FROM sample_park_tracks;
+SELECT ((east_n + west_n) | 1) >> LENGTH('t') AS mean_track FROM sample_park_tracks;
+SELECT LEAST(12, COALESCE(stops_n, 0) * 2 + COALESCE(hold_n, 0)) AS allowed_stops FROM sample_park_stops;
+SELECT 14 - GREATEST(2, 14 - LENGTH(REPEAT('ss', IFNULL(stops_n, 0))) - IFNULL(hold_n, 0)) AS allowed_stops FROM sample_park_stops;
+SELECT CASE WHEN delay_n IS NULL THEN 0 WHEN delay_n <= 2 THEN delay_n WHEN delay_n > 2 THEN 2 + 2 * (delay_n - 2) END AS delay_units FROM sample_park_delay;
+SELECT IFNULL(2 * delay_n - LENGTH(LEFT('am', delay_n)), 0) AS delay_units FROM sample_park_delay;
+
+# pottery_sale box_counts
+SELECT CASE WHEN lids_n IS NULL OR bowls_n IS NULL THEN 0 WHEN lids_n < bowls_n THEN lids_n ELSE bowls_n END AS complete_sets FROM sample_ceramic_sets;
+SELECT IFNULL(LENGTH(LEFT(REPEAT('b', bowls_n), lids_n)), 0) AS complete_sets FROM sample_ceramic_sets;
+SELECT CASE WHEN grade_k IS NULL THEN 1 WHEN grade_k = 0 THEN 2 WHEN grade_k = 1 THEN 1 WHEN grade_k = 2 THEN 4 ELSE 3 END AS wrap_grade FROM sample_ceramic_wrap;
+SELECT 1 + ((177 >> (2 * IFNULL(grade_k, 1))) & 3) AS wrap_grade FROM sample_ceramic_wrap;
+SELECT CEILING((COALESCE(bowls_n, 0) * 2 + COALESCE(cups_n, 0) + COALESCE(lids_n, 0)) / 6) AS shipping_trays FROM sample_ceramic_trays;
+SELECT (LENGTH(CONCAT_WS('', REPEAT('bb', bowls_n), REPEAT('c', cups_n), REPEAT('l', lids_n))) + 5) DIV 6 AS shipping_trays FROM sample_ceramic_trays;
+SELECT GREATEST(0, COALESCE(needed_n, 0) - COALESCE(stock_n, 0)) + COALESCE(test_k, 1) AS new_pieces FROM sample_ceramic_new;
+SELECT LENGTH(SUBSTRING(REPEAT('n', IFNULL(needed_n, 0)), IFNULL(stock_n + 1, 1))) + IFNULL(test_k - 2, -1) + 2 AS new_pieces FROM sample_ceramic_new;
+SELECT ROUND((COALESCE(first_n, 2) + COALESCE(second_n, 2) + COALESCE(last_n, 2)) / 3, 0) AS average_box FROM sample_ceramic_average;
+SELECT (IFNULL(first_n - 3, -1) + IFNULL(second_n + 2, 4) + IFNULL(last_n + 2, 4)) DIV 3 AS average_box FROM sample_ceramic_average;
+
+# trail_station handcart_wheels
+SELECT CASE WHEN wheels_n IS NULL THEN 0 WHEN wheels_n <= 3 THEN 0 ELSE FLOOR(wheels_n / 4) END AS usable_carts FROM sample_cart_wheels;
+SELECT (IFNULL(wheels_n, 0) | LENGTH('hub')) DIV 4 AS usable_carts FROM sample_cart_wheels;
+SELECT CASE WHEN code_k IS NULL THEN 0 WHEN code_k = 0 THEN 2 WHEN code_k = 1 THEN 6 WHEN code_k = 2 THEN 4 ELSE 8 END AS top_load FROM sample_cart_code;
+SELECT IFNULL(2 * FIELD(code_k, 0, 2, 1, 3) + code_k * 0, 0) AS top_load FROM sample_cart_code;
+SELECT LEAST(9, COALESCE(crates_n, 0) + COALESCE(bags_n, 0)) * (1 + IFNULL(trips_k, 0)) AS loaded_items FROM sample_cart_load;
+SELECT LENGTH(REPEAT(LEFT('handcarts', IFNULL(crates_n, 0) + IFNULL(bags_n, 0)), IFNULL(trips_k + 1, 1))) AS loaded_items FROM sample_cart_load;
+SELECT CASE WHEN old_n IS NULL OR new_n IS NULL THEN NULL WHEN old_n > new_n THEN -1 WHEN old_n = new_n THEN 0 ELSE 1 END AS wear_trend FROM sample_cart_wear;
+SELECT SIGN((new_n - old_n) * (new_n + old_n + LENGTH('axle'))) AS wear_trend FROM sample_cart_wear;
+SELECT CEILING(GREATEST(0, wanted_n - COALESCE(available_n, 0)) / 2) AS extra_axles FROM sample_cart_axles;
+SELECT (LENGTH(SUBSTRING(REPEAT('w', wanted_n), IFNULL(available_n, 0) + 1)) + 1) DIV LENGTH('mm') AS extra_axles FROM sample_cart_axles;
+
+# station_bookshop poster_price
+SELECT CASE WHEN sold_n IS NULL THEN 0 WHEN sold_n <= 2 THEN sold_n * 8 ELSE 16 + (sold_n - 2) * 5 END AS order_price FROM sample_bookshop_sale;
+SELECT 5 * IFNULL(sold_n, 0) + 3 * LENGTH(LEFT('ad', IFNULL(sold_n, 0))) AS order_price FROM sample_bookshop_sale;
+SELECT CASE WHEN card_k IS NULL THEN 3 WHEN card_k = 0 THEN 5 WHEN card_k = 1 THEN 2 WHEN card_k = 2 THEN 4 ELSE 3 END AS stamp_price FROM sample_bookshop_card;
+SELECT 1 + FIELD(IFNULL(card_k, 3), 1, 3, 2, 0) AS stamp_price FROM sample_bookshop_card;
+SELECT CASE WHEN ordered_n IS NULL OR shipped_n IS NULL THEN NULL WHEN ordered_n > shipped_n THEN ordered_n - shipped_n ELSE 0 END + COALESCE(display_k, 0) AS still_required FROM sample_bookshop_order;
+SELECT (ABS(ordered_n - shipped_n) + ordered_n - shipped_n) DIV 2 + IFNULL(display_k + 5, 5) - 5 AS still_required FROM sample_bookshop_order;
+SELECT ROUND((COALESCE(adult_n, 2) * 2 + COALESCE(young_n, 2)) / 3, 0) AS usual_order FROM sample_bookshop_typical;
+SELECT (IFNULL(2 * adult_n - 3, 1) + IFNULL(young_n + 4, 6)) DIV LENGTH('buy') AS usual_order FROM sample_bookshop_typical;
+SELECT CEILING((COALESCE(books_n, 0) + COALESCE(maps_n, 0) + COALESCE(cards_k, 0)) / 4) AS parcel_count FROM sample_bookshop_parcel;
+SELECT ((LENGTH(CONCAT_WS('', REPEAT('b', books_n), REPEAT('m', maps_n), REPEAT('c', cards_k))) + 3) | 3) >> 2 AS parcel_count FROM sample_bookshop_parcel;
+
+# music_room drum_patterns
+SELECT CASE WHEN bar_n IS NULL THEN 0 WHEN MOD(bar_n, 4) = 0 THEN 3 WHEN MOD(bar_n, 4) = 1 THEN 1 WHEN MOD(bar_n, 4) = 2 THEN 2 ELSE 1 END AS accent_strength FROM sample_drum_accent;
+SELECT IFNULL((103 >> (2 * (bar_n & 3))) & 3, 0) AS accent_strength FROM sample_drum_accent;
+SELECT CASE WHEN taps_n IS NULL OR rolls_n IS NULL THEN NULL WHEN taps_n <= rolls_n THEN taps_n ELSE rolls_n END * 2 + IFNULL(extra_k, 0) AS matched_beats FROM sample_drum_beat;
+SELECT taps_n + rolls_n - ABS(taps_n - rolls_n) + IFNULL(extra_k - 2, -2) + 2 AS matched_beats FROM sample_drum_beat;
+SELECT LEAST(10, GREATEST(0, goal_n - COALESCE(played_n, 0))) AS remaining_bars FROM sample_drum_plan;
+SELECT LENGTH(LEFT('drumsticks', LENGTH(SUBSTRING(REPEAT('b', goal_n), IFNULL(played_n + 1, 1))))) AS remaining_bars FROM sample_drum_plan;
+SELECT CASE WHEN pace_k IS NULL THEN 2 WHEN pace_k = 0 THEN 4 WHEN pace_k = 1 THEN 8 WHEN pace_k = 2 THEN 2 ELSE 6 END AS tempo_step FROM sample_drum_pace;
+SELECT 2 * FIELD(IFNULL(pace_k, 2), 2, 0, 3, 1) AS tempo_step FROM sample_drum_pace;
+SELECT ROUND((COALESCE(quiet_n, 1) + COALESCE(loud_n, 1)) / 2, 0) AS mean_tap FROM sample_drum_volume;
+SELECT (IFNULL(3 * quiet_n, 3) + IFNULL(loud_n * 3, 3) + LENGTH('roll')) DIV 6 AS mean_tap FROM sample_drum_volume;
+
+# ice_show scene_durations
+SELECT CASE WHEN act_k IS NULL THEN NULL WHEN act_k = 0 THEN 3 WHEN act_k = 1 THEN 5 WHEN act_k = 2 THEN 2 ELSE 4 END AS scene_weight FROM sample_ice_act;
+SELECT 1 + FIELD(act_k, 2, 0, 3, 1) + 0 * act_k AS scene_weight FROM sample_ice_act;
+SELECT CASE WHEN pair_n IS NULL AND solo_n IS NULL THEN 0 WHEN pair_n IS NULL THEN solo_n WHEN solo_n IS NULL THEN 2 * pair_n ELSE 2 * pair_n + solo_n END AS skaters FROM sample_ice_cast;
+SELECT LENGTH(CONCAT_WS('', REPEAT('pp', pair_n), REPEAT('s', solo_n))) AS skaters FROM sample_ice_cast;
+SELECT CEILING(GREATEST(0, planned_n - COALESCE(done_n, 0)) / 4) AS scene_groups_left FROM sample_ice_groups;
+SELECT (LENGTH(SUBSTRING(REPEAT('a', planned_n), 1 + IFNULL(done_n, 0))) + 3) >> 2 AS scene_groups_left FROM sample_ice_groups;
+SELECT GREATEST(1, LEAST(6, COALESCE(turns_n, 2))) * IFNULL(encore_k, 1) AS allowed_turns FROM sample_ice_turns;
+SELECT LENGTH(REPEAT(LEFT('skater', GREATEST(1, IFNULL(turns_n, 2))), IFNULL(encore_k, 1))) AS allowed_turns FROM sample_ice_turns;
+SELECT CASE WHEN first_n IS NULL OR last_n IS NULL THEN NULL WHEN first_n < last_n THEN last_n - first_n WHEN first_n > last_n THEN first_n - last_n ELSE 0 END AS timing_gap FROM sample_ice_timing;
+SELECT ABS((first_n + last_n) * (first_n - last_n) + first_n - last_n) DIV (1 + last_n + first_n) AS timing_gap FROM sample_ice_timing;

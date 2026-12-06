@@ -1,0 +1,107 @@
+# district_heating stepped_billing
+SELECT CASE WHEN units_n <= 3 THEN 4 * units_n WHEN units_n <= 7 THEN 12 + 6 * (units_n - 3) ELSE 36 + 9 * (units_n - 7) END AS heat_charge FROM sample_heat_tariff;
+SELECT units_n * units_n + units_n * (9 - units_n) - 2 * LEAST(CHAR_LENGTH('ash'), units_n) - 3 * LEAST(7, units_n) AS heat_charge FROM sample_heat_tariff;
+SELECT CASE WHEN measured_n > allowance_n THEN measured_n - allowance_n ELSE 0 END AS excess_units FROM sample_heat_statement;
+SELECT COALESCE((ABS(allowance_n - measured_n) + 2 * measured_n - (allowance_n + measured_n)) DIV CHAR_LENGTH('kg'), 0) AS excess_units FROM sample_heat_statement;
+SELECT COALESCE(day_n, 0) * 3 + COALESCE(night_n, 0) * 2 AS metered_fee FROM sample_heat_invoice;
+SELECT 2 * (COALESCE(day_n, 1) + COALESCE(night_n, 0)) + COALESCE(day_n, -2) AS metered_fee FROM sample_heat_invoice;
+SELECT CASE WHEN previous_n IS NULL OR current_n IS NULL THEN NULL WHEN current_n < previous_n THEN 10 - previous_n + current_n ELSE current_n - previous_n END AS dial_advance FROM sample_heat_dial WHERE (previous_n BETWEEN 0 AND 9 OR previous_n IS NULL) AND (current_n BETWEEN 0 AND 9 OR current_n IS NULL);
+SELECT MOD(30 - (previous_n + 10 - current_n), 10) AS dial_advance FROM sample_heat_dial WHERE (previous_n BETWEEN 0 AND 9 OR previous_n IS NULL) AND (current_n BETWEEN 0 AND 9 OR current_n IS NULL);
+SELECT CASE tariff_k WHEN 0 THEN 11 WHEN 1 THEN 13 WHEN 2 THEN 17 WHEN 3 THEN 23 END AS standing_fee FROM sample_heat_plan;
+SELECT CAST(ELT(4 - tariff_k, '32', '71', '31', '11') AS SIGNED) DIV 10 + 10 * CAST(RIGHT(ELT(4 - tariff_k, '32', '71', '31', '11'), 1) AS SIGNED) AS standing_fee FROM sample_heat_plan;
+
+# stage_carpentry panel_geometry
+SELECT 2 * (width_n + height_n) AS trim_length FROM sample_stage_flat;
+SELECT (width_n + height_n + 1) * (width_n + height_n + 1) - (width_n + height_n) * (width_n + height_n) - 1 AS trim_length FROM sample_stage_flat;
+SELECT (width_n + 2) * (height_n + 2) - width_n * height_n AS frame_area FROM sample_stage_border;
+SELECT (width_n + height_n + 2) * CHAR_LENGTH(LEFT('panel', 2)) + (width_n * height_n - height_n * width_n) AS frame_area FROM sample_stage_border;
+SELECT CASE WHEN first_n IS NULL OR middle_n IS NULL OR last_n IS NULL THEN NULL WHEN first_n BETWEEN LEAST(middle_n, last_n) AND GREATEST(middle_n, last_n) THEN first_n WHEN middle_n BETWEEN LEAST(first_n, last_n) AND GREATEST(first_n, last_n) THEN middle_n ELSE last_n END AS median_span FROM sample_stage_spans;
+SELECT 17 - GREATEST(LEAST(17 - first_n, 17 - last_n), LEAST(17 - middle_n, GREATEST(17 - first_n, 17 - last_n))) AS median_span FROM sample_stage_spans;
+SELECT ABS(left_n - right_n) AS mismatch FROM sample_stage_wings;
+SELECT CHAR_LENGTH(REPEAT('x', GREATEST(left_n, right_n))) - CHAR_LENGTH(REPEAT('w', LEAST(left_n, right_n))) AS mismatch FROM sample_stage_wings;
+SELECT CASE WHEN tiles_n IS NULL THEN NULL WHEN MOD(tiles_n, 2) = 0 THEN (tiles_n DIV 2) * (tiles_n + 1) ELSE tiles_n * ((tiles_n + 1) DIV 2) END AS stair_tiles FROM sample_stage_steps;
+SELECT ((2 * tiles_n + 1) * (2 * tiles_n + 1) - 1) DIV 8 AS stair_tiles FROM sample_stage_steps;
+
+# parcel_depot package_counts
+SELECT CASE WHEN units_n IS NULL THEN NULL WHEN MOD(units_n, 3) = 0 THEN units_n DIV 3 ELSE units_n DIV 3 + 1 END AS cartons FROM sample_parcel_packs;
+SELECT 4 - FLOOR((12 - units_n) / 3) AS cartons FROM sample_parcel_packs;
+SELECT MOD(letters_n, 4) AS loose_letters FROM sample_parcel_bundles;
+SELECT letters_n - 2 * ((letters_n DIV 2) - MOD(letters_n DIV 2, 2)) AS loose_letters FROM sample_parcel_bundles;
+SELECT CASE WHEN parcels_n IS NULL THEN NULL WHEN MOD(parcels_n, 5) = 0 THEN 0 ELSE 5 - MOD(parcels_n, 5) END AS missing_to_fill FROM sample_parcel_crate;
+SELECT MOD(5 * CHAR_LENGTH('empty') + 4 * parcels_n, CHAR_LENGTH('crate')) AS missing_to_fill FROM sample_parcel_crate;
+SELECT full_n * 6 + half_n * 3 + singles_n AS item_count FROM sample_parcel_manifest;
+SELECT (full_n + half_n) * 6 + singles_n - (half_n + half_n + half_n) AS item_count FROM sample_parcel_manifest;
+SELECT CASE WHEN fragile_n IS NULL OR standard_n IS NULL THEN NULL WHEN fragile_n <= standard_n THEN fragile_n ELSE standard_n END AS mixed_pairs FROM sample_parcel_match;
+SELECT ((fragile_n + standard_n) * 3 - ABS(standard_n * 3 - fragile_n * 3) + MOD(fragile_n, 5)) DIV 6 AS mixed_pairs FROM sample_parcel_match;
+
+# rehearsal_studio rhythm_cycles
+SELECT CASE position_k WHEN 0 THEN 1 WHEN 1 THEN 2 WHEN 2 THEN 3 WHEN 3 THEN 0 END AS next_beat FROM sample_rehearsal_beat;
+SELECT MOD(position_k + 1 + 4 * position_k * position_k, 4) AS next_beat FROM sample_rehearsal_beat;
+SELECT CASE beat_k WHEN 0 THEN 3 WHEN 1 THEN 1 WHEN 2 THEN 2 WHEN 3 THEN 1 END AS accent FROM sample_rehearsal_accents;
+SELECT CHAR_LENGTH(ELT(4 - beat_k, 'a', 'do', 'b', 'tap')) AS accent FROM sample_rehearsal_accents;
+SELECT bars_n * 4 + beat_k AS elapsed_beats FROM sample_rehearsal_marker;
+SELECT (bars_n + beat_k) * 4 - (beat_k * 3) AS elapsed_beats FROM sample_rehearsal_marker;
+SELECT CASE WHEN ticks_n IS NULL THEN NULL WHEN MOD(ticks_n, 2) = 0 THEN 1 ELSE 0 END AS on_downstroke FROM sample_rehearsal_strokes;
+SELECT MOD(ticks_n * ticks_n + 1, 2) AS on_downstroke FROM sample_rehearsal_strokes;
+SELECT CASE phase_k WHEN 0 THEN 0 WHEN 1 THEN 1 WHEN 2 THEN 2 WHEN 3 THEN 1 END AS bounce_level FROM sample_rehearsal_click;
+SELECT (5 - ABS(2 * phase_k - 4)) DIV 2 AS bounce_level FROM sample_rehearsal_click;
+
+# museum_visit admission_prices
+SELECT CASE WHEN guests_n IS NULL THEN NULL WHEN guests_n = 0 THEN 0 WHEN guests_n <= 2 THEN 5 * guests_n ELSE 10 + 3 * (guests_n - 2) END AS group_price FROM sample_museum_group;
+SELECT (guests_n + 2) * (guests_n + 2) - guests_n * guests_n - ABS(guests_n - 2) - 2 AS group_price FROM sample_museum_group;
+SELECT CASE ticket_k WHEN 0 THEN 12 WHEN 1 THEN 8 WHEN 2 THEN 8 WHEN 3 THEN 4 END AS entry_price FROM sample_museum_ticket;
+SELECT CHAR_LENGTH(REPEAT(ELT(4 - ticket_k, 'a', 'bb', 'cc', 'ddd'), CHAR_LENGTH('gate'))) AS entry_price FROM sample_museum_ticket;
+SELECT GREATEST(0, admission_n - coupon_n) AS amount_due FROM sample_museum_coupon;
+SELECT (13 + admission_n) - LEAST(13 + coupon_n, admission_n + CHAR_LENGTH('museumtickets')) AS amount_due FROM sample_museum_coupon;
+SELECT CASE WHEN adult_n IS NULL AND child_n IS NULL THEN NULL ELSE 7 * COALESCE(adult_n, 0) + 4 * COALESCE(child_n, 0) END AS party_charge FROM sample_museum_party;
+SELECT NULLIF(7 * COALESCE(adult_n, 0) + 4 * COALESCE(child_n, 0) + 1 - ((adult_n IS NULL) * (child_n IS NULL)), 0) - 1 AS party_charge FROM sample_museum_party;
+SELECT CASE WHEN visits_n IS NULL THEN NULL WHEN visits_n < 3 THEN 0 WHEN visits_n < 6 THEN 1 WHEN visits_n < 9 THEN 2 ELSE 3 END AS earned_stamps FROM sample_museum_stamps;
+SELECT LEAST(9, visits_n - MOD(visits_n + 12, 3)) DIV 3 AS earned_stamps FROM sample_museum_stamps;
+
+# community_garden planting_allocations
+SELECT CASE WHEN seedlings_n IS NULL THEN NULL WHEN MOD(seedlings_n, 2) = 0 THEN seedlings_n DIV 2 ELSE 1 + seedlings_n DIV 2 END AS front_row FROM sample_garden_seedlings;
+SELECT seedlings_n - ((seedlings_n * 3) DIV 6) AS front_row FROM sample_garden_seedlings;
+SELECT CASE WHEN wet_n IS NULL OR dry_n IS NULL THEN NULL WHEN wet_n >= dry_n THEN wet_n - dry_n ELSE dry_n - wet_n END AS bed_gap FROM sample_garden_beds;
+SELECT ABS((1 + wet_n + dry_n) * (wet_n - dry_n)) DIV (dry_n + wet_n + 1) AS bed_gap FROM sample_garden_beds;
+SELECT CASE WHEN cups_n IS NULL THEN NULL WHEN cups_n < 2 THEN 2 WHEN cups_n > 6 THEN 6 ELSE cups_n END AS adjusted_water FROM sample_garden_watering;
+SELECT (ABS(cups_n - CHAR_LENGTH('ml')) - ABS(cups_n - 6) + 8 + MOD(cups_n, 2)) DIV 2 AS adjusted_water FROM sample_garden_watering;
+SELECT CASE WHEN planted_n IS NULL OR sprouted_n IS NULL THEN NULL WHEN planted_n = 0 THEN NULL ELSE (100 * sprouted_n) DIV planted_n END AS sprout_percent FROM sample_garden_germination;
+SELECT ((sprouted_n + planted_n) * 100) DIV NULLIF(planted_n, 0) - 100 AS sprout_percent FROM sample_garden_germination;
+SELECT COALESCE(north_n, south_n, reserve_n) AS selected_depth FROM sample_garden_probes;
+SELECT CASE (north_n IS NULL) + 2 * (south_n IS NULL) WHEN 1 THEN south_n WHEN 3 THEN reserve_n ELSE north_n END AS selected_depth FROM sample_garden_probes;
+
+# track_meet competition_scores
+SELECT draws_n + 3 * wins_n AS league_points FROM sample_track_standings;
+SELECT (wins_n + draws_n) * 2 + wins_n - draws_n AS league_points FROM sample_track_standings;
+SELECT CASE WHEN home_n IS NULL OR away_n IS NULL THEN NULL WHEN home_n > away_n THEN 3 WHEN home_n = away_n THEN 1 ELSE 0 END AS fixture_points FROM sample_track_fixture;
+SELECT ((1 + (home_n > away_n) - (home_n < away_n)) * (2 + (home_n > away_n) - (home_n < away_n))) DIV 2 AS fixture_points FROM sample_track_fixture;
+SELECT GREATEST(attempt_one_n, attempt_two_n, attempt_three_n) AS best_mark FROM sample_track_trials;
+SELECT 23 - LEAST(23 - attempt_two_n, 23 - attempt_three_n, CHAR_LENGTH('arc') + 20 - attempt_one_n) AS best_mark FROM sample_track_trials;
+SELECT CASE WHEN first_n IS NULL OR second_n IS NULL OR third_n IS NULL THEN NULL ELSE first_n + second_n + third_n - LEAST(first_n, second_n, third_n) END AS best_two_total FROM sample_track_rounds;
+SELECT first_n + second_n + third_n - (LEAST(10 * third_n + MOD(first_n, 10), 10 * first_n + MOD(second_n, 10), 10 * second_n + MOD(third_n, 10)) DIV 10) AS best_two_total FROM sample_track_rounds;
+SELECT CASE medal_k WHEN 0 THEN 0 WHEN 1 THEN 1 WHEN 2 THEN 3 WHEN 3 THEN 6 END AS medal_weight FROM sample_track_medals;
+SELECT ((medal_k + 2) * (medal_k - 1) + 2) DIV 2 AS medal_weight FROM sample_track_medals;
+
+# photo_lab sheet_coordinates
+SELECT CASE WHEN row_k IS NULL THEN NULL WHEN MOD(row_k, 2) = 0 THEN column_k ELSE 3 - column_k END AS scan_column FROM sample_photo_snake;
+SELECT ABS(column_k - 3 * MOD(row_k * row_k * row_k, 2)) AS scan_column FROM sample_photo_snake;
+SELECT slot_n DIV 4 AS contact_row FROM sample_photo_contact;
+SELECT CHAR_LENGTH(LEFT(REPEAT('ab', slot_n), slot_n DIV 4)) AS contact_row FROM sample_photo_contact;
+SELECT CASE rotation_k WHEN 0 THEN 0 WHEN 1 THEN 90 WHEN 2 THEN 180 WHEN 3 THEN 270 END AS rotation_degrees FROM sample_photo_rotation;
+SELECT (100 * rotation_k) - (rotation_k + rotation_k) * 5 AS rotation_degrees FROM sample_photo_rotation;
+SELECT CASE WHEN across_n IS NULL OR down_n IS NULL THEN NULL WHEN across_n = 0 OR down_n = 0 THEN 0 ELSE across_n * down_n END AS print_count FROM sample_photo_layout;
+SELECT ((across_n + down_n) * (across_n + down_n) - (across_n - down_n) * (across_n - down_n)) DIV 4 AS print_count FROM sample_photo_layout;
+SELECT CASE WHEN shade_n IS NULL THEN NULL WHEN shade_n >= 7 THEN 2 WHEN shade_n >= 3 THEN 1 ELSE 0 END AS exposure_band FROM sample_photo_exposure;
+SELECT LEAST(2, (3 * shade_n + 2) DIV 12 + (MOD(shade_n + 1, 4) = 0)) AS exposure_band FROM sample_photo_exposure;
+
+# astronomy_club observation_windows
+SELECT MOD(12 + MOD(end_n, 12) - MOD(start_n, 12), 12) AS watch_duration FROM sample_astro_clock;
+SELECT MOD(end_n + CHAR_LENGTH('constellated') * (start_n + 1) - start_n, 12) AS watch_duration FROM sample_astro_clock;
+SELECT CASE WHEN cloud_n IS NULL OR glare_n IS NULL THEN NULL WHEN cloud_n > 3 OR glare_n > 3 THEN 0 ELSE 1 END AS usable_window FROM sample_astro_sky;
+SELECT 1 DIV (1 + GREATEST(glare_n, cloud_n) DIV 4) AS usable_window FROM sample_astro_sky;
+SELECT CASE WHEN top_n IS NULL OR bottom_n IS NULL THEN NULL WHEN top_n < bottom_n THEN 0 ELSE 1 + top_n - bottom_n END AS visible_levels FROM sample_astro_levels;
+SELECT GREATEST(top_n + 1 + bottom_n, 2 * bottom_n) - CHAR_LENGTH(REPEAT('..', bottom_n)) AS visible_levels FROM sample_astro_levels;
+SELECT CASE quadrant_k WHEN 0 THEN 2 WHEN 1 THEN 3 WHEN 2 THEN 0 WHEN 3 THEN 1 END AS opposite_sector FROM sample_astro_quadrants;
+SELECT CAST(SUBSTRING('1032', 4 - quadrant_k, 1) AS SIGNED) AS opposite_sector FROM sample_astro_quadrants;
+SELECT CASE WHEN first_n IS NULL OR second_n IS NULL THEN NULL WHEN first_n <= second_n THEN first_n + (second_n - first_n) DIV 2 ELSE second_n + (first_n - second_n) DIV 2 END AS midpoint_tick FROM sample_astro_sample;
+SELECT (3 * first_n + 3 * second_n + MOD(first_n, 3)) DIV CHAR_LENGTH('zenith') AS midpoint_tick FROM sample_astro_sample;
