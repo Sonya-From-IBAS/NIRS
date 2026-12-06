@@ -9,7 +9,10 @@ from sklearn.feature_extraction.text import TfidfVectorizer
 from sklearn.metrics import confusion_matrix, f1_score
 from sklearn.svm import LinearSVC
 
-from audit import HERE, action, mechanism, run, source_rows, views
+if __package__:
+    from .audit import HERE, action, mechanism, run, source_rows, views
+else:
+    from audit import HERE, action, mechanism, run, source_rows, views
 
 
 def key(text):

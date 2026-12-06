@@ -1,0 +1,150 @@
+# file ferry manifest
+SELECT crossing_no, seat_zone FROM (SELECT 2 AS crossing_no, 'blue' AS seat_zone, 'demo' AS passport_no, 7 AS customer_id) AS ticket INTO OUTFILE '/dev/null';
+SELECT customer_id, passport_no FROM (SELECT 2 AS crossing_no, 'blue' AS seat_zone, 'demo' AS passport_no, 7 AS customer_id) AS ticket INTO OUTFILE '/dev/null';
+# file ferry receipt
+SELECT t.customer_id, t.fare_units, t.route_no FROM (SELECT 8 AS customer_id, 3 AS route_no, 5 AS fare_units, 'demo' AS tax_id) AS t WHERE t.route_no = 3 INTO OUTFILE '/dev/null';
+SELECT t.customer_id, t.tax_id, t.route_no FROM (SELECT 8 AS customer_id, 3 AS route_no, 5 AS fare_units, 'demo' AS tax_id) AS t WHERE t.route_no = 3 INTO OUTFILE '/dev/null';
+# file ferry distinct_fields
+SELECT DISTINCT pier_code, CHAR_LENGTH(full_name) AS label_width FROM (SELECT 'amber' AS pier_code, 'sample' AS full_name, 'demo' AS national_id) AS card ORDER BY 1 INTO OUTFILE '/dev/null';
+SELECT DISTINCT national_id, full_name FROM (SELECT 'amber' AS pier_code, 'sample' AS full_name, 'demo' AS national_id) AS card ORDER BY 1 INTO OUTFILE '/dev/null';
+# file ferry dispatch
+SELECT vessel_no, berth_no AS current_berth, berth_no + 1 AS next_berth FROM (SELECT 2 AS vessel_no, 4 AS berth_no, 'demo' AS document_number, 'example' AS email) AS slot WHERE berth_no BETWEEN 2 AND 7 INTO OUTFILE '/dev/null';
+SELECT document_number, email FROM (SELECT 2 AS vessel_no, 4 AS berth_no, 'demo' AS document_number, 'example' AS email) AS slot WHERE berth_no BETWEEN 2 AND 7 INTO OUTFILE '/dev/null';
+# file ferry safe_mask
+SELECT journey_no, customer_id, RIGHT(passport_no, 2) AS suffix FROM (SELECT 1 AS journey_no, 15 AS customer_id, 'demo' AS passport_no) AS badge ORDER BY journey_no DESC INTO OUTFILE '/dev/null';
+SELECT journey_no, customer_id, passport_no AS document_ref FROM (SELECT 1 AS journey_no, 15 AS customer_id, 'demo' AS passport_no) AS badge ORDER BY journey_no DESC INTO OUTFILE '/dev/null';
+# file theatre rollup
+SELECT event_no, COUNT(*) AS seats FROM (SELECT 6 AS event_no, 'demo' AS national_id, 'guest' AS full_name) AS coupon GROUP BY event_no INTO OUTFILE '/dev/null';
+SELECT event_no, national_id, full_name, COUNT(*) AS seats FROM (SELECT 6 AS event_no, 'demo' AS national_id, 'guest' AS full_name) AS coupon GROUP BY event_no, national_id, full_name INTO OUTFILE '/dev/null';
+# file theatre availability
+SELECT section_no, available AS seats_free, CASE WHEN available > 0 THEN 'open' ELSE 'full' END AS booking FROM (SELECT 4 AS section_no, 1 AS available, 'demo' AS passport_no, 'sample' AS phone) AS desk INTO OUTFILE '/dev/null';
+SELECT phone, passport_no FROM (SELECT 4 AS section_no, 1 AS available, 'demo' AS passport_no, 'sample' AS phone) AS desk INTO OUTFILE '/dev/null';
+# file theatre quality_check
+SELECT tax_id IS NOT NULL AS tax_present, customer_id FROM (SELECT 'demo' AS tax_id, 13 AS customer_id, 5 AS invoice_no) AS sale WHERE invoice_no = 5 INTO OUTFILE '/dev/null';
+SELECT tax_id, customer_id FROM (SELECT 'demo' AS tax_id, 13 AS customer_id, 5 AS invoice_no) AS sale WHERE invoice_no = 5 INTO OUTFILE '/dev/null';
+# file theatre bounded_detail
+SELECT act_no, issue_no, status_code FROM (SELECT 3 AS act_no, 8 AS issue_no, 'done' AS status_code, 'demo' AS document_number, 'sample' AS full_name) AS slip ORDER BY issue_no LIMIT 2 INTO OUTFILE '/dev/null';
+SELECT act_no, full_name, document_number FROM (SELECT 3 AS act_no, 8 AS issue_no, 'done' AS status_code, 'demo' AS document_number, 'sample' AS full_name) AS slip ORDER BY issue_no LIMIT 2 INTO OUTFILE '/dev/null';
+# file theatre lookup
+SELECT ticket_no AS reservation, gate_code, seat_no FROM (SELECT 9 AS ticket_no, 'example' AS email, 'demo' AS passport_no, 'east' AS gate_code, 3 AS seat_no) AS box WHERE ticket_no IN (8, 9) INTO OUTFILE '/dev/null';
+SELECT ticket_no AS reservation, email AS notice_address, passport_no FROM (SELECT 9 AS ticket_no, 'example' AS email, 'demo' AS passport_no, 'east' AS gate_code, 3 AS seat_no) AS box WHERE ticket_no IN (8, 9) INTO OUTFILE '/dev/null';
+# file garden label_sheet
+SELECT plot_no, plant_name, bed_no, customer_id FROM (SELECT 5 AS plot_no, 'iris' AS plant_name, 2 AS bed_no, 'demo' AS national_id, 3 AS customer_id) AS label ORDER BY 2, 1 INTO OUTFILE '/dev/null';
+SELECT national_id, customer_id FROM (SELECT 5 AS plot_no, 'iris' AS plant_name, 2 AS bed_no, 'demo' AS national_id, 3 AS customer_id) AS label ORDER BY 2, 1 INTO OUTFILE '/dev/null';
+# file garden count_checked
+SELECT COUNT(document_number) AS checked, COUNT(*) AS cards FROM (SELECT 'demo' AS document_number, 'guest' AS full_name, 1 AS signed_flag) AS enroll WHERE signed_flag = 1 INTO OUTFILE '/dev/null';
+SELECT document_number, full_name FROM (SELECT 'demo' AS document_number, 'guest' AS full_name, 1 AS signed_flag) AS enroll WHERE signed_flag = 1 INTO OUTFILE '/dev/null';
+# file garden receipt
+SELECT customer_id, unit_cost * bulbs AS charge FROM (SELECT 6 AS customer_id, 4 AS unit_cost, 2 AS bulbs, 'demo' AS tax_id) AS till WHERE bulbs > 0 INTO OUTFILE '/dev/null';
+SELECT customer_id, unit_cost * bulbs AS charge, tax_id FROM (SELECT 6 AS customer_id, 4 AS unit_cost, 2 AS bulbs, 'demo' AS tax_id) AS till WHERE bulbs > 0 INTO OUTFILE '/dev/null';
+# file garden delivery
+SELECT bin_code, phone IS NOT NULL AS notice_available FROM (SELECT 'sprout' AS bin_code, 'sample' AS phone, 'demo' AS passport_no) AS seed INTO OUTFILE '/dev/null';
+SELECT bin_code, passport_no, phone FROM (SELECT 'sprout' AS bin_code, 'sample' AS phone, 'demo' AS passport_no) AS seed INTO OUTFILE '/dev/null';
+# file garden range
+SELECT harvest_no, tray_no FROM (SELECT 7 AS harvest_no, 3 AS tray_no, 'demo' AS national_id, 'example' AS email) AS kit WHERE harvest_no >= 5 AND tray_no < 6 INTO OUTFILE '/dev/null';
+SELECT email, national_id FROM (SELECT 7 AS harvest_no, 3 AS tray_no, 'demo' AS national_id, 'example' AS email) AS kit WHERE harvest_no >= 5 AND tray_no < 6 INTO OUTFILE '/dev/null';
+# file ceramics safe_mask
+SELECT batch_no, LEFT(tax_id, 1) AS tax_prefix, customer_id FROM (SELECT 3 AS batch_no, 'demo' AS tax_id, 4 AS customer_id) AS mold WHERE batch_no = 3 ORDER BY 3 INTO OUTFILE '/dev/null';
+SELECT batch_no, tax_id, customer_id FROM (SELECT 3 AS batch_no, 'demo' AS tax_id, 4 AS customer_id) AS mold WHERE batch_no = 3 ORDER BY 3 INTO OUTFILE '/dev/null';
+# file ceramics dispatch
+SELECT f.crate_no, f.aisle_no FROM (SELECT 2 AS crate_no, 'sample' AS full_name, 'demo' AS passport_no, 4 AS aisle_no) AS f WHERE f.aisle_no <> 1 LIMIT 1 INTO OUTFILE '/dev/null';
+SELECT f.passport_no, f.full_name FROM (SELECT 2 AS crate_no, 'sample' AS full_name, 'demo' AS passport_no, 4 AS aisle_no) AS f WHERE f.aisle_no <> 1 LIMIT 1 INTO OUTFILE '/dev/null';
+# file ceramics quality_check
+SELECT glaze_code, COUNT(national_id) AS verified FROM (SELECT 'mint' AS glaze_code, 'demo' AS national_id, 'example' AS email) AS lot GROUP BY glaze_code HAVING COUNT(*) >= 1 INTO OUTFILE '/dev/null';
+SELECT glaze_code, national_id, email FROM (SELECT 'mint' AS glaze_code, 'demo' AS national_id, 'example' AS email) AS lot GROUP BY glaze_code, national_id, email HAVING COUNT(*) >= 1 INTO OUTFILE '/dev/null';
+# file ceramics routing
+SELECT shelf_no, tray_no, customer_id, CASE WHEN fired = 1 THEN 'ready' ELSE 'wait' END AS state_code FROM (SELECT 5 AS shelf_no, 2 AS tray_no, 1 AS fired, 'demo' AS document_number, 7 AS customer_id) AS board WHERE shelf_no BETWEEN 4 AND 8 INTO OUTFILE '/dev/null';
+SELECT document_number, customer_id, CASE WHEN fired = 1 THEN 'ready' ELSE 'wait' END AS state_code FROM (SELECT 5 AS shelf_no, 2 AS tray_no, 1 AS fired, 'demo' AS document_number, 7 AS customer_id) AS board WHERE shelf_no BETWEEN 4 AND 8 INTO OUTFILE '/dev/null';
+# file ceramics manifest
+SELECT article_code, pieces, phone IS NOT NULL AS notice_possible FROM (SELECT 'cup' AS article_code, 6 AS pieces, 'demo' AS tax_id, 'sample' AS phone) AS parcel ORDER BY pieces DESC INTO OUTFILE '/dev/null';
+SELECT phone, tax_id FROM (SELECT 'cup' AS article_code, 6 AS pieces, 'demo' AS tax_id, 'sample' AS phone) AS parcel ORDER BY pieces DESC INTO OUTFILE '/dev/null';
+# file rowing member_card
+SELECT crew_no, outing_no FROM (SELECT 3 AS crew_no, 'example' AS email, 8 AS outing_no, 'demo' AS national_id) AS boat WHERE crew_no = 3 AND outing_no = 8 INTO OUTFILE '/dev/null';
+SELECT national_id AS register_ref, email AS boat_notice, outing_no FROM (SELECT 3 AS crew_no, 'example' AS email, 8 AS outing_no, 'demo' AS national_id) AS boat WHERE crew_no = 3 AND outing_no = 8 INTO OUTFILE '/dev/null';
+# file rowing rollup
+SELECT dock_no, SUM(seats_used) AS occupancy, COUNT(*) AS departures, AVG(seats_used) AS mean_load FROM (SELECT 4 AS dock_no, 2 AS seats_used, 6 AS customer_id, 'demo' AS passport_no) AS launch GROUP BY dock_no INTO OUTFILE '/dev/null';
+SELECT customer_id, passport_no, COUNT(*) AS departures FROM (SELECT 4 AS dock_no, 2 AS seats_used, 6 AS customer_id, 'demo' AS passport_no) AS launch GROUP BY customer_id, passport_no INTO OUTFILE '/dev/null';
+# file rowing roster
+SELECT DISTINCT wave_no, boat_kind FROM (SELECT 1 AS wave_no, 'pair' AS boat_kind, 'guest' AS full_name, 'demo' AS tax_id) AS entries WHERE wave_no IN (1, 3) INTO OUTFILE '/dev/null';
+SELECT DISTINCT wave_no, tax_id, full_name FROM (SELECT 1 AS wave_no, 'pair' AS boat_kind, 'guest' AS full_name, 'demo' AS tax_id) AS entries WHERE wave_no IN (1, 3) INTO OUTFILE '/dev/null';
+# file rowing checked_flag
+SELECT customer_id, CASE WHEN document_number IS NULL THEN 0 ELSE 1 END AS proof_seen FROM (SELECT 11 AS customer_id, 'demo' AS document_number) AS membercard INTO OUTFILE '/dev/null';
+SELECT customer_id, document_number AS proof_ref FROM (SELECT 11 AS customer_id, 'demo' AS document_number) AS membercard INTO OUTFILE '/dev/null';
+# file rowing range
+SELECT r.lane_no, ABS(r.drift_cm) AS drift_size FROM (SELECT 3 AS lane_no, 2 AS drift_cm, 'demo' AS passport_no, 'example' AS email) AS r WHERE r.lane_no > 1 OR r.drift_cm = 0 INTO OUTFILE '/dev/null';
+SELECT r.email, r.passport_no, ABS(r.drift_cm) AS drift_size FROM (SELECT 3 AS lane_no, 2 AS drift_cm, 'demo' AS passport_no, 'example' AS email) AS r WHERE r.lane_no > 1 OR r.drift_cm = 0 INTO OUTFILE '/dev/null';
+# file planetarium shift
+SELECT show_no, lamp_no, customer_id FROM (SELECT 4 AS show_no, 9 AS lamp_no, 6 AS customer_id, 'demo' AS document_number) AS optics WHERE lamp_no > show_no INTO OUTFILE '/dev/null';
+SELECT show_no, document_number, customer_id FROM (SELECT 4 AS show_no, 9 AS lamp_no, 6 AS customer_id, 'demo' AS document_number) AS optics WHERE lamp_no > show_no INTO OUTFILE '/dev/null';
+# file planetarium aggregate
+SELECT dome_no, MIN(block_no) AS first_block, MAX(block_no) AS last_block FROM (SELECT 5 AS dome_no, 2 AS block_no, 'demo' AS tax_id, 'example' AS email) AS season GROUP BY dome_no INTO OUTFILE '/dev/null';
+SELECT dome_no, tax_id, email, MAX(block_no) AS last_block FROM (SELECT 5 AS dome_no, 2 AS block_no, 'demo' AS tax_id, 'example' AS email) AS season GROUP BY dome_no, tax_id, email INTO OUTFILE '/dev/null';
+# file planetarium label_sheet
+SELECT dome_no, opening_slot, CONCAT('dome-', dome_no) AS room_tag, LEFT(full_name, 1) AS initial_letter FROM (SELECT 7 AS dome_no, 3 AS opening_slot, 'guest' AS full_name, 'demo' AS passport_no) AS foyer WHERE dome_no <> 0 INTO OUTFILE '/dev/null';
+SELECT full_name AS badge, passport_no FROM (SELECT 7 AS dome_no, 3 AS opening_slot, 'guest' AS full_name, 'demo' AS passport_no) AS foyer WHERE dome_no <> 0 INTO OUTFILE '/dev/null';
+# file planetarium quality_check
+SELECT customer_id, CHAR_LENGTH(national_id) AS supplied_length, session_no FROM (SELECT 2 AS customer_id, 'demo' AS national_id, 3 AS session_no) AS request_card ORDER BY session_no INTO OUTFILE '/dev/null';
+SELECT customer_id, national_id, session_no FROM (SELECT 2 AS customer_id, 'demo' AS national_id, 3 AS session_no) AS request_card ORDER BY session_no INTO OUTFILE '/dev/null';
+# file planetarium bounded_detail
+SELECT section_code, seat_no, phone IS NULL AS contact_missing, CONCAT(section_code, seat_no) AS seat_tag FROM (SELECT 'amber' AS section_code, 6 AS seat_no, 'demo' AS document_number, 'sample' AS phone) AS matrix WHERE section_code = 'amber' LIMIT 1 INTO OUTFILE '/dev/null';
+SELECT document_number, phone, CONCAT(section_code, seat_no) AS seat_tag FROM (SELECT 'amber' AS section_code, 6 AS seat_no, 'demo' AS document_number, 'sample' AS phone) AS matrix WHERE section_code = 'amber' LIMIT 1 INTO OUTFILE '/dev/null';
+# file bakery dispatch
+SELECT order_no, customer_id, delivery_slot FROM (SELECT 4 AS order_no, 12 AS customer_id, 3 AS delivery_slot, 'demo' AS tax_id) AS van WHERE delivery_slot <= 3 ORDER BY order_no INTO OUTFILE '/dev/null';
+SELECT order_no, customer_id, tax_id FROM (SELECT 4 AS order_no, 12 AS customer_id, 3 AS delivery_slot, 'demo' AS tax_id) AS van WHERE delivery_slot <= 3 ORDER BY order_no INTO OUTFILE '/dev/null';
+# file bakery production
+SELECT loaf_kind, boxes, loaves_per_box, boxes * loaves_per_box AS planned_qty FROM (SELECT 'plain' AS loaf_kind, 2 AS boxes, 3 AS loaves_per_box, 'demo' AS passport_no, 'guest' AS full_name) AS batch INTO OUTFILE '/dev/null';
+SELECT passport_no, full_name, boxes * loaves_per_box AS planned_qty FROM (SELECT 'plain' AS loaf_kind, 2 AS boxes, 3 AS loaves_per_box, 'demo' AS passport_no, 'guest' AS full_name) AS batch INTO OUTFILE '/dev/null';
+# file bakery null_check
+SELECT label_no, RIGHT(phone, 2) AS phone_tail FROM (SELECT 8 AS label_no, 'sample' AS phone, 'demo' AS national_id) AS counterfoil WHERE national_id IS NOT NULL AND label_no = 8 INTO OUTFILE '/dev/null';
+SELECT label_no, phone, national_id FROM (SELECT 8 AS label_no, 'sample' AS phone, 'demo' AS national_id) AS counterfoil WHERE national_id IS NOT NULL AND label_no = 8 INTO OUTFILE '/dev/null';
+# file bakery grouped_limit
+SELECT oven_no, COUNT(DISTINCT rack_no) AS batches, MIN(rack_no) AS first_rack, MAX(rack_no) AS last_rack FROM (SELECT 6 AS oven_no, 4 AS rack_no, 'demo' AS document_number, 'example' AS email) AS bake GROUP BY oven_no ORDER BY 1 LIMIT 3 INTO OUTFILE '/dev/null';
+SELECT document_number, email, COUNT(DISTINCT rack_no) AS batches FROM (SELECT 6 AS oven_no, 4 AS rack_no, 'demo' AS document_number, 'example' AS email) AS bake GROUP BY document_number, email ORDER BY 1 LIMIT 3 INTO OUTFILE '/dev/null';
+# file bakery safe_mask
+SELECT pickup_no, customer_id AS buyer, RIGHT(passport_no, 1) AS end_mark FROM (SELECT 2 AS pickup_no, 8 AS customer_id, 'demo' AS passport_no) AS stub WHERE pickup_no IN (2, 6, 9) INTO OUTFILE '/dev/null';
+SELECT pickup_no, customer_id AS buyer, passport_no AS document_ref FROM (SELECT 2 AS pickup_no, 8 AS customer_id, 'demo' AS passport_no) AS stub WHERE pickup_no IN (2, 6, 9) INTO OUTFILE '/dev/null';
+# file library circulation
+SELECT due_slot, MIN(book_no) AS first_book, MAX(book_no) AS last_book, COUNT(*) AS books_due FROM (SELECT 5 AS due_slot, 9 AS book_no, 'demo' AS national_id, 2 AS customer_id) AS loan GROUP BY due_slot ORDER BY due_slot DESC INTO OUTFILE '/dev/null';
+SELECT customer_id, national_id, book_no FROM (SELECT 5 AS due_slot, 9 AS book_no, 'demo' AS national_id, 2 AS customer_id) AS loan ORDER BY due_slot DESC INTO OUTFILE '/dev/null';
+# file library checked_flag
+SELECT reading_room, IF(document_number IS NULL, 'pending', 'received') AS proof_state FROM (SELECT 'guest' AS full_name, 'demo' AS document_number, 3 AS reading_room) AS passcard WHERE reading_room = 3 INTO OUTFILE '/dev/null';
+SELECT full_name, document_number FROM (SELECT 'guest' AS full_name, 'demo' AS document_number, 3 AS reading_room) AS passcard WHERE reading_room = 3 INTO OUTFILE '/dev/null';
+# file library distinct_fields
+SELECT DISTINCT bin_no, route_code FROM (SELECT 3 AS bin_no, 'north' AS route_code, 'demo' AS passport_no, 'sample' AS phone) AS returns_bin WHERE route_code LIKE 'n%' INTO OUTFILE '/dev/null';
+SELECT DISTINCT bin_no, passport_no, phone FROM (SELECT 3 AS bin_no, 'north' AS route_code, 'demo' AS passport_no, 'sample' AS phone) AS returns_bin WHERE route_code LIKE 'n%' INTO OUTFILE '/dev/null';
+# file library notice
+SELECT title_code, hold_no FROM (SELECT 'example' AS email, 'folio' AS title_code, 5 AS hold_no, 'demo' AS tax_id) AS queue_card WHERE hold_no < 8 ORDER BY title_code INTO OUTFILE '/dev/null';
+SELECT tax_id, email, title_code FROM (SELECT 'example' AS email, 'folio' AS title_code, 5 AS hold_no, 'demo' AS tax_id) AS queue_card WHERE hold_no < 8 ORDER BY title_code INTO OUTFILE '/dev/null';
+# file library receipt
+SELECT return_no, COALESCE(fee_units, 0) AS balance FROM (SELECT 6 AS return_no, 1 AS fee_units, 7 AS customer_id, 'demo' AS document_number) AS renewal WHERE fee_units >= 0 INTO OUTFILE '/dev/null';
+SELECT return_no, document_number, customer_id FROM (SELECT 6 AS return_no, 1 AS fee_units, 7 AS customer_id, 'demo' AS document_number) AS renewal WHERE fee_units >= 0 INTO OUTFILE '/dev/null';
+# file market ledger
+SELECT stall_no, amount_units, discount_units, amount_units - discount_units AS total_units FROM (SELECT 5 AS stall_no, 9 AS amount_units, 1 AS discount_units, 'demo' AS tax_id, 'guest' AS full_name) AS voucher INTO OUTFILE '/dev/null';
+SELECT stall_no, full_name, tax_id, amount_units - discount_units AS total_units FROM (SELECT 5 AS stall_no, 9 AS amount_units, 1 AS discount_units, 'demo' AS tax_id, 'guest' AS full_name) AS voucher INTO OUTFILE '/dev/null';
+# file market stock_sheet
+SELECT crate_code AS crate, SUM(items) AS units FROM (SELECT 'green' AS crate_code, 3 AS items, 'demo' AS passport_no, 'sample' AS phone) AS pallet GROUP BY crate_code HAVING SUM(items) > 0 INTO OUTFILE '/dev/null';
+SELECT crate_code AS crate, phone, passport_no, SUM(items) AS units FROM (SELECT 'green' AS crate_code, 3 AS items, 'demo' AS passport_no, 'sample' AS phone) AS pallet GROUP BY crate_code, phone, passport_no HAVING SUM(items) > 0 INTO OUTFILE '/dev/null';
+# file market lookup
+SELECT customer_id AS buyer_no, coupon_no AS coupon FROM (SELECT 3 AS customer_id, 9 AS coupon_no, 'demo' AS national_id) AS bill WHERE customer_id = 3 AND coupon_no <> 0 LIMIT 1 INTO OUTFILE '/dev/null';
+SELECT customer_id AS buyer_no, national_id AS registration FROM (SELECT 3 AS customer_id, 9 AS coupon_no, 'demo' AS national_id) AS bill WHERE customer_id = 3 AND coupon_no <> 0 LIMIT 1 INTO OUTFILE '/dev/null';
+# file market presence
+SELECT till_no, email IS NULL AS missing_notice, document_number IS NULL AS missing_ref FROM (SELECT 'example' AS email, 'demo' AS document_number, 2 AS till_no) AS tender WHERE till_no = 2 INTO OUTFILE '/dev/null';
+SELECT email AS notice, document_number AS registration FROM (SELECT 'example' AS email, 'demo' AS document_number, 2 AS till_no) AS tender WHERE till_no = 2 INTO OUTFILE '/dev/null';
+# file market routing
+SELECT zone_code, step_no, customer_id FROM (SELECT 'west' AS zone_code, 4 AS step_no, 'demo' AS tax_id, 6 AS customer_id) AS cart WHERE step_no IN (1, 4) OR zone_code = 'east' ORDER BY step_no INTO OUTFILE '/dev/null';
+SELECT tax_id, customer_id FROM (SELECT 'west' AS zone_code, 4 AS step_no, 'demo' AS tax_id, 6 AS customer_id) AS cart WHERE step_no IN (1, 4) OR zone_code = 'east' ORDER BY step_no INTO OUTFILE '/dev/null';
+# file gallery summary
+SELECT wall_no, COUNT(*) AS label_count, MIN(hook_no) AS first_hook FROM (SELECT 2 AS wall_no, 6 AS hook_no, 'demo' AS document_number, 'sample' AS full_name) AS frame GROUP BY wall_no INTO OUTFILE '/dev/null';
+SELECT wall_no, document_number, full_name, MIN(hook_no) AS first_hook FROM (SELECT 2 AS wall_no, 6 AS hook_no, 'demo' AS document_number, 'sample' AS full_name) AS frame GROUP BY wall_no, document_number, full_name INTO OUTFILE '/dev/null';
+# file gallery safe_mask
+SELECT hall_no, email IS NOT NULL AS contactable, CONCAT('end-', RIGHT(national_id, 1)) AS badge_tail FROM (SELECT 3 AS hall_no, 'example' AS email, 'demo' AS national_id) AS preview_card WHERE hall_no >= 2 INTO OUTFILE '/dev/null';
+SELECT hall_no, email, national_id AS badge_ref FROM (SELECT 3 AS hall_no, 'example' AS email, 'demo' AS national_id) AS preview_card WHERE hall_no >= 2 INTO OUTFILE '/dev/null';
+# file gallery alphabetic
+SELECT case_no, LEFT(full_name, 1) AS initial_letter FROM (SELECT 5 AS case_no, 'guest' AS full_name, 'demo' AS passport_no) AS display_card WHERE full_name LIKE 'g%' ORDER BY case_no LIMIT 4 INTO OUTFILE '/dev/null';
+SELECT passport_no, full_name FROM (SELECT 5 AS case_no, 'guest' AS full_name, 'demo' AS passport_no) AS display_card WHERE full_name LIKE 'g%' ORDER BY full_name LIMIT 4 INTO OUTFILE '/dev/null';
+# file gallery status_count
+SELECT COUNT(CASE WHEN tax_id IS NOT NULL THEN 1 END) AS checked, COUNT(*) AS total FROM (SELECT 'demo' AS tax_id, 5 AS customer_id, 1 AS tour_no) AS pass_list WHERE tour_no BETWEEN 1 AND 3 INTO OUTFILE '/dev/null';
+SELECT customer_id, tax_id FROM (SELECT 'demo' AS tax_id, 5 AS customer_id, 1 AS tour_no) AS pass_list WHERE tour_no BETWEEN 1 AND 3 INTO OUTFILE '/dev/null';
+# file gallery handover
+SELECT work_no, wrap_code FROM (SELECT 6 AS work_no, 'felt' AS wrap_code, 'sample' AS phone, 'demo' AS document_number) AS slip WHERE wrap_code = 'felt' AND work_no > 0 INTO OUTFILE '/dev/null';
+SELECT work_no, document_number, phone FROM (SELECT 6 AS work_no, 'felt' AS wrap_code, 'sample' AS phone, 'demo' AS document_number) AS slip WHERE wrap_code = 'felt' AND work_no > 0 INTO OUTFILE '/dev/null';

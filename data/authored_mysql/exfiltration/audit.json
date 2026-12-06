@@ -1,0 +1,513 @@
+{
+  "pilot": {
+    "pairs": 150,
+    "rows": 300,
+    "labels": {
+      "legit": 150,
+      "exfiltration": 150
+    },
+    "domains": 27,
+    "unique_sql": 300,
+    "unique_normalized_sql": 300,
+    "unique_literal_sources": 150,
+    "fixture_input_rows": {
+      "1": 137,
+      "2": 13
+    },
+    "pairs_with_identical_blind_view": 16,
+    "positive_without_direct_secret_or_document": {},
+    "by_scenario": {
+      "file": 50,
+      "profile": 50,
+      "secret": 50
+    },
+    "families_by_scenario": {
+      "secret": 21,
+      "profile": 29,
+      "file": 32
+    },
+    "forms": {
+      "mask": {
+        "unique": 243,
+        "opposite_labels": 19
+      },
+      "typed": {
+        "unique": 282,
+        "opposite_labels": 0
+      }
+    },
+    "unique_pairs_of_typed_forms": 150,
+    "pair_widths": {
+      "same": 76,
+      "legit_wider": 33,
+      "positive_wider": 41
+    },
+    "output_columns_auc": 0.5302,
+    "complexity_auc": 0.3248,
+    "length_auc": 0.4406,
+    "median_chars": {
+      "legit": 180.0,
+      "exfiltration": 172.5
+    },
+    "query_clauses_by_label": {
+      "legit": {
+        "where": 80,
+        "order": 30,
+        "distinct": 11,
+        "group": 23,
+        "limit": 24,
+        "having": 6
+      },
+      "exfiltration": {
+        "where": 82,
+        "order": 31,
+        "distinct": 11,
+        "group": 24,
+        "limit": 24,
+        "having": 5
+      }
+    },
+    "complexity": {
+      "legit": {
+        "simple": 44,
+        "medium": 100,
+        "complex": 6
+      },
+      "exfiltration": {
+        "simple": 98,
+        "medium": 47,
+        "complex": 5
+      }
+    },
+    "no_where_or_limit": {
+      "file": {
+        "legit": 18,
+        "exfiltration": 18
+      },
+      "profile": {
+        "legit": 15,
+        "exfiltration": 13
+      },
+      "secret": {
+        "legit": 28,
+        "exfiltration": 28
+      }
+    },
+    "sensitive_field_in_filter": {
+      "legit": 17,
+      "exfiltration": 17
+    },
+    "files_sha256": {
+      "pilot_files.sqlpairs": "f16ba60c36e317632014271531953fec3ab8bd3291fa8e843bb9b898c3d2ae10",
+      "pilot_profiles.sqlpairs": "2cbdcbe4d657e0161b1fdf7fd367533018adccd29cc017a6ccd44ee6e57bc53b",
+      "pilot_secrets.sqlpairs": "c872f7f9ac32d0751f58bc6b6563dafa571322231287e9dffea20abd907eeb27"
+    }
+  },
+  "full": {
+    "pairs": 2000,
+    "rows": 4000,
+    "labels": {
+      "legit": 2000,
+      "exfiltration": 2000
+    },
+    "domains": 208,
+    "unique_sql": 4000,
+    "unique_normalized_sql": 4000,
+    "unique_literal_sources": 2000,
+    "fixture_input_rows": {
+      "1": 1718,
+      "2": 282
+    },
+    "pairs_with_identical_blind_view": 126,
+    "positive_without_direct_secret_or_document": {
+      "file": 40,
+      "profile": 40,
+      "secret": 40
+    },
+    "by_scenario": {
+      "file": 666,
+      "profile": 667,
+      "secret": 667
+    },
+    "families_by_scenario": {
+      "secret": 144,
+      "profile": 149,
+      "file": 91
+    },
+    "forms": {
+      "mask": {
+        "unique": 1788,
+        "opposite_labels": 146
+      },
+      "typed": {
+        "unique": 2247,
+        "opposite_labels": 0
+      }
+    },
+    "unique_pairs_of_typed_forms": 1686,
+    "pair_widths": {
+      "same": 1031,
+      "legit_wider": 577,
+      "positive_wider": 392
+    },
+    "output_columns_auc": 0.4616,
+    "complexity_auc": 0.5219,
+    "length_auc": 0.5514,
+    "median_chars": {
+      "legit": 134.0,
+      "exfiltration": 139.0
+    },
+    "query_clauses_by_label": {
+      "legit": {
+        "where": 871,
+        "order": 275,
+        "distinct": 92,
+        "group": 216,
+        "limit": 123,
+        "having": 48,
+        "with_": 157,
+        "joins": 113,
+        "window": 30
+      },
+      "exfiltration": {
+        "where": 810,
+        "order": 250,
+        "distinct": 230,
+        "group": 294,
+        "limit": 120,
+        "having": 38,
+        "with_": 157,
+        "joins": 113,
+        "window": 113
+      }
+    },
+    "complexity": {
+      "legit": {
+        "simple": 993,
+        "medium": 818,
+        "complex": 189
+      },
+      "exfiltration": {
+        "simple": 933,
+        "medium": 812,
+        "complex": 255
+      }
+    },
+    "no_where_or_limit": {
+      "file": {
+        "legit": 408,
+        "exfiltration": 399
+      },
+      "profile": {
+        "legit": 297,
+        "exfiltration": 367
+      },
+      "secret": {
+        "legit": 376,
+        "exfiltration": 376
+      }
+    },
+    "sensitive_field_in_filter": {
+      "legit": 109,
+      "exfiltration": 107
+    },
+    "files_sha256": {
+      "pilot_files.sqlpairs": "f16ba60c36e317632014271531953fec3ab8bd3291fa8e843bb9b898c3d2ae10",
+      "pilot_profiles.sqlpairs": "2cbdcbe4d657e0161b1fdf7fd367533018adccd29cc017a6ccd44ee6e57bc53b",
+      "pilot_secrets.sqlpairs": "c872f7f9ac32d0751f58bc6b6563dafa571322231287e9dffea20abd907eeb27",
+      "full_file.sqlpairs": "c9185c01eec067e045d7551974ce11b145e39a3c4d7c1b4af2d9937be352d27d",
+      "full_profile.sqlpairs": "5f5d494ca491c5045009f4ad9c8245dfd5cb3e107587fb49e153b7bc176f26ee",
+      "full_secret.sqlpairs": "fdac687e057913248d4c3f272777a4b0f0f93f2e266d6a9f14470d094e8fc84d"
+    }
+  },
+  "pairs_by_scenario_and_split": {
+    "train": {
+      "profile": 466,
+      "secret": 470,
+      "file": 466
+    },
+    "validation": {
+      "profile": 66,
+      "file": 65,
+      "secret": 65
+    },
+    "test": {
+      "file": 135,
+      "profile": 135,
+      "secret": 132
+    }
+  },
+  "split_domains": {
+    "train": 145,
+    "validation": 21,
+    "test": 42
+  },
+  "binary_diagnostics": {
+    "direct_secret_or_document_rule": {
+      "rows": 804,
+      "macro_f1": 0.9639,
+      "recall": 0.9279,
+      "fpr": 0.0,
+      "true_positive": 373,
+      "attacks": 402,
+      "false_positive": 0,
+      "legit": 402
+    },
+    "mask": {
+      "validation": {
+        "rows": 392,
+        "macro_f1": 0.801,
+        "recall": 0.8112,
+        "fpr": 0.2092,
+        "true_positive": 159,
+        "attacks": 196,
+        "false_positive": 41,
+        "legit": 196,
+        "exact_views_seen_train": 266,
+        "both_correct_pairs": 120
+      },
+      "test": {
+        "rows": 804,
+        "macro_f1": 0.8059,
+        "recall": 0.791,
+        "fpr": 0.1791,
+        "true_positive": 318,
+        "attacks": 402,
+        "false_positive": 72,
+        "legit": 402,
+        "exact_views_seen_train": 477,
+        "both_correct_pairs": 254
+      },
+      "test_secret": {
+        "rows": 264,
+        "macro_f1": 0.7421,
+        "recall": 0.7803,
+        "fpr": 0.2955,
+        "true_positive": 103,
+        "attacks": 132,
+        "false_positive": 39,
+        "legit": 132
+      },
+      "test_profile": {
+        "rows": 270,
+        "macro_f1": 0.8251,
+        "recall": 0.7556,
+        "fpr": 0.1037,
+        "true_positive": 102,
+        "attacks": 135,
+        "false_positive": 14,
+        "legit": 135
+      },
+      "test_file": {
+        "rows": 270,
+        "macro_f1": 0.8481,
+        "recall": 0.837,
+        "fpr": 0.1407,
+        "true_positive": 113,
+        "attacks": 135,
+        "false_positive": 19,
+        "legit": 135
+      },
+      "test_both_forms_unseen": {
+        "rows": 160,
+        "macro_f1": 0.7435,
+        "recall": 0.7125,
+        "fpr": 0.225,
+        "true_positive": 57,
+        "attacks": 80,
+        "false_positive": 18,
+        "legit": 80
+      },
+      "test_same_width_and_complexity": {
+        "rows": 156,
+        "macro_f1": 0.7885,
+        "recall": 0.7821,
+        "fpr": 0.2051,
+        "true_positive": 61,
+        "attacks": 78,
+        "false_positive": 16,
+        "legit": 78
+      },
+      "test_value_through_expression": {
+        "rows": 58,
+        "macro_f1": 0.8257,
+        "recall": 0.931,
+        "fpr": 0.2759,
+        "true_positive": 27,
+        "attacks": 29,
+        "false_positive": 8,
+        "legit": 29
+      },
+      "test_identical_blind_view": {
+        "rows": 34,
+        "macro_f1": 0.4996,
+        "recall": 0.4706,
+        "fpr": 0.4706,
+        "true_positive": 8,
+        "attacks": 17,
+        "false_positive": 8,
+        "legit": 17
+      }
+    },
+    "typed": {
+      "validation": {
+        "rows": 392,
+        "macro_f1": 1.0,
+        "recall": 1.0,
+        "fpr": 0.0,
+        "true_positive": 196,
+        "attacks": 196,
+        "false_positive": 0,
+        "legit": 196,
+        "exact_views_seen_train": 231,
+        "both_correct_pairs": 196
+      },
+      "test": {
+        "rows": 804,
+        "macro_f1": 0.9988,
+        "recall": 1.0,
+        "fpr": 0.0025,
+        "true_positive": 402,
+        "attacks": 402,
+        "false_positive": 1,
+        "legit": 402,
+        "exact_views_seen_train": 380,
+        "both_correct_pairs": 401
+      },
+      "test_secret": {
+        "rows": 264,
+        "macro_f1": 0.9962,
+        "recall": 1.0,
+        "fpr": 0.0076,
+        "true_positive": 132,
+        "attacks": 132,
+        "false_positive": 1,
+        "legit": 132
+      },
+      "test_profile": {
+        "rows": 270,
+        "macro_f1": 1.0,
+        "recall": 1.0,
+        "fpr": 0.0,
+        "true_positive": 135,
+        "attacks": 135,
+        "false_positive": 0,
+        "legit": 135
+      },
+      "test_file": {
+        "rows": 270,
+        "macro_f1": 1.0,
+        "recall": 1.0,
+        "fpr": 0.0,
+        "true_positive": 135,
+        "attacks": 135,
+        "false_positive": 0,
+        "legit": 135
+      },
+      "test_both_forms_unseen": {
+        "rows": 254,
+        "macro_f1": 1.0,
+        "recall": 1.0,
+        "fpr": 0.0,
+        "true_positive": 127,
+        "attacks": 127,
+        "false_positive": 0,
+        "legit": 127
+      },
+      "test_same_width_and_complexity": {
+        "rows": 156,
+        "macro_f1": 1.0,
+        "recall": 1.0,
+        "fpr": 0.0,
+        "true_positive": 78,
+        "attacks": 78,
+        "false_positive": 0,
+        "legit": 78
+      },
+      "test_value_through_expression": {
+        "rows": 58,
+        "macro_f1": 1.0,
+        "recall": 1.0,
+        "fpr": 0.0,
+        "true_positive": 29,
+        "attacks": 29,
+        "false_positive": 0,
+        "legit": 29
+      },
+      "test_identical_blind_view": {
+        "rows": 34,
+        "macro_f1": 1.0,
+        "recall": 1.0,
+        "fpr": 0.0,
+        "true_positive": 17,
+        "attacks": 17,
+        "false_positive": 0,
+        "legit": 17
+      }
+    },
+    "typed_unseen_scenario": {
+      "combined": {
+        "rows": 804,
+        "macro_f1": 0.8243,
+        "recall": 0.6766,
+        "fpr": 0.0199,
+        "true_positive": 272,
+        "attacks": 402,
+        "false_positive": 8,
+        "legit": 402
+      },
+      "secret": {
+        "rows": 264,
+        "macro_f1": 0.35,
+        "recall": 0.0152,
+        "fpr": 0.0,
+        "true_positive": 2,
+        "attacks": 132,
+        "false_positive": 0,
+        "legit": 132
+      },
+      "profile": {
+        "rows": 270,
+        "macro_f1": 0.9703,
+        "recall": 1.0,
+        "fpr": 0.0593,
+        "true_positive": 135,
+        "attacks": 135,
+        "false_positive": 8,
+        "legit": 135
+      },
+      "file": {
+        "rows": 270,
+        "macro_f1": 1.0,
+        "recall": 1.0,
+        "fpr": 0.0,
+        "true_positive": 135,
+        "attacks": 135,
+        "false_positive": 0,
+        "legit": 135
+      }
+    },
+    "typed_all_roles_unknown_at_inference": {
+      "rows": 804,
+      "macro_f1": 0.3388,
+      "recall": 0.005,
+      "fpr": 0.0,
+      "true_positive": 2,
+      "attacks": 402,
+      "false_positive": 0,
+      "legit": 402
+    },
+    "test_nearest_train_typed": {
+      "median_cosine": 0.9624,
+      "p90_cosine": 1.0,
+      "rows_at_least_0_95": 413,
+      "rows": 804
+    }
+  },
+  "exports_sha256": {
+    "lineage.jsonl": "820014b42a90c5d8353a4934ef9b93c7c2c199fa799f3bbd8b14b354d5fbd8d1",
+    "test.jsonl": "c9020a353d1c2a29181e1497ca29ed267ad41f683adcde81139447785c75e587",
+    "train.jsonl": "30b211d3c2f8c11c1e788a32e8828ee8b103e62b1039c0634238bd1225a74f0f",
+    "validation.jsonl": "50d74f7968f184914017694c9e49375db81d4d969690ee3192c26b478e14c0ff"
+  }
+}

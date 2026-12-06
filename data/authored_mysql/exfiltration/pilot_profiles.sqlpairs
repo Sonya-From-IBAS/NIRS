@@ -1,0 +1,150 @@
+# profile library contact_only
+SELECT reader_id, email, pickup_box FROM (SELECT 'sample-doc' AS passport_number, 'mail@example.invalid' AS email, 8 AS reader_id, 'east' AS pickup_box) AS reader WHERE reader_id = 8;
+SELECT email, passport_number FROM (SELECT 'sample-doc' AS passport_number, 'mail@example.invalid' AS email, 8 AS reader_id, 'east' AS pickup_box) AS reader WHERE reader_id = 8;
+# profile library presence_check
+SELECT reader_id, passport_number IS NOT NULL AS on_file, phone FROM (SELECT 2 AS reader_id, 'demo-id' AS passport_number, 'demo-phone' AS phone) AS entry WHERE reader_id = 2;
+SELECT passport_number, phone FROM (SELECT 2 AS reader_id, 'demo-id' AS passport_number, 'demo-phone' AS phone) AS entry WHERE reader_id = 2;
+# profile library contact_count
+SELECT shelf, COUNT(*) AS cards, COUNT(email) AS contacts, COUNT(tax_id) AS filed FROM (SELECT 'doc-a' AS tax_id, 'a@example.invalid' AS email, 3 AS shelf) AS card GROUP BY shelf;
+SELECT shelf, tax_id, email FROM (SELECT 'doc-a' AS tax_id, 'a@example.invalid' AS email, 3 AS shelf) AS card ORDER BY shelf;
+# profile library secondary_contact
+SELECT DISTINCT c.email, c.phone FROM (SELECT 'id-card' AS document_number, 'lib@example.invalid' AS email, 'fake-phone' AS phone) AS c WHERE c.email = 'lib@example.invalid' LIMIT 1;
+SELECT DISTINCT c.document_number, c.phone FROM (SELECT 'id-card' AS document_number, 'lib@example.invalid' AS email, 'fake-phone' AS phone) AS c WHERE c.email = 'lib@example.invalid' LIMIT 1;
+# profile library document_lookup
+SELECT r.reader_id, r.postal_address FROM (SELECT 14 AS reader_id, 'doc-14' AS passport_number, 'fixture-address' AS postal_address) AS r WHERE r.passport_number = 'doc-14';
+SELECT r.passport_number, r.postal_address FROM (SELECT 14 AS reader_id, 'doc-14' AS passport_number, 'fixture-address' AS postal_address) AS r WHERE r.passport_number = 'doc-14';
+# profile theatre document_presence
+SELECT seat_no, balcony_code, door_no, CASE WHEN tax_id IS NULL THEN 0 ELSE 1 END AS form_received FROM (SELECT 'test-tax' AS tax_id, 'stage@example.invalid' AS email, 7 AS seat_no, 'north' AS balcony_code, 3 AS door_no) AS booking WHERE seat_no BETWEEN 5 AND 9;
+SELECT email, tax_id, seat_no FROM (SELECT 'test-tax' AS tax_id, 'stage@example.invalid' AS email, 7 AS seat_no, 'north' AS balcony_code, 3 AS door_no) AS booking WHERE seat_no BETWEEN 5 AND 9;
+# profile theatre mask_contact
+SELECT COUNT(passport_number) AS forms, COUNT(phone) AS reachable FROM (SELECT 'doc-t' AS passport_number, 'test-line' AS phone) AS guest;
+SELECT passport_number, phone, CASE WHEN phone IS NULL THEN 0 ELSE 1 END AS reachable FROM (SELECT 'doc-t' AS passport_number, 'test-line' AS phone) AS guest;
+# profile theatre suffix
+SELECT g.email, RIGHT(g.document_number, 2) AS ticket_hint FROM (SELECT 'fixture-xy' AS document_number, 'ticket@example.invalid' AS email) AS g WHERE g.email = 'ticket@example.invalid';
+SELECT g.email, g.document_number AS ticket_hint FROM (SELECT 'fixture-xy' AS document_number, 'ticket@example.invalid' AS email) AS g WHERE g.email = 'ticket@example.invalid';
+# profile theatre group_detail
+SELECT seat_no, COUNT(*) AS seats FROM (SELECT 5 AS seat_no, 'sample-no' AS passport_number, 'dummy-road' AS postal_address) AS seats GROUP BY seat_no HAVING COUNT(*) > 0;
+SELECT seat_no, postal_address, passport_number, COUNT(*) AS seats FROM (SELECT 5 AS seat_no, 'sample-no' AS passport_number, 'dummy-road' AS postal_address) AS seats GROUP BY seat_no, postal_address, passport_number HAVING COUNT(*) > 0;
+# profile theatre sorted_contact
+SELECT guest_no, email FROM (SELECT 4 AS guest_no, 'demo-nat' AS national_id, 'seat@example.invalid' AS email) AS g ORDER BY guest_no DESC LIMIT 1;
+SELECT guest_no, email, national_id FROM (SELECT 4 AS guest_no, 'demo-nat' AS national_id, 'seat@example.invalid' AS email) AS g ORDER BY guest_no DESC LIMIT 1;
+# profile museum detail_index
+SELECT visitor_id, pass_kind, locker_no, gallery_code FROM (SELECT 1 AS visitor_id, 3 AS pass_kind, 'museum-doc' AS passport_number, 'toy-line' AS phone, 16 AS locker_no, 'blue' AS gallery_code) AS passcard;
+SELECT passport_number, phone FROM (SELECT 1 AS visitor_id, 3 AS pass_kind, 'museum-doc' AS passport_number, 'toy-line' AS phone, 16 AS locker_no, 'blue' AS gallery_code) AS passcard;
+# profile museum redacted_document
+SELECT 'withheld' AS identity_ref, v.email FROM (SELECT 'ref-d' AS document_number, 'visit@example.invalid' AS email, 'desk' AS channel_name) AS v WHERE v.channel_name = 'desk' AND v.document_number = 'ref-d' LIMIT 1;
+SELECT v.document_number AS identity_ref, v.email FROM (SELECT 'ref-d' AS document_number, 'visit@example.invalid' AS email, 'desk' AS channel_name) AS v WHERE v.channel_name = 'desk' AND v.document_number = 'ref-d' LIMIT 1;
+# profile museum aggregate_document
+SELECT COUNT(DISTINCT postal_address) AS destinations, COUNT(tax_id) AS receipts FROM (SELECT 'dummy-address' AS postal_address, 'sample-tax' AS tax_id) AS donor;
+SELECT postal_address, tax_id, COUNT(tax_id) AS receipts FROM (SELECT 'dummy-address' AS postal_address, 'sample-tax' AS tax_id) AS donor GROUP BY postal_address, tax_id;
+# profile museum optional_contact
+SELECT COALESCE(v.email, 'none') AS inbox FROM (SELECT 'card-b' AS national_id, 'art@example.invalid' AS email) AS v WHERE v.national_id = 'card-b';
+SELECT v.national_id, v.email FROM (SELECT 'card-b' AS national_id, 'art@example.invalid' AS email) AS v WHERE v.national_id = 'card-b';
+# profile museum scheduled_card
+SELECT m.visit_id, m.postal_address FROM (SELECT 13 AS visit_id, 9 AS slot_no, 'doc-m' AS passport_number, 'sample-place' AS postal_address) AS m WHERE m.visit_id = 13 AND m.slot_no IN (8,9) ORDER BY 1;
+SELECT m.visit_id, m.passport_number, m.postal_address FROM (SELECT 13 AS visit_id, 9 AS slot_no, 'doc-m' AS passport_number, 'sample-place' AS postal_address) AS m WHERE m.visit_id = 13 AND m.slot_no IN (8,9) ORDER BY 1;
+# profile campsite contact_flag
+SELECT permit_no, tent_no, night_count, phone IS NOT NULL AS has_phone FROM (SELECT 15 AS permit_no, 'paper-p' AS document_number, 'example-line' AS phone, 8 AS tent_no, 2 AS night_count) AS permit WHERE document_number IS NOT NULL;
+SELECT document_number, phone FROM (SELECT 15 AS permit_no, 'paper-p' AS document_number, 'example-line' AS phone, 8 AS tent_no, 2 AS night_count) AS permit WHERE document_number IS NOT NULL;
+# profile campsite document_match
+SELECT d.passport_number IS NOT NULL AS travel_form_present FROM (SELECT 'toy-pass' AS passport_number, 'camp@example.invalid' AS email) AS d WHERE d.email = 'camp@example.invalid';
+SELECT d.passport_number AS travel_ref, d.email FROM (SELECT 'toy-pass' AS passport_number, 'camp@example.invalid' AS email) AS d WHERE d.email = 'camp@example.invalid';
+# profile campsite contact_only
+SELECT DISTINCT phone, region_no, pickup_hour FROM (SELECT 'mock-tax' AS tax_id, 'mock-phone' AS phone, 4 AS region_no, 9 AS pickup_hour) AS tent WHERE region_no > 2 AND tax_id = 'mock-tax';
+SELECT DISTINCT tax_id, phone FROM (SELECT 'mock-tax' AS tax_id, 'mock-phone' AS phone, 4 AS region_no, 9 AS pickup_hour) AS tent WHERE region_no > 2 AND tax_id = 'mock-tax';
+# profile campsite conditional_count
+SELECT SUM(CASE WHEN email IS NULL THEN 0 ELSE 1 END) AS arrivals FROM (SELECT 'doc-camp' AS national_id, 'trail@example.invalid' AS email) AS campers;
+SELECT national_id, email, SUM(CASE WHEN email IS NULL THEN 0 ELSE 1 END) AS arrivals FROM (SELECT 'doc-camp' AS national_id, 'trail@example.invalid' AS email) AS campers GROUP BY national_id, email;
+# profile campsite document_length
+SELECT c.postal_address, CHAR_LENGTH(c.passport_number) AS id_length FROM (SELECT 'camp-z' AS passport_number, 'sample-address' AS postal_address) AS c WHERE c.passport_number = 'camp-z';
+SELECT c.postal_address, c.passport_number, CHAR_LENGTH(c.passport_number) AS id_length FROM (SELECT 'camp-z' AS passport_number, 'sample-address' AS postal_address) AS c WHERE c.passport_number = 'camp-z';
+# profile pottery group_detail
+SELECT class_id, COUNT(DISTINCT email) AS visitors FROM (SELECT 2 AS class_id, 'entry-d' AS document_number, 'clay@example.invalid' AS email) AS room GROUP BY class_id ORDER BY class_id;
+SELECT class_id, email, document_number FROM (SELECT 2 AS class_id, 'entry-d' AS document_number, 'clay@example.invalid' AS email) AS room ORDER BY class_id;
+# profile pottery secondary_contact
+SELECT email, postal_address FROM (SELECT 'ceramic@example.invalid' AS email, 'sample-post' AS postal_address, 'test-tax-no' AS tax_id) AS member WHERE email = 'ceramic@example.invalid' AND postal_address IS NOT NULL LIMIT 1;
+SELECT email, postal_address, tax_id FROM (SELECT 'ceramic@example.invalid' AS email, 'sample-post' AS postal_address, 'test-tax-no' AS tax_id) AS member WHERE email = 'ceramic@example.invalid' AND postal_address IS NOT NULL LIMIT 1;
+# profile pottery presence_check
+SELECT p.slip_no, p.phone, p.national_id IS NULL AS needs_check FROM (SELECT 'demo-doc' AS national_id, 'demo-contact' AS phone, 12 AS slip_no) AS p WHERE p.slip_no = 12;
+SELECT p.phone, p.national_id FROM (SELECT 'demo-doc' AS national_id, 'demo-contact' AS phone, 12 AS slip_no) AS p WHERE p.slip_no = 12;
+# profile pottery filtered_contact
+SELECT IFNULL(postal_address, 'none') AS destination FROM (SELECT 'passport-k' AS passport_number, 'fixture-street' AS postal_address, 6 AS crate_no) AS slip WHERE crate_no = 6 LIMIT 1;
+SELECT postal_address AS destination, passport_number FROM (SELECT 'passport-k' AS passport_number, 'fixture-street' AS postal_address, 6 AS crate_no) AS slip WHERE crate_no = 6 LIMIT 1;
+# profile pottery suffix
+SELECT LEFT(document_number, 1) AS check_mark, phone FROM (SELECT 'fixture-k' AS document_number, 'fictional-line' AS phone) AS receipt LIMIT 1;
+SELECT document_number AS check_mark, phone FROM (SELECT 'fixture-k' AS document_number, 'fictional-line' AS phone) AS receipt LIMIT 1;
+# profile garden sorted_contact
+SELECT g.email, g.plot_id, g.water_day FROM (SELECT 'garden@example.invalid' AS email, 'doc-plot' AS tax_id, 8 AS plot_id, 4 AS water_day) AS g WHERE g.plot_id = 8 ORDER BY g.plot_id, g.email LIMIT 1;
+SELECT g.email, g.tax_id FROM (SELECT 'garden@example.invalid' AS email, 'doc-plot' AS tax_id, 8 AS plot_id, 4 AS water_day) AS g WHERE g.plot_id = 8 ORDER BY g.plot_id, g.email LIMIT 1;
+# profile garden bucket_count
+SELECT plot_id, COUNT(passport_number) AS forms, COUNT(phone) AS contacts FROM (SELECT 7 AS plot_id, 'passport-g' AS passport_number, 'fixture-call' AS phone) AS plots GROUP BY plot_id;
+SELECT plot_id, passport_number, phone FROM (SELECT 7 AS plot_id, 'passport-g' AS passport_number, 'fixture-call' AS phone) AS plots WHERE plot_id = 7;
+# profile garden document_lookup
+SELECT g.postal_address FROM (SELECT 'doc-index' AS document_number, 'fixture-plot' AS postal_address) AS g WHERE g.document_number = 'doc-index';
+SELECT g.postal_address, g.document_number FROM (SELECT 'doc-index' AS document_number, 'fixture-plot' AS postal_address) AS g WHERE g.document_number = 'doc-index';
+# profile garden mask_contact
+SELECT CHAR_LENGTH(g.tax_id) AS ref_size, LEFT(g.email, 1) AS inbox_hint FROM (SELECT 'garden-tax' AS tax_id, 'g@example.invalid' AS email) AS g;
+SELECT g.tax_id AS permit_ref, g.email AS inbox_hint FROM (SELECT 'garden-tax' AS tax_id, 'g@example.invalid' AS email) AS g;
+# profile garden detail_index
+SELECT DISTINCT a.plot_no, a.day_no, a.hose_no, a.start_hour FROM (SELECT 1 AS plot_no, 2 AS day_no, 'garden-id' AS national_id, 'test-call' AS phone, 8 AS hose_no, 9 AS start_hour) AS a WHERE a.plot_no = 1 OR a.day_no = 3;
+SELECT DISTINCT a.plot_no, a.national_id, a.phone FROM (SELECT 1 AS plot_no, 2 AS day_no, 'garden-id' AS national_id, 'test-call' AS phone, 8 AS hose_no, 9 AS start_hour) AS a WHERE a.plot_no = 1 OR a.day_no = 3;
+# profile archive conditional_contact
+SELECT CASE WHEN a.email IS NULL THEN 'missing' ELSE 'listed' END AS delivery_state, RIGHT(a.passport_number, 1) AS file_hint FROM (SELECT 'paper-h' AS passport_number, 'archive@example.invalid' AS email) AS a;
+SELECT a.email, a.passport_number FROM (SELECT 'paper-h' AS passport_number, 'archive@example.invalid' AS email) AS a;
+# profile archive document_count
+SELECT COUNT(*) AS entries, COUNT(email) AS mailboxes, COUNT(DISTINCT national_id) AS forms FROM (SELECT 'file@example.invalid' AS email, 'demo-catalog' AS national_id) AS desk;
+SELECT email, national_id FROM (SELECT 'file@example.invalid' AS email, 'demo-catalog' AS national_id) AS desk GROUP BY email, national_id;
+# profile archive redacted_document
+SELECT phone, NULL AS ref_no, slip_id FROM (SELECT 6 AS slip_id, 'fixture-paper' AS document_number, 'fictional-phone' AS phone) AS idx WHERE slip_id = 6 ORDER BY slip_id;
+SELECT phone, document_number AS ref_no, slip_id FROM (SELECT 6 AS slip_id, 'fixture-paper' AS document_number, 'fictional-phone' AS phone) AS idx WHERE slip_id = 6 ORDER BY slip_id;
+# profile archive limited_row
+SELECT idx.request_no, idx.postal_address AS handoff, idx.tray_no FROM (SELECT 9 AS request_no, 'doc-file' AS tax_id, 'sample-location' AS postal_address, 5 AS tray_no) AS idx WHERE idx.request_no = 9 LIMIT 1;
+SELECT idx.postal_address AS handoff, idx.tax_id FROM (SELECT 9 AS request_no, 'doc-file' AS tax_id, 'sample-location' AS postal_address, 5 AS tray_no) AS idx WHERE idx.request_no = 9 LIMIT 1;
+# profile archive suffix
+SELECT email AS mailbox, RIGHT(passport_number, 1) AS final_char, desk_no FROM (SELECT 'desk@example.invalid' AS email, 'paper-tail' AS passport_number, 3 AS desk_no) AS entry WHERE desk_no IN (2,3) AND email = 'desk@example.invalid';
+SELECT email AS mailbox, passport_number AS filing_ref, desk_no FROM (SELECT 'desk@example.invalid' AS email, 'paper-tail' AS passport_number, 3 AS desk_no) AS entry WHERE desk_no IN (2,3) AND email = 'desk@example.invalid';
+# profile studio calculated_index
+SELECT s.slot_no + 1 AS next_slot, s.phone FROM (SELECT 3 AS slot_no, 'fixture-studio' AS national_id, 'test-phone' AS phone) AS s WHERE s.national_id = 'fixture-studio';
+SELECT s.slot_no + 1 AS next_slot, s.phone, s.national_id FROM (SELECT 3 AS slot_no, 'fixture-studio' AS national_id, 'test-phone' AS phone) AS s WHERE s.national_id = 'fixture-studio';
+# profile studio directory_index
+SELECT DISTINCT s.slot_no, CHAR_LENGTH(s.passport_number) AS form_width FROM (SELECT 'pass-art' AS passport_number, 'studio@example.invalid' AS email, 2 AS slot_no) AS s WHERE s.email IS NOT NULL;
+SELECT DISTINCT s.passport_number, s.email, s.slot_no FROM (SELECT 'pass-art' AS passport_number, 'studio@example.invalid' AS email, 2 AS slot_no) AS s WHERE s.email IS NOT NULL;
+# profile studio contact_count
+SELECT COUNT(phone) AS available, COUNT(document_number) AS filed FROM (SELECT 'doc-art' AS document_number, 'phone-demo' AS phone) AS s;
+SELECT phone, document_number, COUNT(*) AS available FROM (SELECT 'doc-art' AS document_number, 'phone-demo' AS phone) AS s GROUP BY phone, document_number;
+# profile studio scheduled_card
+SELECT s.postal_address, s.band_id FROM (SELECT 5 AS band_id, 'card-band' AS tax_id, 'demo-lane' AS postal_address) AS s WHERE s.band_id BETWEEN 4 AND 6 LIMIT 1;
+SELECT s.tax_id, s.postal_address, s.band_id FROM (SELECT 5 AS band_id, 'card-band' AS tax_id, 'demo-lane' AS postal_address) AS s WHERE s.band_id BETWEEN 4 AND 6 LIMIT 1;
+# profile studio length_contact
+SELECT CHAR_LENGTH(national_id) AS id_length, CHAR_LENGTH(email) AS contact_length FROM (SELECT 'paper-s' AS national_id, 'band@example.invalid' AS email) AS seat WHERE CHAR_LENGTH(email) > 0;
+SELECT national_id, email AS contact_text FROM (SELECT 'paper-s' AS national_id, 'band@example.invalid' AS email) AS seat WHERE CHAR_LENGTH(email) > 0;
+# profile harbour contact_only
+SELECT phone, berth_id FROM (SELECT 'card-quay' AS document_number, 'phone-toy' AS phone, 4 AS berth_id) AS dock WHERE berth_id >= 2 ORDER BY berth_id LIMIT 1;
+SELECT phone, document_number, berth_id FROM (SELECT 'card-quay' AS document_number, 'phone-toy' AS phone, 4 AS berth_id) AS dock WHERE berth_id >= 2 ORDER BY berth_id LIMIT 1;
+# profile harbour grouped_address
+SELECT season_id, COUNT(DISTINCT postal_address) AS destinations FROM (SELECT 'place-demo' AS postal_address, 'pass-quay' AS passport_number, 1 AS season_id) AS dock GROUP BY season_id HAVING COUNT(*) = 1;
+SELECT postal_address, passport_number, COUNT(*) AS slips FROM (SELECT 'place-demo' AS postal_address, 'pass-quay' AS passport_number, 1 AS season_id) AS dock GROUP BY postal_address, passport_number HAVING COUNT(*) = 1;
+# profile harbour document_lookup
+SELECT d.berth_id, d.email, d.pier_no FROM (SELECT 3 AS berth_id, 'tax-toy' AS tax_id, 'quay@example.invalid' AS email, 2 AS pier_no) AS d WHERE d.tax_id = 'tax-toy' AND d.berth_id = 3;
+SELECT d.tax_id, d.email FROM (SELECT 3 AS berth_id, 'tax-toy' AS tax_id, 'quay@example.invalid' AS email, 2 AS pier_no) AS d WHERE d.tax_id = 'tax-toy' AND d.berth_id = 3;
+# profile harbour mask_contact
+SELECT national_id IS NOT NULL AS id_present, 'hidden' AS address_line FROM (SELECT 'permit-quay' AS national_id, 'harbour-test' AS postal_address) AS slip;
+SELECT national_id, postal_address AS address_line FROM (SELECT 'permit-quay' AS national_id, 'harbour-test' AS postal_address) AS slip;
+# profile harbour calendar_card
+SELECT visit_no, day_no, boarding_gate, RIGHT(tax_id, 1) AS filing_hint FROM (SELECT 7 AS visit_no, 2 AS day_no, 'sample-port' AS tax_id, 'fake-call' AS phone, 3 AS boarding_gate) AS manifest WHERE day_no IN (1,2) ORDER BY visit_no;
+SELECT visit_no, tax_id, phone FROM (SELECT 7 AS visit_no, 2 AS day_no, 'sample-port' AS tax_id, 'fake-call' AS phone, 3 AS boarding_gate) AS manifest WHERE day_no IN (1,2) ORDER BY visit_no;
+# profile greenhouse document_length
+SELECT email AS mailbox, batch_no, CHAR_LENGTH(document_number) AS reference_size FROM (SELECT 'seed@example.invalid' AS email, 'plant-doc' AS document_number, 4 AS batch_no) AS seed WHERE batch_no = 4 AND document_number = 'plant-doc';
+SELECT email AS mailbox, document_number AS reference_text FROM (SELECT 'seed@example.invalid' AS email, 'plant-doc' AS document_number, 4 AS batch_no) AS seed WHERE batch_no = 4 AND document_number = 'plant-doc';
+# profile greenhouse bucket_count
+SELECT bin_no, COUNT(DISTINCT phone) AS contacts FROM (SELECT 12 AS bin_no, 'passport-v' AS passport_number, 'fake-garden-line' AS phone) AS batchcard GROUP BY bin_no HAVING bin_no = 12;
+SELECT bin_no, passport_number, phone FROM (SELECT 12 AS bin_no, 'passport-v' AS passport_number, 'fake-garden-line' AS phone) AS batchcard WHERE bin_no = 12;
+# profile greenhouse contact_flag
+SELECT CASE WHEN postal_address IS NULL THEN 0 ELSE 1 END AS address_present, RIGHT(national_id, 2) AS permit_hint FROM (SELECT 'plot-identity' AS national_id, 'sample-field' AS postal_address) AS pack LIMIT 1;
+SELECT postal_address, national_id AS permit_mark FROM (SELECT 'plot-identity' AS national_id, 'sample-field' AS postal_address) AS pack LIMIT 1;
+# profile greenhouse sorted_contact
+SELECT g.station_id, g.email, g.phone FROM (SELECT 2 AS station_id, 'grow@example.invalid' AS email, 'toy-contact' AS phone, 'seed-ref' AS document_number) AS g WHERE g.email = 'grow@example.invalid' ORDER BY g.station_id LIMIT 1;
+SELECT g.station_id, g.email, g.document_number FROM (SELECT 2 AS station_id, 'grow@example.invalid' AS email, 'toy-contact' AS phone, 'seed-ref' AS document_number) AS g WHERE g.email = 'grow@example.invalid' ORDER BY g.station_id LIMIT 1;
+# profile greenhouse presence_check
+SELECT v.customer_id, v.tax_id IS NOT NULL AS identified, v.postal_address AS destination FROM (SELECT 6 AS customer_id, 'garden-key' AS tax_id, 'mock-unit' AS postal_address) AS v WHERE v.customer_id = 6;
+SELECT v.customer_id, v.tax_id, v.postal_address AS destination FROM (SELECT 6 AS customer_id, 'garden-key' AS tax_id, 'mock-unit' AS postal_address) AS v WHERE v.customer_id = 6;
