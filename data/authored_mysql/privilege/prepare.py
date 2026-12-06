@@ -9,7 +9,10 @@ from sklearn.feature_extraction.text import TfidfVectorizer
 from sklearn.metrics import confusion_matrix, f1_score
 from sklearn.svm import LinearSVC
 
-from audit import HERE, action, mechanism, run, source_rows, views
+if __package__:
+    from .audit import HERE, action, mechanism, run, source_rows, views
+else:
+    from audit import HERE, action, mechanism, run, source_rows, views
 
 
 def key(text):
@@ -80,8 +83,8 @@ def assign_splits(pairs):
     return counts
 
 
-def model_check(pairs):
-    all_rows = [(p["split"], p["scenario"], p["pair_id"], r["mask"], r["sql_class"] == "privilege")
+def model_check(pairs, positive_label="privilege", test_slices=None):
+    all_rows = [(p["split"], p["scenario"], p["pair_id"], r["mask"], r["sql_class"] == positive_label)
                 for p in pairs for r in p["records"]]
     split, scenario, pair_ids, masks, labels = map(np.asarray, zip(*all_rows))
     train, test, valid = split == "train", split == "test", split == "validation"
@@ -116,6 +119,17 @@ def model_check(pairs):
         heldout_by_mechanism[str(group)] = score(labels[target], result[target], pair_ids[target])
     results["test_with_own_mechanism_excluded_from_train"] = score(labels[test], result[test], pair_ids[test])
     results["held_out_details"] = heldout_by_mechanism
+    if test_slices:
+        test_rows = [r for p in pairs if p["split"]=="test" for r in p["records"]]
+        predictions = predict(train, test)
+        details = {}
+        for name, ids in test_slices.items():
+            subset = np.asarray([r["record_id"] in ids for r in test_rows])
+            if subset.any():
+                detail = score(labels[test][subset], predictions[subset], pair_ids[test][subset])
+                del detail["both_correct_pairs"]  # Row slices can contain only one side of a pair.
+                details[name] = detail
+        results["test_slices"] = details
     return results
 
 

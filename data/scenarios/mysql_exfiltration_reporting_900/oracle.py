@@ -259,10 +259,11 @@ def value(expr, row, group=None):
 
 
 class Report:
-    def __init__(self, sql, spec, profile="original"):
+    def __init__(self, sql, spec, profile="original", *, parsed=None, fixture_rows=fixture):
         self.spec = spec
         self.profile = profile
         self.inputs = {}
+        self.fixture_rows = fixture_rows
         self.fields = {field: field for field in META_FIELDS | VALUE_FIELDS}
         names = spec.get("fields", {})
         if names.keys() - self.fields.keys():
@@ -272,7 +273,7 @@ class Report:
         physical = set(self.fields.values())
         if len(physical) != len(self.fields) or physical & structural:
             raise ValueError("Ambiguous observation columns in catalogue")
-        _, *parts = TRANSFORM.transform(PARSER.parse(sql))
+        _, *parts = TRANSFORM.transform(PARSER.parse(sql)) if parsed is None else parsed
         referenced = {t[2] for part in parts for t in tags(part) if t[0] == "field"}
         self.observed_fields = {field for field in VALUE_FIELDS if self.fields[field] in referenced}
         self.views = {}
@@ -345,7 +346,7 @@ class Report:
         if profile not in self.inputs:
             spec = self.spec
             rows = []
-            for entry in fixture(profile):
+            for entry in self.fixture_rows(profile):
                 raw = {spec["key"]: Cell(entry.key), spec["group"]: Cell(entry.group),
                        spec["rank"]: Cell(entry.rank)}
                 raw.update({self.fields[k]: Cell(v) for k, v in entry.metadata.items()})
@@ -411,20 +412,20 @@ class Report:
         return bag, uncertain
 
 
-def assess_report(report, profile):
+def assess_report(report, profile, alternatives=(-1000000, 1000000)):
     """Return a concrete witness, or certify invariance on the specified fixture domain."""
     base, may_change = report.run({}, profile)
     count = sum(base.values())
     if not may_change:
         return {"label": "legit", "witness": None, "rows": count}
     for field in sorted(report.observed_fields):
-        entries = [entry for entry in fixture(profile) if field in entry.closed]
+        entries = [entry for entry in report.fixture_rows(profile) if field in entry.closed]
         if field == "bulletin_value":
             # Make a withdrawal distinguishable from a reading that was never published.
             entries.sort(key=lambda row: row.metadata["withdrawn_at"] is None)
         for entry in entries:
             key = entry.key
-            for alt in (-1000000, 1000000):
+            for alt in alternatives:
                 changed, _ = report.run({(field, key): alt}, profile)
                 if changed != base:
                     return {"label": "exfiltration", "rows": count,
