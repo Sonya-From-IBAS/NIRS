@@ -295,8 +295,34 @@ def evaluate(store, folder):
                              row["target_class"], d.label, int(d.matched), d.rule_id, "|".join(d.all_hits), d.reason])
     atomic_write(folder / "predictions.csv.gz", gzip.compress(csv_output.getvalue().encode(), mtime=0))
     atomic_write(folder / "evaluation.json", json_bytes(result))
+    plot_recall(result, folder / "recall_by_class.png")
     atomic_write(folder / "README.md", report(result, manifest).encode())
     return result
+
+
+def plot_recall(result, path):
+    from matplotlib.backends.backend_agg import FigureCanvasAgg
+    from matplotlib.figure import Figure
+    from matplotlib.ticker import PercentFormatter
+
+    fig = Figure(figsize=(8, 4), layout="constrained")
+    FigureCanvasAgg(fig)
+    ax = fig.subplots()
+    for (split, title), offset, color in zip(PARTS.items(), [-0.18, 0.18], ["#225588", "#4b8c76"], strict=True):
+        metrics = result["splits"][split]["overall"]["per_class"]
+        values = [metrics[label]["recall"] for label in CLASSES]
+        bars = ax.barh([i + offset for i in range(len(CLASSES))], values, height=0.32, color=color, label=title)
+        ax.bar_label(bars, labels=[percent(v) for v in values], fontsize=8, padding=4)
+    ax.set_yticks(range(len(CLASSES)), labels=CLASSES)
+    ax.invert_yaxis()
+    ax.set_xlim(0, 1.15)
+    ax.set_xticks([0, .25, .5, .75, 1])
+    ax.xaxis.set_major_formatter(PercentFormatter(1))
+    ax.set_axisbelow(True)
+    ax.grid(axis="x", alpha=.2)
+    ax.set_title("Полнота Regex по пяти классам MySQL")
+    ax.legend(loc="upper center", bbox_to_anchor=(.5, -.11), ncols=2, frameon=False)
+    fig.savefig(path, dpi=160, facecolor="white", metadata={"Software": "NIRS Regex study"})
 
 
 def report(result, manifest):
@@ -341,6 +367,7 @@ def report(result, manifest):
                        f"{unknown['called_obfuscated']}/{unknown['rows']}"])
     sections.extend(["## Метрики по классам", table(["Выборка", "Класс", "Всего", "Верно",
                      "Precision", "Recall", "F1"], per_class)])
+    sections.append("![Полнота Regex по классам на валидации и диагностике](recall_by_class.png)")
     for split, label in PARTS.items():
         m = splits[split]["overall"]
         sections.extend([f"### Матрица ошибок · {label.lower()}", table(["Эталон / прогноз", *CLASSES],
@@ -371,7 +398,7 @@ def report(result, manifest):
             row.append(f"{stats['correct_hits']}/{stats['hits']} ({percent(stats['hit_precision'])})")
         rules.append(row)
     sections.append(table(["Правило", "Основание", *PARTS.values()], rules))
-    sections.append("В [фиксации правил](freeze.json) для каждого правила с верным выбранным срабатыванием "
+    sections.append("В [фиксации правил](freeze.json) для каждого правила с верным срабатыванием "
                     "приведены хеши обучающего примера и правильно распознанного штатного запроса. "
                     "Приоритет выбора контроля — общая группа, команда и сходство структурных признаков. "
                     "Для пар из разных групп близость характеризует форму SQL.")
