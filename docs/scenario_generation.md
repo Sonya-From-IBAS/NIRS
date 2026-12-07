@@ -42,7 +42,7 @@
 
 ## Контроль SQL и обфускации
 
-Генератор: [generate_scenarios.py](../src/generate_scenarios.py). Проверяющий: [scenario_sql.py](../src/scenario_sql.py). Используется ограниченный набор разобранных конструкций для четырёх диалектов. Проверка различает объектные GRANT, членство в ролях, вызовы процедур и поддерживаемые формы SELECT. Для процедуры действие над правами извлекается из её исходного кода и сверяется с паспортом.
+Генератор: [generate_scenarios.py](https://github.com/Sonya-From-IBAS/NIRS/blob/0838979879e85796e4e5175aff207196f5b2db7d/src/generate_scenarios.py). Проверяющий: [scenario_sql.py](https://github.com/Sonya-From-IBAS/NIRS/blob/0838979879e85796e4e5175aff207196f5b2db7d/src/scenario_sql.py). Используется ограниченный набор разобранных конструкций для четырёх диалектов. Проверка различает объектные GRANT, членство в ролях, вызовы процедур и поддерживаемые формы SELECT. Для процедуры действие над правами извлекается из её исходного кода и сверяется с паспортом.
 
 Применены три способа обфускации:
 
@@ -70,17 +70,17 @@
 
 Повторы между диалектами и сценариями сохраняются вместе с происхождением. Копии одного SQL с одним и тем же входным контекстом не имеют конфликтующих меток.
 
-Для разбиений заданы десять семейных групп. Общие шаблоны объединяют их в семь связанных компонент; состав сохранён в [group_links.json](../results/stage5/group_links.json) и таблицах групп БД. Пары, родители, преобразования, переименования и производные между диалектами остаются связанными. Число строк, сценарных пар, текстов SQL и групп приводится отдельно; варианты не объявляются самостоятельными независимыми кампаниями. На этапе 6 эти связи учитываются при формировании разбиений и выборе числа фолдов.
+Для разбиений заданы десять семейных групп. Общие шаблоны объединяют их в семь связанных компонент; состав сохранён в [group_links.json](https://github.com/Sonya-From-IBAS/NIRS/blob/0838979879e85796e4e5175aff207196f5b2db7d/results/stage5/group_links.json) и таблицах групп БД. Пары, родители, преобразования, переименования и производные между диалектами остаются связанными. Число строк, сценарных пар, текстов SQL и групп приводится отдельно; варианты не объявляются самостоятельными независимыми кампаниями. На этапе 6 эти связи учитываются при формировании разбиений и выборе числа фолдов.
 
 ## Файлы и воспроизведение
 
 - [catalog_v1.json](../data/scenarios/catalog_v1.json): 400 паспортов сценарных пар.
 - [corpus_v1.jsonl](../data/scenarios/corpus_v1.jsonl): 1 200 наблюдений по контракту.
 - [static_checks_v1.jsonl](../data/scenarios/static_checks_v1.jsonl): извлечённые действия и результаты правил для каждой записи.
-- [generation_audit.json](../results/stage5/generation_audit.json): распределения, теги, связи, контекстные срезы и проверки.
+- [generation_audit.json](https://github.com/Sonya-From-IBAS/NIRS/blob/0838979879e85796e4e5175aff207196f5b2db7d/results/stage5/generation_audit.json): распределения, теги, связи, контекстные срезы и проверки.
 - [examples.json](../results/stage5/examples.json): 24 примера из готового корпуса, по паре на блок и диалект.
-- [context_dependent_slice.json](../results/stage5/context_dependent_slice.json): состав отдельного контекстного среза.
-- [import_report.json](../results/stage5/import_report.json): версии БД, контроль обратного чтения и состав блоков.
+- [context_dependent_slice.json](https://github.com/Sonya-From-IBAS/NIRS/blob/0838979879e85796e4e5175aff207196f5b2db7d/results/stage5/context_dependent_slice.json): состав отдельного контекстного среза.
+- [import_report.json](https://github.com/Sonya-From-IBAS/NIRS/blob/0838979879e85796e4e5175aff207196f5b2db7d/results/stage5/import_report.json): версии БД, контроль обратного чтения и состав блоков.
 
 ```powershell
 .\.venv\Scripts\python.exe -B src/generate_scenarios.py

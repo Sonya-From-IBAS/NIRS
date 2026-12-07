@@ -12,7 +12,7 @@ import os
 from pathlib import Path
 import tempfile
 
-from superviz_fresh_controls import SIZE, TAIL_SHA256, member_rows
+from superviz26_archive import SIZE, TAIL_SHA256, member_rows
 
 
 ROOT = Path(__file__).resolve().parents[1]

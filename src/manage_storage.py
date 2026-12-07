@@ -4,7 +4,7 @@ import argparse
 import json
 from pathlib import Path
 
-from storage import ROOT, Storage
+from storage import Storage
 
 
 def save(path: Path | None, result: dict) -> None:
@@ -24,11 +24,6 @@ def main() -> None:
     import_csv.add_argument("--source-id")
     import_csv.add_argument("--dataset-name")
     import_csv.add_argument("--report", type=Path)
-    stage1 = commands.add_parser("import-stage1")
-    stage1.add_argument("archive", type=Path)
-    stage1.add_argument("--dataset", required=True)
-    stage1.add_argument("--name", required=True)
-    stage1.add_argument("--report", type=Path)
     commands.add_parser("check-artifacts")
     backup = commands.add_parser("backup")
     backup.add_argument("destination", type=Path)
@@ -49,9 +44,6 @@ def main() -> None:
                                (result["source_version_id"], artifact))
         if args.dataset_name:
             result["dataset_version_id"] = store.create_dataset(result["source_version_id"], args.dataset_name)
-    elif args.command == "import-stage1":
-        from storage_experiments import import_stage1
-        result = import_stage1(store, args.archive.resolve(), args.dataset, args.name)
     elif args.command == "check-artifacts":
         result = store.verify_artifacts()
         if result["failures"]:

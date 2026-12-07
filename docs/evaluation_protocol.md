@@ -60,9 +60,9 @@ SQLStateGuard ранее изучался в ревью и остаётся из
 
 ## Сохранение и использование
 
-Созданы 15 актуальных конфигураций: две внешние групповые CV, восемь внутренних CV, строковый диагностический контроль и два направления переноса с двумя внутренними CV. Идентификаторы и состав находятся в [split_registry.json](../results/stage6/split_registry.json). Выбирать конфигурацию следует по этому реестру и split_id.
+Созданы 15 актуальных конфигураций: две внешние групповые CV, восемь внутренних CV, строковый диагностический контроль и два направления переноса с двумя внутренними CV. Идентификаторы и состав находятся в [split_registry.json](https://github.com/Sonya-From-IBAS/NIRS/blob/0838979879e85796e4e5175aff207196f5b2db7d/results/stage6/split_registry.json). Выбирать конфигурацию следует по этому реестру и split_id.
 
-Состав хранится в nirs.split_members и в сжатых манифестах идентификаторов. Файлы gzip воспроизводимы: имя файла и текущее время не входят в заголовок. Карта групп сохранена в nirs.sample_groups/nirs.group_members и [groups.jsonl.gz](../results/stage6/groups.jsonl.gz). Формат memberships: один id и строка roles по fold_order; T — train, V — validation, E — test, X — excluded.
+Состав хранится в nirs.split_members и в сжатых манифестах идентификаторов. Файлы gzip воспроизводимы: имя файла и текущее время не входят в заголовок. Карта групп сохранена в nirs.sample_groups/nirs.group_members и [groups.jsonl.gz](https://github.com/Sonya-From-IBAS/NIRS/blob/0838979879e85796e4e5175aff207196f5b2db7d/results/stage6/groups.jsonl.gz). Формат memberships: один id и строка roles по fold_order; T — train, V — validation, E — test, X — excluded.
 
 Миграция 004 добавляет печати nirs.split_seals. Они фиксируют контрольные суммы конфигурации и состава, включая исторические разбиения. После фиксации изменение, добавление и удаление назначений запрещены. Новая конфигурация получает новый идентификатор. Внутренние области проверяются по зафиксированной родительской train-части.
 
@@ -85,6 +85,6 @@ split = registry['protocols']['controlled-outer']['split_id']
 test_ids = Storage().split_ids(split, fold=0, part='test')
 ```
 
-Контракт метрик реализован в [evaluation_metrics.py](../src/evaluation_metrics.py), машиночитаемая спецификация — [evaluation_specification.json](../results/stage6/evaluation_specification.json). Алгоритм группировки и проверки — [split_protocol.py](../src/split_protocol.py), сборка и фиксация — [prepare_splits.py](../src/prepare_splits.py).
+Контракт метрик реализован в [evaluation_metrics.py](../src/evaluation_metrics.py), машиночитаемая спецификация — [evaluation_specification.json](https://github.com/Sonya-From-IBAS/NIRS/blob/0838979879e85796e4e5175aff207196f5b2db7d/results/stage6/evaluation_specification.json). Алгоритм группировки и проверки — [split_protocol.py](https://github.com/Sonya-From-IBAS/NIRS/blob/0838979879e85796e4e5175aff207196f5b2db7d/src/split_protocol.py), сборка и фиксация — [prepare_splits.py](https://github.com/Sonya-From-IBAS/NIRS/blob/0838979879e85796e4e5175aff207196f5b2db7d/src/prepare_splits.py).
 
 Методологические опоры: [групповые проверки sklearn](https://scikit-learn.org/stable/modules/cross_validation.html#cross-validation-iterators-for-grouped-data), [определения метрик sklearn](https://scikit-learn.org/stable/modules/model_evaluation.html#f1-score), [хеш-функции PostgreSQL](https://www.postgresql.org/docs/17/functions-binarystring.html). На этом этапе сформирован протокол эксперимента; обучение представлений и моделей относится к следующим этапам.

@@ -205,16 +205,6 @@ class StorageIntegrationTests(unittest.TestCase):
         with self.assertRaises(ValueError):
             self.store.create_subset(self.dataset, ["obs-001", "obs-001"], "bad-subset", {})
 
-    def test_dataset_loader_uses_source_reference_without_forcing_manual_relabeling(self):
-        from dataset import load_source_reference, load_verified
-        path = self.csv_file([["SELECT 1", 0, "test", "legit"], ["GRANT SELECT ON t TO x", 3, "test", "privilege"]])
-        source = self.store.import_csv(path)
-        version = self.store.create_dataset(source['source_version_id'], "source-reference-test")
-        reference = load_source_reference(version, self.store)
-        self.assertEqual(reference['label'].tolist(), [0, 3])
-        self.assertTrue((reference['label_basis'] == 'original_source_reference').all())
-        self.assertEqual(len(load_verified(version, self.store)), 0)
-
     def test_frozen_split_is_idempotent_and_rejects_mutations(self):
         ids = [row['observation_id'] for row in self.store.dataset_records(self.dataset)]
         assignments = {0: {oid: 'test' if index < 2 else 'train' for index, oid in enumerate(ids)}}
@@ -241,92 +231,6 @@ class StorageIntegrationTests(unittest.TestCase):
         with self.assertRaises(ValueError):
             self.store.save_split(self.dataset, spec, {0: {**members, ids[0]: 'validation'}})
 
-    def test_sparse_representation_cache_reuses_fitted_pipeline_and_row_order(self):
-        import numpy as np
-        from sql_features import prepare_input
-        from study_features import cache_representation
-        ids = [row['observation_id'] for row in self.store.dataset_records(self.dataset)]
-        saved = self.store.save_split(self.dataset, {'unit_test': 'representation-cache'},
-            {0: {oid: 'train' if index < 6 else 'validation' if index < 8 else 'test' for index, oid in enumerate(ids)}})
-        entry = {'split_id': saved['split_id'], 'dataset_version_id': self.dataset}
-        by_id = {row['observation_id']: row for row in self.records}
-        train = [prepare_input(by_id[oid]) for oid in ids[:6]]
-        validation = [prepare_input(by_id[oid]) for oid in ids[6:8]]
-        y_train = np.array([by_id[oid]['annotations'][0]['target_label'] for oid in ids[:6]])
-        y_validation = np.array([by_id[oid]['annotations'][0]['target_label'] for oid in ids[6:8]])
-        with patch('study_features.LOCAL', self.folder / 'feature-cache'):
-            first = cache_representation(self.store, entry, 'unit-feature-cache',
-                {'text_mode': 'masked', 'structure': True, 'context': True, 'select_k': 50},
-                ids[:6], ids[6:8], train, validation, y_train, y_validation, 'controlled', {})
-            second = cache_representation(self.store, entry, 'unit-feature-cache',
-                {'text_mode': 'masked', 'structure': True, 'context': True, 'select_k': 50},
-                ids[:6], ids[6:8], train, validation, y_train, y_validation, 'controlled', {})
-        self.assertEqual(first['representation_id'], second['representation_id'])
-        self.assertEqual(first['artifacts'], second['artifacts'])
-        self.assertEqual(second['fit_rows_in_encoder'], 6)
-        with self.store.connect() as connection:
-            matrix = connection.execute("SELECT metadata FROM nirs.representation_artifacts WHERE representation_id=%s AND role='validation.npz'", (first['representation_id'],)).fetchone()['metadata']
-        self.assertEqual(matrix['shape'][0], 2)
-        self.assertEqual(matrix['encoder_artifact'], first['artifacts']['encoder.joblib'])
-
-    def test_inner_validation_storage_is_pinned_and_cannot_masquerade_as_test(self):
-        from experiment_store import persist_run
-        ids = [row['observation_id'] for row in self.store.dataset_records(self.dataset)]
-        saved = self.store.save_split(self.dataset, {'unit_test': 'stage8-validation'},
-            {0: {oid: 'validation' if oid == 'obs-001' else 'train' for oid in ids}})
-        entry = {'split_id': saved['split_id'], 'dataset_version_id': self.dataset}
-        config = {'role': 'inner_validation_rule_development', 'split_id': saved['split_id']}
-        rows = [{'fold': 0, 'observation_id': 'obs-001', 'truth': 0, 'prediction': 0, 'status': 'ok', 'metadata': {}}]
-        run_id, _ = persist_run(self.store, entry, 'stage8-storage-test', 'binary', config, rows, {}, {})
-        again, _ = persist_run(self.store, entry, 'stage8-storage-test', 'binary', config, rows, {}, {})
-        self.assertEqual(run_id, again)
-        with self.assertRaises(ValueError):
-            persist_run(self.store, entry, 'stage8-storage-test', 'binary', config, [dict(rows[0], truth=1)], {}, {})
-        with self.assertRaises(psycopg.errors.RaiseException), self.store.write() as connection:
-            connection.execute("INSERT INTO nirs.predictions VALUES (%s,%s,%s,'obs-001','holdout',0,0,0,'ok','{}')",
-                               (run_id, self.dataset, saved['split_id']))
-        with self.assertRaises(psycopg.errors.RaiseException), self.store.write() as connection:
-            connection.execute("INSERT INTO nirs.experiment_runs VALUES ('unbound-validation',%s,'test','binary','prepared','{}')", (self.dataset,))
-            connection.execute("INSERT INTO nirs.predictions VALUES ('unbound-validation',%s,%s,'obs-001','inner_validation',0,0,0,'ok','{}')",
-                               (self.dataset,saved['split_id']))
-
-    def test_stage8_selection_refits_reload_and_resume_without_outer_test(self):
-        import experiment_runner as runner
-        from ml_models import classifier_candidates
-        ids = [row['observation_id'] for row in self.store.dataset_records(self.dataset)]
-        parent = self.store.save_split(self.dataset, {'unit_test': 'stage8-parent'},
-            {0: {oid: 'train' if index < 8 else 'test' for index,oid in enumerate(ids)}})
-        parent_scope = {'split_id':parent['split_id'], 'fold':0, 'part':'train'}
-        inner = self.store.save_split(self.dataset, {'parent_scope':parent_scope},
-            {fold: {oid:'validation' if (index//4)==fold else 'train' for index,oid in enumerate(ids[:8])} for fold in (0,1)})
-        entry = {'split_id':inner['split_id'], 'dataset_version_id':self.dataset,
-                 'cohort':'controlled','parent_scope':parent_scope,'folds':{'0':{},'1':{}}}
-        root = self.folder/'stage8-e2e'
-        (root/'results/stage6').mkdir(parents=True)
-        (root/'results/stage6/split_registry.json').write_text(json.dumps({'protocols':{'unit-inner':entry}}), encoding='utf-8')
-        features = [{'name':'masked','input_mode':'sql_only','relations':False,
-                     'parameters':{'text_mode':'masked','structure':True}}]
-        def small_grid(method):
-            values = classifier_candidates(method)[0]
-            if method == 'RandomForest':
-                values = dict(values,n_estimators=5)
-            return [values]
-        with patch('experiment_runner.ROOT',root), patch('experiment_runner.OUTPUT',root/'results/stage8'), \
-             patch('experiment_runner.LOCAL',root/'local'), patch('experiment_store.LOCAL',root/'local'), \
-             patch('experiment_runner.code_signature',return_value={}), \
-             patch('experiment_runner.feature_candidates',return_value=features), \
-             patch('experiment_runner.classifier_candidates',side_effect=small_grid):
-            first = runner.run_scope(self.store,'unit-inner',{}, {})
-            with patch('experiment_runner.new_classifier', side_effect=AssertionError('Resume must not fit again')):
-                second = runner.run_scope(self.store,'unit-inner',{}, {})
-        self.assertEqual([x['run_id'] for x in first['selected_models']], [x['run_id'] for x in second['selected_models']])
-        self.assertEqual(len(first['selected_models']),3)
-        self.assertFalse(first['outer_test_used'])
-        for model in first['selected_models']:
-            with self.store.connect() as connection:
-                rows = connection.execute('SELECT observation_id FROM nirs.predictions WHERE run_id=%s',(model['run_id'],)).fetchall()
-            self.assertEqual({row['observation_id'] for row in rows},set(ids[:8]))
-
     def test_LLM_cache_budget_and_finalized_response_are_enforced_in_PostgreSQL(self):
         from detector_llm import MODELS,build_specification,prompt_observation
         from llm_store import prepare_pilot,reserve_request,finish_request
@@ -344,51 +248,6 @@ class StorageIntegrationTests(unittest.TestCase):
         with self.assertRaises(psycopg.errors.RaiseException),self.store.write() as connection:
             connection.execute('DELETE FROM nirs.llm_requests WHERE request_key=%s',(key,))
 
-    def test_stage10_final_test_rejects_train_rows_and_changed_replayed_predictions(self):
-        from stage10_store import load_test,persist_test
-        verified=[row for row in self.records if row['annotations'][-1]['status']=='verified']
-        ids=[row['observation_id'] for row in verified]
-        all_ids=[row['observation_id'] for row in self.records]
-        selected=set(ids[-2:])
-        split=self.store.save_split(self.dataset,{'unit_test':'stage10-final'},
-            {0:{oid:'test' if oid in selected else 'train' for oid in all_ids}})
-        records=load_test(self.store,self.dataset,split['split_id'],0,sorted(selected))
-        rows=[{'observation_id':row['observation_id'],'split_id':split['split_id'],'fold':0,
-               'truth':row['truth'],'prediction':row['truth'],'status':'ok'} for row in records]
-        config={'stage':10,'role':'final_test'}
-        first=persist_test(self.store,self.dataset,'stage10-test',config,rows,{})
-        self.assertEqual(persist_test(self.store,self.dataset,'stage10-test',config,rows,{})['run_id'],first['run_id'])
-        changed=deepcopy(rows);changed[0]['prediction']=1-changed[0]['truth']
-        with self.assertRaises(ValueError):
-            persist_test(self.store,self.dataset,'stage10-test',config,changed,{})
-        with self.assertRaises(ValueError):
-            load_test(self.store,self.dataset,split['split_id'],0,[ids[0]])
-
-    def test_stage10_frozen_fit_outer_prediction_and_resume_do_not_refit_or_predict_again(self):
-        import stage10_evaluate as evaluation
-        from experiment_store import load_inputs
-        verified=[row['observation_id'] for row in self.records if row['annotations'][-1]['status']=='verified']
-        test_ids=set(verified[-2:])
-        subset=self.store.create_subset(self.dataset,verified,'stage10 verified fixture',{'unit_test':'verified-fixture'})
-        split=self.store.save_split(subset,{'unit_test':'stage10-model-roundtrip'},
-            {0:{oid:'test' if oid in test_ids else 'train' for oid in verified}})
-        entry={'dataset_version_id':subset,'split_id':split['split_id'],'cohort':'controlled',
-            'parent_scope':{'split_id':split['split_id'],'fold':0,'part':'train'}}
-        ids,inputs,labels=load_inputs(self.store,entry)
-        selection={'candidate':{'method':'LogisticRegression','parameters':{'C':1.,'class_weight':'balanced'},
-            'feature':{'name':'raw','input_mode':'sql_only','relations':False,'parameters':{'text_mode':'raw','structure':False,'max_features':1000}}},'threshold':0.}
-        folder=self.folder/'stage10-roundtrip';folder.mkdir()
-        (folder/'evaluation_plan.json').write_text('{}',encoding='utf-8')
-        with patch('stage10_evaluate.LOCAL',folder/'local'),patch('stage10_evaluate.OUTPUT',folder), \
-             patch('experiment_store.LOCAL',folder/'matrices'):
-            model,_=evaluation.fit_frozen(self.store,entry,selection,ids,inputs,labels,evaluation.signature())
-            first=evaluation.evaluate_models(self.store,entry,[model],'unit','test',evaluation.signature())
-            with patch.object(model['estimator'],'predict',side_effect=AssertionError('Resume must not predict again')), \
-                 patch('stage10_evaluate.new_classifier',side_effect=AssertionError('Resume must not fit again')):
-                again=evaluation.evaluate_models(self.store,entry,[model],'unit','test',evaluation.signature())
-            self.assertEqual(first,again)
-            self.assertEqual(first[0]['metrics']['observations'],2)
-
     def test_LLM_interrupted_request_is_never_automatically_reissued(self):
         from detector_llm import MODELS,build_specification,prompt_observation
         from llm_store import prepare_pilot,reserve_request
@@ -403,27 +262,6 @@ class StorageIntegrationTests(unittest.TestCase):
         with self.store.connect() as connection:
             row=connection.execute('SELECT state,api_attempts FROM nirs.llm_requests WHERE request_key=%s',(key,)).fetchone()
         self.assertEqual(row,{'state':'interrupted','api_attempts':1})
-
-    def test_LLM_failed_model_stops_while_other_model_continues_and_resume_uses_cache(self):
-        from detector_llm import MODELS,build_specification,prompt_observation,request_key
-        from llm_pilot import request_results
-        from llm_store import prepare_pilot
-        from unittest.mock import Mock
-        prepare_pilot(self.store,'unit-llm-stops',{},2)
-        requests=[]
-        for model,sql in ((MODELS[0],'SELECT 5'),(MODELS[0],'SELECT 6'),(MODELS[2],'SELECT 7')):
-            spec=build_specification(model,'zero_shot',[prompt_observation('q001',sql)])
-            requests.append({'model_name':model['name'],'mode':'zero_shot','batch':0,'specification':spec,'request_key':request_key(spec)})
-        def answer(client,spec):
-            return {'status':'api_error','labels':None,'http_status':404,'stop_model':True,'stop_provider':False} if spec['provider']=='groq' else {'status':'ok','labels':[0],'stop_model':False,'stop_provider':False}
-        caller=Mock(side_effect=answer)
-        with patch('llm_store.LOCAL',self.folder/'llm-stops'):
-            result=request_results(self.store,{'pilot_id':'unit-llm-stops'},requests,lambda model:object(),caller,False)
-            self.assertEqual([item['status'] for item in result],['api_error','not_run','ok'])
-            self.assertEqual(caller.call_count,2)
-            replay=request_results(self.store,{'pilot_id':'unit-llm-stops'},requests,lambda model:object(),caller,False)
-            self.assertEqual(caller.call_count,2)
-            self.assertEqual([item['status'] for item in replay],['api_error','not_run','ok'])
 
 
 if __name__ == "__main__":

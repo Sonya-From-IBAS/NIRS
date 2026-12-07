@@ -5,10 +5,15 @@ import json
 from psycopg.types.json import Jsonb
 
 from detector_llm import request_key
-from experiment_store import save_json
 from storage import ROOT
 
 LOCAL = ROOT/'.local/stage9'
+
+
+def save_json(path, value):
+    path.parent.mkdir(parents=True, exist_ok=True)
+    path.write_text(json.dumps(value, ensure_ascii=False, indent=2, allow_nan=False) + '\n',
+                    encoding='utf-8', newline='\n')
 
 
 def prepare_pilot(store,pilot_id,configuration,limit):

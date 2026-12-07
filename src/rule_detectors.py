@@ -6,7 +6,7 @@ import re
 import numpy as np
 
 from baseline import RegexDetector
-from sql_features import prepare_input
+from detector_input import project_input
 from sql_views import lex, string_value
 
 VERSION = 'stage8-rules-v1'
@@ -31,7 +31,7 @@ class RegexV2:
     def predict(self, inputs):
         decisions = []
         for item in inputs:
-            sql = prepare_input(item).projected['sql']
+            sql = project_input(item)['sql']
             # Literal contents cannot trigger a keyword rule by themselves.
             tokens = [token for token in lex(sql) if token.kind not in ('space', 'block_comment', 'line_comment')]
             text = ' '.join(token.text.upper() if token.kind == 'word' else
@@ -94,8 +94,8 @@ def observed_action(sql, operation):
 
 
 def policy_decision(item):
-    document = prepare_input(item)
-    context = document.projected['context']
+    projected = project_input(item)
+    context = projected['context']
     entry = context.get('policy', {})
     policy = entry.get('value')
     if entry.get('availability') != 'known' or not policy or policy.get('coverage') != 'complete':
@@ -109,7 +109,7 @@ def policy_decision(item):
         return None, 'operation_context_unsupported'
     if not isinstance(operation, dict):
         return None, 'operation_context_unsupported'
-    action = observed_action(document.projected['sql'], operation)
+    action = observed_action(projected['sql'], operation)
     if action is None:
         return None, 'SQL_operation_unsupported'
     if not set(action['resources']) <= set(policy.get('scope_resources', [])):
@@ -133,7 +133,7 @@ def policy_decision(item):
 
 def rule_predictions(name, inputs, legacy=False):
     if name == 'regex_v1':
-        predicted = RegexDetector().predict([prepare_input(item).projected['sql'] for item in inputs])
+        predicted = RegexDetector().predict([project_input(item)['sql'] for item in inputs])
         if not legacy:
             predicted = (predicted != 0).astype(np.int64)
         return predicted.tolist(), ['ok'] * len(inputs), ['historical_regex'] * len(inputs)

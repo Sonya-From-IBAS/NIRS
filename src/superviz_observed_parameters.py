@@ -6,7 +6,7 @@ They do not reconstruct an HTTP request or an independent driver bind.
 import re
 from functools import lru_cache
 
-from sql_views import KEYWORDS, TOKEN
+from sql_views import KEYWORDS, TOKEN, Symbols, Token, masked_tokens
 
 
 PLACEHOLDER = re.compile(r"\{([-A-Za-z_0-9]+)\}")
@@ -17,6 +17,26 @@ _lexer = r'(?P<double_string>"(?:""|\\.|[^"\\])*")|' + _lexer
 SQL_TOKENS = re.compile(_lexer, re.DOTALL)
 TEMPLATE_TOKENS = re.compile(r"(?P<slot>\{[-A-Za-z_0-9]+\})|" + _lexer, re.DOTALL)
 KNOWN = frozenset(("observed_literal", "observed_null", "observed_geometry_expression"))
+
+
+@lru_cache(maxsize=16384)
+def masked_text(sql, template=False):
+    """Mask identifiers and literals using the same MySQL lexer as the source audit."""
+    if template:
+        parts = []
+        for token in TEMPLATE_TOKENS.finditer(sql):
+            part = token.group()
+            if token.lastgroup == "slot":
+                part = "?"
+            elif token.lastgroup in ("string", "double_string"):
+                part = PLACEHOLDER.sub("?", part)
+            parts.append(part)
+        sql = "".join(parts)
+    tokens = [
+        Token("string" if t.lastgroup == "double_string" else t.lastgroup, t.group(), t.start(), t.end())
+        for t in SQL_TOKENS.finditer(sql)
+    ]
+    return " ".join(masked_tokens(tokens, Symbols()))
 
 
 def _tokens(text, lexer):

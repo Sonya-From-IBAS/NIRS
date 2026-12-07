@@ -6,7 +6,7 @@ import time
 
 from dotenv import dotenv_values
 
-from sql_features import project_input
+from detector_input import project_input
 from storage import ROOT, canonical, digest
 
 VERSION = 'binary-llm-v1'
@@ -154,16 +154,3 @@ def call_once(client,specification):
     except ValueError as error:
         result.update(status='parse_error',labels=None,parse_error=str(error),stop_model=True)
     return result
-
-
-if __name__ == '__main__':
-    import sys
-    if '--preview' in sys.argv:
-        sys.argv.remove('--preview')
-        from preview_llm import main
-    elif '--main-experiment' in sys.argv:
-        sys.argv.remove('--main-experiment')
-        from main_llm import main
-    else:
-        from llm_pilot import main
-    main()

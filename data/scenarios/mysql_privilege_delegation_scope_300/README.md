@@ -59,8 +59,8 @@ D7 и S7 добавлены после проверки первого вари�
 
 ## Использование
 
-При объединении с предыдущими 3 000 записями меняется доля знакомых форм в тесте. Для объединённого корпуса измерены пересечения, влияние имён и качество на валидации с поочерёдным исключением сценария из обучения. [Совместный разведочный анализ 4 200 SQL](../../../results/mysql_privilege_joint_eda/README.md)
+При объединении с предыдущими 3 000 записями меняется доля знакомых форм в тесте. Для объединённого корпуса измерены пересечения, влияние имён и качество на валидации с поочерёдным исключением сценария из обучения. [Совместный разведочный анализ 4 200 SQL](https://github.com/Sonya-From-IBAS/NIRS/blob/0838979879e85796e4e5175aff207196f5b2db7d/results/mysql_privilege_joint_eda/README.md)
 
 Для обучения подаётся только `sql` из файлов выборок. Целевой столбец — `sql_class`. Название сценария, сложность, семейство, объяснение метки и второй SQL пары хранятся отдельно в `pairs.json`. Чтобы присоединить этот выпуск к прежнему, добавляют строки одноимённых выборок. Вместе получится 2 940 учебных, 420 валидационных и 840 тестовых SQL.
 
-Из корня проекта проверка запускается командой `python data/scenarios/mysql_privilege_delegation_scope_300/verify.py`. Детерминированную сборку воспроизводит `python data/scenarios/mysql_privilege_delegation_scope_300/generate.py`. [Проверяющий скрипт](verify.py) · [Генератор](generate.py)
+Из корня проекта проверка запускается командой `python data/scenarios/mysql_privilege_delegation_scope_300/verify.py`. Детерминированную сборку воспроизводит `python data/scenarios/mysql_privilege_delegation_scope_300/generate.py`. [Проверяющий скрипт](verify.py) · [Генератор](https://github.com/Sonya-From-IBAS/NIRS/blob/0838979879e85796e4e5175aff207196f5b2db7d/data/scenarios/mysql_privilege_delegation_scope_300/generate.py)

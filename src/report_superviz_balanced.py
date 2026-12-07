@@ -20,8 +20,7 @@ from mysql_release_features import COMMENT_TYPES
 from storage import ROOT
 from superviz26_balanced_select import json_file
 from superviz26_matched_controls import paired_by_length
-from superviz_observed_parameters import SQL_TOKENS
-from train_mysql_grouped import masked_text
+from superviz_observed_parameters import SQL_TOKENS, masked_text
 
 
 LOCAL = ROOT / ".local/superviz26_balanced"
