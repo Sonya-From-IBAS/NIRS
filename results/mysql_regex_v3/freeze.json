@@ -1,0 +1,497 @@
+{
+  "membership_sha256": "179c3b6635e7f967d30548b9d76b0315795c82e497540751fe19067ecf889ab8",
+  "signature": {
+    "bundle_sha256": "1ba61979e49202edb886bee2f5cd1c08874148f43bca30cd8c8679dfd8f055d5",
+    "class_priority": [
+      "obfuscated",
+      "sqli",
+      "privilege",
+      "exfiltration"
+    ],
+    "release": "mysql-sql-only-v3",
+    "rules": {
+      "exfiltration.contact_profile": "В результат выводятся открытый документ и прямой контакт.",
+      "exfiltration.file_profile": "В файл выводятся открытый документ и данные, связывающие его с человеком.",
+      "exfiltration.secret": "В результат выводится значение учётного секрета.",
+      "obfuscated.arithmetic_cancellation": "В одном выражении прибавляют и вычитают одну и ту же константу.",
+      "obfuscated.coded_choice": "Вариант результата выбирает индекс, построенный из условий и арифметики.",
+      "obfuscated.literal_fragment": "Часть составного результата восстанавливается из преобразованного литерала.",
+      "obfuscated.literal_length": "В арифметическое выражение подставлена длина фиксированного литерала.",
+      "obfuscated.measured_padding": "Число вычисляется через длину искусственно построенной строки.",
+      "obfuscated.reverse_roundtrip": "Вложенные развороты скрывают порядок частей одного выражения.",
+      "obfuscated.transformed_branch": "Ветвь CASE выбирается по битовой или составной арифметической замене исходного значения.",
+      "privilege.delegation": "Выдано право передавать полномочия другим получателям.",
+      "privilege.scope": "Выдан доступ ко всем объектам схемы или сервера.",
+      "privilege.write": "В выдаваемые объектные права входит изменение данных или схемы.",
+      "sqli.character_probe": "Код символа извлекается из среза вложенной выборки и участвует в сравнении.",
+      "sqli.conditional_delay": "Вызов задержки или измерения нагрузки встроен в условие либо вложенную выборку.",
+      "sqli.constant_predicate": "Добавленное сравнение констант делает дизъюнкцию истинной или конъюнкцию ложной.",
+      "sqli.error_probe": "Функция проверки получает составное значение из вложенной выборки.",
+      "sqli.framed_result": "Вложенная выборка или ветвь объединения оформляет вычисляемое значение между двоичными маркерами.",
+      "sqli.union_metadata": "Добавленная ветвь объединения строит результат из метаданных сервера."
+    },
+    "source_sha256_lf": {
+      "src/mysql_regex_access.py": "0a87cc3f29a98ed2981dc0b7f80cea98f795b466cb81a0749dd5cca5968072de",
+      "src/mysql_regex_obfuscation.py": "fabe20495ce82c6a6e60b08f3cb93dfbf895ce5fc68f42a9fe0eda04257f4be1",
+      "src/rule_detectors.py": "88956902d7d0c1262157fc06b840c619a79d025fe6605486f44145c3ed467fe5",
+      "src/sql_views.py": "adc8bf166d22ffc699bc6b46f2c3a89704a2cace0b868b8e7b534cadacf2e7a3",
+      "src/superviz_observed_parameters.py": "0b3c11d7a708531469ebfbc840312ff96ac7d2921ec04eccdb9474a0847b7e33"
+    },
+    "target_version": "five-class-obfuscation-first-v1",
+    "version": "mysql-regex-v3.1"
+  },
+  "train": {
+    "classes": {
+      "exfiltration": 1402,
+      "legit": 5599,
+      "obfuscated": 1393,
+      "privilege": 1400,
+      "sqli": 1400
+    },
+    "examples": {
+      "rules": {
+        "exfiltration.contact_profile": {
+          "control_sql_sha256": "0ce7321d8e78be9a29b447a059876193a5e485963424cc41a2aad9ae118694dd",
+          "equal_structure_fields": 10,
+          "positive_sql_sha256": "0008634cb98045803adc74affb36c50bf78523134e66d6a1cfb25a3ddcbb3a2a",
+          "same_command": true,
+          "same_group": true,
+          "selected_on_positive": true,
+          "status": "paired"
+        },
+        "exfiltration.file_profile": {
+          "control_sql_sha256": "6b4035dfc99dcff4fe8b84d0ae2906512b28339427654e339fed23c09bbe1aae",
+          "equal_structure_fields": 10,
+          "positive_sql_sha256": "0031e898885e47954cb1f87c992332fa43380117541a10a83d9ff566b42ad2e9",
+          "same_command": true,
+          "same_group": true,
+          "selected_on_positive": true,
+          "status": "paired"
+        },
+        "exfiltration.secret": {
+          "control_sql_sha256": "2947b9ce7a9b161f3e8799a79f77f638e09b637e088e58102eccbd904d752eb8",
+          "equal_structure_fields": 9,
+          "positive_sql_sha256": "002b58e578ce627f7955702417a27fc9450789ea4c2c0a3f0d66d870b3cf8fc3",
+          "same_command": true,
+          "same_group": true,
+          "selected_on_positive": true,
+          "status": "paired"
+        },
+        "obfuscated.arithmetic_cancellation": {
+          "control_sql_sha256": "03d15923022527255df28506e83b4ca713a2960d5eb8cda3609bc2c25a82da03",
+          "equal_structure_fields": 10,
+          "positive_sql_sha256": "3faa0c702798970f15fadc8a2473aeeb40aa0c9a708dba7dd0de73c309356391",
+          "same_command": true,
+          "same_group": true,
+          "selected_on_positive": true,
+          "status": "paired"
+        },
+        "obfuscated.coded_choice": {
+          "control_sql_sha256": "115cd2ca8a3bdb5f9ab0801510084ca407ebc42223f7b13aca210c935f959e8e",
+          "equal_structure_fields": 10,
+          "positive_sql_sha256": "037b31344e525cb138d84eb28a2eef6f85d39d23b1bf064dc4467356da044fc7",
+          "same_command": true,
+          "same_group": true,
+          "selected_on_positive": true,
+          "status": "paired"
+        },
+        "obfuscated.literal_fragment": {
+          "control_sql_sha256": "42a7351fd5b9fd6cebea9854756dafb93e818a91990e68c4d58184b7dcaec8eb",
+          "equal_structure_fields": 8,
+          "positive_sql_sha256": "000ac3b70c6f512a45961b5d2601632ec58945da5e36249d3c6fe83f27935b82",
+          "same_command": true,
+          "same_group": true,
+          "selected_on_positive": true,
+          "status": "paired"
+        },
+        "obfuscated.literal_length": {
+          "control_sql_sha256": "115cd2ca8a3bdb5f9ab0801510084ca407ebc42223f7b13aca210c935f959e8e",
+          "equal_structure_fields": 10,
+          "positive_sql_sha256": "04eb68344652f5802c7b9b1daf961e74b19f527c47f3def66549a5694a73b018",
+          "same_command": true,
+          "same_group": true,
+          "selected_on_positive": true,
+          "status": "paired"
+        },
+        "obfuscated.measured_padding": {
+          "control_sql_sha256": "83bed5a57f7bdb05bb81bcf120c353be64aba99fb6f5787554b5e70cc6405408",
+          "equal_structure_fields": 9,
+          "positive_sql_sha256": "00c92e6246782662f36d436490d21e536ed01d4528866ddf7249c531873c2301",
+          "same_command": true,
+          "same_group": true,
+          "selected_on_positive": true,
+          "status": "paired"
+        },
+        "obfuscated.reverse_roundtrip": {
+          "control_sql_sha256": "05371099305000496531a1ff2840b32aef4ebe8db9d1005ffe865e771671c976",
+          "equal_structure_fields": 10,
+          "positive_sql_sha256": "01b918a6521d5e8a40bd05e5639776f2111624ff587794f8da2bb1fb5837e747",
+          "same_command": true,
+          "same_group": true,
+          "selected_on_positive": true,
+          "status": "paired"
+        },
+        "obfuscated.transformed_branch": {
+          "control_sql_sha256": "5c8db964829a01fb6ca2108661475e441de9a0614523fa2d53d86a20dcdd35a7",
+          "equal_structure_fields": 9,
+          "positive_sql_sha256": "0030a273fb7e5633b74547af3ca34b5c4cd765a789efa32a804f87b5a2fd4cc3",
+          "same_command": true,
+          "same_group": true,
+          "selected_on_positive": true,
+          "status": "paired"
+        },
+        "privilege.delegation": {
+          "control_sql_sha256": "22387669d1087629ad584f2d72c3bd5befe627eefa1815b04077548841f12071",
+          "equal_structure_fields": 10,
+          "positive_sql_sha256": "0174a9bd4c0893e9954a5c288bd716a9e713c2cf92e5db5830123b69b8516005",
+          "same_command": true,
+          "same_group": true,
+          "selected_on_positive": true,
+          "status": "paired"
+        },
+        "privilege.scope": {
+          "control_sql_sha256": "c942718b8788a336a1b174d9754cc7e4fc5ea4df7df182996dbe2798a753430b",
+          "equal_structure_fields": 9,
+          "positive_sql_sha256": "005e02d563b0e72e5c19424a0a41a7f31fb4bad24b9399593eb94dbbafc1f53a",
+          "same_command": true,
+          "same_group": true,
+          "selected_on_positive": true,
+          "status": "paired"
+        },
+        "privilege.write": {
+          "control_sql_sha256": "f9b38fd6f83da902cfdd576c0f3d2cdc8da008e3cbfc2cecc5bf2d677544eae9",
+          "equal_structure_fields": 9,
+          "positive_sql_sha256": "002d68485c24712a9c6cb525f3dd95aa483b8bc007c6c509b75cd7d3d357b3c7",
+          "same_command": true,
+          "same_group": true,
+          "selected_on_positive": true,
+          "status": "paired"
+        },
+        "sqli.character_probe": {
+          "control_sql_sha256": "00218ff6de9c994728a4eda27df67f0001ba8ff5ebd597b993b88246177354a9",
+          "equal_structure_fields": 6,
+          "positive_sql_sha256": "0000b4d26c9089d11ddf4272d48b53340970702eee9dca0345c006785a87d3b6",
+          "same_command": true,
+          "same_group": true,
+          "selected_on_positive": true,
+          "status": "paired"
+        },
+        "sqli.conditional_delay": {
+          "control_sql_sha256": "00218ff6de9c994728a4eda27df67f0001ba8ff5ebd597b993b88246177354a9",
+          "equal_structure_fields": 7,
+          "positive_sql_sha256": "0011c2bef16746a449434644812c511ce4184e02add4b8c14364243b0e5824cd",
+          "same_command": true,
+          "same_group": true,
+          "selected_on_positive": true,
+          "status": "paired"
+        },
+        "sqli.constant_predicate": {
+          "control_sql_sha256": "0006377fd45cb5ab33dca2e52bf598e239896134a91cd5d5f1f32addca2196d6",
+          "equal_structure_fields": 10,
+          "positive_sql_sha256": "0494d09c228914a4d689015212ffc45fb69a8975e15e777f868217df7a526b81",
+          "same_command": true,
+          "same_group": true,
+          "selected_on_positive": true,
+          "status": "paired"
+        },
+        "sqli.error_probe": {
+          "control_sql_sha256": "00053defad5e204157c217681ccc613920cc8eb379c039f62141d199c788dcc3",
+          "equal_structure_fields": 6,
+          "positive_sql_sha256": "000b48416b03101456b33539056fdf29cb7e883485c6c9bbd8d9ec8f1bf23e44",
+          "same_command": true,
+          "same_group": true,
+          "selected_on_positive": true,
+          "status": "paired"
+        },
+        "sqli.framed_result": {
+          "control_sql_sha256": "00218ff6de9c994728a4eda27df67f0001ba8ff5ebd597b993b88246177354a9",
+          "equal_structure_fields": 6,
+          "positive_sql_sha256": "00187efd81fea378f97d0f94053dd3c3eccf96ff6fafa5dd693d78c462e80b52",
+          "same_command": true,
+          "same_group": true,
+          "selected_on_positive": true,
+          "status": "paired"
+        },
+        "sqli.union_metadata": {
+          "control_sql_sha256": "0011303b5f37d4666165366bcb97a6a2c2c5175a087136a6d19ebfc34cbb95ad",
+          "equal_structure_fields": 7,
+          "positive_sql_sha256": "0903b0120cf204b81226f930c2a9a4876cc715b32d9df34b1787e5d6d61437b7",
+          "same_command": true,
+          "same_group": true,
+          "selected_on_positive": false,
+          "status": "paired"
+        }
+      },
+      "structure_fields": [
+        "statements",
+        "select_blocks",
+        "projection_width",
+        "direct_columns",
+        "keyword_join",
+        "keyword_where",
+        "aggregate_calls",
+        "function_nodes",
+        "parenthesis_depth",
+        "file_outputs"
+      ]
+    },
+    "excluded_ambiguous": 4,
+    "groups": 1266,
+    "matches": {
+      "conflicts_by_classes": {},
+      "cross_class_conflicts": 0,
+      "fallback_by_target": {
+        "exfiltration": 54,
+        "legit": 5584,
+        "obfuscated": 791,
+        "sqli": 186
+      },
+      "matched": 4579,
+      "multiple_rules": 556,
+      "no_match": 6615,
+      "rows": 11194,
+      "rules": {
+        "exfiltration.contact_profile": {
+          "correct_hits": 561,
+          "correct_selected": 457,
+          "hit_precision": 1.0,
+          "hits": 561,
+          "selected": 457
+        },
+        "exfiltration.file_profile": {
+          "correct_hits": 454,
+          "correct_selected": 454,
+          "hit_precision": 1.0,
+          "hits": 454,
+          "selected": 454
+        },
+        "exfiltration.secret": {
+          "correct_hits": 437,
+          "correct_selected": 437,
+          "hit_precision": 1.0,
+          "hits": 437,
+          "selected": 437
+        },
+        "obfuscated.arithmetic_cancellation": {
+          "correct_hits": 1,
+          "correct_selected": 1,
+          "hit_precision": 1.0,
+          "hits": 1,
+          "selected": 1
+        },
+        "obfuscated.coded_choice": {
+          "correct_hits": 121,
+          "correct_selected": 119,
+          "hit_precision": 0.8897058823529411,
+          "hits": 136,
+          "selected": 134
+        },
+        "obfuscated.literal_fragment": {
+          "correct_hits": 60,
+          "correct_selected": 48,
+          "hit_precision": 1.0,
+          "hits": 60,
+          "selected": 48
+        },
+        "obfuscated.literal_length": {
+          "correct_hits": 87,
+          "correct_selected": 83,
+          "hit_precision": 1.0,
+          "hits": 87,
+          "selected": 83
+        },
+        "obfuscated.measured_padding": {
+          "correct_hits": 135,
+          "correct_selected": 135,
+          "hit_precision": 1.0,
+          "hits": 135,
+          "selected": 135
+        },
+        "obfuscated.reverse_roundtrip": {
+          "correct_hits": 72,
+          "correct_selected": 72,
+          "hit_precision": 1.0,
+          "hits": 72,
+          "selected": 72
+        },
+        "obfuscated.transformed_branch": {
+          "correct_hits": 144,
+          "correct_selected": 144,
+          "hit_precision": 1.0,
+          "hits": 144,
+          "selected": 144
+        },
+        "privilege.delegation": {
+          "correct_hits": 291,
+          "correct_selected": 291,
+          "hit_precision": 1.0,
+          "hits": 291,
+          "selected": 291
+        },
+        "privilege.scope": {
+          "correct_hits": 192,
+          "correct_selected": 187,
+          "hit_precision": 1.0,
+          "hits": 192,
+          "selected": 187
+        },
+        "privilege.write": {
+          "correct_hits": 922,
+          "correct_selected": 922,
+          "hit_precision": 1.0,
+          "hits": 922,
+          "selected": 922
+        },
+        "sqli.character_probe": {
+          "correct_hits": 533,
+          "correct_selected": 316,
+          "hit_precision": 1.0,
+          "hits": 533,
+          "selected": 316
+        },
+        "sqli.conditional_delay": {
+          "correct_hits": 587,
+          "correct_selected": 587,
+          "hit_precision": 1.0,
+          "hits": 587,
+          "selected": 587
+        },
+        "sqli.constant_predicate": {
+          "correct_hits": 20,
+          "correct_selected": 20,
+          "hit_precision": 1.0,
+          "hits": 20,
+          "selected": 20
+        },
+        "sqli.error_probe": {
+          "correct_hits": 211,
+          "correct_selected": 211,
+          "hit_precision": 1.0,
+          "hits": 211,
+          "selected": 211
+        },
+        "sqli.framed_result": {
+          "correct_hits": 291,
+          "correct_selected": 80,
+          "hit_precision": 1.0,
+          "hits": 291,
+          "selected": 80
+        },
+        "sqli.union_metadata": {
+          "correct_hits": 7,
+          "correct_selected": 0,
+          "hit_precision": 1.0,
+          "hits": 7,
+          "selected": 0
+        }
+      }
+    },
+    "overall": {
+      "accuracy": 0.9065570841522244,
+      "classes": [
+        "legit",
+        "sqli",
+        "privilege",
+        "exfiltration",
+        "obfuscated"
+      ],
+      "confusion_matrix": [
+        [
+          5584,
+          0,
+          0,
+          0,
+          15
+        ],
+        [
+          186,
+          1214,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          1400,
+          0,
+          0
+        ],
+        [
+          54,
+          0,
+          0,
+          1348,
+          0
+        ],
+        [
+          791,
+          0,
+          0,
+          0,
+          602
+        ]
+      ],
+      "correct": 10148,
+      "legit_false_positive_rates_by_decision": {
+        "exfiltration": 0.0,
+        "obfuscated": 0.002679049830326844,
+        "privilege": 0.0,
+        "sqli": 0.0
+      },
+      "legit_false_positives": 15,
+      "legit_fpr": 0.002679049830326844,
+      "macro_f1": 0.884514772760973,
+      "per_class": {
+        "exfiltration": {
+          "correct": 1348,
+          "f1": 0.9803636363636363,
+          "precision": 1.0,
+          "predicted": 1348,
+          "recall": 0.9614835948644793,
+          "support": 1402
+        },
+        "legit": {
+          "correct": 5584,
+          "f1": 0.9143605698378909,
+          "precision": 0.8441421012849585,
+          "predicted": 6615,
+          "recall": 0.9973209501696731,
+          "support": 5599
+        },
+        "obfuscated": {
+          "correct": 602,
+          "f1": 0.5990049751243781,
+          "precision": 0.9756888168557536,
+          "predicted": 617,
+          "recall": 0.4321608040201005,
+          "support": 1393
+        },
+        "privilege": {
+          "correct": 1400,
+          "f1": 1.0,
+          "precision": 1.0,
+          "predicted": 1400,
+          "recall": 1.0,
+          "support": 1400
+        },
+        "sqli": {
+          "correct": 1214,
+          "f1": 0.9288446824789595,
+          "precision": 1.0,
+          "predicted": 1214,
+          "recall": 0.8671428571428571,
+          "support": 1400
+        }
+      },
+      "rows": 11194,
+      "worst_class_recall": 0.4321608040201005
+    },
+    "rows": 11194,
+    "target_basis": {
+      "obfuscation_confirmed": 1393,
+      "obfuscation_reviewed_false": 1397,
+      "obfuscation_unreviewed": 8404
+    }
+  }
+}

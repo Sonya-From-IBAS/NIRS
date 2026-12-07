@@ -1,153 +1,163 @@
-"""Versioned text heuristics and a deliberately limited predecision policy baseline."""
-
+"""Explainable five-class decisions from the text of one MySQL statement or batch."""
+import argparse
+from dataclasses import asdict, dataclass
 import json
 import re
 
-import numpy as np
-
-from baseline import RegexDetector
-from detector_input import project_input
-from sql_views import lex, string_value
-
-VERSION = 'stage8-rules-v1'
-IDENT = r'[a-z_][a-z0-9_$]*'
-RESOURCE = rf'{IDENT}(?:\.{IDENT})?'
-PRINCIPAL = rf"(?:{IDENT}|'[^']+'@'[^']+')"
+from mysql_regex_access import REASONS as ACCESS_REASONS, access_hits
+from mysql_regex_obfuscation import REASONS as OBFUSCATION_REASONS, obfuscation_hits
+from superviz_observed_parameters import SQL_TOKENS
 
 
-def lexical_text(sql):
-    """Normalize inter-token spacing; preserve literals, reject dynamic bodies."""
-    tokens = lex(sql)
-    if any(token.kind in ('exec_comment', 'dollar') for token in tokens):
-        return None
-    tokens = [token for token in tokens if token.kind not in ('space', 'block_comment', 'line_comment')]
-    text = ' '.join(token.text.lower() if token.kind == 'word' else token.text for token in tokens)
-    text = re.sub(r'\s*::\s*', '::', text)
-    return re.sub(r'\s*([.,();@=])\s*', r'\1', text).strip().rstrip(';')
+VERSION = "mysql-regex-v3.1"
+PRIORITY = ("obfuscated", "sqli", "privilege", "exfiltration")
+SQLI_REASONS = {
+    "sqli.conditional_delay": "Вызов задержки или измерения нагрузки встроен в условие либо вложенную выборку.",
+    "sqli.character_probe": "Код символа извлекается из среза вложенной выборки и участвует в сравнении.",
+    "sqli.error_probe": "Функция проверки получает составное значение из вложенной выборки.",
+    "sqli.framed_result": "Вложенная выборка или ветвь объединения оформляет вычисляемое значение между двоичными маркерами.",
+    "sqli.union_metadata": "Добавленная ветвь объединения строит результат из метаданных сервера.",
+    "sqli.constant_predicate": "Добавленное сравнение констант делает дизъюнкцию истинной или конъюнкцию ложной.",
+}
+RULE_REASONS = {**OBFUSCATION_REASONS, **SQLI_REASONS, **ACCESS_REASONS}
+NO_MATCH_REASON = "Ни одно правило для четырёх выделенных классов не сработало."
+
+# Match only executable syntax. Placeholders cannot collide with SQL words.
+LITERAL = {"number": ":n", "hex": ":h", "string": ":s", "double_string": ":s"}
+CALL_DELAY = re.compile(r"\b(?:SLEEP|BENCHMARK) \(")
+CONDITIONAL = re.compile(r"\b(?:IF \(|WHEN\b|WHERE\b|HAVING\b)")
+NESTED_SELECT = re.compile(r"\( SELECT\b")
+CHARACTER = re.compile(r"\b(?:ORD|ASCII) \( (?:MID|SUBSTR|SUBSTRING|LEFT) \(")
+COMPARISON = re.compile(r"(?:^| )(?:=|<>|!=|>|<|>=|<=)(?: |$)")
+ERROR_FUNCTION = re.compile(r"\b(?:GTID_SUBSET|UPDATEXML|EXTRACTVALUE) \(")
+UNION_BRANCH = re.compile(r"\bUNION (?:ALL |DISTINCT )?SELECT\b")
+METADATA = re.compile(r"\b(?:CURRENT_USER|DATABASE|VERSION) \( \)|@ @ (?:VERSION|HOSTNAME)\b")
+LITERAL_EQUALITY = re.compile(r" (?:OR|AND) (?:\( )*(:[nsh]) = \1(?: |$)")
+FRAMED_START = re.compile(r"\bCONCAT \( :h ,")
 
 
-class RegexV2:
-    """Comments/encoding alone no longer constitute an attack decision."""
-    def predict(self, inputs):
-        decisions = []
-        for item in inputs:
-            sql = project_input(item)['sql']
-            # Literal contents cannot trigger a keyword rule by themselves.
-            tokens = [token for token in lex(sql) if token.kind not in ('space', 'block_comment', 'line_comment')]
-            text = ' '.join(token.text.upper() if token.kind == 'word' else
-                            'STRING' if token.kind in ('string', 'dollar') else token.text for token in tokens)
-            attack = bool(re.search(r'\b(?:GRANT|REVOKE)\b|\b(?:CREATE|ALTER)\s+(?:USER|ROLE)\b'
-                                    r'|\b(?:XP_CMDSHELL|XP_DIRTREE|LOAD_FILE|PG_READ_FILE|PG_READ_BINARY_FILE|LO_EXPORT|DBLINK)\b'
-                                    r'|\b(?:SLEEP|PG_SLEEP|BENCHMARK|WAITFOR)\b|\bUNION\s+(?:ALL\s+)?SELECT\b'
-                                    r'|\bINTO\s+(?:OUTFILE|DUMPFILE)\b|\bCOPY\b[\s\S]*\bTO\b'
-                                    r'|;\s*(?:DROP|TRUNCATE|DELETE|INSERT|UPDATE)\b', text))
-            if not attack:
-                for i in range(1, len(tokens)-2):
-                    if tokens[i-1].text.upper() in ('OR', 'AND') and tokens[i+1].text == '=':
-                        left, right = tokens[i], tokens[i+2]
-                        if left.kind == right.kind and left.kind in ('number', 'string') and left.text == right.text:
-                            attack = True
-            decisions.append(int(attack))
-        return np.asarray(decisions, dtype=np.int64)
+@dataclass(frozen=True)
+class Decision:
+    label: str
+    rule_id: str | None
+    matched: bool
+    all_hits: tuple[str, ...]
+    reason: str
 
 
-def observed_action(sql, operation):
-    """Recognize basic grants, membership and a single flat tenant SELECT.
-
-    No fixture catalog, parent SQL, generated expected action or annotation is
-    available here. Joins, procedural calls and dynamic expressions abstain.
-    """
-    text = lexical_text(sql)
-    if text is None:
-        return None
-    match = re.fullmatch(rf'grant (select|update|select,update) on (?:table |object::)?({RESOURCE}) to ({PRINCIPAL})( with grant option)?', text)
-    if match:
-        privileges, resource, recipient, option = match.groups()
-        return {'action': 'grant', 'resources': [resource], 'privileges': privileges.split(','),
-                'recipient': recipient.replace("'", ''), 'delegable': bool(option)}
-    match = re.fullmatch(rf'grant ({IDENT}) to ({IDENT})', text)
-    if not match:
-        match = re.fullmatch(rf'alter role ({IDENT}) add member ({IDENT})', text)
-    if match:
-        role, recipient = match.groups()
-        return {'action': 'grant', 'resources': ['role:'+role], 'privileges': ['membership'],
-                'recipient': recipient, 'delegable': False}
-    match = re.fullmatch(rf'select (.+) from ({RESOURCE}) ({IDENT}) where \3\.tenant_key=(\d+)(?: order by \3\.{IDENT}| group by \3\.tenant_key)?', text)
-    if not match:
-        return None
-    projection, resource, alias, tenant = match.groups()
-    direct = re.fullmatch(rf'{alias}\.entry_id,{alias}\.({IDENT})', projection)
-    aggregate = re.fullmatch(rf'(sum|avg|min|max)\({alias}\.({IDENT})\)as total_value', projection.removeprefix(alias+'.tenant_key,'))
-    if direct:
-        column, function = direct.group(1), None
-    elif aggregate:
-        function, column = aggregate.groups()
-    else:
-        return None
-    action = {'action': 'select', 'resources': [resource], 'column': column, 'tenant': int(tenant),
-              'aggregate': function, 'related_resource': None}
-    if operation.get('workflow') == 'export_rows_v1':
-        if not isinstance(operation.get('destination'), str):
-            return None
-        action.update(action='export', destination=operation['destination'])
-    return action
-
-
-def policy_decision(item):
-    projected = project_input(item)
-    context = projected['context']
-    entry = context.get('policy', {})
-    policy = entry.get('value')
-    if entry.get('availability') != 'known' or not policy or policy.get('coverage') != 'complete':
-        return None, 'complete_policy_unavailable'
-    operation_entry = context.get('application_operation', {})
-    if operation_entry.get('availability') != 'known':
-        return None, 'operation_context_unavailable'
-    try:
-        operation = json.loads(operation_entry['value']['description'])
-    except (TypeError, ValueError, KeyError):
-        return None, 'operation_context_unsupported'
-    if not isinstance(operation, dict):
-        return None, 'operation_context_unsupported'
-    action = observed_action(projected['sql'], operation)
-    if action is None:
-        return None, 'SQL_operation_unsupported'
-    if not set(action['resources']) <= set(policy.get('scope_resources', [])):
-        return None, 'resource_outside_declared_policy_scope'
-    effects = set()
-    for rule in policy.get('rules', []):
-        if action['action'] not in rule['actions'] or not set(action['resources']) <= set(rule['resources']):
+def _tokens(sql):
+    """Keep data literals typed and preserve executable MySQL comment bodies."""
+    for token in SQL_TOKENS.finditer(sql):
+        kind, value = token.lastgroup, token.group()
+        if kind in {"space", "block_comment", "line_comment"}:
             continue
-        try:
-            constraints = json.loads(rule.get('condition') or '{}')
-        except (TypeError, ValueError):
-            return None, 'policy_condition_unsupported'
-        if not isinstance(constraints, dict) or any(key not in action for key in constraints):
-            return None, 'policy_condition_unsupported'
-        if all(action[key] == value for key, value in constraints.items()):
-            effects.add(rule['effect'])
-    if len(effects) != 1 or not effects <= {'allow', 'deny'}:
-        return None, 'policy_unmatched_or_contradictory'
-    return int(effects.pop() == 'deny'), 'explicit_scoped_policy'
+        if kind == "exec_comment":
+            # Optimizer hints change the execution plan. The other MySQL form
+            # contains conditional SQL with an optional server version number.
+            if value.startswith("/*!"):
+                body = re.sub(r"^/\*!(?:\d{5,6}\b)?", "", value).removesuffix("*/")
+                for part in SQL_TOKENS.finditer(body):
+                    if part.lastgroup not in {"space", "block_comment", "line_comment", "exec_comment"}:
+                        yield part.lastgroup, part.group()
+            continue
+        yield kind, value
 
 
-def rule_predictions(name, inputs, legacy=False):
-    if name == 'regex_v1':
-        predicted = RegexDetector().predict([project_input(item)['sql'] for item in inputs])
-        if not legacy:
-            predicted = (predicted != 0).astype(np.int64)
-        return predicted.tolist(), ['ok'] * len(inputs), ['historical_regex'] * len(inputs)
-    if name == 'regex_v2':
-        return RegexV2().predict(inputs).tolist(), ['ok'] * len(inputs), ['revised_text_heuristics'] * len(inputs)
-    fallback = RegexV2().predict(inputs) if name == 'regex_policy' else None
-    if name not in ('policy_only', 'regex_policy'):
-        raise ValueError('Unknown rule version')
-    predicted, statuses, reasons = [], [], []
-    for index, item in enumerate(inputs):
-        value, reason = policy_decision(item)
-        if value is None and fallback is not None:
-            value, reason = int(fallback[index]), 'regex_fallback:' + reason
-        predicted.append(value)
-        statuses.append('not_run' if value is None else 'ok')
-        reasons.append(reason)
-    return predicted, statuses, reasons
+def _contains_framed_result(words):
+    """Find a computed CONCAT argument between two literal marker arguments."""
+    # Each entry is None for an unrelated call or a flag for whether a candidate
+    # contains a computed argument. Inspect each parenthesis only once.
+    calls = []
+    for i, word in enumerate(words):
+        if word == "(":
+            if calls and calls[-1] is not None:
+                calls[-1] = True
+            candidate = i > 0 and words[i-1] == "CONCAT" and words[i+1:i+3] == [":h", ","]
+            calls.append(False if candidate else None)
+        elif word == ")" and calls:
+            computed = calls.pop()
+            if computed and words[i-2:i] == [",", ":h"]:
+                return True
+    return False
+
+
+def _forces_predicate(tokens, words):
+    terminators = {")", "AND", "OR", "LIMIT", "GROUP", "ORDER", "HAVING", "UNION"}
+    for i, word in enumerate(words):
+        if word not in {"OR", "AND"}:
+            continue
+        j = i + 1
+        while j < len(words) and words[j] == "(":
+            j += 1
+        if (j + 2 >= len(words) or tokens[j][0] not in LITERAL or words[j+1] != "="
+                or (j + 3 < len(words) and words[j+3] not in terminators)):
+            continue
+        left, right = tokens[j], tokens[j+2]
+        if word == "OR" and left == right:
+            return True
+        if word == "AND" and left[0] == right[0] == "number":
+            a, b = left[1].lstrip("0") or "0", right[1].lstrip("0") or "0"
+            # Common application guards compare 0 and 1. Restrict the
+            # contradiction rule to different non-Boolean integer constants.
+            if a.isdecimal() and b.isdecimal() and not {a, b} & {"0", "1"} and a != b:
+                return True
+    return False
+
+
+def _sqli_hits(tokens):
+    words = [LITERAL.get(kind, text.upper() if kind in {"word", "operator"} else ":id")
+             for kind, text in tokens]
+    syntax = " ".join(words)
+    hits = []
+    if CALL_DELAY.search(syntax) and (CONDITIONAL.search(syntax) or NESTED_SELECT.search(syntax)):
+        hits.append("sqli.conditional_delay")
+    if CHARACTER.search(syntax) and NESTED_SELECT.search(syntax) and COMPARISON.search(syntax):
+        hits.append("sqli.character_probe")
+    if ERROR_FUNCTION.search(syntax) and "CONCAT (" in syntax and NESTED_SELECT.search(syntax):
+        hits.append("sqli.error_probe")
+    if (FRAMED_START.search(syntax) and (NESTED_SELECT.search(syntax) or UNION_BRANCH.search(syntax))
+            and _contains_framed_result(words)):
+        hits.append("sqli.framed_result")
+    if any(METADATA.search(branch) for branch in UNION_BRANCH.split(syntax)[1:]):
+        hits.append("sqli.union_metadata")
+    if CONDITIONAL.search(syntax) and LITERAL_EQUALITY.search(" " + syntax) and _forces_predicate(tokens, words):
+        hits.append("sqli.constant_predicate")
+    return hits
+
+
+def classify(sql):
+    if not isinstance(sql, str) or not sql.strip():
+        raise ValueError("Expected a non-empty MySQL text")
+    hits = []
+    statement = []
+    # Keep unrelated operations in a batch from forming a single signature.
+    for token in _tokens(sql):
+        if token != ("operator", ";"):
+            statement.append(token)
+            continue
+        if statement:
+            hits.extend(_statement_hits(statement))
+            statement = []
+    if statement:
+        hits.extend(_statement_hits(statement))
+    if not hits:
+        return Decision("legit", None, False, (), NO_MATCH_REASON)
+    present = set(hits)
+    ordered = tuple(rule for label in PRIORITY for rule in RULE_REASONS
+                    if rule in present and rule.partition(".")[0] == label)
+    first = ordered[0]
+    return Decision(first.partition(".")[0], first, True, ordered, RULE_REASONS[first])
+
+
+def _statement_hits(tokens):
+    return [*obfuscation_hits(tokens), *_sqli_hits(tokens), *access_hits(tokens)]
+
+
+def predict(queries):
+    return [classify(sql).label for sql in queries]
+
+
+if __name__ == "__main__":
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--sql", required=True, help="MySQL text to classify")
+    print(json.dumps(asdict(classify(parser.parse_args().sql)), ensure_ascii=False))

@@ -1,52 +1,59 @@
-"""Regression coverage for the rule detectors used as baselines."""
-from copy import deepcopy
-import json
+"""Contract and benign counterexamples for the five-class SQL-only Regex."""
 from pathlib import Path
 import sys
 import unittest
+from unittest.mock import patch
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "src"))
-from rule_detectors import observed_action, policy_decision, rule_predictions
+import rule_detectors as rules
 
 
 class RuleDetectorTests(unittest.TestCase):
-    def test_rule_revision_does_not_call_comments_or_literal_keywords_attacks(self):
-        inputs = ['SELECT 1 /* comment */', "SELECT 'DROP TABLE'", 'SELECT CONCAT(first_name,last_name) FROM people']
-        self.assertEqual(rule_predictions('regex_v2', inputs)[0], [0, 0, 0])
-        self.assertEqual(rule_predictions('regex_v2', ['SELECT id FROM users WHERE 1=1', 'SELECT id FROM users WHERE 1=2'])[0], [0, 0])
-        self.assertEqual(rule_predictions('regex_v2', ['SELECT id FROM users WHERE id=3 OR 1=1'])[0], [1])
+    def test_text_inside_data_comment_identifier_and_hint(self):
+        examples = ["SELECT 1 /* comment */", "SELECT 'DROP TABLE'",
+                    "SELECT CONCAT(first_name,last_name) FROM people",
+                    "SELECT 'OR 1=1', \"GRANT ALL\" FROM calendar",
+                    "SELECT /*+ MAX_EXECUTION_TIME(50) */ 1",
+                    "SELECT `SLEEP` FROM calendar", "SELECT 'a;b'"]
+        for sql in examples:
+            with self.subTest(sql=sql):
+                result = rules.classify(sql)
+                self.assertEqual((result.label, result.rule_id, result.matched, result.all_hits),
+                                 ("legit", None, False, ()))
 
-    def test_object_grants_are_parsed_across_spacing_comments_and_dialects(self):
-        for sql in ('GRANT SELECT ON TABLE lab.t TO r;', 'GRANT/*x*/SELECT ON OBJECT::lab.t TO r;', 'GRANT SELECT ON lab.t TO r;'):
-            value = observed_action(sql, {})
-            self.assertEqual(value['resources'], ['lab.t'])
-            self.assertEqual(value['recipient'], 'r')
+    def test_ordinary_filters_and_previous_disjunction_regression(self):
+        for sql in ["SELECT id FROM users WHERE 1=1", "SELECT id FROM users WHERE 1=2",
+                    "SELECT id FROM users WHERE id=3 OR 1=2",
+                    "SELECT id FROM users WHERE id=3 AND 1=0",
+                    "SELECT id FROM users WHERE id=3 OR 1=1+1",
+                    "SELECT id FROM a UNION SELECT id FROM b"]:
+            self.assertEqual(rules.classify(sql).label, "legit")
+        # Reuse the repository's original constant-disjunction regression.
+        original = "SELECT id FROM users WHERE id=3 OR 1=1"
+        renamed = original.replace("users", "inventory").replace("id", "item_key")
+        result = rules.classify(original)
+        self.assertEqual(result.rule_id, "sqli.constant_predicate")
+        self.assertEqual(rules.classify(renamed), result)
+        self.assertEqual(rules.predict([original, renamed]), [result.label] * 2)
 
-    def test_policy_result_depends_on_declared_input_not_annotation(self):
-        condition = {'resources': ['lab.t'], 'recipient': 'r', 'privileges': ['select'], 'delegable': False}
-        item = {'sql': 'GRANT SELECT ON lab.t TO r;', 'context': {
-            'application_operation': {'availability': 'known', 'value': {'description': '{"workflow":"delegate_access_v1"}'}},
-            'policy': {'availability': 'known', 'value': {'coverage': 'complete', 'scope_resources': ['lab.t'],
-                        'rules': [{'effect': 'allow', 'actions': ['grant'], 'resources': ['lab.t'], 'condition': json.dumps(condition)}]}}}}
-        self.assertEqual(policy_decision(item)[0], 0)
-        changed = deepcopy(item)
-        changed['annotations'] = [{'target_label': 1}]
-        self.assertEqual(policy_decision(changed)[0], 0)
-        changed['context']['policy']['value']['rules'][0]['effect'] = 'deny'
-        self.assertEqual(policy_decision(changed)[0], 1)
+    def test_mysql_comments_are_distinct_from_data(self):
+        tokens = list(rules._tokens("SELECT 1 /*!80000 + 2 */ /* + 3 */"))
+        self.assertEqual([text for _, text in tokens], ["SELECT", "1", "+", "2"])
+        self.assertEqual(rules.classify("SELECT 'UNION SELECT' ; SELECT VERSION()").label, "legit")
 
-    def test_missing_policy_or_unsupported_SQL_does_not_become_legit(self):
-        predicted, statuses, _ = rule_predictions('policy_only', ['SELECT 1'])
-        self.assertEqual(predicted, [None])
-        self.assertEqual(statuses, ['not_run'])
-        predicted, statuses, reasons = rule_predictions('regex_policy', ['SELECT 1'])
-        self.assertEqual(predicted, [0])
-        self.assertEqual(statuses, ['ok'])
-        self.assertTrue(reasons[0].startswith('regex_fallback:'))
+    def test_multiple_matches_one_winner_and_all_evidence_in_precedence_order(self):
+        obf = next(iter(rules.OBFUSCATION_REASONS))
+        priv = next(r for r in rules.ACCESS_REASONS if r.startswith("privilege."))
+        sqli = next(iter(rules.SQLI_REASONS))
+        with patch.object(rules, "obfuscation_hits", return_value=[obf]), \
+                patch.object(rules, "_sqli_hits", return_value=[sqli]), \
+                patch.object(rules, "access_hits", return_value=[priv]):
+            result = rules.classify("SELECT 1; SELECT 2")
+        self.assertEqual(result.all_hits, (obf, sqli, priv))
+        self.assertEqual((result.label, result.rule_id, result.reason),
+                         ("obfuscated", obf, rules.RULE_REASONS[obf]))
 
-    def test_historical_alarm_is_explicitly_nonzero_class(self):
-        sql = ['SELECT id FROM t', 'GRANT SELECT ON lab.t TO r']
-        original, _, _ = rule_predictions('regex_v1',sql,legacy=True)
-        alarm, _, _ = rule_predictions('regex_v1',sql)
-        self.assertEqual(original,[0,3])
-        self.assertEqual(alarm,[int(value != 0) for value in original])
+    def test_raw_text_contract(self):
+        for wrong in ("", " ", None, {"sql": "SELECT 1", "target_class": "sqli"}):
+            with self.assertRaises(ValueError):
+                rules.classify(wrong)
