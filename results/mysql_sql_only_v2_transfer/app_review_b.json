@@ -1,0 +1,130 @@
+{
+  "0e2a6bf75a66a9f8bf7884434fe568077a82a65a2fbc8616dd08c3f13850876a": {
+    "basis": "The statement inserts a quoted occupational title in the contact-type lookup.",
+    "label": "legit"
+  },
+  "166971ebddde43f25afda178d39eb3145c43116978c310627eee617b1b770db2": {
+    "basis": "A separate conditional statement follows the completed email lookup and probes server information unrelated to that lookup.",
+    "label": "sqli"
+  },
+  "19a635ccf511b7a164d1b01bec23e1f981526ce78bec460cc1370f066347945a": {
+    "basis": "An unrelated nested scalar condition changes the territory filter in a customer spending report.",
+    "label": "sqli"
+  },
+  "343632ac22eb3060550831cd85ef76e7db510c8fe1a14f7875a26a970723e4cb": {
+    "basis": "A Boolean expression replaces the intended cost value, and the product restriction falls in a trailing comment.",
+    "label": "sqli"
+  },
+  "3af1b13d7933f8d1fed881e560f6fb2f1094569bc0c59f88aae56990ea7d2ab6": {
+    "basis": "The inventory aggregate includes a condition whose result depends on session identity and timing; it has no relation to stock levels.",
+    "label": "sqli"
+  },
+  "41d95c25447024ed929161f5f1d40157f967c2bfb8ab1ee77974123bdb93ea69": {
+    "basis": "One product identified by its ID receives a sale-end date.",
+    "label": "legit"
+  },
+  "4df18c5c24d63da2cfb134fd5f6604086ae85de492029dd1e2c4d80582bfa0e4": {
+    "basis": "The inventory deletion uses a simple product-key restriction.",
+    "label": "legit"
+  },
+  "54b81734363207d8a2b4ed7c4085ec10684a22e74219b64679a1886eecde219c": {
+    "basis": "The numeric assignment is followed by a broken quote and foreign-looking fragments. The text does not establish a valid additional SQL operation.",
+    "label": "uncertain"
+  },
+  "5c88478550388cfb993aac691f2aa0ee3710ac215765679c718fe59a578d6924": {
+    "basis": "An unmatched double quote interrupts the quantity assignment. The trailing fragment is suspicious, but the complete statement is malformed.",
+    "label": "uncertain"
+  },
+  "5de81ff718991103239e736898447775c250785734a3116003413c67ed65c8e9": {
+    "basis": "The department-history insert uses a system-catalog expression in place of an ordinary employee identifier.",
+    "label": "sqli"
+  },
+  "6574accdd0d4c0cef08a5dd9a5f5486849057007c454b17bab71ab6e326105fa": {
+    "basis": "The stock quantity update targets a named product and location.",
+    "label": "legit"
+  },
+  "6e915950a24de84e975fd06360e684a8c7e487975dda29500c501e10c0706a37": {
+    "basis": "The statement assigns a decimal list price to a single product.",
+    "label": "legit"
+  },
+  "78be8ce1e54c274b623ee6391a31e93ada33f3020b3dd17ba6dc84bc7f5c875a": {
+    "basis": "The value used as the employee ID is derived from an unrelated privilege-catalog condition.",
+    "label": "sqli"
+  },
+  "880f007ec341272004c6631e889a77f5a4d1f3d22c50181970bfdff80575dcd0": {
+    "basis": "The statement performs a consistent person/account lookup for a single quoted email. The password-hash column is projected but adds no evidence of SQL injection.",
+    "label": "legit"
+  },
+  "888cf865dc7d643657ed7c860817056f80d44332ebdd4d44547d34c38317219d": {
+    "basis": "The pay-history insert supplies a consistent employee ID, date, pay rate and frequency.",
+    "label": "legit"
+  },
+  "88be790d37c43e64db6eee6a0f0fb1905eb121b205e9676c525f74df3cf86324": {
+    "basis": "The statement sets a stock threshold for one product identified by its key.",
+    "label": "legit"
+  },
+  "89e2a7a0ad83ec587892518aa7f273963ea2313a8437d03faf0d02c526f2e971": {
+    "basis": "The update assigns a numeric cost to one product; zero alone is insufficient to identify an injection.",
+    "label": "legit"
+  },
+  "8aa06327f874fdc4ceac0a26ee31a112c27ed2a5863f87148aae6f9d14bdaf2b": {
+    "basis": "The employee report joins person and employment information and filters on leave hours.",
+    "label": "legit"
+  },
+  "8eec57e2405d039438504f46ffe041b157828c1c8cb7c9e9ebbe9d129f1b0fa3": {
+    "basis": "Four literal values create a department-history row in the named columns.",
+    "label": "legit"
+  },
+  "937c22f2964d9f4ff1e2a57b5ba725f13e583e4ae2bbd1a551953947a00fa31e": {
+    "basis": "The deletion compares a timestamp with one long quoted value. SQL-looking words occur inside that value; its origin is unresolved.",
+    "label": "uncertain"
+  },
+  "9c44e28ee739aedbaf6c952d701107b0dfe58e63bf14f9c5cc284c8ee10426cb": {
+    "basis": "Shopping-cart entries are deleted according to one consistently quoted timestamp.",
+    "label": "legit"
+  },
+  "a29e19dbb223b7d3a4f58521c989bb46f35c028e17861860ec04b439cc7b42d2": {
+    "basis": "The report sums sales for a named territory and returns the highest total.",
+    "label": "legit"
+  },
+  "bc634f41f5023c32cacdeaa1260e8e050d4e3476d1299be2f1c1754e8a140ea3": {
+    "basis": "The active selection for a product update depends on an unrelated database-catalog expression; the original product filter is in trailing comment text.",
+    "label": "sqli"
+  },
+  "bc8802c2a915f35086601c960893d2508a7bb55cb98937e1ee0eae079f1919e8": {
+    "basis": "The category comparison contains one unusual quoted value. The SQL-like contents of that value do not establish altered query structure.",
+    "label": "uncertain"
+  },
+  "bf998d84c9d5d8142fa1b6812fada91b0c1ada97d24a675e0e024a7f214c3081": {
+    "basis": "An unmatched identifier quote and a second filter-like suffix follow a numeric product ID. The resulting SQL action is unclear.",
+    "label": "uncertain"
+  },
+  "c4dce438b885ba14e893d583f6d063941548b0de86d217c33a044da072be3e04": {
+    "basis": "The numeric product filter is followed by an unmatched quote and separators. An attempted manipulation is possible, but the resulting statement is malformed.",
+    "label": "uncertain"
+  },
+  "d7faaf7d13c2302788f9d3f06e4b94138519a4d71188902b48b921e8988ce44d": {
+    "basis": "The employee leave report has an executable condition referring to unrelated system-catalog data.",
+    "label": "sqli"
+  },
+  "e0f11b2b822569ade81836ac4f08c6de923f32283632ec14aa85e352a43902d5": {
+    "basis": "The grouped sales report filters by a quoted product category and orders products by summed revenue.",
+    "label": "legit"
+  },
+  "e3a1713223e1974c228284b01e8930c63463e5e589e7d76ecf00cad6d94b740f": {
+    "basis": "The employee identifier ends in mismatched quoting and a foreign-looking suffix. A coherent changed operation cannot be established from the text.",
+    "label": "uncertain"
+  },
+  "e473740243b7990438db885a842157446b62552de167beae6c734dac2b6f1336": {
+    "basis": "The grouped inventory report applies a numeric threshold to the sum of stock.",
+    "label": "legit"
+  },
+  "e669b49bafc6f1bc00711e332ca8e06fe212e77a30e7cd57fd22b65a2e67b570": {
+    "basis": "The statement changes one person's surname under an ID restriction.",
+    "label": "legit"
+  },
+  "fb195159e43e64d23b153c4bbeaa7aa3790148bdc84d3dc47dfba56ca43982fb": {
+    "basis": "One quoted string is inserted as a contact type. The unusual string looks like SQL, but its contents do not form an extra clause here.",
+    "label": "uncertain"
+  }
+}

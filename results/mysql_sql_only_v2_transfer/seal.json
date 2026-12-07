@@ -1,0 +1,7 @@
+{
+  "rows": 64,
+  "sql_class": {"legit": 46, "privilege": 6, "exfiltration": 4, "sqli": 8},
+  "obfuscated": {"true": 10, "false": 10, "unknown": 44},
+  "sha256": "af6049640f651d654675573f05f8249ba0fe14594db143b9d520ddf97986d53b",
+  "source_sha256": "95eddf4084ad1c70688aef6dfd5db207797bd53d1951f39fd39577e2b069e7dd"
+}

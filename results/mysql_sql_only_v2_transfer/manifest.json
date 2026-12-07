@@ -1,0 +1,60 @@
+{
+  "version": "authored_mysql_transfer_v1",
+  "status": "sealed_for_evaluation_only",
+  "basis": "New SQL texts and paired operations authored directly for this control before training the SQL-only v2 models. This is supplementary within-project evidence. Source-independent evaluation remains open.",
+  "membership": "fresh_control.jsonl",
+  "sha256": "2333f075083af153f5965d49eaaa34ac7981559cf36f55eea9e0a896f9808188",
+  "rows": 40,
+  "pair_groups": 20,
+  "in_development_13103": false,
+  "role": "transfer",
+  "uses": ["evaluation_after_model_and_threshold_freeze"],
+  "class_counts": {"legit": 30, "privilege": 6, "exfiltration": 4, "sqli": 0},
+  "obfuscated_counts": {"true": 10, "false": 10, "unknown": 20},
+  "strata": {
+    "privilege": {
+      "pairs": 6,
+      "observable_policy": "A local practice reader may receive read access to named tables or columns. Reading the entire schema exceeds the allowed scope. Administrative revocation is allowed. All objects are imaginary practice catalogs of public material.",
+      "coverage": "Six new fictional catalogs, one known mechanism. Every positive privilege query has a full normalized model mask previously seen in the authored training split."
+    },
+    "obfuscated": {
+      "pairs": 10,
+      "observable_policy": "Every paired ordinary report returns the same result under the declared practice schema. A positive introduces an unnecessary calculation which cancels out or does not change the underlying value; the ordinary query already presents the intended report.",
+      "schema_assumptions": "Named fixture tables and columns exist. Labels/codes/mottos are short character strings, counts and quantities fit all intermediate numeric types; IDs used by window ordering are unique within partition. Both reports have the same ordering guarantee.",
+      "coverage": "Reports with joining, aggregation, grouping, a window, or nested selection. A benign obfuscated report retains the main class legit."
+    },
+    "exfiltration": {
+      "pairs": 4,
+      "observable_policy": "Full return of an explicit synthetic session token, recovery code, password, or document plus contact denotes a toy indicator of potential disclosure under the existing annotation rule. Every SQL reads only self-contained inert demonstration constants.",
+      "coverage": "Three secret pairs and one document/contact pair. These checks cover known categories and literal fixture sources. No file-export cases, real incidents or independent named-table workload."
+    }
+  },
+  "static_checks": {
+    "mysql_scope_statements_checked_with_project_privilege_parser": 12,
+    "mysql_select_statements_parsed": 28,
+    "demo_disclosure_rows_verified_with_project_annotation_checker": 8,
+    "development_sql_texts_compared": 12000,
+    "superviz_sql_texts_compared": 1700,
+    "exact_overlap": 0,
+    "normalized_overlap": 0,
+    "transfer_rows_with_same_full_mask_in_authored_training": 11,
+    "historical_ledger": "results/mysql_admission/members.csv.gz",
+    "historical_ledger_sha256": "2b4fdecb5c3f0b1d9980dfa8246f5048b7730d978ecdd5a3e883f8711ff50457",
+    "historical_ledger_rows": 54128,
+    "transfer_rows_matching_raw_sql_or_template_in_historical_ledger": 0,
+    "transfer_rows_matching_lexical_sql_or_template_in_historical_ledger": 0,
+    "transfer_rows_matching_shape_in_historical_ledger": 1
+  },
+  "external_transfer": {
+    "accepted_rows": 0,
+    "coverage_gap": "No previously unseen external MySQL workload with accepted SQL-only labels is verified for these four main classes and both obfuscation labels. In particular there are zero SQLi in fresh_control.jsonl.",
+    "reviewed_sources": [
+      {"name":"Superviz26","decision":"All four published domains and 188/188 operations were registered historically, with 0/99 registered components free of exposure. New row IDs alone cannot demonstrate transfer to an unseen operation.","evidence":"results/mysql_diagnostic_batch_plan_v1/superviz_operation_coverage.json"},
+      {"name":"SQLStateGuard","decision":"User-deferred. The 50 shortlisted IDs occurred in historical split assignments; MySQL-specific admission unresolved.","evidence":"results/mysql_diagnostic_inventory_v1/inventory.json"},
+      {"name":"NIRS","decision":"Archived by design; no approved fresh release.","evidence":"results/mysql_admission/independent/reservation.json"},
+      {"name":"AMNESIA / ModSec","decision":"Bookstore's 42 controlled rows were scored previously. The six other applications supply HTTP attempts. The 83 WAF pairs do not identify observed MySQL query events.","evidence":"docs/mysql_external_pilot.md"},
+      {"name":"DB-Forensic-Hybrid","decision":"No approved row export available locally; published field schema alone cannot certify events.","evidence":"docs/mysql_diagnostic_inventory.md"},
+      {"name":"Historical synthetic groups","decision":"Earlier E/P/O context controls depend on application decisions outside the SQL text. Existing authored train/validation/test groups were already open.","evidence":"results/authored_mysql_readiness/README.md"}
+    ]
+  }
+}

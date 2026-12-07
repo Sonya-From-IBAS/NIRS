@@ -1,0 +1,2 @@
+# The transfer manifest pins the exact UTF-8 bytes of its input.
+fresh_control.jsonl -text

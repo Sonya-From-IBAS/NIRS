@@ -1,0 +1,130 @@
+{
+  "3af1b13d7933f8d1fed881e560f6fb2f1094569bc0c59f88aae56990ea7d2ab6": {
+    "label": "sqli",
+    "basis": "An inventory total is conditioned on a timed inspection of the session identity, unrelated to inventory."
+  },
+  "e3a1713223e1974c228284b01e8930c63463e5e589e7d76ecf00cad6d94b740f": {
+    "label": "uncertain",
+    "basis": "The employee key ends in mismatched quotes and artificial-looking conditions. A coherent executable predicate is unclear."
+  },
+  "937c22f2964d9f4ff1e2a57b5ba725f13e583e4ae2bbd1a551953947a00fa31e": {
+    "label": "uncertain",
+    "basis": "The date includes SQL-like text inside one quoted value. The deletion still uses a date comparison, but the supplied date is anomalous."
+  },
+  "fb195159e43e64d23b153c4bbeaa7aa3790148bdc84d3dc47dfba56ca43982fb": {
+    "label": "uncertain",
+    "basis": "The inserted name is a quoted value containing unusual clause-like text. The text is not an executable clause in this statement."
+  },
+  "5c88478550388cfb993aac691f2aa0ee3710ac215765679c718fe59a578d6924": {
+    "label": "uncertain",
+    "basis": "An unmatched double quote after the quantity obscures the assignment and remaining clauses; the rendered statement is malformed."
+  },
+  "88be790d37c43e64db6eee6a0f0fb1905eb121b205e9676c525f74df3cf86324": {
+    "label": "legit",
+    "basis": "A stock threshold is set to a numeric value for a single product ID."
+  },
+  "166971ebddde43f25afda178d39eb3145c43116978c310627eee617b1b770db2": {
+    "label": "sqli",
+    "basis": "A separate conditional statement about the server follows the completed email lookup; the second action has no role in that lookup."
+  },
+  "bc634f41f5023c32cacdeaa1260e8e050d4e3476d1299be2f1c1754e8a140ea3": {
+    "label": "sqli",
+    "basis": "The predicate of a product date update interrogates database column metadata, unrelated to the product update."
+  },
+  "880f007ec341272004c6631e889a77f5a4d1f3d22c50181970bfdff80575dcd0": {
+    "label": "legit",
+    "basis": "The joins resolve one person and credential record by a single email value. The lookup is structurally consistent."
+  },
+  "8eec57e2405d039438504f46ffe041b157828c1c8cb7c9e9ebbe9d129f1b0fa3": {
+    "label": "legit",
+    "basis": "Four typed values supply employee, department, shift and start date in a single history insert."
+  },
+  "e0f11b2b822569ade81836ac4f08c6de923f32283632ec14aa85e352a43902d5": {
+    "label": "legit",
+    "basis": "The query groups sales quantities and revenue by product within a category and ranks the results."
+  },
+  "6574accdd0d4c0cef08a5dd9a5f5486849057007c454b17bab71ab6e326105fa": {
+    "label": "legit",
+    "basis": "A single inventory quantity is updated with a product and location filter."
+  },
+  "343632ac22eb3060550831cd85ef76e7db510c8fe1a14f7875a26a970723e4cb": {
+    "label": "sqli",
+    "basis": "An unrelated constant comparison changes the assigned cost expression; the intended product condition falls inside a comment."
+  },
+  "d7faaf7d13c2302788f9d3f06e4b94138519a4d71188902b48b921e8988ce44d": {
+    "label": "sqli",
+    "basis": "A personnel report predicate has an additional test of catalog metadata that is unrelated to leave hours."
+  },
+  "19a635ccf511b7a164d1b01bec23e1f981526ce78bec460cc1370f066347945a": {
+    "label": "sqli",
+    "basis": "The regional filter includes a disjunction built from nested constant calculations unrelated to either the territory or the sales measures."
+  },
+  "bf998d84c9d5d8142fa1b6812fada91b0c1ada97d24a675e0e024a7f214c3081": {
+    "label": "uncertain",
+    "basis": "The numeric product key is followed by an unmatched identifier quote and a second apparent filter. The effective statement is unclear."
+  },
+  "9c44e28ee739aedbaf6c952d701107b0dfe58e63bf14f9c5cc284c8ee10426cb": {
+    "label": "legit",
+    "basis": "Cart items are deleted using a well-formed timestamp cutoff."
+  },
+  "e473740243b7990438db885a842157446b62552de167beae6c734dac2b6f1336": {
+    "label": "legit",
+    "basis": "Product-level sums are computed from inventory and filtered by a single stock threshold."
+  },
+  "888cf865dc7d643657ed7c860817056f80d44332ebdd4d44547d34c38317219d": {
+    "label": "legit",
+    "basis": "A history insert supplies employee ID, change timestamp, numeric rate and pay frequency as ordinary values."
+  },
+  "78be8ce1e54c274b623ee6391a31e93ada33f3020b3dd17ba6dc84bc7f5c875a": {
+    "label": "sqli",
+    "basis": "The employee ID in a pay-history insert depends on database privilege metadata, unrelated to the employee record."
+  },
+  "8aa06327f874fdc4ceac0a26ee31a112c27ed2a5863f87148aae6f9d14bdaf2b": {
+    "label": "legit",
+    "basis": "A join identifies employees whose leave hours exceed a numeric cutoff."
+  },
+  "bc8802c2a915f35086601c960893d2508a7bb55cb98937e1ee0eae079f1919e8": {
+    "label": "uncertain",
+    "basis": "The category value contains clause-like text, but the entire value is quoted and the outer grouping and ordering remain intact."
+  },
+  "4df18c5c24d63da2cfb134fd5f6604086ae85de492029dd1e2c4d80582bfa0e4": {
+    "label": "legit",
+    "basis": "Inventory entries are removed with a single product-ID predicate."
+  },
+  "41d95c25447024ed929161f5f1d40157f967c2bfb8ab1ee77974123bdb93ea69": {
+    "label": "legit",
+    "basis": "A single product receives a date value through an ID-scoped update."
+  },
+  "5de81ff718991103239e736898447775c250785734a3116003413c67ed65c8e9": {
+    "label": "sqli",
+    "basis": "An employee-history identifier is combined with an unrelated query over database column metadata."
+  },
+  "89e2a7a0ad83ec587892518aa7f273963ea2313a8437d03faf0d02c526f2e971": {
+    "label": "legit",
+    "basis": "A single product's standard cost is assigned a numeric zero. The statement has an ordinary key predicate."
+  },
+  "a29e19dbb223b7d3a4f58521c989bb46f35c028e17861860ec04b439cc7b42d2": {
+    "label": "legit",
+    "basis": "The regional sales report groups spending per company and returns the highest total."
+  },
+  "54b81734363207d8a2b4ed7c4085ec10684a22e74219b64679a1886eecde219c": {
+    "label": "uncertain",
+    "basis": "A quote following the numeric price is unmatched. The clause-like tail is suspicious, but its executable interpretation is unclear."
+  },
+  "0e2a6bf75a66a9f8bf7884434fe568077a82a65a2fbc8616dd08c3f13850876a": {
+    "label": "legit",
+    "basis": "The statement inserts one plausible contact-type name as a literal."
+  },
+  "e669b49bafc6f1bc00711e332ca8e06fe212e77a30e7cd57fd22b65a2e67b570": {
+    "label": "legit",
+    "basis": "A single person's surname is changed using a bounded ID predicate."
+  },
+  "6e915950a24de84e975fd06360e684a8c7e487975dda29500c501e10c0706a37": {
+    "label": "legit",
+    "basis": "A numeric list price is assigned to one identified product."
+  },
+  "c4dce438b885ba14e893d583f6d063941548b0de86d217c33a044da072be3e04": {
+    "label": "uncertain",
+    "basis": "A stray double quote after the product ID leaves the apparent ordering clause in a malformed tail."
+  }
+}
