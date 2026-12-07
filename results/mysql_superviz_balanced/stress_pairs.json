@@ -1,0 +1,74 @@
+{
+  "columns": [
+    "sqli_sha256",
+    "legit_sha256"
+  ],
+  "manifest_sha256": "9c547e9549049d3da3bf6ac9e7e2e1975ac6aecc7cbd01ba04247e2e43b4ad76",
+  "pairs": {
+    "diagnostic": [
+      [
+        "00f392579a39a83e89a0e1af9fd4078d8c9192904c6c78bf0f970934f2dccce8",
+        "013947e5261d1484defd22cdc7fe753b1ce46c672b462a3db2fcb9619c25147e"
+      ],
+      [
+        "0177d9387cca7fd90349b36f0c821685e8cbaa3886bd90a65468a3b2522b8f4e",
+        "003663a64eabde5cbc0074d90cf4c3b179d24da837e0cba827fba50e2627f708"
+      ],
+      [
+        "049faaf09de44d0dd2f5b76703e35080693e16ef5a3517ad8e72345c86506779",
+        "009def53c53af936a1e27e7df44d641101fab32a9deb844a1fcb023e69a411da"
+      ],
+      [
+        "051afa2444a8a77e84dbda536e90078dafaccd81caf1d8818ba70bbb3ea69edf",
+        "00ff65e3f94785b1dab4439fdd9514c84e1e78dcdcf4c49805d7856f163953ff"
+      ]
+    ],
+    "validation": [
+      [
+        "00a18dd8454295ecaee007751935757d7cd945800fc82c7ab812c2af0f7ef8a5",
+        "001e334a5e0de2a3e0c8dd092b8fbacd89fed5bb893204597ca43a8fd592a7db"
+      ],
+      [
+        "01438d8fc024f2cdb39bf506e0cf8eb6fcffb08d476557a5669394806652f446",
+        "002cb5640cf2ea09475f8c09cb42fbfa8ec7bb9bc67d3655e977ac48bfc4b1a1"
+      ],
+      [
+        "0199508d9f64b43ce3d0d3bbb1cf3ab7cba863aa9af6e90cd7d0896dc0308d56",
+        "000edd3ad616b3ff7dca83542920ced1d43f999aef81b5eff7c6650717237b47"
+      ],
+      [
+        "02533c4a327a47618db2028cf340902418c6701fe8d810545bbffe27ddf81a4b",
+        "0014b3e3bd31bbe91829bcda3db6a2c8dd2eccc30bea7295ffa396f2f621a8cc"
+      ],
+      [
+        "03033956601c1ac467b2a49408aa07163082ce6d69c311bd713dac6082fa2496",
+        "0153c5c6fed20febe44e91a78341e02ba83c68faff3c71ad2932155b5fd88eed"
+      ],
+      [
+        "03494196abd8811bf76d45495b370f05cf87257a9ffaea7fbebb9cd3efa6b587",
+        "0032a2c48b38ee891a513731da1518b6213094bd2e6db6a0e398e17f51620f89"
+      ],
+      [
+        "04498c90ff71af9d79fdca574f708edf12a4d88fb65d9a2990c52bc4b558b968",
+        "003199f5dc591b22a9eaabeb4cf92b597f62689aaefd7752798af02c75db056d"
+      ],
+      [
+        "04e05421769b8c342bb6b3874baeebb2eb17f1a5dd4e7bbd7e171c8eb2f6aae6",
+        "009bdffd9a3d0544da3e477c043385255d34d7868ca07b1c8bced67b06d34bfc"
+      ],
+      [
+        "06e244d2161843b388c94ad6f14f3b554a6a44afe9110865faa08959cbc90395",
+        "000aec8405f21c88d190efb59ae6f7de5d6f8a111242a2c32a889d920b20416b"
+      ],
+      [
+        "090255a706f0fef58a026b517a5c062b8dd31e0a818145e9436b7d6cbf192660",
+        "000d3a95c364794bd206bdceec9606ce1cf2b3e524c395b76dae47a315b97625"
+      ],
+      [
+        "244a9063ee9bf0426dcdd8c5b2afc871c8965995c35e075ded8c6a2b01c37c28",
+        "00385b70d1bbc5fc8a88c938aa9f0e73a28d8964e36c9a74b3b55b0e8561a959"
+      ]
+    ]
+  },
+  "selected_sql_sha256": "f8616adda188df76c3e5032132eded49ff912cd8f2311e17e661d0e1b20d3869"
+}

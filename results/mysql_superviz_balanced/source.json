@@ -1,0 +1,1152 @@
+{
+  "source": "https://zenodo.org/records/21068333",
+  "version": "v2",
+  "purpose": "development candidate pool; source labels only, not independent review or final test",
+  "source_row_numbering": "0-based logical CSV record after header",
+  "archive_bytes": 2378510564,
+  "archive_md5_as_published": "9fd0668bd5c229b1e63771d9d50972bd",
+  "checked_central_directory_tail_sha256": "d38fb09231d01f23b2c31f726e38eb090a89359057b8ffd4b481f5ddbb4995cd",
+  "full_archive_md5_recomputed": false,
+  "members": {
+    "superviz26-full/OurAirports.csv": {
+      "source_rows": 3688977,
+      "eligible_1": 335192,
+      "eligible_0": 3319206,
+      "outside_declared_types": 34579,
+      "crc32": "bbb5eb81",
+      "rows_by_label": {
+        "0": 3352696,
+        "1": 336281
+      },
+      "uncompressed_bytes": 1058634599
+    },
+    "superviz26-full/sakila.csv": {
+      "source_rows": 11667776,
+      "eligible_1": 1067054,
+      "outside_declared_types": 108918,
+      "eligible_0": 10491804,
+      "crc32": "f47ca8ca",
+      "rows_by_label": {
+        "0": 10599527,
+        "1": 1068249
+      },
+      "uncompressed_bytes": 2894794212
+    }
+  },
+  "row_selection": "lowest SHA256 of unique original SQL within each domain/template/label",
+  "max_per_operation_label": 400,
+  "all_source_conflict_scan": true,
+  "unique_candidates_before_global_exclusions": 67051,
+  "excluded_conflicting_or_ambiguous_sql": 248,
+  "rows": 66803,
+  "pool_sha256": "5910e74f67aeffe5f105252cb7cf987fefa8a6068fcdac4338be34320146da55",
+  "operation_template_repository": "https://github.com/gquetel/adapt-sql",
+  "operation_template_revision": "1c43a5367a280865a4bb796da3d6961ab456071d",
+  "operation_files_sha256": {
+    "data/datasets/OurAirports/queries/delete.csv": "991c7cfecb51f983269072f1cf4cb2d467c08a38c1e67faf830e181df0d5258b",
+    "data/datasets/OurAirports/queries/insert.csv": "d18862866b708ef8557cc79184c1ab001f8bf8ad0198f861171eff8a658bec35",
+    "data/datasets/OurAirports/queries/select.csv": "c554de4b134bc3180bf9a85bf518b26dc7d7831099fd0b6f6e0859d1aff6168f",
+    "data/datasets/OurAirports/queries/update.csv": "735e982e3bfe90c8a9a705a1a3cf2807c26e5728172ba07abc62ca794e35220c",
+    "data/datasets/sakila/queries/delete.csv": "71a60b3d3830a028c744b064508af00a670a8c4d05507f9e08df7c248d06dfbc",
+    "data/datasets/sakila/queries/insert.csv": "5cef371f71734a70c6955b8ea3d962f8e00ba0eac57d8237c9f82060b4693ba6",
+    "data/datasets/sakila/queries/select.csv": "4ff6c4a49b8105d41068e7f23c9796e6ab89543b9aa070fb78d979d4f6a43655",
+    "data/datasets/sakila/queries/update.csv": "26a51f9be0ef8f6f936546254bc3f21b332f50f99b9ec32067738b02f6d17673"
+  },
+  "campaign_grouping": {
+    "key": [
+      "domain",
+      "attack_id"
+    ],
+    "source_definition": "The publisher identifies rows from one attack campaign with attack_id; domain releases assign IDs separately.",
+    "source_reference": "https://zenodo.org/records/21068333",
+    "raw_ids_reused_across_domains": 234,
+    "domains": {
+      "OurAirports": {
+        "sql_injection_campaign_ids": 270,
+        "attack_bearing_templates": 45,
+        "campaigns_spanning_several_templates": 0,
+        "maximum_templates_per_campaign": 1
+      },
+      "sakila": {
+        "sql_injection_campaign_ids": 234,
+        "attack_bearing_templates": 39,
+        "campaigns_spanning_several_templates": 0,
+        "maximum_templates_per_campaign": 1
+      }
+    }
+  },
+  "counts_by_domain_label_operation": [
+    {
+      "domain": "OurAirports",
+      "source_label": "legit",
+      "template_id": "airport-D1",
+      "rows": 400
+    },
+    {
+      "domain": "OurAirports",
+      "source_label": "legit",
+      "template_id": "airport-D2",
+      "rows": 400
+    },
+    {
+      "domain": "OurAirports",
+      "source_label": "legit",
+      "template_id": "airport-D3",
+      "rows": 400
+    },
+    {
+      "domain": "OurAirports",
+      "source_label": "legit",
+      "template_id": "airport-D4",
+      "rows": 395
+    },
+    {
+      "domain": "OurAirports",
+      "source_label": "legit",
+      "template_id": "airport-D5",
+      "rows": 400
+    },
+    {
+      "domain": "OurAirports",
+      "source_label": "legit",
+      "template_id": "airport-D6",
+      "rows": 400
+    },
+    {
+      "domain": "OurAirports",
+      "source_label": "legit",
+      "template_id": "airport-D7",
+      "rows": 248
+    },
+    {
+      "domain": "OurAirports",
+      "source_label": "legit",
+      "template_id": "airport-D8",
+      "rows": 400
+    },
+    {
+      "domain": "OurAirports",
+      "source_label": "legit",
+      "template_id": "airport-I1",
+      "rows": 400
+    },
+    {
+      "domain": "OurAirports",
+      "source_label": "legit",
+      "template_id": "airport-I10",
+      "rows": 400
+    },
+    {
+      "domain": "OurAirports",
+      "source_label": "legit",
+      "template_id": "airport-I2",
+      "rows": 400
+    },
+    {
+      "domain": "OurAirports",
+      "source_label": "legit",
+      "template_id": "airport-I3",
+      "rows": 400
+    },
+    {
+      "domain": "OurAirports",
+      "source_label": "legit",
+      "template_id": "airport-I4",
+      "rows": 400
+    },
+    {
+      "domain": "OurAirports",
+      "source_label": "legit",
+      "template_id": "airport-I5",
+      "rows": 400
+    },
+    {
+      "domain": "OurAirports",
+      "source_label": "legit",
+      "template_id": "airport-I6",
+      "rows": 400
+    },
+    {
+      "domain": "OurAirports",
+      "source_label": "legit",
+      "template_id": "airport-I7",
+      "rows": 400
+    },
+    {
+      "domain": "OurAirports",
+      "source_label": "legit",
+      "template_id": "airport-I8",
+      "rows": 400
+    },
+    {
+      "domain": "OurAirports",
+      "source_label": "legit",
+      "template_id": "airport-I9",
+      "rows": 400
+    },
+    {
+      "domain": "OurAirports",
+      "source_label": "legit",
+      "template_id": "airport-S1",
+      "rows": 400
+    },
+    {
+      "domain": "OurAirports",
+      "source_label": "legit",
+      "template_id": "airport-S10",
+      "rows": 400
+    },
+    {
+      "domain": "OurAirports",
+      "source_label": "legit",
+      "template_id": "airport-S11",
+      "rows": 400
+    },
+    {
+      "domain": "OurAirports",
+      "source_label": "legit",
+      "template_id": "airport-S12",
+      "rows": 400
+    },
+    {
+      "domain": "OurAirports",
+      "source_label": "legit",
+      "template_id": "airport-S13",
+      "rows": 400
+    },
+    {
+      "domain": "OurAirports",
+      "source_label": "legit",
+      "template_id": "airport-S14",
+      "rows": 400
+    },
+    {
+      "domain": "OurAirports",
+      "source_label": "legit",
+      "template_id": "airport-S15",
+      "rows": 400
+    },
+    {
+      "domain": "OurAirports",
+      "source_label": "legit",
+      "template_id": "airport-S17",
+      "rows": 400
+    },
+    {
+      "domain": "OurAirports",
+      "source_label": "legit",
+      "template_id": "airport-S18",
+      "rows": 400
+    },
+    {
+      "domain": "OurAirports",
+      "source_label": "legit",
+      "template_id": "airport-S19",
+      "rows": 400
+    },
+    {
+      "domain": "OurAirports",
+      "source_label": "legit",
+      "template_id": "airport-S2",
+      "rows": 400
+    },
+    {
+      "domain": "OurAirports",
+      "source_label": "legit",
+      "template_id": "airport-S20",
+      "rows": 400
+    },
+    {
+      "domain": "OurAirports",
+      "source_label": "legit",
+      "template_id": "airport-S21",
+      "rows": 400
+    },
+    {
+      "domain": "OurAirports",
+      "source_label": "legit",
+      "template_id": "airport-S22",
+      "rows": 400
+    },
+    {
+      "domain": "OurAirports",
+      "source_label": "legit",
+      "template_id": "airport-S23",
+      "rows": 400
+    },
+    {
+      "domain": "OurAirports",
+      "source_label": "legit",
+      "template_id": "airport-S3",
+      "rows": 400
+    },
+    {
+      "domain": "OurAirports",
+      "source_label": "legit",
+      "template_id": "airport-S4",
+      "rows": 400
+    },
+    {
+      "domain": "OurAirports",
+      "source_label": "legit",
+      "template_id": "airport-S6",
+      "rows": 240
+    },
+    {
+      "domain": "OurAirports",
+      "source_label": "legit",
+      "template_id": "airport-S7",
+      "rows": 400
+    },
+    {
+      "domain": "OurAirports",
+      "source_label": "legit",
+      "template_id": "airport-S8",
+      "rows": 400
+    },
+    {
+      "domain": "OurAirports",
+      "source_label": "legit",
+      "template_id": "airport-S9",
+      "rows": 238
+    },
+    {
+      "domain": "OurAirports",
+      "source_label": "legit",
+      "template_id": "airport-U1",
+      "rows": 400
+    },
+    {
+      "domain": "OurAirports",
+      "source_label": "legit",
+      "template_id": "airport-U10",
+      "rows": 400
+    },
+    {
+      "domain": "OurAirports",
+      "source_label": "legit",
+      "template_id": "airport-U2",
+      "rows": 400
+    },
+    {
+      "domain": "OurAirports",
+      "source_label": "legit",
+      "template_id": "airport-U3",
+      "rows": 400
+    },
+    {
+      "domain": "OurAirports",
+      "source_label": "legit",
+      "template_id": "airport-U4",
+      "rows": 400
+    },
+    {
+      "domain": "OurAirports",
+      "source_label": "legit",
+      "template_id": "airport-U5",
+      "rows": 400
+    },
+    {
+      "domain": "OurAirports",
+      "source_label": "legit",
+      "template_id": "airport-U6",
+      "rows": 400
+    },
+    {
+      "domain": "OurAirports",
+      "source_label": "legit",
+      "template_id": "airport-U7",
+      "rows": 400
+    },
+    {
+      "domain": "OurAirports",
+      "source_label": "legit",
+      "template_id": "airport-U8",
+      "rows": 400
+    },
+    {
+      "domain": "OurAirports",
+      "source_label": "legit",
+      "template_id": "airport-U9",
+      "rows": 400
+    },
+    {
+      "domain": "OurAirports",
+      "source_label": "sqli",
+      "template_id": "airport-D1",
+      "rows": 400
+    },
+    {
+      "domain": "OurAirports",
+      "source_label": "sqli",
+      "template_id": "airport-D2",
+      "rows": 400
+    },
+    {
+      "domain": "OurAirports",
+      "source_label": "sqli",
+      "template_id": "airport-D3",
+      "rows": 400
+    },
+    {
+      "domain": "OurAirports",
+      "source_label": "sqli",
+      "template_id": "airport-D4",
+      "rows": 400
+    },
+    {
+      "domain": "OurAirports",
+      "source_label": "sqli",
+      "template_id": "airport-D6",
+      "rows": 400
+    },
+    {
+      "domain": "OurAirports",
+      "source_label": "sqli",
+      "template_id": "airport-D7",
+      "rows": 400
+    },
+    {
+      "domain": "OurAirports",
+      "source_label": "sqli",
+      "template_id": "airport-D8",
+      "rows": 400
+    },
+    {
+      "domain": "OurAirports",
+      "source_label": "sqli",
+      "template_id": "airport-I1",
+      "rows": 400
+    },
+    {
+      "domain": "OurAirports",
+      "source_label": "sqli",
+      "template_id": "airport-I10",
+      "rows": 400
+    },
+    {
+      "domain": "OurAirports",
+      "source_label": "sqli",
+      "template_id": "airport-I2",
+      "rows": 400
+    },
+    {
+      "domain": "OurAirports",
+      "source_label": "sqli",
+      "template_id": "airport-I3",
+      "rows": 400
+    },
+    {
+      "domain": "OurAirports",
+      "source_label": "sqli",
+      "template_id": "airport-I4",
+      "rows": 400
+    },
+    {
+      "domain": "OurAirports",
+      "source_label": "sqli",
+      "template_id": "airport-I5",
+      "rows": 400
+    },
+    {
+      "domain": "OurAirports",
+      "source_label": "sqli",
+      "template_id": "airport-I6",
+      "rows": 400
+    },
+    {
+      "domain": "OurAirports",
+      "source_label": "sqli",
+      "template_id": "airport-I7",
+      "rows": 400
+    },
+    {
+      "domain": "OurAirports",
+      "source_label": "sqli",
+      "template_id": "airport-I8",
+      "rows": 400
+    },
+    {
+      "domain": "OurAirports",
+      "source_label": "sqli",
+      "template_id": "airport-I9",
+      "rows": 400
+    },
+    {
+      "domain": "OurAirports",
+      "source_label": "sqli",
+      "template_id": "airport-S1",
+      "rows": 400
+    },
+    {
+      "domain": "OurAirports",
+      "source_label": "sqli",
+      "template_id": "airport-S10",
+      "rows": 400
+    },
+    {
+      "domain": "OurAirports",
+      "source_label": "sqli",
+      "template_id": "airport-S11",
+      "rows": 400
+    },
+    {
+      "domain": "OurAirports",
+      "source_label": "sqli",
+      "template_id": "airport-S12",
+      "rows": 400
+    },
+    {
+      "domain": "OurAirports",
+      "source_label": "sqli",
+      "template_id": "airport-S14",
+      "rows": 400
+    },
+    {
+      "domain": "OurAirports",
+      "source_label": "sqli",
+      "template_id": "airport-S15",
+      "rows": 400
+    },
+    {
+      "domain": "OurAirports",
+      "source_label": "sqli",
+      "template_id": "airport-S17",
+      "rows": 400
+    },
+    {
+      "domain": "OurAirports",
+      "source_label": "sqli",
+      "template_id": "airport-S18",
+      "rows": 400
+    },
+    {
+      "domain": "OurAirports",
+      "source_label": "sqli",
+      "template_id": "airport-S2",
+      "rows": 400
+    },
+    {
+      "domain": "OurAirports",
+      "source_label": "sqli",
+      "template_id": "airport-S20",
+      "rows": 400
+    },
+    {
+      "domain": "OurAirports",
+      "source_label": "sqli",
+      "template_id": "airport-S21",
+      "rows": 400
+    },
+    {
+      "domain": "OurAirports",
+      "source_label": "sqli",
+      "template_id": "airport-S22",
+      "rows": 400
+    },
+    {
+      "domain": "OurAirports",
+      "source_label": "sqli",
+      "template_id": "airport-S3",
+      "rows": 400
+    },
+    {
+      "domain": "OurAirports",
+      "source_label": "sqli",
+      "template_id": "airport-S4",
+      "rows": 400
+    },
+    {
+      "domain": "OurAirports",
+      "source_label": "sqli",
+      "template_id": "airport-S5",
+      "rows": 400
+    },
+    {
+      "domain": "OurAirports",
+      "source_label": "sqli",
+      "template_id": "airport-S6",
+      "rows": 400
+    },
+    {
+      "domain": "OurAirports",
+      "source_label": "sqli",
+      "template_id": "airport-S7",
+      "rows": 400
+    },
+    {
+      "domain": "OurAirports",
+      "source_label": "sqli",
+      "template_id": "airport-S8",
+      "rows": 400
+    },
+    {
+      "domain": "OurAirports",
+      "source_label": "sqli",
+      "template_id": "airport-S9",
+      "rows": 400
+    },
+    {
+      "domain": "OurAirports",
+      "source_label": "sqli",
+      "template_id": "airport-U1",
+      "rows": 400
+    },
+    {
+      "domain": "OurAirports",
+      "source_label": "sqli",
+      "template_id": "airport-U10",
+      "rows": 400
+    },
+    {
+      "domain": "OurAirports",
+      "source_label": "sqli",
+      "template_id": "airport-U2",
+      "rows": 400
+    },
+    {
+      "domain": "OurAirports",
+      "source_label": "sqli",
+      "template_id": "airport-U4",
+      "rows": 400
+    },
+    {
+      "domain": "OurAirports",
+      "source_label": "sqli",
+      "template_id": "airport-U5",
+      "rows": 400
+    },
+    {
+      "domain": "OurAirports",
+      "source_label": "sqli",
+      "template_id": "airport-U6",
+      "rows": 400
+    },
+    {
+      "domain": "OurAirports",
+      "source_label": "sqli",
+      "template_id": "airport-U7",
+      "rows": 400
+    },
+    {
+      "domain": "OurAirports",
+      "source_label": "sqli",
+      "template_id": "airport-U8",
+      "rows": 400
+    },
+    {
+      "domain": "OurAirports",
+      "source_label": "sqli",
+      "template_id": "airport-U9",
+      "rows": 400
+    },
+    {
+      "domain": "sakila",
+      "source_label": "legit",
+      "template_id": "sakila-D1",
+      "rows": 400
+    },
+    {
+      "domain": "sakila",
+      "source_label": "legit",
+      "template_id": "sakila-D2",
+      "rows": 400
+    },
+    {
+      "domain": "sakila",
+      "source_label": "legit",
+      "template_id": "sakila-D3",
+      "rows": 400
+    },
+    {
+      "domain": "sakila",
+      "source_label": "legit",
+      "template_id": "sakila-D4",
+      "rows": 400
+    },
+    {
+      "domain": "sakila",
+      "source_label": "legit",
+      "template_id": "sakila-D5",
+      "rows": 400
+    },
+    {
+      "domain": "sakila",
+      "source_label": "legit",
+      "template_id": "sakila-D6",
+      "rows": 400
+    },
+    {
+      "domain": "sakila",
+      "source_label": "legit",
+      "template_id": "sakila-D7",
+      "rows": 400
+    },
+    {
+      "domain": "sakila",
+      "source_label": "legit",
+      "template_id": "sakila-I1",
+      "rows": 400
+    },
+    {
+      "domain": "sakila",
+      "source_label": "legit",
+      "template_id": "sakila-I10",
+      "rows": 400
+    },
+    {
+      "domain": "sakila",
+      "source_label": "legit",
+      "template_id": "sakila-I11",
+      "rows": 400
+    },
+    {
+      "domain": "sakila",
+      "source_label": "legit",
+      "template_id": "sakila-I12",
+      "rows": 6
+    },
+    {
+      "domain": "sakila",
+      "source_label": "legit",
+      "template_id": "sakila-I13",
+      "rows": 400
+    },
+    {
+      "domain": "sakila",
+      "source_label": "legit",
+      "template_id": "sakila-I14",
+      "rows": 400
+    },
+    {
+      "domain": "sakila",
+      "source_label": "legit",
+      "template_id": "sakila-I15",
+      "rows": 400
+    },
+    {
+      "domain": "sakila",
+      "source_label": "legit",
+      "template_id": "sakila-I16",
+      "rows": 400
+    },
+    {
+      "domain": "sakila",
+      "source_label": "legit",
+      "template_id": "sakila-I2",
+      "rows": 400
+    },
+    {
+      "domain": "sakila",
+      "source_label": "legit",
+      "template_id": "sakila-I3",
+      "rows": 16
+    },
+    {
+      "domain": "sakila",
+      "source_label": "legit",
+      "template_id": "sakila-I4",
+      "rows": 400
+    },
+    {
+      "domain": "sakila",
+      "source_label": "legit",
+      "template_id": "sakila-I5",
+      "rows": 109
+    },
+    {
+      "domain": "sakila",
+      "source_label": "legit",
+      "template_id": "sakila-I6",
+      "rows": 400
+    },
+    {
+      "domain": "sakila",
+      "source_label": "legit",
+      "template_id": "sakila-I7",
+      "rows": 400
+    },
+    {
+      "domain": "sakila",
+      "source_label": "legit",
+      "template_id": "sakila-I8",
+      "rows": 400
+    },
+    {
+      "domain": "sakila",
+      "source_label": "legit",
+      "template_id": "sakila-I9",
+      "rows": 400
+    },
+    {
+      "domain": "sakila",
+      "source_label": "legit",
+      "template_id": "sakila-S1",
+      "rows": 128
+    },
+    {
+      "domain": "sakila",
+      "source_label": "legit",
+      "template_id": "sakila-S10",
+      "rows": 400
+    },
+    {
+      "domain": "sakila",
+      "source_label": "legit",
+      "template_id": "sakila-S11",
+      "rows": 400
+    },
+    {
+      "domain": "sakila",
+      "source_label": "legit",
+      "template_id": "sakila-S12",
+      "rows": 400
+    },
+    {
+      "domain": "sakila",
+      "source_label": "legit",
+      "template_id": "sakila-S2",
+      "rows": 400
+    },
+    {
+      "domain": "sakila",
+      "source_label": "legit",
+      "template_id": "sakila-S3",
+      "rows": 16
+    },
+    {
+      "domain": "sakila",
+      "source_label": "legit",
+      "template_id": "sakila-S4",
+      "rows": 400
+    },
+    {
+      "domain": "sakila",
+      "source_label": "legit",
+      "template_id": "sakila-S5",
+      "rows": 2
+    },
+    {
+      "domain": "sakila",
+      "source_label": "legit",
+      "template_id": "sakila-S6",
+      "rows": 2
+    },
+    {
+      "domain": "sakila",
+      "source_label": "legit",
+      "template_id": "sakila-S7",
+      "rows": 400
+    },
+    {
+      "domain": "sakila",
+      "source_label": "legit",
+      "template_id": "sakila-S8",
+      "rows": 195
+    },
+    {
+      "domain": "sakila",
+      "source_label": "legit",
+      "template_id": "sakila-S9",
+      "rows": 400
+    },
+    {
+      "domain": "sakila",
+      "source_label": "legit",
+      "template_id": "sakila-U1",
+      "rows": 400
+    },
+    {
+      "domain": "sakila",
+      "source_label": "legit",
+      "template_id": "sakila-U2",
+      "rows": 400
+    },
+    {
+      "domain": "sakila",
+      "source_label": "legit",
+      "template_id": "sakila-U3",
+      "rows": 400
+    },
+    {
+      "domain": "sakila",
+      "source_label": "legit",
+      "template_id": "sakila-U4",
+      "rows": 400
+    },
+    {
+      "domain": "sakila",
+      "source_label": "legit",
+      "template_id": "sakila-U5",
+      "rows": 400
+    },
+    {
+      "domain": "sakila",
+      "source_label": "legit",
+      "template_id": "sakila-U6",
+      "rows": 8
+    },
+    {
+      "domain": "sakila",
+      "source_label": "legit",
+      "template_id": "sakila-U7",
+      "rows": 400
+    },
+    {
+      "domain": "sakila",
+      "source_label": "legit",
+      "template_id": "sakila-U8",
+      "rows": 400
+    },
+    {
+      "domain": "sakila",
+      "source_label": "sqli",
+      "template_id": "sakila-D1",
+      "rows": 400
+    },
+    {
+      "domain": "sakila",
+      "source_label": "sqli",
+      "template_id": "sakila-D2",
+      "rows": 400
+    },
+    {
+      "domain": "sakila",
+      "source_label": "sqli",
+      "template_id": "sakila-D3",
+      "rows": 400
+    },
+    {
+      "domain": "sakila",
+      "source_label": "sqli",
+      "template_id": "sakila-D4",
+      "rows": 400
+    },
+    {
+      "domain": "sakila",
+      "source_label": "sqli",
+      "template_id": "sakila-D5",
+      "rows": 400
+    },
+    {
+      "domain": "sakila",
+      "source_label": "sqli",
+      "template_id": "sakila-D6",
+      "rows": 400
+    },
+    {
+      "domain": "sakila",
+      "source_label": "sqli",
+      "template_id": "sakila-D7",
+      "rows": 400
+    },
+    {
+      "domain": "sakila",
+      "source_label": "sqli",
+      "template_id": "sakila-I1",
+      "rows": 400
+    },
+    {
+      "domain": "sakila",
+      "source_label": "sqli",
+      "template_id": "sakila-I12",
+      "rows": 400
+    },
+    {
+      "domain": "sakila",
+      "source_label": "sqli",
+      "template_id": "sakila-I13",
+      "rows": 400
+    },
+    {
+      "domain": "sakila",
+      "source_label": "sqli",
+      "template_id": "sakila-I14",
+      "rows": 400
+    },
+    {
+      "domain": "sakila",
+      "source_label": "sqli",
+      "template_id": "sakila-I15",
+      "rows": 400
+    },
+    {
+      "domain": "sakila",
+      "source_label": "sqli",
+      "template_id": "sakila-I16",
+      "rows": 400
+    },
+    {
+      "domain": "sakila",
+      "source_label": "sqli",
+      "template_id": "sakila-I2",
+      "rows": 400
+    },
+    {
+      "domain": "sakila",
+      "source_label": "sqli",
+      "template_id": "sakila-I3",
+      "rows": 400
+    },
+    {
+      "domain": "sakila",
+      "source_label": "sqli",
+      "template_id": "sakila-I4",
+      "rows": 400
+    },
+    {
+      "domain": "sakila",
+      "source_label": "sqli",
+      "template_id": "sakila-I5",
+      "rows": 400
+    },
+    {
+      "domain": "sakila",
+      "source_label": "sqli",
+      "template_id": "sakila-I6",
+      "rows": 400
+    },
+    {
+      "domain": "sakila",
+      "source_label": "sqli",
+      "template_id": "sakila-I7",
+      "rows": 400
+    },
+    {
+      "domain": "sakila",
+      "source_label": "sqli",
+      "template_id": "sakila-I8",
+      "rows": 400
+    },
+    {
+      "domain": "sakila",
+      "source_label": "sqli",
+      "template_id": "sakila-I9",
+      "rows": 400
+    },
+    {
+      "domain": "sakila",
+      "source_label": "sqli",
+      "template_id": "sakila-S1",
+      "rows": 400
+    },
+    {
+      "domain": "sakila",
+      "source_label": "sqli",
+      "template_id": "sakila-S10",
+      "rows": 400
+    },
+    {
+      "domain": "sakila",
+      "source_label": "sqli",
+      "template_id": "sakila-S11",
+      "rows": 400
+    },
+    {
+      "domain": "sakila",
+      "source_label": "sqli",
+      "template_id": "sakila-S12",
+      "rows": 400
+    },
+    {
+      "domain": "sakila",
+      "source_label": "sqli",
+      "template_id": "sakila-S2",
+      "rows": 400
+    },
+    {
+      "domain": "sakila",
+      "source_label": "sqli",
+      "template_id": "sakila-S3",
+      "rows": 400
+    },
+    {
+      "domain": "sakila",
+      "source_label": "sqli",
+      "template_id": "sakila-S4",
+      "rows": 400
+    },
+    {
+      "domain": "sakila",
+      "source_label": "sqli",
+      "template_id": "sakila-S5",
+      "rows": 400
+    },
+    {
+      "domain": "sakila",
+      "source_label": "sqli",
+      "template_id": "sakila-S6",
+      "rows": 400
+    },
+    {
+      "domain": "sakila",
+      "source_label": "sqli",
+      "template_id": "sakila-S7",
+      "rows": 400
+    },
+    {
+      "domain": "sakila",
+      "source_label": "sqli",
+      "template_id": "sakila-S8",
+      "rows": 400
+    },
+    {
+      "domain": "sakila",
+      "source_label": "sqli",
+      "template_id": "sakila-S9",
+      "rows": 400
+    },
+    {
+      "domain": "sakila",
+      "source_label": "sqli",
+      "template_id": "sakila-U1",
+      "rows": 400
+    },
+    {
+      "domain": "sakila",
+      "source_label": "sqli",
+      "template_id": "sakila-U2",
+      "rows": 400
+    },
+    {
+      "domain": "sakila",
+      "source_label": "sqli",
+      "template_id": "sakila-U3",
+      "rows": 400
+    },
+    {
+      "domain": "sakila",
+      "source_label": "sqli",
+      "template_id": "sakila-U4",
+      "rows": 400
+    },
+    {
+      "domain": "sakila",
+      "source_label": "sqli",
+      "template_id": "sakila-U5",
+      "rows": 400
+    },
+    {
+      "domain": "sakila",
+      "source_label": "sqli",
+      "template_id": "sakila-U8",
+      "rows": 400
+    }
+  ],
+  "previous_development_template_check": {
+    "available": true,
+    "population": "previous 1103 verified development rows only",
+    "matched_row_templates": 1103,
+    "distinct_publisher_domain_template_ids": 60,
+    "prior_archived_components": 44,
+    "prior_registry_operation_ids": 62,
+    "prior_components_by_number_of_registry_operation_ids": {
+      "1": 35,
+      "2": 5,
+      "3": 2,
+      "5": 1,
+      "6": 1
+    },
+    "sorted_sql_label_template_sha256": "2ec22cb38eca22b885a480e0ad635fddad636c10e9dc3167d57bfd43692e7f5d"
+  }
+}

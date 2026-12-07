@@ -8,11 +8,13 @@ from pathlib import Path
 
 from psycopg.types.json import Jsonb
 
+from assemble_mysql_sql_v2 import normalized_key
 from mysql_release_features import FEATURE_VERSION, extract_features
-from storage import ROOT, Storage
+from storage import ROOT, Storage, file_hash
 
 
 RELEASE = "mysql-sql-only-v2"
+BALANCED_RELEASE = "mysql-sql-only-v3"
 FIELDS = {"sql_sha256", "sql_text", "sql_class", "obfuscated", "source", "source_id",
           "group_id", "split", "evidence", "features"}
 CLASSES = {"legit", "sqli", "privilege", "exfiltration"}
@@ -20,6 +22,7 @@ SPLITS = {"train", "validation", "diagnostic", "transfer"}
 AUTHORED = ("privilege", "exfiltration", "obfuscated")
 TRANSFER_SEAL = ROOT / "results/mysql_sql_only_v2_transfer/seal.json"
 OBFUSCATION_REVIEW = ROOT / "results/mysql_sql_only_v2_transfer/obfuscation_review.json"
+PUBLIC_MANIFEST = ROOT / "results/mysql_superviz_balanced/selection.json"
 
 
 def canonical(value):
@@ -41,10 +44,10 @@ class Bundle:
     groups: dict
     digest: str
 
-    def summary(self):
+    def summary(self, release=RELEASE):
         counts = {field: dict(sorted(Counter(row[field] for row in self.rows.values()).items()))
                   for field in ("source", "sql_class", "split")}
-        return {"release_id": RELEASE, "feature_version": FEATURE_VERSION, "bundle_sha256": self.digest,
+        return {"release_id": release, "feature_version": FEATURE_VERSION, "bundle_sha256": self.digest,
                 "rows": len(self.rows), "groups": len(self.groups), **counts,
                 "obfuscated": dict(Counter(str(row["obfuscated"]) for row in self.rows.values()))}
 
@@ -89,7 +92,7 @@ def read_bundle(path):
     return Bundle(rows, groups, digest.hexdigest())
 
 
-def check_development(bundle):
+def check_development(bundle, release=RELEASE):
     """Prove the frozen file membership before activating a combined release."""
     ambiguous = json.loads(OBFUSCATION_REVIEW.read_text(encoding="utf-8-sig"), object_pairs_hook=unique_fields)
     if len(ambiguous) != 5 or any(not isinstance(reason, str) or not reason.strip() for reason in ambiguous.values()):
@@ -138,8 +141,12 @@ def check_development(bundle):
             raise ValueError(f"unexpected authored development members: {source}")
     dev = [row for row in bundle.rows.values() if row["split"] != "transfer"]
     public = [r for r in dev if r["source"] == "superviz26"]
-    if len(dev) != 13103 or Counter(r["sql_class"] for r in public) != {"legit": 834, "sqli": 269}:
-        raise ValueError("development membership differs from the accepted 12,000 authored and 1,103 Superviz26 rows")
+    expected = {RELEASE: {"legit": 834, "sqli": 269}, BALANCED_RELEASE: {"legit": 2000, "sqli": 2000}}
+    if release not in expected:
+        raise ValueError(f"unknown SQL-only release: {release}")
+    expected_public = expected[release]
+    if len(dev) != 12000 + sum(expected_public.values()) or Counter(r["sql_class"] for r in public) != expected_public:
+        raise ValueError(f"development membership differs from the recorded totals for {release}")
     if any(r["obfuscated"] is not None for r in public):
         raise ValueError("Superviz26 development has no verified obfuscation labels")
 
@@ -154,6 +161,93 @@ def check_public_source(conn, bundle):
                 if r["source"] == "superviz26" and r["split"] != "transfer"}
     if len(old) != len(retained) or {r["record_id"]: (r["sql_text"], r["sql_class"]) for r in old} != retained:
         raise ValueError("Superviz26 IDs, SQL or labels differ from the approved historical database view")
+
+
+def check_public_selection(bundle, manifest_path, events_path, *, version=None):
+    """Prove each selected public SQL against both the reviewed selection and the original source."""
+    manifest = json.loads(Path(manifest_path).read_text(encoding="utf-8-sig"), object_pairs_hook=unique_fields)
+    if not manifest.get("version") or not isinstance(manifest.get("records"), list):
+        raise ValueError("public selection requires a version and an explicit record list")
+    if version is not None:
+        from review_mysql_sql_labels import read_votes
+        from superviz26_balanced_review import review_event
+
+        source_pin = json.loads((Path(manifest_path).parent / "source.json").read_bytes())["pool_sha256"]
+        if (manifest["version"] != version or not events_path or manifest.get("source_pool_sha256") != source_pin
+                or file_hash(Path(events_path)) != source_pin):
+            raise ValueError("original public source ledger or version differs from the frozen source manifest")
+        prior = read_votes()
+    public = {r["source_id"]: r for r in bundle.rows.values() if r["source"] == "superviz26" and r["split"] != "transfer"}
+    fields = ("source_id", "sql_sha256", "sql_class", "group_id", "split")
+    selected = set()
+    for candidate in manifest["records"]:
+        sid = candidate.get("source_id")
+        if sid not in public or sid in selected or any(candidate.get(k) != public[sid][k] for k in fields):
+            raise ValueError(f"public selection and bundle membership disagree for {sid}")
+        selected.add(sid)
+    if not selected or selected != public.keys():
+        raise ValueError("public selection must identify every development event from Superviz26")
+    if not events_path:
+        raise ValueError("v3 requires the original normalized public JSONL via --public-events")
+    found = set()
+    with Path(events_path).open(encoding="utf-8-sig") as file:
+        for line in file:
+            original = json.loads(line, object_pairs_hook=unique_fields)
+            sid = original["source_id"]
+            if sid not in selected:
+                continue
+            row = public[sid]
+            if (sid in found or original.get("sql_text") != row["sql_text"]
+                    or original.get("sql_sha256") != row["sql_sha256"] or original.get("source_label") != row["sql_class"]):
+                raise ValueError(f"original public text, SHA, label or ID disagrees for {sid}")
+            if version is not None:
+                decision = review_event(original, prior)
+                ev = row["evidence"]
+                if (not decision["eligible"] or decision["label"] != row["sql_class"]
+                        or decision["basis"] != ev["review_reason"] or decision["rubric"] != ev["review_rubric"]
+                        or decision["mechanisms"] != ev["mechanisms"]
+                        or any(ev[k] != original[k] for k in ("domain", "source_row", "template_sha256", "campaign_ids"))):
+                    raise ValueError(f"public label or its recorded origin cannot be reproduced: {sid}")
+            found.add(sid)
+    if found != selected:
+        raise ValueError(f"original public JSONL is missing {len(selected - found)} selected rows")
+
+
+def check_pinned_rows(conn, bundle):
+    """Leave all authored and transfer data exactly as they were in the sealed v2."""
+    expected = {key: row for key, row in bundle.rows.items()
+                if row["split"] == "transfer" or row["source"] != "superviz26"}
+    stored = conn.execute("""
+        SELECT r.sql_sha256,r.sql_text,r.sql_class,r.obfuscated,r.source,r.source_id,
+               r.group_id,r.evidence,g.split,f.features
+        FROM nirs.mysql_sql_v2_records r
+        JOIN nirs.mysql_sql_v2_groups g USING (release_id,group_id)
+        JOIN nirs.mysql_sql_v2_features f USING (release_id,sql_sha256)
+        WHERE r.release_id=%s AND (g.split='transfer' OR r.source<>'superviz26')
+    """, (RELEASE,))
+    seen = set()
+    for row in stored:
+        key = row["sql_sha256"]
+        if key in seen or key not in expected or canonical(expected[key]) != canonical(row):
+            raise ValueError(f"v3 changes a frozen authored or transfer row: {key}")
+        seen.add(key)
+    if seen != expected.keys() or len(seen) != 12064:
+        raise ValueError("the 12,000 authored and 64 transfer rows must be retained")
+
+
+def verify_bundle(bundle, release, seal_path, manifest_path, events_path):
+    check_development(bundle, release)
+    transfer = verify_transfer(bundle, seal_path)
+    if release == BALANCED_RELEASE:
+        if transfer["rows"] != 64:
+            raise ValueError("v3 must retain the 64-event v2 transfer control")
+        by_form = {}
+        for row in bundle.rows.values():
+            fingerprint = normalized_key(row["sql_text"])
+            if by_form.setdefault(fingerprint, row["split"]) != row["split"]:
+                raise ValueError("normalized SQL crosses split boundaries")
+        check_public_selection(bundle, manifest_path, events_path, version=release)
+    return transfer
 
 
 def verify_transfer(bundle, seal_path):
@@ -182,27 +276,27 @@ def verify_transfer(bundle, seal_path):
             "unrepresented_obfuscation_targets": [flag_names[f] for f in (True, False) if not flags[f]]}
 
 
-def insert_release(conn, bundle):
+def insert_release(conn, bundle, release=RELEASE):
     with conn.cursor().copy("COPY nirs.mysql_sql_v2_groups (release_id,group_id,split) FROM STDIN") as copy:
         for group, split in bundle.groups.items():
-            copy.write_row((RELEASE, group, split))
+            copy.write_row((release, group, split))
     with conn.cursor().copy("""COPY nirs.mysql_sql_v2_records
             (release_id,sql_sha256,sql_text,sql_class,obfuscated,source,source_id,group_id,evidence)
             FROM STDIN""") as copy:
         for key, row in bundle.rows.items():
-            copy.write_row((RELEASE, key, row["sql_text"], row["sql_class"], row["obfuscated"],
+            copy.write_row((release, key, row["sql_text"], row["sql_class"], row["obfuscated"],
                             row["source"], row["source_id"], row["group_id"], Jsonb(row["evidence"])))
     with conn.cursor().copy("COPY nirs.mysql_sql_v2_features (release_id,sql_sha256,features) FROM STDIN") as copy:
         for key, row in bundle.rows.items():
-            copy.write_row((RELEASE, key, Jsonb(row["features"])))
+            copy.write_row((release, key, Jsonb(row["features"])))
     conn.execute("""
         INSERT INTO nirs.mysql_sql_v2_releases(release_id,feature_version,bundle_sha256,row_count)
         VALUES (%s,%s,%s,%s)
-    """, (RELEASE, FEATURE_VERSION, bundle.digest, len(bundle.rows)))
+    """, (release, FEATURE_VERSION, bundle.digest, len(bundle.rows)))
 
 
-def verify_views(conn, bundle):
-    groups = conn.execute("SELECT group_id,split FROM nirs.mysql_sql_v2_groups WHERE release_id=%s", (RELEASE,))
+def verify_views(conn, bundle, release=RELEASE):
+    groups = conn.execute("SELECT group_id,split FROM nirs.mysql_sql_v2_groups WHERE release_id=%s", (release,))
     if {r["group_id"]: r["split"] for r in groups} != bundle.groups:
         raise ValueError("stored group membership differs from the bundle")
     stored = conn.execute("""
@@ -211,7 +305,7 @@ def verify_views(conn, bundle):
         FROM nirs.mysql_sql_v2_model_input i
         JOIN nirs.mysql_sql_v2_membership m USING (release_id,sql_sha256)
         WHERE i.release_id=%s AND i.feature_version=%s
-    """, (RELEASE, FEATURE_VERSION))
+    """, (release, FEATURE_VERSION))
     seen = set()
     for row in stored:
         key = row["sql_sha256"]
@@ -222,7 +316,7 @@ def verify_views(conn, bundle):
         raise ValueError("working views omit bundle records")
     # An unexpected record without features would be invisible in the join.
     total = conn.execute("SELECT count(*) AS n FROM nirs.mysql_sql_v2_records WHERE release_id=%s",
-                         (RELEASE,)).fetchone()["n"]
+                         (release,)).fetchone()["n"]
     if total != len(seen):
         raise ValueError("incomplete record is hidden by the feature join")
 
@@ -235,30 +329,47 @@ def read_model_inputs(conn, split="train"):
         SELECT i.sql_sha256,i.sql_text,i.features
         FROM nirs.mysql_sql_v2_model_input i
         JOIN nirs.mysql_sql_v2_membership m USING (release_id,sql_sha256)
-        WHERE i.release_id=%s AND m.split=%s ORDER BY i.sql_sha256
-    """, (RELEASE, split))
+        WHERE m.split=%s ORDER BY i.sql_sha256
+    """, (split,))
     for row in cursor:
         yield {"sql_sha256": row["sql_sha256"], "sql_text": row["sql_text"],
                "features": {k: v for k, v in row["features"].items() if not k.startswith("qa_")}}
 
 
-def publish(store, bundle, seal_path=TRANSFER_SEAL):
-    check_development(bundle)
-    transfer = verify_transfer(bundle, seal_path)
+def activate(conn, current, release):
+    if current == release:
+        return
+    if current is None and release == RELEASE:
+        conn.execute("INSERT INTO nirs.mysql_sql_v2_active (singleton,release_id) VALUES (true,%s)", (release,))
+    elif current == RELEASE and release == BALANCED_RELEASE:
+        changed = conn.execute("""
+            UPDATE nirs.mysql_sql_v2_active SET release_id=%s WHERE singleton AND release_id=%s
+        """, (release, current))
+        if changed.rowcount != 1:
+            raise ValueError("the active SQL-only release changed during publication")
+    else:
+        raise ValueError(f"refusing SQL-only release transition {current} to {release}")
+
+
+def publish(store, bundle, seal_path=TRANSFER_SEAL, *, release=RELEASE,
+            manifest_path=PUBLIC_MANIFEST, events_path=None):
+    transfer = verify_bundle(bundle, release, seal_path, manifest_path, events_path)
     store.migrate()
     with store.write() as conn:
-        check_public_source(conn, bundle)
+        current = conn.execute("SELECT release_id FROM nirs.mysql_sql_v2_active WHERE singleton FOR UPDATE").fetchone()
+        if release == RELEASE:
+            check_public_source(conn, bundle)
+        else:
+            check_pinned_rows(conn, bundle)
         target = conn.execute("""
             SELECT feature_version,bundle_sha256,row_count FROM nirs.mysql_sql_v2_releases WHERE release_id=%s
-        """, (RELEASE,)).fetchone()
+        """, (release,)).fetchone()
         if target is None:
-            insert_release(conn, bundle)
+            insert_release(conn, bundle, release)
         elif target != {"feature_version": FEATURE_VERSION, "bundle_sha256": bundle.digest, "row_count": len(bundle.rows)}:
             raise ValueError("the existing immutable release differs from the requested bundle")
-        # A rerun may verify the active release, but must never reactivate an obsolete one.
-        conn.execute("""INSERT INTO nirs.mysql_sql_v2_active (singleton,release_id) VALUES (true,%s)
-                        ON CONFLICT (singleton) DO NOTHING""", (RELEASE,))
-        verify_views(conn, bundle)
+        activate(conn, current["release_id"] if current else None, release)
+        verify_views(conn, bundle, release)
     return {"status": "verified_existing" if target else "published", "transfer": transfer}
 
 
@@ -266,16 +377,20 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("bundle", type=Path)
     parser.add_argument("--publish", action="store_true", help="migrate, import atomically, and verify both views")
+    parser.add_argument("--release", choices=(RELEASE, BALANCED_RELEASE), default=RELEASE)
+    parser.add_argument("--public-manifest", type=Path, default=PUBLIC_MANIFEST, help="reviewed public selection for v3")
+    parser.add_argument("--public-events", type=Path, help="original normalized Superviz26 JSONL for v3")
     parser.add_argument("--transfer-seal", type=Path, default=TRANSFER_SEAL,
                         help="independently recorded expected transfer count, labels and SQL membership digest")
     args = parser.parse_args()
     bundle = read_bundle(args.bundle)
     if args.publish:
-        outcome = publish(Storage(), bundle, args.transfer_seal)
+        outcome = publish(Storage(), bundle, args.transfer_seal, release=args.release,
+                          manifest_path=args.public_manifest, events_path=args.public_events)
     else:
-        check_development(bundle)
-        outcome = {"status": "offline_verified", "transfer": verify_transfer(bundle, args.transfer_seal)}
-    print(json.dumps({**bundle.summary(), **outcome}, indent=2))
+        transfer = verify_bundle(bundle, args.release, args.transfer_seal, args.public_manifest, args.public_events)
+        outcome = {"status": "offline_verified", "transfer": transfer}
+    print(json.dumps({**bundle.summary(args.release), **outcome}, indent=2))
 
 
 if __name__ == "__main__":

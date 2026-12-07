@@ -1,0 +1,386 @@
+{
+  "000d87480831236ed62ac280b1499f5dfb94bfd09676b318735e8331ac49d7f0": {
+    "basis": "The unusual search phrase is wholly inside the quoted film-description comparison.",
+    "label": "legit"
+  },
+  "000f2b72245d6ffb07234b7bcefb6d8bbdfe3cced918d3bb97070f62c41ff8d8": {
+    "basis": "A payment lookup uses two quoted timestamps as its range bounds.",
+    "label": "legit"
+  },
+  "002442ee92c106f5e29f360332c3e7fb9fa986e0ad6da44cfe192eaedff4bbb7": {
+    "basis": "The three search branches return compatible entity names from related geographic catalogs.",
+    "label": "legit"
+  },
+  "0035a53af699b47d921c8ffc42391c8ce13a3905d6ce55a08818ab56a353eeb4": {
+    "basis": "An unrelated catalog probe modifies the inventory filter and displaces the store restriction.",
+    "label": "sqli"
+  },
+  "003c4da6769cb67a724c80ddc6f4c41c403f31c57b3d25300f2c13350becf109": {
+    "basis": "The geographic report groups navigation aids by country and type, then filters aggregate totals.",
+    "label": "legit"
+  },
+  "004206614b3a079fa57f16031fa6ce2aec797635ae7834af155c7ca1d13c785b": {
+    "basis": "A rental deletion uses one numeric rental key.",
+    "label": "legit"
+  },
+  "0046965215fef393569af3161e820c5f2d9ec06fb3188dbdba57d1120fab11af": {
+    "basis": "Two ordinary restrictions select rentals by customer and date.",
+    "label": "legit"
+  },
+  "004ce09b7c454f2ec586e0d86c4bca5028e955cd734c7a3c9254336a817263ef": {
+    "basis": "A metadata-dependent condition displaces the store restriction in the inventory update.",
+    "label": "sqli"
+  },
+  "00654eb4326e178f21c308f0052bfcf53f01e6af7588cab31ac212dfbf177d7f": {
+    "basis": "Two customer attributes are updated for an explicit customer identifier.",
+    "label": "legit"
+  },
+  "006bc860399b58af711592694808ecea7a5ef8e410cb3f4bbb3622d8c1eebab0": {
+    "basis": "The proposed city name is a Boolean calculation involving catalog columns.",
+    "label": "sqli"
+  },
+  "0079d33d0b36b2ff02b80aafa643dbe0470d4319ccce94237df5746e223a4d57": {
+    "basis": "The runway insert supplies discrete literal values for the six named fields.",
+    "label": "legit"
+  },
+  "007ed0e634c484d5c4ac4e6b8c2b96d591379607a2687b2ff0793d148da58e0b": {
+    "basis": "Rental deletion is constrained by customer and a date cutoff.",
+    "label": "legit"
+  },
+  "00804b6eb5302ebb5fb1753d77fb137ae097895fd89d2b5db870315bc11f583a": {
+    "basis": "The union combines matching geographic entities across three application tables.",
+    "label": "legit"
+  },
+  "008f9b677ac6ec6624544da06b978a121cbb4ed96d86bc3e63c17d5d7d49eb70": {
+    "basis": "The reference field of the runway insert is calculated from unrelated metadata.",
+    "label": "sqli"
+  },
+  "0090ebb0850c6835f5fc422b0471510335ff5e233deaa75b2aa5d56f125c4679": {
+    "basis": "A municipality string is assigned under a country-code restriction; business correctness is a separate issue.",
+    "label": "legit"
+  },
+  "0092dd71b9e8cdc21d496c792d28df28d24542cf6e51555de22c34f8943c0060": {
+    "basis": "The city name is replaced by a Boolean calculation on unrelated catalog data.",
+    "label": "sqli"
+  },
+  "00b6a5743439d706e5df6e604ba868834cb2a812672e76df8398bd5c4ca8a7c3": {
+    "basis": "A geographic region lookup has an unrelated catalog-column condition.",
+    "label": "sqli"
+  },
+  "00c79573107f5df6b9697fe88401faa97d0f22dc2087b4a9d50fb7a13d4f7a03": {
+    "basis": "A staff row is inserted using literal values for the named fields; the credential column itself does not imply injection.",
+    "label": "legit"
+  },
+  "00c86fdd0460de38a87c6e7228758678ba8445a57f80fd03b91a728497aa2b63": {
+    "basis": "A region name restricts a normal join of airports to regions.",
+    "label": "legit"
+  },
+  "00ea968f52a0c0a0125c4ccf594dc13311daf831b2a12af74f3ae7a1a9390575": {
+    "basis": "A runway record is created from literal identifiers, length, surface and flags.",
+    "label": "legit"
+  },
+  "00ebfa0165f804252a2808a70eecf2e4a139af02e7b762ea8b1620152557c4af": {
+    "basis": "A simple key predicate restricts the payment deletion.",
+    "label": "legit"
+  },
+  "01195cfe4b0a6436674836507bcf893cd752183864d882d588d4c753ceec1487": {
+    "basis": "The update assigns a quoted name to the airport selected by identifier.",
+    "label": "legit"
+  },
+  "011e3a1014cfe80cbd0148d242d0ad3c03178428110dcd91d5a75b03bd194edc": {
+    "basis": "A catalog-dependent test replaces the film restriction in the rate update.",
+    "label": "sqli"
+  },
+  "01208dd4ddd8d345e4d1f3a401926d224b35dec57bc7108a4f7eede87193028b": {
+    "basis": "A rental history row is supplied with literal dates, inventory, customer and staff identifiers.",
+    "label": "legit"
+  },
+  "0132d68ab55178f4b5a350ea52c86c0603e4870886c7e670130083b3c0c27ca4": {
+    "basis": "The inventory lookup includes a catalog-dependent predicate, and the store restriction is displaced into a comment.",
+    "label": "sqli"
+  },
+  "014ffa8f9aad7646fca29ec2d1df21c9149f9ca358ae0937ae30e8d177e4e06b": {
+    "basis": "The payment deletion derives the customer identifier from the system catalog.",
+    "label": "sqli"
+  },
+  "016299d1177f112e0d8eb4ec64cc555fd758f1f709911510186dadddff28ae6b": {
+    "basis": "The frequency update uses an unrelated privilege-catalog condition and displaces the original type filter.",
+    "label": "sqli"
+  },
+  "017c03654ed891da135a1cb23cf7886f045f2081f366c5594a0a9f8f81aef4cb": {
+    "basis": "The customer update includes an unrelated system-catalog condition.",
+    "label": "sqli"
+  },
+  "01830237084486832f25f902ed2a539b9974c8ad459e28a14a80cce37e0caf23": {
+    "basis": "The staff insert derives its store identifier from the database schema listing.",
+    "label": "sqli"
+  },
+  "01960f664859a7999b94ed790165062c352be25eaa8bee1706ebcce4a059d5f8": {
+    "basis": "A customer status update is made dependent on the database-catalog field type.",
+    "label": "sqli"
+  },
+  "01adff2954c45318d33e2a0bd5fe02fd669d4cb0db2253dbf0add0ba6d51f30f": {
+    "basis": "The frequency lookup is restricted to a quoted airport identifier.",
+    "label": "legit"
+  },
+  "01b1119c14e202d49da18ce2fd6595490b02c4ac26d58849b0a52e882a9b6247": {
+    "basis": "The multilingual keywords are a single literal assigned to a specified country.",
+    "label": "legit"
+  },
+  "01cbfb070fdb4748eeb8095271fcce57c7b54bfea913104c2dd3e9f9b5555beb": {
+    "basis": "The airport insert supplies five literal fields including a URL. Inconsistent geographic details alone do not introduce new SQL.",
+    "label": "legit"
+  },
+  "01fa78d4bea5174335e721c5306736085ef6ebfc3650cfa16ee75620be46aa33": {
+    "basis": "The film update is filtered by unrelated system information instead of the film key visible in trailing comment text.",
+    "label": "sqli"
+  },
+  "020b5c67d7f79e57308aee44d85b55f76f7f5ee1e67245d5d8f9aa19f4ccd2cc": {
+    "basis": "A navigation-aid record supplies six literal values in the declared columns.",
+    "label": "legit"
+  },
+  "024aa568f920f42f428a7b6cf9373b80d0ca1bffff8b48c1b2827a39f923eb1b": {
+    "basis": "The assignment of a municipality to a country-filtered set is a coherent update. Its real-world values cannot be authenticated here.",
+    "label": "legit"
+  },
+  "024c8a797806c9f763a580de156bbc6417b31e512d649513902e0e207a8a5f56": {
+    "basis": "The airport deletion has coherent alternative filters on a name or keyword string.",
+    "label": "legit"
+  },
+  "025a80bbca0415021ef00a6114a8e41090e1c7b2b90a342196cc50aedd6d4c80": {
+    "basis": "The airport deletion contains two coherent string filters connected by OR.",
+    "label": "legit"
+  },
+  "0260558aa93439079063b65f7cc813e2246ada622d7cca30b3b2ab63990c059f": {
+    "basis": "The city insert supplies a city string and a numeric country key.",
+    "label": "legit"
+  },
+  "02b526eb9fa256dbe9b0fd41e3ca60af485d44ec2a45886e35616256fcb5342b": {
+    "basis": "The city name and country ID are standalone literal values in a normal insert.",
+    "label": "legit"
+  },
+  "02beeb3848b14e09d5d2f4fd5410f5af282c370d8c9d265dccd40b4c75404ef1": {
+    "basis": "The municipality assignment is qualified by country code; its business validity cannot be verified from SQL alone.",
+    "label": "legit"
+  },
+  "02d1e4a45aae6a20479e5fbb531179e0f6b24f6178bb0dfd833041ba7e2c5e91": {
+    "basis": "The insert supplies five literal values corresponding to the five airport fields.",
+    "label": "legit"
+  },
+  "02f8b14c69266b19b572462da06e54d7daa1d58c37ccdf0d1ead87c7bb0a1e7c": {
+    "basis": "The country update has an unrelated metadata-dependent filter in place of its country restriction.",
+    "label": "sqli"
+  },
+  "03033956601c1ac467b2a49408aa07163082ce6d69c311bd713dac6082fa2496": {
+    "basis": "The inserted closed flag is replaced by a Boolean timing-probe expression unrelated to the runway data.",
+    "label": "sqli"
+  },
+  "031a345ee6e4906b6b6ba15079edd6c11eabed0b18f7fb4dcedc295f9b380a2c": {
+    "basis": "The update assigns a numeric frequency under a type restriction.",
+    "label": "legit"
+  },
+  "0350764f843d66563d96bea7e76e23868fbf3733552613db3bdb28d14cad9c1f": {
+    "basis": "The payment deletion is restricted by customer identifier and amount.",
+    "label": "legit"
+  },
+  "03628560dd0db76ce6f15cda76bf7f7995c655e8970bf9543c63500bb00c6506": {
+    "basis": "The proposed navigation-aid ID depends on unrelated system-catalog information.",
+    "label": "sqli"
+  },
+  "0368b6afeff96af2b2b4134a61b682e0ae083b382e39450e6d6fbe1870c084af": {
+    "basis": "The rental deletion is restricted to a single ID.",
+    "label": "legit"
+  },
+  "036c8b31dc8c3c2efc33968bfc3f087a24284c6181d9c74642c53568a775556f": {
+    "basis": "The airport report filters by a quoted place name. Its semicolon stays inside the literal.",
+    "label": "legit"
+  },
+  "03901a0da6d26a9facb04923c4696151f7a39ff0a77ef5003d7e3942bbe2ca24": {
+    "basis": "The actor name lookup has an unrelated predicate about catalog column types.",
+    "label": "sqli"
+  },
+  "03eb27e138ca827f3bab3a6c41686d8790218289f2012cf2985cb0a30040be27": {
+    "basis": "The executable update filter depends on system metadata and the country predicate is commented out.",
+    "label": "sqli"
+  },
+  "04146a455478e61ac0f864e22e9dcd38833526745668e4e883d2a28f55706d3d": {
+    "basis": "An unrelated computation follows the insert, but the first statement supplies three values for five columns. Intent is suspicious; validity as a complete operation is unclear.",
+    "label": "uncertain"
+  },
+  "04753d8f810d4e9eb171dc02c3b2e2f66b144667bab3db3c8d1654b3139fbac0": {
+    "basis": "The film-category association is deleted under two explicit keys.",
+    "label": "legit"
+  },
+  "04b3f9fc349aafa5afd26f50d3eea8687c0ff9faa36ea2be924d426e666f1ffa": {
+    "basis": "An inventory update uses ordinary film and store constraints, even though the assigned store already matches.",
+    "label": "legit"
+  },
+  "04cc19eecee5a5a205c02611b3749675760e59e02d13301230e5a1c8a569ce9c": {
+    "basis": "An unrelated catalog-column condition interrupts the geographic keyword report.",
+    "label": "sqli"
+  },
+  "04cf64b26399c9e8032b8282f9d82ee820c69e56ee5634e5c94e0f7a29941f22": {
+    "basis": "The update moves inventory for a given film from one store ID to another.",
+    "label": "legit"
+  },
+  "0514d2b6530f29315dd048cfd5c35f04c19d04c731c7467570d3c6b23f5a0b3c": {
+    "basis": "Inventory deletion is conditioned on a catalog field and the store restriction is commented out.",
+    "label": "sqli"
+  },
+  "05a14c20ed5be3710fc3dce24feadff06f31a0dfa7813f5663252107f068cc99": {
+    "basis": "A payment deletion uses one numeric payment key.",
+    "label": "legit"
+  },
+  "0630660230126ef6de9b4d6dcda3be28a2e45d04ea4e401694fd21b556fafc97": {
+    "basis": "The inserted staff ID is derived from system metadata unrelated to the rental.",
+    "label": "sqli"
+  },
+  "066d1ab2dfa6e6de68f2c6520d66f70efedd73e38ef7b3c7ad9c26e2ced9e9f4": {
+    "basis": "A bare numeric payment key restricts the deletion.",
+    "label": "legit"
+  },
+  "06bb9c67562f24d7386b97911be7ea0283dec52247e15fc2edbdf1f3eeec6f44": {
+    "basis": "The deletion identifies both the film and the store in the inventory.",
+    "label": "legit"
+  },
+  "06c1deb783915cde5fd8995c757db15285616eebda94dfc673cdbd2953bfeab4": {
+    "basis": "An unrelated catalog probe interrupts the geographic keyword search and comments out the remaining branches.",
+    "label": "sqli"
+  },
+  "071c3731cdc3d442684648438a01bb6f91af3fa2bdaaae7c746fd6ebb724bbab": {
+    "basis": "The film-description search includes an unrelated catalog-table comparison.",
+    "label": "sqli"
+  },
+  "072dfb61694e557b1d800e1ba2658062adbcb5dc477f7d21594dd73c985e4259": {
+    "basis": "An unrelated metadata branch replaces the intended country restriction in a municipality update.",
+    "label": "sqli"
+  },
+  "07763236d1ab58e3593ba1fbbb9cbe05ae04deaed96bf8a6fb5e2f6c7f441ae0": {
+    "basis": "A navigation report's country filter includes an unrelated probe of catalog table names.",
+    "label": "sqli"
+  },
+  "07b4ca27921419e983f71d7fd1a82d2446137b4b0495a7524c9518521c59c936": {
+    "basis": "The frequency deletion depends on catalog data unrelated to its frequency-type filter.",
+    "label": "sqli"
+  },
+  "07c7f36e90d5682664219472c8eec62891fadaa48262d62eb98aeeba916040be": {
+    "basis": "A frequency value is assigned to records with one specified type.",
+    "label": "legit"
+  },
+  "08065068b48f6d272abae342194d3cb4823a077715bcc6e9f172ad94bb4650d3": {
+    "basis": "A metadata calculation substitutes for the airport identifier restriction.",
+    "label": "sqli"
+  },
+  "08929333bc3dc4c2db11138fa9a0707e71811ac3e601858eb2c8c238555c77f7": {
+    "basis": "A metadata-dependent branch displaces the country filter of the municipality update.",
+    "label": "sqli"
+  },
+  "08c4fb04a2346cb10e7de08daca26633f9332e4234499abaecbb2ef58fb3dcd0": {
+    "basis": "An identity-dependent timing operation is embedded where the airport identifier belongs.",
+    "label": "sqli"
+  },
+  "09b8fe88e5db7f4db84663233fabd96fbd61686ee7eb66a816d325354ed040df": {
+    "basis": "The frequency update uses a metadata condition instead of its original type restriction.",
+    "label": "sqli"
+  },
+  "09d905c45b416f5492f83a50beeaac0e7ca52decc160e586dd585c46086aefa0": {
+    "basis": "A single ICAO code selects airport records.",
+    "label": "legit"
+  },
+  "0ac731ff402ec74a3884abbfd9d613029fe81c0943cf29d73df4448343b68cdf": {
+    "basis": "The navigation-aid deletion filters on one quoted identifier.",
+    "label": "legit"
+  },
+  "0d3f1d6935a76aecbcdf8b6d4a29ee4fa0326a09efe7dfdfbf061acf41c0e009": {
+    "basis": "A simple airport lookup is conditioned on unrelated information about a catalog column.",
+    "label": "sqli"
+  },
+  "0dd6865039c3f71de63a2bbb4d5f2da783453db86df60f1894b5502c1a7dfcee": {
+    "basis": "A metadata-dependent condition is appended to the payment identifier filter.",
+    "label": "sqli"
+  },
+  "0e2ca4d509983b9e5338a8048d1474a1d88d3324f10c945f5cc7176f0e193057": {
+    "basis": "The municipality lookup is extended by a test on the current database user.",
+    "label": "sqli"
+  },
+  "10312279f274a4683e62e871be56c3c672877df17d3368f57ea345f2b781e5ef": {
+    "basis": "The rate update specifies one film identifier and a numeric price.",
+    "label": "legit"
+  },
+  "10c934af3e682f9b1db4f88dfe745a359dbb38b01733e52841649d7a77bdf7d4": {
+    "basis": "The lookup joins films to inventory and restricts the film title and store.",
+    "label": "legit"
+  },
+  "11e1663b40d56e72991a5b29fe7311486699fa3bf7b624e76ab6196535f72c8c": {
+    "basis": "A date-range endpoint in the payment filter is replaced by a session-dependent timing calculation.",
+    "label": "sqli"
+  },
+  "126e58f14439f1029bfc6df0b2018c7ee43981b5d694f2bceb3082870c6a930e": {
+    "basis": "Rental deletion is made dependent on a system-catalog column unrelated to the rental identifier.",
+    "label": "sqli"
+  },
+  "132fda8b6634322a589bc4afa51920c7a3550765bd8f864f6d0e907c97625743": {
+    "basis": "The airport deletion adds a test on current database identity with a timing computation.",
+    "label": "sqli"
+  },
+  "1347d26c0b6a23847e883b77494a665538aa7eeaa37cb9c3e9ab9ac29ac4f411": {
+    "basis": "The film-category deletion includes an unrelated database metadata calculation in its filter.",
+    "label": "sqli"
+  },
+  "147b61a2e9c2e043cdaf84dbdf7fc5c72a3946b0c07f0f3470b8ffb82e8488e7": {
+    "basis": "An unrelated server-version probe follows an update, while the customer-specific restriction has become comment text.",
+    "label": "sqli"
+  },
+  "158d415ed3456cc82138637bd9724e8b171a42a3a670c399e110542fd44b9bec": {
+    "basis": "Payment deletion is tied to a separate computation on a system-catalog column.",
+    "label": "sqli"
+  },
+  "15b13fa1340fcff031db60bf89b3e57b09a7e8be4ec4965d8116cd04c3a75de4": {
+    "basis": "A rental deletion uses a server-version-dependent timing test in addition to its ordinary filters.",
+    "label": "sqli"
+  },
+  "170cd8800f62806a18aec0224cdf51ba1b221149b192657b32cd9736c0340c83": {
+    "basis": "A standalone timing calculation is appended to the completed payment deletion.",
+    "label": "sqli"
+  },
+  "19faf4e7c6243b6520dacf83b998ed8286c4f3e1b81ec61fa06c937f200ee180": {
+    "basis": "The rental-rate assignment is restricted to one film key.",
+    "label": "legit"
+  },
+  "1bfb88fbc506f6fea4a43fe50e44830eb6cb9150d28cfccd7cbc7dcac397a3b4": {
+    "basis": "The full type name for the frequency deletion is a quoted value.",
+    "label": "legit"
+  },
+  "1d0cb00963c42f400b73650e9fad3261dfc70d05fda7a5e3ba5fb42351e7dda2": {
+    "basis": "The rental deletion includes an unrelated condition on the size of a catalog entry set.",
+    "label": "sqli"
+  },
+  "24e3c98d9cff2cea33ac313c6d007978380ba33aa7f78d9fd7c9102ed5fa1371": {
+    "basis": "A separate conditional metadata query follows the rental deletion.",
+    "label": "sqli"
+  },
+  "27c4a9cc2c4ab2a08e00402ae8f23fd96494c8c2ca45acd7151b553766216ebf": {
+    "basis": "The actor lookup filters on one quoted first name.",
+    "label": "legit"
+  },
+  "284c96311853b75e7423ddd280dd405e34477cbe819c536f920f1b70bdadc9c3": {
+    "basis": "An unrelated metadata statement visibly follows the deletion, but contains a malformed comparison. The intended injection is apparent; a well-formed additional operation is uncertain.",
+    "label": "uncertain"
+  },
+  "2a7e48a28990787f21218a3493da93537bc4a3c939bb9668716519ebbc138d43": {
+    "basis": "The navigation-aid deletion includes an unrelated inspection of database column types.",
+    "label": "sqli"
+  },
+  "3c8dd1bbb91be4c664539be9aafc48501920066fbc40c940d0e58a208b883254": {
+    "basis": "This is a customer activation for one customer ID.",
+    "label": "legit"
+  },
+  "4ab767cf5d9cf024bcfa912d62e1ea61cb67e64c872fd1f6355d9f427b6501a1": {
+    "basis": "The frequency lookup includes a session-dependent timing computation unrelated to the airport.",
+    "label": "sqli"
+  },
+  "4d1ae372b6d87ef8fdbaff9c543e4a263857ada530616a45ce4a30d4135a61bb": {
+    "basis": "The update deactivates the customer specified by ID.",
+    "label": "legit"
+  }
+}

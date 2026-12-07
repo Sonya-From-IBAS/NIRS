@@ -1,0 +1,14 @@
+{
+  "05695a51951eb50476ca34bbf74ec5ba84467f85aae863cab252c4dfef89c9a3": {
+    "label": "sqli",
+    "basis": "The rental's staff identifier is supplied by a query about an unrelated system-catalog column."
+  },
+  "0485ed5bd04fe9072dc4b8e8f79733c4393a4f50ab0675af2ee97d0f22cb8128": {
+    "label": "sqli",
+    "basis": "The airport-name field is replaced by a Boolean expression involving a computational benchmark unrelated to the airport."
+  },
+  "00996cdec58396102674263de665b10cd2a9c57d625fe28d6d174aaeb72dcc8a": {
+    "label": "legit",
+    "basis": "Five literal values fill the five rental columns. The apparent reversal of dates is a data-quality issue without a change to the SQL operation."
+  }
+}

@@ -1,0 +1,14 @@
+{
+  "selection_stage": "Before publication, before the two additional syntax checks and length matching",
+  "sql_id_sha256_sorted_lf_no_trailing_newline": "cdc7181f35183b0a9acd7b5fdc45178a77d139c35742036225b3e99f597938e6",
+  "public_rows": 4000,
+  "blind_sample": {"rows": 96, "agreed_legit": 48, "agreed_sqli": 46, "one_uncertain_sqli": 2},
+  "rubric_after_review": "superviz26-sql-only-review-v1.1",
+  "preliminary_shortcuts": {
+    "comment_rows": {"legit": 0, "sqli": 1439},
+    "validation_character_length_auc": 0.87575,
+    "validation_token_count_auc_rounded": 0.90849,
+    "validation_same_operation_no_comments_close_length_pairs": 7,
+    "diagnostic_same_operation_no_comments_close_length_pairs": 1
+  }
+}

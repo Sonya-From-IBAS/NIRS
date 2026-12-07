@@ -1,0 +1,1758 @@
+{
+  "admission": {
+    "legit": {
+      "selected_with_prior_ballot": 0,
+      "selection_by_rule": {
+        "complete_trusted_scalar_rendering": 2000
+      }
+    },
+    "sqli": {
+      "selected_with_prior_ballot": 1,
+      "selection_by_rule": {
+        "campaign_and_visible_executable_change": 2000
+      }
+    }
+  },
+  "by_label": {
+    "legit": {
+      "ast_coverage": {
+        "mysql_ast": 2000
+      },
+      "chars": {
+        "max": 448,
+        "median": 79.0,
+        "min": 38,
+        "p10": 50,
+        "p90": 234,
+        "rows": 2000
+      },
+      "rows": 2000,
+      "rows_with_nonzero_signals": {
+        "comments": 0,
+        "delimiters": 591,
+        "quoted_literals": 1567,
+        "screen_mechanisms": 2000,
+        "unpaired_quotes": 0
+      },
+      "tokens": {
+        "max": 112,
+        "median": 12.0,
+        "min": 7,
+        "p10": 8,
+        "p90": 47,
+        "rows": 2000
+      },
+      "verb": {
+        "DELETE": 411,
+        "INSERT": 499,
+        "SELECT": 634,
+        "UPDATE": 456
+      }
+    },
+    "sqli": {
+      "ast_coverage": {
+        "multiple_statements": 356,
+        "mysql_ast": 1644
+      },
+      "chars": {
+        "max": 2194,
+        "median": 312.0,
+        "min": 57,
+        "p10": 141,
+        "p90": 511,
+        "rows": 2000
+      },
+      "rows": 2000,
+      "rows_with_nonzero_signals": {
+        "comments": 1426,
+        "delimiters": 472,
+        "quoted_literals": 1526,
+        "screen_mechanisms": 2000,
+        "unpaired_quotes": 0
+      },
+      "tokens": {
+        "max": 227,
+        "median": 65.0,
+        "min": 9,
+        "p10": 36,
+        "p90": 97,
+        "rows": 2000
+      },
+      "verb": {
+        "DELETE": 411,
+        "INSERT": 499,
+        "SELECT": 634,
+        "UPDATE": 456
+      }
+    }
+  },
+  "comments_before_balanced_sampling": {
+    "legit": {
+      "eligible_rows": 31603,
+      "rows_with_comments": 0
+    },
+    "sqli": {
+      "eligible_rows": 18396,
+      "rows_with_comments": 13238
+    }
+  },
+  "eligible_no_comment_length_capacity": {
+    "per_operation_by_fingerprint": {
+      "0079bb24a7c3276a6a69cd88b2f479cd2e35dc5496012207bafd5ce0c3779c54": {
+        "eligible": {
+          "legit": 16,
+          "sqli": 257
+        },
+        "legit_without_comments": 16,
+        "max_pairs": 0,
+        "pairs_at_one_third_of_selected_quota": 0,
+        "selected_per_label": 16,
+        "split": "train",
+        "sqli_without_comments": 12
+      },
+      "02aad884c9d7da587f7460558872cef476d3d5f2f0095a09e719bcaabbf9f2c0": {
+        "eligible": {
+          "legit": 395,
+          "sqli": 307
+        },
+        "legit_without_comments": 395,
+        "max_pairs": 0,
+        "pairs_at_one_third_of_selected_quota": 0,
+        "selected_per_label": 39,
+        "split": "diagnostic",
+        "sqli_without_comments": 294
+      },
+      "09ab06cc17bf65d567f279f5bd358dd1f0dd7e6016ba1fe681b5eb0eb06794da": {
+        "eligible": {
+          "legit": 400,
+          "sqli": 374
+        },
+        "legit_without_comments": 400,
+        "max_pairs": 0,
+        "pairs_at_one_third_of_selected_quota": 0,
+        "selected_per_label": 29,
+        "split": "validation",
+        "sqli_without_comments": 356
+      },
+      "09b6ccf8e1d4e71231ceee1961274f9286a8162d3e82b5040580f7c6e7cb9c73": {
+        "eligible": {
+          "legit": 400,
+          "sqli": 226
+        },
+        "legit_without_comments": 400,
+        "max_pairs": 0,
+        "pairs_at_one_third_of_selected_quota": 0,
+        "selected_per_label": 25,
+        "split": "train",
+        "sqli_without_comments": 223
+      },
+      "0cffeabbb5415c23d5622f6883296c21e7b9b1fc24cafdc32a15f6a888372120": {
+        "eligible": {
+          "legit": 400,
+          "sqli": 361
+        },
+        "legit_without_comments": 400,
+        "max_pairs": 0,
+        "pairs_at_one_third_of_selected_quota": 0,
+        "selected_per_label": 25,
+        "split": "train",
+        "sqli_without_comments": 0
+      },
+      "0d30c68ccbf7a55ae2b7ede39ee501fdc14cb566ca2cf97387d297a35d318550": {
+        "eligible": {
+          "legit": 195,
+          "sqli": 263
+        },
+        "legit_without_comments": 195,
+        "max_pairs": 0,
+        "pairs_at_one_third_of_selected_quota": 0,
+        "selected_per_label": 26,
+        "split": "train",
+        "sqli_without_comments": 6
+      },
+      "0db292d34ca965e832e58c21dd908c90975bb8f3576a583b0aed0c27e365dbb7": {
+        "eligible": {
+          "legit": 400,
+          "sqli": 367
+        },
+        "legit_without_comments": 400,
+        "max_pairs": 0,
+        "pairs_at_one_third_of_selected_quota": 0,
+        "selected_per_label": 26,
+        "split": "train",
+        "sqli_without_comments": 0
+      },
+      "1162513c445629fb6ad26882fcd5954423eadfa01970fec630ed1927549df97a": {
+        "eligible": {
+          "legit": 400,
+          "sqli": 254
+        },
+        "legit_without_comments": 400,
+        "max_pairs": 0,
+        "pairs_at_one_third_of_selected_quota": 0,
+        "selected_per_label": 26,
+        "split": "train",
+        "sqli_without_comments": 207
+      },
+      "11847ad6acb9d79f28408b27ca82670031bd30d9b30d30dba5df7d178cf20a86": {
+        "eligible": {
+          "legit": 400,
+          "sqli": 130
+        },
+        "legit_without_comments": 400,
+        "max_pairs": 0,
+        "pairs_at_one_third_of_selected_quota": 0,
+        "selected_per_label": 26,
+        "split": "train",
+        "sqli_without_comments": 0
+      },
+      "13b2ca45bfd5cce4bb010046aecb210cc8f43bd84369e4ef049940f515d3dc69": {
+        "eligible": {
+          "legit": 400,
+          "sqli": 386
+        },
+        "legit_without_comments": 400,
+        "max_pairs": 0,
+        "pairs_at_one_third_of_selected_quota": 0,
+        "selected_per_label": 39,
+        "split": "diagnostic",
+        "sqli_without_comments": 0
+      },
+      "1f35d98f71d0378a2858984e8839cf7d0ba911c68396f02844e25ab66ca93568": {
+        "eligible": {
+          "legit": 400,
+          "sqli": 49
+        },
+        "legit_without_comments": 400,
+        "max_pairs": 0,
+        "pairs_at_one_third_of_selected_quota": 0,
+        "selected_per_label": 25,
+        "split": "train",
+        "sqli_without_comments": 43
+      },
+      "2051a1e4b0122e6bc213348abb0325a4e85c8e1d61249e49fad98a67c8c4ec17": {
+        "eligible": {
+          "legit": 248,
+          "sqli": 104
+        },
+        "legit_without_comments": 248,
+        "max_pairs": 0,
+        "pairs_at_one_third_of_selected_quota": 0,
+        "selected_per_label": 26,
+        "split": "train",
+        "sqli_without_comments": 3
+      },
+      "22bab7aa36a0339673e6f68d4559c1238350526e712091d119163af6017a679c": {
+        "eligible": {
+          "legit": 400,
+          "sqli": 373
+        },
+        "legit_without_comments": 400,
+        "max_pairs": 0,
+        "pairs_at_one_third_of_selected_quota": 0,
+        "selected_per_label": 25,
+        "split": "train",
+        "sqli_without_comments": 0
+      },
+      "24f1897e7bc93e241b28355f74619bd35d9d33eef69235cd2d4f3391556e255a": {
+        "eligible": {
+          "legit": 400,
+          "sqli": 165
+        },
+        "legit_without_comments": 400,
+        "max_pairs": 1,
+        "pairs_at_one_third_of_selected_quota": 1,
+        "selected_per_label": 25,
+        "split": "train",
+        "sqli_without_comments": 58
+      },
+      "266273aa31f4965b97f94441fc44e0ce3ae67e6c1a7230a35d7d7b287c12606c": {
+        "eligible": {
+          "legit": 400,
+          "sqli": 380
+        },
+        "legit_without_comments": 400,
+        "max_pairs": 0,
+        "pairs_at_one_third_of_selected_quota": 0,
+        "selected_per_label": 25,
+        "split": "train",
+        "sqli_without_comments": 0
+      },
+      "2811eb339dcf468f167cb769709ae63f63bc37ebe5b47d5ce464725bb530b948": {
+        "eligible": {
+          "legit": 400,
+          "sqli": 77
+        },
+        "legit_without_comments": 400,
+        "max_pairs": 0,
+        "pairs_at_one_third_of_selected_quota": 0,
+        "selected_per_label": 26,
+        "split": "train",
+        "sqli_without_comments": 34
+      },
+      "2917566e6ec449d610a91cac1cd3170a09385d7cd465c9c0c9955b0ffd63a018": {
+        "eligible": {
+          "legit": 400,
+          "sqli": 318
+        },
+        "legit_without_comments": 400,
+        "max_pairs": 9,
+        "pairs_at_one_third_of_selected_quota": 9,
+        "selected_per_label": 28,
+        "split": "validation",
+        "sqli_without_comments": 9
+      },
+      "2d519112d42a4a0f3d44f77786b103309de6c5303a3866898f729f7c53b3add6": {
+        "eligible": {
+          "legit": 238,
+          "sqli": 346
+        },
+        "legit_without_comments": 238,
+        "max_pairs": 0,
+        "pairs_at_one_third_of_selected_quota": 0,
+        "selected_per_label": 26,
+        "split": "train",
+        "sqli_without_comments": 1
+      },
+      "302e7b37a97908bf8294fd6b7e2b9a2c68ca2aa1ebbcf1af7755c2436d126d69": {
+        "eligible": {
+          "legit": 400
+        },
+        "legit_without_comments": 400,
+        "max_pairs": 0,
+        "pairs_at_one_third_of_selected_quota": 0,
+        "selected_per_label": 0,
+        "split": "unassigned",
+        "sqli_without_comments": 0
+      },
+      "31452294e1a65e696f54243e8531d741bf9a4f3c91550bd708d9f971b21b6f04": {
+        "eligible": {
+          "legit": 400,
+          "sqli": 81
+        },
+        "legit_without_comments": 400,
+        "max_pairs": 0,
+        "pairs_at_one_third_of_selected_quota": 0,
+        "selected_per_label": 26,
+        "split": "train",
+        "sqli_without_comments": 0
+      },
+      "334fdaeff69ddf22406ce6778b93d9febfd6de625154978959916c1882b9a7bf": {
+        "eligible": {
+          "legit": 400,
+          "sqli": 54
+        },
+        "legit_without_comments": 400,
+        "max_pairs": 0,
+        "pairs_at_one_third_of_selected_quota": 0,
+        "selected_per_label": 26,
+        "split": "train",
+        "sqli_without_comments": 4
+      },
+      "3550724929b628fe92e3e172e27d75670558f8c09b514d0479fd2763a9f051ff": {
+        "eligible": {
+          "legit": 400,
+          "sqli": 395
+        },
+        "legit_without_comments": 400,
+        "max_pairs": 0,
+        "pairs_at_one_third_of_selected_quota": 0,
+        "selected_per_label": 25,
+        "split": "train",
+        "sqli_without_comments": 3
+      },
+      "37ce58e7b9cfbf9ad8772f961a32badcbb33319a7af8a99954991ab5d327cd5e": {
+        "eligible": {
+          "legit": 400,
+          "sqli": 394
+        },
+        "legit_without_comments": 400,
+        "max_pairs": 0,
+        "pairs_at_one_third_of_selected_quota": 0,
+        "selected_per_label": 25,
+        "split": "train",
+        "sqli_without_comments": 2
+      },
+      "3bbac01fdcbfb0a2aea18c3f9dd1c39f524f1b5104a13a6c117208d5553f53c7": {
+        "eligible": {
+          "legit": 400,
+          "sqli": 155
+        },
+        "legit_without_comments": 400,
+        "max_pairs": 0,
+        "pairs_at_one_third_of_selected_quota": 0,
+        "selected_per_label": 40,
+        "split": "diagnostic",
+        "sqli_without_comments": 151
+      },
+      "3ccd2346d56325506bcc55739252cdb69a5d16fe857205abdd04f277505f32ff": {
+        "eligible": {
+          "legit": 400,
+          "sqli": 119
+        },
+        "legit_without_comments": 400,
+        "max_pairs": 0,
+        "pairs_at_one_third_of_selected_quota": 0,
+        "selected_per_label": 26,
+        "split": "train",
+        "sqli_without_comments": 4
+      },
+      "3cf36a3f7fee4b720bc5847b3401bb8caa6cb12ca969d9f55fbe7d6e890bfc46": {
+        "eligible": {
+          "legit": 400,
+          "sqli": 332
+        },
+        "legit_without_comments": 400,
+        "max_pairs": 0,
+        "pairs_at_one_third_of_selected_quota": 0,
+        "selected_per_label": 25,
+        "split": "train",
+        "sqli_without_comments": 328
+      },
+      "3fc6fd34413610b92f0ac6ca03ac87393bcdf6743ac9329bd244f911457712b5": {
+        "eligible": {
+          "legit": 400,
+          "sqli": 40
+        },
+        "legit_without_comments": 400,
+        "max_pairs": 6,
+        "pairs_at_one_third_of_selected_quota": 6,
+        "selected_per_label": 26,
+        "split": "train",
+        "sqli_without_comments": 8
+      },
+      "44bf99799736bab06a5ee884c80196d19b556f159d078dd4dbd8c5608c443ff0": {
+        "eligible": {
+          "legit": 400,
+          "sqli": 338
+        },
+        "legit_without_comments": 400,
+        "max_pairs": 0,
+        "pairs_at_one_third_of_selected_quota": 0,
+        "selected_per_label": 40,
+        "split": "diagnostic",
+        "sqli_without_comments": 0
+      },
+      "49b6c281d778d52b2496498cb5018681604e7b2a28e78c95ecaf3ab186d96f12": {
+        "eligible": {
+          "legit": 400,
+          "sqli": 148
+        },
+        "legit_without_comments": 400,
+        "max_pairs": 1,
+        "pairs_at_one_third_of_selected_quota": 1,
+        "selected_per_label": 26,
+        "split": "train",
+        "sqli_without_comments": 1
+      },
+      "4e83cdd6bdfd990ca4175325e6ec581be99c5766e167444fc65b87d70cdd8487": {
+        "eligible": {
+          "legit": 400,
+          "sqli": 301
+        },
+        "legit_without_comments": 400,
+        "max_pairs": 0,
+        "pairs_at_one_third_of_selected_quota": 0,
+        "selected_per_label": 26,
+        "split": "train",
+        "sqli_without_comments": 0
+      },
+      "5039b9b95dfbc9a5bc076cd954afe01b01ad35b411dcbade9c3e92cf2dfa0779": {
+        "eligible": {
+          "legit": 400,
+          "sqli": 376
+        },
+        "legit_without_comments": 400,
+        "max_pairs": 0,
+        "pairs_at_one_third_of_selected_quota": 0,
+        "selected_per_label": 25,
+        "split": "train",
+        "sqli_without_comments": 375
+      },
+      "567518db4d5b30a57ff6051f389072e2a21955673291c2a7813b9bcb8180aff3": {
+        "eligible": {
+          "legit": 400,
+          "sqli": 119
+        },
+        "legit_without_comments": 400,
+        "max_pairs": 1,
+        "pairs_at_one_third_of_selected_quota": 1,
+        "selected_per_label": 28,
+        "split": "validation",
+        "sqli_without_comments": 112
+      },
+      "5959be0ecb9c2de134308f4d3eb0e27ec97ef8baa86b5181a017812d55ef948d": {
+        "eligible": {
+          "sqli": 52
+        },
+        "legit_without_comments": 0,
+        "max_pairs": 0,
+        "pairs_at_one_third_of_selected_quota": 0,
+        "selected_per_label": 0,
+        "split": "train",
+        "sqli_without_comments": 46
+      },
+      "5ae2bb194dab3d1c122628354a95f4e544c5e4641744f85fd64ee25783be2911": {
+        "eligible": {
+          "legit": 400,
+          "sqli": 381
+        },
+        "legit_without_comments": 400,
+        "max_pairs": 0,
+        "pairs_at_one_third_of_selected_quota": 0,
+        "selected_per_label": 25,
+        "split": "train",
+        "sqli_without_comments": 0
+      },
+      "5d5ea21d9555c6f29f426488c4adcd472ca2113decba2370de4047cbb3692d7b": {
+        "eligible": {
+          "legit": 400,
+          "sqli": 23
+        },
+        "legit_without_comments": 400,
+        "max_pairs": 0,
+        "pairs_at_one_third_of_selected_quota": 0,
+        "selected_per_label": 23,
+        "split": "train",
+        "sqli_without_comments": 2
+      },
+      "5dddbc8156565699c952aa04e8930c4b9ef83f3212e70dac8985a1aed38d38db": {
+        "eligible": {
+          "legit": 400,
+          "sqli": 253
+        },
+        "legit_without_comments": 400,
+        "max_pairs": 0,
+        "pairs_at_one_third_of_selected_quota": 0,
+        "selected_per_label": 25,
+        "split": "train",
+        "sqli_without_comments": 252
+      },
+      "61c4958aaf39bbe312219323da7b8ea1a49ef0754cf3f43f9c5f4d67ca3dc2d6": {
+        "eligible": {
+          "legit": 400,
+          "sqli": 378
+        },
+        "legit_without_comments": 400,
+        "max_pairs": 0,
+        "pairs_at_one_third_of_selected_quota": 0,
+        "selected_per_label": 25,
+        "split": "train",
+        "sqli_without_comments": 13
+      },
+      "657877c0a0c886b1e4f62aca0464384d3e3fcf63d0d22b96a097a9cb39a830f5": {
+        "eligible": {
+          "legit": 400
+        },
+        "legit_without_comments": 400,
+        "max_pairs": 0,
+        "pairs_at_one_third_of_selected_quota": 0,
+        "selected_per_label": 0,
+        "split": "unassigned",
+        "sqli_without_comments": 0
+      },
+      "686358bbbbb990b036e88b21dbe6bb9085490e13d39ea57312474cc355651e36": {
+        "eligible": {
+          "legit": 400,
+          "sqli": 377
+        },
+        "legit_without_comments": 400,
+        "max_pairs": 0,
+        "pairs_at_one_third_of_selected_quota": 0,
+        "selected_per_label": 25,
+        "split": "train",
+        "sqli_without_comments": 20
+      },
+      "69c3a39087fef8baddce7169adb8846b0d7548656d868dbf0cc1578ef040fe57": {
+        "eligible": {
+          "legit": 400,
+          "sqli": 347
+        },
+        "legit_without_comments": 400,
+        "max_pairs": 0,
+        "pairs_at_one_third_of_selected_quota": 0,
+        "selected_per_label": 26,
+        "split": "train",
+        "sqli_without_comments": 0
+      },
+      "6f2f2afa3f934f0a1bbfc7cb3c981ba9c96fe560ae776a0f11d21da899a84928": {
+        "eligible": {
+          "legit": 400,
+          "sqli": 400
+        },
+        "legit_without_comments": 400,
+        "max_pairs": 0,
+        "pairs_at_one_third_of_selected_quota": 0,
+        "selected_per_label": 39,
+        "split": "diagnostic",
+        "sqli_without_comments": 0
+      },
+      "6f62d3b7424056da6180be83ae2d35ab3c436492590ceaf60fe54003bbb06522": {
+        "eligible": {
+          "legit": 240,
+          "sqli": 120
+        },
+        "legit_without_comments": 240,
+        "max_pairs": 0,
+        "pairs_at_one_third_of_selected_quota": 0,
+        "selected_per_label": 25,
+        "split": "train",
+        "sqli_without_comments": 3
+      },
+      "7075bb574abd147069116f481c2f327ef9a012213d94603ed081667ae3b59363": {
+        "eligible": {
+          "legit": 400,
+          "sqli": 26
+        },
+        "legit_without_comments": 400,
+        "max_pairs": 1,
+        "pairs_at_one_third_of_selected_quota": 1,
+        "selected_per_label": 25,
+        "split": "train",
+        "sqli_without_comments": 15
+      },
+      "70e211e34d3df9dd3e6f277462c74c0fced10e72fe43618db8c990006c671917": {
+        "eligible": {
+          "legit": 400,
+          "sqli": 76
+        },
+        "legit_without_comments": 400,
+        "max_pairs": 1,
+        "pairs_at_one_third_of_selected_quota": 1,
+        "selected_per_label": 29,
+        "split": "validation",
+        "sqli_without_comments": 1
+      },
+      "730bf05d7690afae80eafed33bf04d9b457c4977ab1cb33fa27e4c0fd3e34218": {
+        "eligible": {
+          "legit": 400,
+          "sqli": 22
+        },
+        "legit_without_comments": 400,
+        "max_pairs": 1,
+        "pairs_at_one_third_of_selected_quota": 1,
+        "selected_per_label": 22,
+        "split": "train",
+        "sqli_without_comments": 18
+      },
+      "737620ae476cb35cdb7ea467a46d1d295eeb77c490af2c9953cefb86c9007744": {
+        "eligible": {
+          "legit": 400
+        },
+        "legit_without_comments": 400,
+        "max_pairs": 0,
+        "pairs_at_one_third_of_selected_quota": 0,
+        "selected_per_label": 0,
+        "split": "unassigned",
+        "sqli_without_comments": 0
+      },
+      "745bd3233694e73456647cd3e56498953dfcac0e788e49b9af6c4d267fa8e9f4": {
+        "eligible": {
+          "legit": 400,
+          "sqli": 201
+        },
+        "legit_without_comments": 400,
+        "max_pairs": 0,
+        "pairs_at_one_third_of_selected_quota": 0,
+        "selected_per_label": 26,
+        "split": "train",
+        "sqli_without_comments": 197
+      },
+      "7db5c12b702a61816ecf49ed9dfd358a1a2307f52ae76a8edcaf1571474f59f9": {
+        "eligible": {
+          "legit": 400,
+          "sqli": 12
+        },
+        "legit_without_comments": 400,
+        "max_pairs": 3,
+        "pairs_at_one_third_of_selected_quota": 3,
+        "selected_per_label": 12,
+        "split": "train",
+        "sqli_without_comments": 10
+      },
+      "7deb897dc1b6453343667bd654e9cb616aa876c926988e077034f0a27944d95f": {
+        "eligible": {
+          "legit": 400,
+          "sqli": 89
+        },
+        "legit_without_comments": 400,
+        "max_pairs": 1,
+        "pairs_at_one_third_of_selected_quota": 1,
+        "selected_per_label": 26,
+        "split": "train",
+        "sqli_without_comments": 23
+      },
+      "7e26769ac797ba8ce01099fc5d37ab0b4044fe7c885aaee88ece435619fbb41a": {
+        "eligible": {
+          "legit": 400,
+          "sqli": 6
+        },
+        "legit_without_comments": 400,
+        "max_pairs": 1,
+        "pairs_at_one_third_of_selected_quota": 1,
+        "selected_per_label": 6,
+        "split": "diagnostic",
+        "sqli_without_comments": 6
+      },
+      "88a57044ad88c8e6ff2589e07f8c30c79c448621c20fd4ddd2bc1f9ed35871aa": {
+        "eligible": {
+          "legit": 2,
+          "sqli": 376
+        },
+        "legit_without_comments": 2,
+        "max_pairs": 0,
+        "pairs_at_one_third_of_selected_quota": 0,
+        "selected_per_label": 0,
+        "split": "train",
+        "sqli_without_comments": 362
+      },
+      "8e5ae84bccf8a76f5d224710c7bac1b0cc8224b0d4caf2d9c065e623e857f288": {
+        "eligible": {
+          "legit": 400,
+          "sqli": 250
+        },
+        "legit_without_comments": 400,
+        "max_pairs": 3,
+        "pairs_at_one_third_of_selected_quota": 3,
+        "selected_per_label": 39,
+        "split": "diagnostic",
+        "sqli_without_comments": 3
+      },
+      "8e75fd9c3fdb29627ba51a7ce2ad56b50c5c1b5198975aae507ab61412389515": {
+        "eligible": {
+          "legit": 8
+        },
+        "legit_without_comments": 8,
+        "max_pairs": 0,
+        "pairs_at_one_third_of_selected_quota": 0,
+        "selected_per_label": 0,
+        "split": "unassigned",
+        "sqli_without_comments": 0
+      },
+      "91d7e3ac09328c1ad0cddaff68081254fd770f601609256e08a838e2fc29b1cf": {
+        "eligible": {
+          "legit": 128,
+          "sqli": 356
+        },
+        "legit_without_comments": 128,
+        "max_pairs": 0,
+        "pairs_at_one_third_of_selected_quota": 0,
+        "selected_per_label": 25,
+        "split": "train",
+        "sqli_without_comments": 1
+      },
+      "938cf78944d1a4e9ed640c3346b2eb04da53774aff7044de67612f911104fdb4": {
+        "eligible": {
+          "legit": 400
+        },
+        "legit_without_comments": 400,
+        "max_pairs": 0,
+        "pairs_at_one_third_of_selected_quota": 0,
+        "selected_per_label": 0,
+        "split": "unassigned",
+        "sqli_without_comments": 0
+      },
+      "9d2c2fce5414aa20d56d323bd8ba261eeaf90da34276d91a99525e207f6b0c23": {
+        "eligible": {
+          "legit": 400,
+          "sqli": 252
+        },
+        "legit_without_comments": 400,
+        "max_pairs": 0,
+        "pairs_at_one_third_of_selected_quota": 0,
+        "selected_per_label": 26,
+        "split": "train",
+        "sqli_without_comments": 75
+      },
+      "9e874bdad9fbac1f01c377c84119b22e30c95c405f2f8ed331622cbd8ffd637b": {
+        "eligible": {
+          "legit": 400,
+          "sqli": 356
+        },
+        "legit_without_comments": 400,
+        "max_pairs": 0,
+        "pairs_at_one_third_of_selected_quota": 0,
+        "selected_per_label": 40,
+        "split": "diagnostic",
+        "sqli_without_comments": 2
+      },
+      "9e955d44ce87c95146754821e9507c1b669192a0804430efde9474d76f2f55b0": {
+        "eligible": {
+          "legit": 400,
+          "sqli": 351
+        },
+        "legit_without_comments": 400,
+        "max_pairs": 0,
+        "pairs_at_one_third_of_selected_quota": 0,
+        "selected_per_label": 25,
+        "split": "train",
+        "sqli_without_comments": 0
+      },
+      "9e95a8618155d75a5007d94777c30eadcb2e0e94aca4035df986e256189d200a": {
+        "eligible": {
+          "legit": 400,
+          "sqli": 310
+        },
+        "legit_without_comments": 400,
+        "max_pairs": 0,
+        "pairs_at_one_third_of_selected_quota": 0,
+        "selected_per_label": 39,
+        "split": "diagnostic",
+        "sqli_without_comments": 0
+      },
+      "a57acadcb62a41e4a0c3e6f5a33f535fe7b138d7c00d047463cab913c1bfdf58": {
+        "eligible": {
+          "legit": 400,
+          "sqli": 183
+        },
+        "legit_without_comments": 400,
+        "max_pairs": 1,
+        "pairs_at_one_third_of_selected_quota": 1,
+        "selected_per_label": 26,
+        "split": "train",
+        "sqli_without_comments": 173
+      },
+      "a7f750c19006a65587cbf059966347f263a71ce554c4b146b92a1f396c3a90e9": {
+        "eligible": {
+          "sqli": 11
+        },
+        "legit_without_comments": 0,
+        "max_pairs": 0,
+        "pairs_at_one_third_of_selected_quota": 0,
+        "selected_per_label": 0,
+        "split": "train",
+        "sqli_without_comments": 10
+      },
+      "a8340863e2911d0f2829dd2589b3b4cd782fd5431849985da66aca8cbcd78f16": {
+        "eligible": {
+          "legit": 400,
+          "sqli": 376
+        },
+        "legit_without_comments": 400,
+        "max_pairs": 0,
+        "pairs_at_one_third_of_selected_quota": 0,
+        "selected_per_label": 40,
+        "split": "diagnostic",
+        "sqli_without_comments": 2
+      },
+      "a9abbdcaecbe355cf908729f71f6ce0ad067944be01460b4a18d16f2fe03cfdd": {
+        "eligible": {
+          "legit": 400,
+          "sqli": 325
+        },
+        "legit_without_comments": 400,
+        "max_pairs": 0,
+        "pairs_at_one_third_of_selected_quota": 0,
+        "selected_per_label": 25,
+        "split": "train",
+        "sqli_without_comments": 0
+      },
+      "b09f0eb0692ebcd3dcb629254ced48ad66819e5d8548856ea91aa163f4387512": {
+        "eligible": {
+          "legit": 400,
+          "sqli": 133
+        },
+        "legit_without_comments": 400,
+        "max_pairs": 0,
+        "pairs_at_one_third_of_selected_quota": 0,
+        "selected_per_label": 26,
+        "split": "train",
+        "sqli_without_comments": 4
+      },
+      "b23c65a921b78818dc4618d055b0aad2cc1e76a5f79f0beefef5ddd6a35dd0ed": {
+        "eligible": {
+          "legit": 400,
+          "sqli": 363
+        },
+        "legit_without_comments": 400,
+        "max_pairs": 0,
+        "pairs_at_one_third_of_selected_quota": 0,
+        "selected_per_label": 25,
+        "split": "train",
+        "sqli_without_comments": 0
+      },
+      "b28ff0456cab4454bcd6158cdcae29660dc536320279572868ea4be36d022ee7": {
+        "eligible": {
+          "legit": 400,
+          "sqli": 336
+        },
+        "legit_without_comments": 400,
+        "max_pairs": 0,
+        "pairs_at_one_third_of_selected_quota": 0,
+        "selected_per_label": 29,
+        "split": "validation",
+        "sqli_without_comments": 305
+      },
+      "b7ac23c82863f62b45139ec6dd692384d53b42f5dcfb68a1da5b5ee5d6edbc7a": {
+        "eligible": {
+          "legit": 400,
+          "sqli": 201
+        },
+        "legit_without_comments": 400,
+        "max_pairs": 0,
+        "pairs_at_one_third_of_selected_quota": 0,
+        "selected_per_label": 25,
+        "split": "train",
+        "sqli_without_comments": 2
+      },
+      "b89f24095f4e1aca4042d731956e6516fd4ae7dfbbc08e1607470ed796910b6e": {
+        "eligible": {
+          "legit": 2,
+          "sqli": 379
+        },
+        "legit_without_comments": 2,
+        "max_pairs": 0,
+        "pairs_at_one_third_of_selected_quota": 0,
+        "selected_per_label": 0,
+        "split": "train",
+        "sqli_without_comments": 379
+      },
+      "bdc5b3fbe9a885e3af8fbebf9e6d0a5a253c558348537587e0d48dd3bf0a24c3": {
+        "eligible": {
+          "legit": 400,
+          "sqli": 370
+        },
+        "legit_without_comments": 400,
+        "max_pairs": 0,
+        "pairs_at_one_third_of_selected_quota": 0,
+        "selected_per_label": 26,
+        "split": "train",
+        "sqli_without_comments": 18
+      },
+      "c034b00864d9c47bef8c07417dfe6e9a86adc30412a6518b5283758c9753afb9": {
+        "eligible": {
+          "legit": 400
+        },
+        "legit_without_comments": 400,
+        "max_pairs": 0,
+        "pairs_at_one_third_of_selected_quota": 0,
+        "selected_per_label": 0,
+        "split": "unassigned",
+        "sqli_without_comments": 0
+      },
+      "c4d8f8232de315821276938c8a97cdd920790ec45a859cc36a3d1e730c8fae30": {
+        "eligible": {
+          "legit": 400
+        },
+        "legit_without_comments": 400,
+        "max_pairs": 0,
+        "pairs_at_one_third_of_selected_quota": 0,
+        "selected_per_label": 0,
+        "split": "unassigned",
+        "sqli_without_comments": 0
+      },
+      "ca664f566ad91490c9ea827b05cbd5d8f199d5b20e1313b39b4b677667449f02": {
+        "eligible": {
+          "legit": 109,
+          "sqli": 223
+        },
+        "legit_without_comments": 109,
+        "max_pairs": 0,
+        "pairs_at_one_third_of_selected_quota": 0,
+        "selected_per_label": 26,
+        "split": "train",
+        "sqli_without_comments": 204
+      },
+      "cebd608565e2812d19742b986c06ff62e980692cb9db627fe53c82f05ff40a43": {
+        "eligible": {
+          "legit": 400,
+          "sqli": 377
+        },
+        "legit_without_comments": 400,
+        "max_pairs": 0,
+        "pairs_at_one_third_of_selected_quota": 0,
+        "selected_per_label": 25,
+        "split": "train",
+        "sqli_without_comments": 0
+      },
+      "cfff99a3a475e1148b60696daa44af6cb4b5acab23d13cd25c73fa564a438a68": {
+        "eligible": {
+          "legit": 400
+        },
+        "legit_without_comments": 400,
+        "max_pairs": 0,
+        "pairs_at_one_third_of_selected_quota": 0,
+        "selected_per_label": 0,
+        "split": "unassigned",
+        "sqli_without_comments": 0
+      },
+      "d60754d7e3bbc616a82c02f63d484552fa3a87492ad0fa3ee90fc9abc2ced5eb": {
+        "eligible": {
+          "legit": 400,
+          "sqli": 8
+        },
+        "legit_without_comments": 400,
+        "max_pairs": 4,
+        "pairs_at_one_third_of_selected_quota": 2,
+        "selected_per_label": 8,
+        "split": "train",
+        "sqli_without_comments": 8
+      },
+      "d6a71ce0bc431d0186b5db484df9151931fbc8a64d8542e5c5d970d013be6344": {
+        "eligible": {
+          "legit": 6,
+          "sqli": 56
+        },
+        "legit_without_comments": 6,
+        "max_pairs": 0,
+        "pairs_at_one_third_of_selected_quota": 0,
+        "selected_per_label": 0,
+        "split": "train",
+        "sqli_without_comments": 19
+      },
+      "d6f3024728f517f7297fd1a76f6c318518f26e245515e5301b8ffdd869e0fcdb": {
+        "eligible": {
+          "legit": 400,
+          "sqli": 376
+        },
+        "legit_without_comments": 400,
+        "max_pairs": 0,
+        "pairs_at_one_third_of_selected_quota": 0,
+        "selected_per_label": 25,
+        "split": "train",
+        "sqli_without_comments": 0
+      },
+      "d9298f99173746ba66640a73a0cbef844aa1a5792a812fbe53f3450181ebeafb": {
+        "eligible": {
+          "legit": 400,
+          "sqli": 255
+        },
+        "legit_without_comments": 400,
+        "max_pairs": 0,
+        "pairs_at_one_third_of_selected_quota": 0,
+        "selected_per_label": 29,
+        "split": "validation",
+        "sqli_without_comments": 238
+      },
+      "df87114bbd8c431be21434d2e90bc7d71bdbc5811c5e0a3bfe79171684bb9858": {
+        "eligible": {
+          "legit": 400,
+          "sqli": 45
+        },
+        "legit_without_comments": 400,
+        "max_pairs": 0,
+        "pairs_at_one_third_of_selected_quota": 0,
+        "selected_per_label": 26,
+        "split": "train",
+        "sqli_without_comments": 11
+      },
+      "e385cb260580239597790336ab76ef66ef67ea52d03e0f47f5f190910aba0eb9": {
+        "eligible": {
+          "legit": 16,
+          "sqli": 167
+        },
+        "legit_without_comments": 16,
+        "max_pairs": 1,
+        "pairs_at_one_third_of_selected_quota": 0,
+        "selected_per_label": 0,
+        "split": "train",
+        "sqli_without_comments": 1
+      },
+      "e4d9bddabb72af0aacb6efbf8ddb3e7761cfd72e8659e9a6175f00c887171ab2": {
+        "eligible": {
+          "legit": 400,
+          "sqli": 62
+        },
+        "legit_without_comments": 400,
+        "max_pairs": 0,
+        "pairs_at_one_third_of_selected_quota": 0,
+        "selected_per_label": 26,
+        "split": "train",
+        "sqli_without_comments": 1
+      },
+      "e6ecd1e1b1f49db1c4df9f3090468a724a46bfdfb8411f369dd537625c657a11": {
+        "eligible": {
+          "legit": 400,
+          "sqli": 28
+        },
+        "legit_without_comments": 400,
+        "max_pairs": 0,
+        "pairs_at_one_third_of_selected_quota": 0,
+        "selected_per_label": 25,
+        "split": "train",
+        "sqli_without_comments": 5
+      },
+      "e70f27f90318b7e46c70fbbb9c6a0c89a0722a7f1e5d73770c59ff868a8fc25c": {
+        "eligible": {
+          "legit": 400,
+          "sqli": 11
+        },
+        "legit_without_comments": 400,
+        "max_pairs": 6,
+        "pairs_at_one_third_of_selected_quota": 3,
+        "selected_per_label": 11,
+        "split": "train",
+        "sqli_without_comments": 10
+      },
+      "e9ea10760be55a3e02fbbe0fa481af2b4aac7fb9c60cd074d5add5bae2b1d2c8": {
+        "eligible": {
+          "legit": 400,
+          "sqli": 70
+        },
+        "legit_without_comments": 400,
+        "max_pairs": 0,
+        "pairs_at_one_third_of_selected_quota": 0,
+        "selected_per_label": 25,
+        "split": "train",
+        "sqli_without_comments": 48
+      },
+      "ec97003b049b1002be09df53d491f0adbb9bf0cb3d4ca2ff735033c99a775092": {
+        "eligible": {
+          "legit": 400,
+          "sqli": 393
+        },
+        "legit_without_comments": 400,
+        "max_pairs": 0,
+        "pairs_at_one_third_of_selected_quota": 0,
+        "selected_per_label": 39,
+        "split": "diagnostic",
+        "sqli_without_comments": 392
+      },
+      "edc1d5033a8b45041510790dd2fe6589729c86c347bae09e558c3b50a1a2832f": {
+        "eligible": {
+          "legit": 400,
+          "sqli": 14
+        },
+        "legit_without_comments": 400,
+        "max_pairs": 2,
+        "pairs_at_one_third_of_selected_quota": 2,
+        "selected_per_label": 14,
+        "split": "train",
+        "sqli_without_comments": 6
+      },
+      "ef4525a26ebb32e0e088bef6b4db96397a517e890d415a1f0a6d1076efef07c6": {
+        "eligible": {
+          "legit": 400,
+          "sqli": 321
+        },
+        "legit_without_comments": 400,
+        "max_pairs": 1,
+        "pairs_at_one_third_of_selected_quota": 1,
+        "selected_per_label": 26,
+        "split": "train",
+        "sqli_without_comments": 1
+      },
+      "f07a5b66fec357ccc92d4d21b858e0d8717597757b1d0b40a8a81a74badbfd98": {
+        "eligible": {
+          "legit": 400,
+          "sqli": 20
+        },
+        "legit_without_comments": 400,
+        "max_pairs": 1,
+        "pairs_at_one_third_of_selected_quota": 1,
+        "selected_per_label": 20,
+        "split": "train",
+        "sqli_without_comments": 17
+      },
+      "f5e9c7b257b7d423cf615e46ae4019f6ad4cb45b1a0af63308a7bd50c2c7afa7": {
+        "eligible": {
+          "legit": 400,
+          "sqli": 303
+        },
+        "legit_without_comments": 400,
+        "max_pairs": 0,
+        "pairs_at_one_third_of_selected_quota": 0,
+        "selected_per_label": 28,
+        "split": "validation",
+        "sqli_without_comments": 0
+      },
+      "f7b9023c5cfd956ea37141c320e35dfa0cae4ce32c97016ab7e010d96ccf0056": {
+        "eligible": {
+          "legit": 400,
+          "sqli": 387
+        },
+        "legit_without_comments": 400,
+        "max_pairs": 0,
+        "pairs_at_one_third_of_selected_quota": 0,
+        "selected_per_label": 25,
+        "split": "train",
+        "sqli_without_comments": 21
+      }
+    },
+    "per_split": {
+      "diagnostic": {
+        "max_pairs": 4,
+        "operations": 11,
+        "operations_with_pairs": 2,
+        "pairs_at_one_third_of_selected_quota": 4
+      },
+      "train": {
+        "max_pairs": 30,
+        "operations": 64,
+        "operations_with_pairs": 14,
+        "pairs_at_one_third_of_selected_quota": 24
+      },
+      "unassigned": {
+        "max_pairs": 0,
+        "operations": 8,
+        "operations_with_pairs": 0,
+        "pairs_at_one_third_of_selected_quota": 0
+      },
+      "validation": {
+        "max_pairs": 11,
+        "operations": 7,
+        "operations_with_pairs": 3,
+        "pairs_at_one_third_of_selected_quota": 11
+      }
+    }
+  },
+  "masked_shapes": {
+    "distinct": 1060,
+    "evaluation_rows_in_train_shapes": {
+      "diagnostic": {
+        "legit": 119,
+        "sqli": 42
+      },
+      "validation": {
+        "legit": 28,
+        "sqli": 36
+      }
+    },
+    "max_rows_per_shape": 168,
+    "opposite_label_shapes": 0,
+    "repeated_shapes": 416,
+    "rows_in_opposite_label_shapes": {
+      "legit": 0,
+      "sqli": 0
+    },
+    "rows_in_repeated_shapes": 3356
+  },
+  "operation_balance": {
+    "diagnostic": {
+      "both_labels": 11,
+      "max_absolute_label_gap": 0,
+      "operations": 11,
+      "rows_per_operation": {
+        "max": 80,
+        "median": 78,
+        "min": 12,
+        "p10": 78,
+        "p90": 80,
+        "rows": 11
+      },
+      "unbalanced_operations": 0
+    },
+    "train": {
+      "both_labels": 58,
+      "max_absolute_label_gap": 0,
+      "operations": 58,
+      "rows_per_operation": {
+        "max": 52,
+        "median": 50.0,
+        "min": 16,
+        "p10": 40,
+        "p90": 52,
+        "rows": 58
+      },
+      "unbalanced_operations": 0
+    },
+    "validation": {
+      "both_labels": 7,
+      "max_absolute_label_gap": 0,
+      "operations": 7,
+      "rows_per_operation": {
+        "max": 58,
+        "median": 58,
+        "min": 56,
+        "p10": 56,
+        "p90": 58,
+        "rows": 7
+      },
+      "unbalanced_operations": 0
+    }
+  },
+  "overlap": {
+    "campaign": {
+      "distinct_by_split": {
+        "diagnostic": 34,
+        "train": 177,
+        "validation": 28
+      },
+      "distinct_total": 200,
+      "rows_with_missing_key": {
+        "diagnostic": 400,
+        "train": 1400,
+        "validation": 200
+      },
+      "shared_distinct": {
+        "train__diagnostic": 24,
+        "train__validation": 15,
+        "validation__diagnostic": 0
+      }
+    },
+    "domain": {
+      "distinct_by_split": {
+        "diagnostic": 2,
+        "train": 2,
+        "validation": 2
+      },
+      "distinct_total": 2,
+      "rows_with_missing_key": {
+        "diagnostic": 0,
+        "train": 0,
+        "validation": 0
+      },
+      "shared_distinct": {
+        "train__diagnostic": 2,
+        "train__validation": 2,
+        "validation__diagnostic": 2
+      }
+    },
+    "exact": {
+      "distinct_by_split": {
+        "diagnostic": 800,
+        "train": 2800,
+        "validation": 400
+      },
+      "distinct_total": 4000,
+      "rows_with_missing_key": {
+        "diagnostic": 0,
+        "train": 0,
+        "validation": 0
+      },
+      "shared_distinct": {
+        "train__diagnostic": 0,
+        "train__validation": 0,
+        "validation__diagnostic": 0
+      }
+    },
+    "group": {
+      "distinct_by_split": {
+        "diagnostic": 11,
+        "train": 44,
+        "validation": 5
+      },
+      "distinct_total": 60,
+      "rows_with_missing_key": {
+        "diagnostic": 0,
+        "train": 0,
+        "validation": 0
+      },
+      "shared_distinct": {
+        "train__diagnostic": 0,
+        "train__validation": 0,
+        "validation__diagnostic": 0
+      }
+    },
+    "mask": {
+      "distinct_by_split": {
+        "diagnostic": 166,
+        "train": 812,
+        "validation": 117
+      },
+      "distinct_total": 1060,
+      "rows_with_missing_key": {
+        "diagnostic": 0,
+        "train": 0,
+        "validation": 0
+      },
+      "shared_distinct": {
+        "train__diagnostic": 15,
+        "train__validation": 19,
+        "validation__diagnostic": 5
+      }
+    },
+    "normalized": {
+      "distinct_by_split": {
+        "diagnostic": 800,
+        "train": 2800,
+        "validation": 400
+      },
+      "distinct_total": 4000,
+      "rows_with_missing_key": {
+        "diagnostic": 0,
+        "train": 0,
+        "validation": 0
+      },
+      "shared_distinct": {
+        "train__diagnostic": 0,
+        "train__validation": 0,
+        "validation__diagnostic": 0
+      }
+    },
+    "normalized_template": {
+      "distinct_by_split": {
+        "diagnostic": 11,
+        "train": 58,
+        "validation": 7
+      },
+      "distinct_total": 76,
+      "rows_with_missing_key": {
+        "diagnostic": 0,
+        "train": 0,
+        "validation": 0
+      },
+      "shared_distinct": {
+        "train__diagnostic": 0,
+        "train__validation": 0,
+        "validation__diagnostic": 0
+      }
+    },
+    "operation": {
+      "distinct_by_split": {
+        "diagnostic": 11,
+        "train": 58,
+        "validation": 7
+      },
+      "distinct_total": 76,
+      "rows_with_missing_key": {
+        "diagnostic": 0,
+        "train": 0,
+        "validation": 0
+      },
+      "shared_distinct": {
+        "train__diagnostic": 0,
+        "train__validation": 0,
+        "validation__diagnostic": 0
+      }
+    },
+    "operation_campaign": {
+      "distinct_by_split": {
+        "diagnostic": 36,
+        "train": 221,
+        "validation": 28
+      },
+      "distinct_total": 285,
+      "rows_with_missing_key": {
+        "diagnostic": 400,
+        "train": 1400,
+        "validation": 200
+      },
+      "shared_distinct": {
+        "train__diagnostic": 0,
+        "train__validation": 0,
+        "validation__diagnostic": 0
+      }
+    },
+    "source_id": {
+      "distinct_by_split": {
+        "diagnostic": 800,
+        "train": 2800,
+        "validation": 400
+      },
+      "distinct_total": 4000,
+      "rows_with_missing_key": {
+        "diagnostic": 0,
+        "train": 0,
+        "validation": 0
+      },
+      "shared_distinct": {
+        "train__diagnostic": 0,
+        "train__validation": 0,
+        "validation__diagnostic": 0
+      }
+    },
+    "template": {
+      "distinct_by_split": {
+        "diagnostic": 11,
+        "train": 58,
+        "validation": 7
+      },
+      "distinct_total": 76,
+      "rows_with_missing_key": {
+        "diagnostic": 0,
+        "train": 0,
+        "validation": 0
+      },
+      "shared_distinct": {
+        "train__diagnostic": 0,
+        "train__validation": 0,
+        "validation__diagnostic": 0
+      }
+    }
+  },
+  "overlap_with_v2_public": {
+    "different_classes_at_equal_sql": 0,
+    "exact_matches": 0,
+    "old_rows_matching_normalized_sql": 0,
+    "old_to_new_split_exact": {}
+  },
+  "partitions": {
+    "diagnostic": {
+      "legit": {
+        "ast_coverage": {
+          "mysql_ast": 400
+        },
+        "chars": {
+          "max": 288,
+          "median": 62.5,
+          "min": 51,
+          "p10": 53,
+          "p90": 150,
+          "rows": 400
+        },
+        "rows": 400,
+        "rows_with_nonzero_signals": {
+          "comments": 0,
+          "delimiters": 117,
+          "quoted_literals": 203,
+          "screen_mechanisms": 400,
+          "unpaired_quotes": 0
+        },
+        "tokens": {
+          "max": 75,
+          "median": 11.0,
+          "min": 8,
+          "p10": 10,
+          "p90": 27,
+          "rows": 400
+        },
+        "verb": {
+          "DELETE": 118,
+          "INSERT": 46,
+          "SELECT": 39,
+          "UPDATE": 197
+        }
+      },
+      "sqli": {
+        "ast_coverage": {
+          "multiple_statements": 39,
+          "mysql_ast": 361
+        },
+        "chars": {
+          "max": 632,
+          "median": 333.0,
+          "min": 93,
+          "p10": 212,
+          "p90": 502,
+          "rows": 400
+        },
+        "rows": 400,
+        "rows_with_nonzero_signals": {
+          "comments": 287,
+          "delimiters": 98,
+          "quoted_literals": 165,
+          "screen_mechanisms": 400,
+          "unpaired_quotes": 0
+        },
+        "tokens": {
+          "max": 136,
+          "median": 71.0,
+          "min": 14,
+          "p10": 55,
+          "p90": 86,
+          "rows": 400
+        },
+        "verb": {
+          "DELETE": 118,
+          "INSERT": 46,
+          "SELECT": 39,
+          "UPDATE": 197
+        }
+      }
+    },
+    "train": {
+      "legit": {
+        "ast_coverage": {
+          "mysql_ast": 1400
+        },
+        "chars": {
+          "max": 407,
+          "median": 90.0,
+          "min": 38,
+          "p10": 50,
+          "p90": 233,
+          "rows": 1400
+        },
+        "rows": 1400,
+        "rows_with_nonzero_signals": {
+          "comments": 0,
+          "delimiters": 446,
+          "quoted_literals": 1222,
+          "screen_mechanisms": 1400,
+          "unpaired_quotes": 0
+        },
+        "tokens": {
+          "max": 112,
+          "median": 14.0,
+          "min": 8,
+          "p10": 9,
+          "p90": 42,
+          "rows": 1400
+        },
+        "verb": {
+          "DELETE": 206,
+          "INSERT": 396,
+          "SELECT": 567,
+          "UPDATE": 231
+        }
+      },
+      "sqli": {
+        "ast_coverage": {
+          "multiple_statements": 280,
+          "mysql_ast": 1120
+        },
+        "chars": {
+          "max": 2194,
+          "median": 304.0,
+          "min": 57,
+          "p10": 138,
+          "p90": 532,
+          "rows": 1400
+        },
+        "rows": 1400,
+        "rows_with_nonzero_signals": {
+          "comments": 1015,
+          "delimiters": 326,
+          "quoted_literals": 1227,
+          "screen_mechanisms": 1400,
+          "unpaired_quotes": 0
+        },
+        "tokens": {
+          "max": 227,
+          "median": 64.0,
+          "min": 9,
+          "p10": 33,
+          "p90": 99,
+          "rows": 1400
+        },
+        "verb": {
+          "DELETE": 206,
+          "INSERT": 396,
+          "SELECT": 567,
+          "UPDATE": 231
+        }
+      }
+    },
+    "validation": {
+      "legit": {
+        "ast_coverage": {
+          "mysql_ast": 200
+        },
+        "chars": {
+          "max": 448,
+          "median": 69.5,
+          "min": 39,
+          "p10": 42,
+          "p90": 345,
+          "rows": 200
+        },
+        "rows": 200,
+        "rows_with_nonzero_signals": {
+          "comments": 0,
+          "delimiters": 28,
+          "quoted_literals": 142,
+          "screen_mechanisms": 200,
+          "unpaired_quotes": 0
+        },
+        "tokens": {
+          "max": 60,
+          "median": 11.0,
+          "min": 7,
+          "p10": 7,
+          "p90": 60,
+          "rows": 200
+        },
+        "verb": {
+          "DELETE": 87,
+          "INSERT": 57,
+          "SELECT": 28,
+          "UPDATE": 28
+        }
+      },
+      "sqli": {
+        "ast_coverage": {
+          "multiple_statements": 37,
+          "mysql_ast": 163
+        },
+        "chars": {
+          "max": 608,
+          "median": 301.0,
+          "min": 61,
+          "p10": 104,
+          "p90": 430,
+          "rows": 200
+        },
+        "rows": 200,
+        "rows_with_nonzero_signals": {
+          "comments": 124,
+          "delimiters": 48,
+          "quoted_literals": 134,
+          "screen_mechanisms": 200,
+          "unpaired_quotes": 0
+        },
+        "tokens": {
+          "max": 117,
+          "median": 60.0,
+          "min": 9,
+          "p10": 26,
+          "p90": 91,
+          "rows": 200
+        },
+        "verb": {
+          "DELETE": 87,
+          "INSERT": 57,
+          "SELECT": 28,
+          "UPDATE": 28
+        }
+      }
+    }
+  },
+  "rows": 4000,
+  "screening_denominators": {
+    "distinct_normalized_before_semantic_review": 66778,
+    "eligible_after_source_filters_and_static_review": {
+      "legit": 31603,
+      "sqli": 18396
+    },
+    "source_occurrences": {
+      "legit": 33203,
+      "sqli": 33600
+    }
+  },
+  "validation_auc_larger_value_is_sqli": {
+    "chars": 0.8749625,
+    "comments": 0.81,
+    "delimiters": 0.55,
+    "tokens": 0.9084875,
+    "unpaired_quotes": 0.5
+  },
+  "within_operation_no_comment_length_control": {
+    "manifest_sha256": "9c547e9549049d3da3bf6ac9e7e2e1975ac6aecc7cbd01ba04247e2e43b4ad76",
+    "max_length_ratio": 1.25,
+    "splits": {
+      "diagnostic": {
+        "longer_to_shorter_char_ratio": {
+          "max": 1.2465277777777777,
+          "median": 1.2420138888888888,
+          "min": 1.2395833333333333,
+          "p10": 1.2395833333333333,
+          "p90": 1.2465277777777777,
+          "rows": 4
+        },
+        "matched_groups": 2,
+        "matched_operations": 2,
+        "matched_pairs": 4,
+        "no_comment_rows_by_label": {
+          "legit": 400,
+          "sqli": 113
+        },
+        "rows_by_label": {
+          "legit": 400,
+          "sqli": 400
+        }
+      },
+      "validation": {
+        "longer_to_shorter_char_ratio": {
+          "max": 1.25,
+          "median": 1.2479338842975207,
+          "min": 1.18125,
+          "p10": 1.2,
+          "p90": 1.25,
+          "rows": 11
+        },
+        "matched_groups": 3,
+        "matched_operations": 3,
+        "matched_pairs": 11,
+        "no_comment_rows_by_label": {
+          "legit": 200,
+          "sqli": 76
+        },
+        "rows_by_label": {
+          "legit": 200,
+          "sqli": 200
+        }
+      }
+    }
+  }
+}
