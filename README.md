@@ -16,7 +16,20 @@
 
 Команда требует окружения проекта, существующей исследовательской БД с опубликованным выпуском и локальных настроек подключения `.env.db.local`. Для запуска уже настроенного контейнера используется `docker compose --env-file .env.db.local up -d --wait postgres`. Представление пяти классов создаётся командой `.\.venv\Scripts\python.exe -B src/manage_storage.py migrate`. Для пересборки выпуска из источников дополнительно нужны архивные данные и исходный выпуск v2. [Команды сборки](results/mysql_superviz_balanced/README.md#воспроизведение)
 
+## Обучение и прогноз
+
+Подбор Logistic Regression, LinearSVC и Random Forest, обучение на всём `train` и оценка выбранных моделей запускаются из корня проекта. Вторая команда загружает сохранённую модель и классифицирует один SQL.
+
+```powershell
+.\.venv\Scripts\python.exe -B src/train_mysql_ml.py train --jobs 3
+.\.venv\Scripts\python.exe -B src/train_mysql_ml.py predict random_forest --sql "SELECT COUNT(*) FROM orders"
+```
+
+Для прогнозов доступны `logistic`, `linear_svc` и `random_forest`. Обученный преобразователь и классификатор сохраняются одним файлом в локальном хранилище артефактов. В PostgreSQL зарегистрированы его хеш и расположение. [Настройки, результаты по фолдам и метрики](results/mysql_ml_v3/README.md)
+
 ## Проверки
+
+Для запуска тестов проекта
 
 ```powershell
 $env:NIRS_RUN_DB_TESTS = '1'

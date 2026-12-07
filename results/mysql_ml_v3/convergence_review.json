@@ -1,0 +1,157 @@
+{
+  "old_fingerprint": "34528aa8b306b01b3709ea6d2f1ea9fc20fe0952498135bc00b3825818ba366f",
+  "new_fingerprint": "5aeb89b8751d3d540282b058882d293f891b7c18ad6aa5c5d94395d931698d4d",
+  "previous_iteration_limit": 5000,
+  "final_iteration_limit": 20000,
+  "initial_warning_folds": 2,
+  "final_warning_folds": 0,
+  "kept_candidate_count": 54,
+  "recomputed_candidate_count": 1,
+  "trial_ids_kept": [
+    "62432c55f4e1e24b31befc528aee77dc13f18241e92f318349aedacd5c5c128f",
+    "e9dda532b06936d332768905cbec9bd3e8ba729a8de1ce32e5f10aefa69f7aff",
+    "466ff32aacad0f4e70e84d72c0861fc054c37a61a308189fe11834e5747621d5",
+    "a5e3781971041ddbff889efc91a84cf76b748032bba3f4e19881a22b9435afff",
+    "baf2764cbd0b8f5a3c72dc6d304689bc9683119c08fd430ab484104ebdb59869",
+    "86b3a077db3057059a9338455ce3541531943558a676a0ea768dd07f0c1c8f06",
+    "a0669090a4bbd02f3a7b2d5e13e7af320a797d306159c57ab7e513b0a5d58d97",
+    "d2bece27c314089b9c7b3876b0eb5dfe1c0da68232b8bfea6b0783ab7a8aa4d6",
+    "af2a1fdfb52418df9dc7565a19c5fd33339d4e4d253c0de14292b4273c6dd648",
+    "247d300be525ce610c9f3b89ba85c517dbd4e27e6b369206d545b581f36bea8b",
+    "bf13351b23fca105882ced1cf21b253e593fdbff8faf07c52e0b4509ac4904e0",
+    "2e1038eb13c29fb5eb067932ba658228e63cb60715068daeeea45fe0d70db246",
+    "78c41df377471bea411517078ce710759d828b136c0e35f75970b22602b9cc42",
+    "6475e17a9b5580ace8a3e1db0f689ac4453c976b0bd98c07cf099e064c54fe07",
+    "23cf517de801d8ac58884a2f95df45cda3efe96103219057213431d6a0750db8",
+    "1f2b78c777ad863c6263a33c46376a766ce4586b3b55b01f850e6d7e255fe34d",
+    "ac8dd1fcdcb9ac97360ca2d6b3c39e3236c036a4672e48b0f0b7b7d845848188",
+    "d382590e4143a29f940e9d2cfa97f6e5586d678ca10c3bcdf950f5f1c0fcea3f",
+    "10d4d6e082d5375b8f02166693b4ecf34fbd5e2cf54520827d3d0d2b7a840354",
+    "5309ad040242f651219542f2a30a9d3a63d02ac712393608ca32a3383e6f2631",
+    "ba61130fcda4a04d048239dbb96658123576d9fa128283dade73499799bc5e04",
+    "54671fd9c0a3f5b82363e0ef2ec75facf9d3987689e6722adfbfa9ee6e7f8f6a",
+    "3504dce2d9a01ab1161b3970dcad8434d773bbd02facbad8fc57f6ab09931c45",
+    "2c008f1292d246672820f47e6f90744119baa4fa2788f3f61a5f2d4656d0822e",
+    "ffd9c7e75bbccaaee2d10f73e6ae6c6a8c9ca2b998bcbd8e5ed3f3189e6dc8a5",
+    "a455568ac301b36cd79918d70878a6ccc32d069d343124b4b534a3be87eb6c28",
+    "eb0b7199047d5cb7e5b76c17309c59da02484c7526de25974b8937347cb374cc",
+    "2462a51935905f723dca8ccf1e7c01dacb89dc5af9186906890a62ca614f3abe",
+    "a6828e93a1f8ab35483e33fb5eb5aed90da607733eb91c93f95b321366f229ad",
+    "71fc8391388d16c1d83e8abfff57bf5b7291ac702fcc83218ac18a700f6e0fe0",
+    "9277f0430eeab03bee1da572988f7c764cce9ae3c0f8a56c5081729b1ba95f9a",
+    "7510e777b00477917c1a6f0048967b9fd9a4df92b0e4f3b14683fd470a961e1c",
+    "d27939dc85b7f5f63fb24ebac91200ca5f1f12ec8fef8c3a065c4e49541f9f0f",
+    "ea5a1883f21ed0dc7c0247badb807ff4e94c8fda757cc945adb39519b6dfd5a4",
+    "6024afe6eb88e835d9f59f6341ade82036297b66a3b36967b7f6f35d4a40356a",
+    "5e44d390e49c22ab24331df94c4ab801fb8556b51a8e44921221929f88a4057f",
+    "c81c6921f655ba2ac6319a0cbc5b82fc32179964c194afcb4a48e0929bc0dc56",
+    "59a2d9c3b328f059b10ba7ff435cf6a696c89f085d12528146dd1bf2a9632738",
+    "bad0e4c9957debc142d047cc3e1d3b46c85f56e0c6110158dd8676458a2d11f0",
+    "70af3fb5636f7889aae056a25705b5b7c35da83edd3138d88ec672d08325b2f6",
+    "cd85bed3912e73ad89b5c6524ba06de664f35da82826924b2f3d761ce6d1e0ae",
+    "6243e0cf68e836819b9d7bf70869081bbf0ccd7f2f1db3cd36904e8da47c9e02",
+    "2c768be79dd4c7bb30df318cad4ad8a280b6fa048ed3efdc9391d2734d55ea1f",
+    "48f0d1797e19b12ea9e9d27cc916317727fc2263c10720182d44e6df6bf52584",
+    "35eeb462ef452ab0573a3abe61483726a020aefac6fb09af26f8bd2eef161a1b",
+    "32891edf8e1a8a3c804c1dca47114b44d8b47baffc0eaf1041505a304a30e6c7",
+    "250344dd4a0b59e012577be9f2b11807c7ec5012b25c720123e4b8c47d88b7b1",
+    "9eefa8f10fd841151d81be1c5cdb718411a1a7071ef48e4e980d6265897f702d",
+    "b3edce1ff8d5dbfb7ea32c1c8dc69060d6584f4d9b273148914c67f46ee37607",
+    "fb379b69b21c50a0998bf02cbff8498165b8d0b678173eb013b92d8e09b4513b",
+    "f39188839d33648cfae22d2976de1ece326070a8ecdf6f065e2452f9850b6499",
+    "c16e98be6bd6e999c02a4cfa4d2c0627ea63f4f53df8cac72604eb15e2d33891",
+    "f72cd1d0671b0cf06f396f78597deef7d35f6cf96df4e3c1ab9aeded44f438a2",
+    "70207d41877184b33864bdcc8f002837ce12f6ba55b5b499afcfe6bea024fd4a"
+  ],
+  "additional_independent_control_refits": [
+    {
+      "exact_prediction_agreement": true,
+      "folds": 3,
+      "model": "linear_svc",
+      "n_oof_predictions": 11194,
+      "new_limit": 20000,
+      "old_id": "78c41df377471bea411517078ce710759d828b136c0e35f75970b22602b9cc42",
+      "old_limit": 5000,
+      "params": {
+        "C": 1.0,
+        "class_weight": null
+      },
+      "prediction_sha256": "d593280af8832c80452751c5e55f9b002c96baaadfabc23f3c4c756356dbe74b",
+      "view": "structure",
+      "warnings_new": [],
+      "warnings_prior": []
+    },
+    {
+      "exact_prediction_agreement": true,
+      "folds": 3,
+      "model": "linear_svc",
+      "n_oof_predictions": 11194,
+      "new_limit": 20000,
+      "old_id": "2c768be79dd4c7bb30df318cad4ad8a280b6fa048ed3efdc9391d2734d55ea1f",
+      "old_limit": 5000,
+      "params": {
+        "C": 0.1,
+        "class_weight": "balanced"
+      },
+      "prediction_sha256": "7d2dcc6d03e5d32746f1235eecdf709305be13a7f547e0e9524c809a2638cfea",
+      "view": "structure_tfidf",
+      "warnings_new": [],
+      "warnings_prior": []
+    }
+  ],
+  "reviewed_trials": [
+    {
+      "trial_id": "1876abeb605c765a40680a97c40ae6bfc23c267958b5ddce8133a1fa5d47cfd4",
+      "model": "linear_svc",
+      "view": "structure_tfidf",
+      "params": {
+        "C": 10.0,
+        "class_weight": null
+      },
+      "previous_warnings": [
+        {
+          "fold": 2,
+          "message": "Liblinear failed to converge, increase the number of iterations.",
+          "type": "ConvergenceWarning"
+        },
+        {
+          "fold": 3,
+          "message": "Liblinear failed to converge, increase the number of iterations.",
+          "type": "ConvergenceWarning"
+        }
+      ],
+      "final_warnings": [],
+      "changed_predictions_per_fold": [
+        0,
+        1,
+        0
+      ],
+      "previous_mean_macro_f1": 0.960673747643586,
+      "final_mean_macro_f1": 0.960586946297855,
+      "fit_dimensions": [
+        [
+          7397,
+          2337
+        ],
+        [
+          7496,
+          2247
+        ],
+        [
+          7495,
+          2332
+        ]
+      ],
+      "dual_used": false,
+      "final_iterations_per_fold": [
+        1824,
+        10137,
+        5349
+      ]
+    }
+  ],
+  "all_six_view_winners_and_three_model_winners_unchanged": true,
+  "selection_note": "All candidate selections were recalculated from training-fold predictions after the convergence check.",
+  "reuse_basis": "Identical pinned release, ordered rows, folds, source, versions, seed and preprocessing confirmed by reconstructing the previous fingerprint with only the old max_iter. Converged SVC runs stop at the same tolerance before the previous cap; other models are unaffected. Two independent full-OOF SVC controls are included.",
+  "solver_note": "The default LinearSVC L2 squared-hinge supports the primal solver. Since n_fit exceeds p in all three combined-view folds, dual=auto resolves to False in all three, matching the explicit primal verification run."
+}

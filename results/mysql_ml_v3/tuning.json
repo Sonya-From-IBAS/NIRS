@@ -1,0 +1,6313 @@
+{
+  "fingerprint": "5aeb89b8751d3d540282b058882d293f891b7c18ad6aa5c5d94395d931698d4d",
+  "seed": 42,
+  "classes": [
+    "legit",
+    "sqli",
+    "privilege",
+    "exfiltration",
+    "obfuscated"
+  ],
+  "trials": [
+    {
+      "id": "62432c55f4e1e24b31befc528aee77dc13f18241e92f318349aedacd5c5c128f",
+      "model": "logistic",
+      "view": "structure",
+      "params": {
+        "C": 0.01,
+        "class_weight": null
+      },
+      "fit_predict_seconds": 2.859,
+      "warnings": [],
+      "folds": [
+        {
+          "fold": 1,
+          "train_rows": 7397,
+          "held_rows": 3797,
+          "macro_f1": 0.8372948741586693,
+          "recall": {
+            "legit": 0.8725645076355977,
+            "sqli": 0.9914346895074947,
+            "privilege": 1.0,
+            "exfiltration": 0.4871244635193133,
+            "obfuscated": 0.8016032064128257
+          }
+        },
+        {
+          "fold": 2,
+          "train_rows": 7496,
+          "held_rows": 3698,
+          "macro_f1": 0.8247339984592934,
+          "recall": {
+            "legit": 0.8610810810810811,
+            "sqli": 0.9764453961456103,
+            "privilege": 1.0,
+            "exfiltration": 0.48497854077253216,
+            "obfuscated": 0.7633928571428571
+          }
+        },
+        {
+          "fold": 3,
+          "train_rows": 7495,
+          "held_rows": 3699,
+          "macro_f1": 0.8170106477685515,
+          "recall": {
+            "legit": 0.8616216216216216,
+            "sqli": 0.9849785407725322,
+            "privilege": 1.0,
+            "exfiltration": 0.4851063829787234,
+            "obfuscated": 0.7017937219730942
+          }
+        }
+      ],
+      "mean_macro_f1": 0.8263465067955047,
+      "worst_class_recall": 0.48573466476462196,
+      "oof_recall": {
+        "legit": 0.8651544918735489,
+        "sqli": 0.9842857142857143,
+        "privilege": 1.0,
+        "exfiltration": 0.48573466476462196,
+        "obfuscated": 0.7573582196697775
+      },
+      "oof_confusion": [
+        [
+          4844,
+          0,
+          5,
+          392,
+          358
+        ],
+        [
+          21,
+          1378,
+          0,
+          1,
+          0
+        ],
+        [
+          0,
+          0,
+          1400,
+          0,
+          0
+        ],
+        [
+          721,
+          0,
+          0,
+          681,
+          0
+        ],
+        [
+          338,
+          0,
+          0,
+          0,
+          1055
+        ]
+      ]
+    },
+    {
+      "id": "e9dda532b06936d332768905cbec9bd3e8ba729a8de1ce32e5f10aefa69f7aff",
+      "model": "logistic",
+      "view": "structure",
+      "params": {
+        "C": 0.1,
+        "class_weight": null
+      },
+      "fit_predict_seconds": 4.203,
+      "warnings": [],
+      "folds": [
+        {
+          "fold": 1,
+          "train_rows": 7397,
+          "held_rows": 3797,
+          "macro_f1": 0.8690722444750841,
+          "recall": {
+            "legit": 0.8683517640863613,
+            "sqli": 0.9957173447537473,
+            "privilege": 1.0,
+            "exfiltration": 0.6545064377682404,
+            "obfuscated": 0.8296593186372746
+          }
+        },
+        {
+          "fold": 2,
+          "train_rows": 7496,
+          "held_rows": 3698,
+          "macro_f1": 0.85855569047911,
+          "recall": {
+            "legit": 0.8529729729729729,
+            "sqli": 1.0,
+            "privilege": 1.0,
+            "exfiltration": 0.6759656652360515,
+            "obfuscated": 0.7767857142857143
+          }
+        },
+        {
+          "fold": 3,
+          "train_rows": 7495,
+          "held_rows": 3699,
+          "macro_f1": 0.8523730086736994,
+          "recall": {
+            "legit": 0.8562162162162162,
+            "sqli": 0.9957081545064378,
+            "privilege": 1.0,
+            "exfiltration": 0.6425531914893617,
+            "obfuscated": 0.7645739910313901
+          }
+        }
+      ],
+      "mean_macro_f1": 0.860000314542631,
+      "worst_class_recall": 0.6576319543509273,
+      "oof_recall": {
+        "legit": 0.8592605822468298,
+        "sqli": 0.9971428571428571,
+        "privilege": 1.0,
+        "exfiltration": 0.6576319543509273,
+        "obfuscated": 0.791816223977028
+      },
+      "oof_confusion": [
+        [
+          4811,
+          0,
+          2,
+          435,
+          351
+        ],
+        [
+          4,
+          1396,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          1400,
+          0,
+          0
+        ],
+        [
+          480,
+          0,
+          0,
+          922,
+          0
+        ],
+        [
+          290,
+          0,
+          0,
+          0,
+          1103
+        ]
+      ]
+    },
+    {
+      "id": "466ff32aacad0f4e70e84d72c0861fc054c37a61a308189fe11834e5747621d5",
+      "model": "logistic",
+      "view": "structure",
+      "params": {
+        "C": 1.0,
+        "class_weight": null
+      },
+      "fit_predict_seconds": 10.438,
+      "warnings": [],
+      "folds": [
+        {
+          "fold": 1,
+          "train_rows": 7397,
+          "held_rows": 3797,
+          "macro_f1": 0.8796351567370666,
+          "recall": {
+            "legit": 0.8794102159031069,
+            "sqli": 0.9957173447537473,
+            "privilege": 1.0,
+            "exfiltration": 0.6952789699570815,
+            "obfuscated": 0.8276553106212425
+          }
+        },
+        {
+          "fold": 2,
+          "train_rows": 7496,
+          "held_rows": 3698,
+          "macro_f1": 0.8627652544755835,
+          "recall": {
+            "legit": 0.8578378378378378,
+            "sqli": 1.0,
+            "privilege": 1.0,
+            "exfiltration": 0.6995708154506438,
+            "obfuscated": 0.7678571428571429
+          }
+        },
+        {
+          "fold": 3,
+          "train_rows": 7495,
+          "held_rows": 3699,
+          "macro_f1": 0.8582831065789932,
+          "recall": {
+            "legit": 0.8556756756756757,
+            "sqli": 0.9935622317596566,
+            "privilege": 1.0,
+            "exfiltration": 0.6872340425531915,
+            "obfuscated": 0.7623318385650224
+          }
+        }
+      ],
+      "mean_macro_f1": 0.8668945059305478,
+      "worst_class_recall": 0.6940085592011412,
+      "oof_recall": {
+        "legit": 0.8644400785854617,
+        "sqli": 0.9964285714285714,
+        "privilege": 1.0,
+        "exfiltration": 0.6940085592011412,
+        "obfuscated": 0.7875089734386217
+      },
+      "oof_confusion": [
+        [
+          4840,
+          0,
+          0,
+          414,
+          345
+        ],
+        [
+          4,
+          1395,
+          0,
+          1,
+          0
+        ],
+        [
+          0,
+          0,
+          1400,
+          0,
+          0
+        ],
+        [
+          428,
+          0,
+          0,
+          973,
+          1
+        ],
+        [
+          295,
+          0,
+          0,
+          1,
+          1097
+        ]
+      ]
+    },
+    {
+      "id": "a5e3781971041ddbff889efc91a84cf76b748032bba3f4e19881a22b9435afff",
+      "model": "logistic",
+      "view": "structure",
+      "params": {
+        "C": 10.0,
+        "class_weight": null
+      },
+      "fit_predict_seconds": 13.0,
+      "warnings": [],
+      "folds": [
+        {
+          "fold": 1,
+          "train_rows": 7397,
+          "held_rows": 3797,
+          "macro_f1": 0.8757880726598077,
+          "recall": {
+            "legit": 0.8751974723538705,
+            "sqli": 0.9914346895074947,
+            "privilege": 1.0,
+            "exfiltration": 0.6931330472103004,
+            "obfuscated": 0.8276553106212425
+          }
+        },
+        {
+          "fold": 2,
+          "train_rows": 7496,
+          "held_rows": 3698,
+          "macro_f1": 0.8679094303805076,
+          "recall": {
+            "legit": 0.8708108108108108,
+            "sqli": 0.9892933618843683,
+            "privilege": 1.0,
+            "exfiltration": 0.703862660944206,
+            "obfuscated": 0.7723214285714286
+          }
+        },
+        {
+          "fold": 3,
+          "train_rows": 7495,
+          "held_rows": 3699,
+          "macro_f1": 0.8594187414294752,
+          "recall": {
+            "legit": 0.8529729729729729,
+            "sqli": 0.9892703862660944,
+            "privilege": 1.0,
+            "exfiltration": 0.7148936170212766,
+            "obfuscated": 0.7556053811659192
+          }
+        }
+      ],
+      "mean_macro_f1": 0.8677054148232634,
+      "worst_class_recall": 0.7039942938659058,
+      "oof_recall": {
+        "legit": 0.8664047151277013,
+        "sqli": 0.99,
+        "privilege": 1.0,
+        "exfiltration": 0.7039942938659058,
+        "obfuscated": 0.7867910983488873
+      },
+      "oof_confusion": [
+        [
+          4851,
+          26,
+          0,
+          381,
+          341
+        ],
+        [
+          10,
+          1386,
+          0,
+          4,
+          0
+        ],
+        [
+          0,
+          0,
+          1400,
+          0,
+          0
+        ],
+        [
+          414,
+          1,
+          0,
+          987,
+          0
+        ],
+        [
+          296,
+          0,
+          0,
+          1,
+          1096
+        ]
+      ]
+    },
+    {
+      "id": "baf2764cbd0b8f5a3c72dc6d304689bc9683119c08fd430ab484104ebdb59869",
+      "model": "logistic",
+      "view": "structure",
+      "params": {
+        "C": 0.01,
+        "class_weight": "balanced"
+      },
+      "fit_predict_seconds": 2.5,
+      "warnings": [],
+      "folds": [
+        {
+          "fold": 1,
+          "train_rows": 7397,
+          "held_rows": 3797,
+          "macro_f1": 0.8342336471634793,
+          "recall": {
+            "legit": 0.6008425487098473,
+            "sqli": 0.9957173447537473,
+            "privilege": 1.0,
+            "exfiltration": 0.9849785407725322,
+            "obfuscated": 0.9959919839679359
+          }
+        },
+        {
+          "fold": 2,
+          "train_rows": 7496,
+          "held_rows": 3698,
+          "macro_f1": 0.8231286262830608,
+          "recall": {
+            "legit": 0.5821621621621622,
+            "sqli": 0.9785867237687366,
+            "privilege": 1.0,
+            "exfiltration": 0.9849785407725322,
+            "obfuscated": 0.9866071428571429
+          }
+        },
+        {
+          "fold": 3,
+          "train_rows": 7495,
+          "held_rows": 3699,
+          "macro_f1": 0.8291353330827451,
+          "recall": {
+            "legit": 0.587027027027027,
+            "sqli": 0.9935622317596566,
+            "privilege": 1.0,
+            "exfiltration": 0.9957446808510638,
+            "obfuscated": 0.9955156950672646
+          }
+        }
+      ],
+      "mean_macro_f1": 0.8288325355097618,
+      "worst_class_recall": 0.5901053759599929,
+      "oof_recall": {
+        "legit": 0.5901053759599929,
+        "sqli": 0.9892857142857143,
+        "privilege": 1.0,
+        "exfiltration": 0.9885877318116976,
+        "obfuscated": 0.9928212491026561
+      },
+      "oof_confusion": [
+        [
+          3304,
+          0,
+          7,
+          1320,
+          968
+        ],
+        [
+          14,
+          1385,
+          0,
+          1,
+          0
+        ],
+        [
+          0,
+          0,
+          1400,
+          0,
+          0
+        ],
+        [
+          14,
+          0,
+          0,
+          1386,
+          2
+        ],
+        [
+          10,
+          0,
+          0,
+          0,
+          1383
+        ]
+      ]
+    },
+    {
+      "id": "86b3a077db3057059a9338455ce3541531943558a676a0ea768dd07f0c1c8f06",
+      "model": "logistic",
+      "view": "structure",
+      "params": {
+        "C": 0.1,
+        "class_weight": "balanced"
+      },
+      "fit_predict_seconds": 3.5,
+      "warnings": [],
+      "folds": [
+        {
+          "fold": 1,
+          "train_rows": 7397,
+          "held_rows": 3797,
+          "macro_f1": 0.8509615142109099,
+          "recall": {
+            "legit": 0.6503422854133755,
+            "sqli": 0.9957173447537473,
+            "privilege": 1.0,
+            "exfiltration": 0.9785407725321889,
+            "obfuscated": 0.9879759519038076
+          }
+        },
+        {
+          "fold": 2,
+          "train_rows": 7496,
+          "held_rows": 3698,
+          "macro_f1": 0.8412283139339408,
+          "recall": {
+            "legit": 0.6297297297297297,
+            "sqli": 1.0,
+            "privilege": 1.0,
+            "exfiltration": 0.98068669527897,
+            "obfuscated": 0.9754464285714286
+          }
+        },
+        {
+          "fold": 3,
+          "train_rows": 7495,
+          "held_rows": 3699,
+          "macro_f1": 0.8350126938872944,
+          "recall": {
+            "legit": 0.6097297297297297,
+            "sqli": 0.9957081545064378,
+            "privilege": 1.0,
+            "exfiltration": 0.9936170212765958,
+            "obfuscated": 0.9708520179372198
+          }
+        }
+      ],
+      "mean_macro_f1": 0.8424008406773819,
+      "worst_class_recall": 0.6301125200928738,
+      "oof_recall": {
+        "legit": 0.6301125200928738,
+        "sqli": 0.9971428571428571,
+        "privilege": 1.0,
+        "exfiltration": 0.9843081312410842,
+        "obfuscated": 0.9784637473079684
+      },
+      "oof_confusion": [
+        [
+          3528,
+          0,
+          6,
+          1253,
+          812
+        ],
+        [
+          4,
+          1396,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          1400,
+          0,
+          0
+        ],
+        [
+          21,
+          0,
+          0,
+          1380,
+          1
+        ],
+        [
+          30,
+          0,
+          0,
+          0,
+          1363
+        ]
+      ]
+    },
+    {
+      "id": "a0669090a4bbd02f3a7b2d5e13e7af320a797d306159c57ab7e513b0a5d58d97",
+      "model": "logistic",
+      "view": "structure",
+      "params": {
+        "C": 1.0,
+        "class_weight": "balanced"
+      },
+      "fit_predict_seconds": 7.766,
+      "warnings": [],
+      "folds": [
+        {
+          "fold": 1,
+          "train_rows": 7397,
+          "held_rows": 3797,
+          "macro_f1": 0.8532929263872717,
+          "recall": {
+            "legit": 0.6661400737230121,
+            "sqli": 0.9935760171306209,
+            "privilege": 1.0,
+            "exfiltration": 0.9721030042918455,
+            "obfuscated": 0.9659318637274549
+          }
+        },
+        {
+          "fold": 2,
+          "train_rows": 7496,
+          "held_rows": 3698,
+          "macro_f1": 0.8468796357751189,
+          "recall": {
+            "legit": 0.6508108108108108,
+            "sqli": 1.0,
+            "privilege": 1.0,
+            "exfiltration": 0.9763948497854077,
+            "obfuscated": 0.9598214285714286
+          }
+        },
+        {
+          "fold": 3,
+          "train_rows": 7495,
+          "held_rows": 3699,
+          "macro_f1": 0.8457471516582263,
+          "recall": {
+            "legit": 0.6454054054054054,
+            "sqli": 0.9978540772532188,
+            "privilege": 1.0,
+            "exfiltration": 0.9893617021276596,
+            "obfuscated": 0.9484304932735426
+          }
+        }
+      ],
+      "mean_macro_f1": 0.8486399046068723,
+      "worst_class_recall": 0.6542239685658153,
+      "oof_recall": {
+        "legit": 0.6542239685658153,
+        "sqli": 0.9971428571428571,
+        "privilege": 1.0,
+        "exfiltration": 0.9793152639087018,
+        "obfuscated": 0.9583632447954056
+      },
+      "oof_confusion": [
+        [
+          3663,
+          0,
+          1,
+          1207,
+          728
+        ],
+        [
+          4,
+          1396,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          1400,
+          0,
+          0
+        ],
+        [
+          29,
+          0,
+          0,
+          1373,
+          0
+        ],
+        [
+          57,
+          0,
+          0,
+          1,
+          1335
+        ]
+      ]
+    },
+    {
+      "id": "d2bece27c314089b9c7b3876b0eb5dfe1c0da68232b8bfea6b0783ab7a8aa4d6",
+      "model": "logistic",
+      "view": "structure",
+      "params": {
+        "C": 10.0,
+        "class_weight": "balanced"
+      },
+      "fit_predict_seconds": 10.875,
+      "warnings": [],
+      "folds": [
+        {
+          "fold": 1,
+          "train_rows": 7397,
+          "held_rows": 3797,
+          "macro_f1": 0.852215894991111,
+          "recall": {
+            "legit": 0.6719325961032122,
+            "sqli": 0.9935760171306209,
+            "privilege": 1.0,
+            "exfiltration": 0.9656652360515021,
+            "obfuscated": 0.9659318637274549
+          }
+        },
+        {
+          "fold": 2,
+          "train_rows": 7496,
+          "held_rows": 3698,
+          "macro_f1": 0.8500838340355099,
+          "recall": {
+            "legit": 0.6643243243243243,
+            "sqli": 0.9935760171306209,
+            "privilege": 1.0,
+            "exfiltration": 0.9699570815450643,
+            "obfuscated": 0.9575892857142857
+          }
+        },
+        {
+          "fold": 3,
+          "train_rows": 7495,
+          "held_rows": 3699,
+          "macro_f1": 0.8489829117760053,
+          "recall": {
+            "legit": 0.6621621621621622,
+            "sqli": 0.9892703862660944,
+            "privilege": 1.0,
+            "exfiltration": 0.9829787234042553,
+            "obfuscated": 0.9439461883408071
+          }
+        }
+      ],
+      "mean_macro_f1": 0.8504275469342087,
+      "worst_class_recall": 0.6661903911412752,
+      "oof_recall": {
+        "legit": 0.6661903911412752,
+        "sqli": 0.9921428571428571,
+        "privilege": 1.0,
+        "exfiltration": 0.9728958630527818,
+        "obfuscated": 0.9562096195262024
+      },
+      "oof_confusion": [
+        [
+          3730,
+          26,
+          0,
+          1144,
+          699
+        ],
+        [
+          7,
+          1389,
+          0,
+          4,
+          0
+        ],
+        [
+          0,
+          0,
+          1400,
+          0,
+          0
+        ],
+        [
+          37,
+          1,
+          0,
+          1364,
+          0
+        ],
+        [
+          60,
+          0,
+          0,
+          1,
+          1332
+        ]
+      ]
+    },
+    {
+      "id": "af2a1fdfb52418df9dc7565a19c5fd33339d4e4d253c0de14292b4273c6dd648",
+      "model": "logistic",
+      "view": "structure",
+      "params": {
+        "C": 100.0,
+        "class_weight": null
+      },
+      "fit_predict_seconds": 9.063,
+      "warnings": [],
+      "folds": [
+        {
+          "fold": 1,
+          "train_rows": 7397,
+          "held_rows": 3797,
+          "macro_f1": 0.8849560405305221,
+          "recall": {
+            "legit": 0.8941548183254344,
+            "sqli": 0.9892933618843683,
+            "privilege": 1.0,
+            "exfiltration": 0.6952789699570815,
+            "obfuscated": 0.8276553106212425
+          }
+        },
+        {
+          "fold": 2,
+          "train_rows": 7496,
+          "held_rows": 3698,
+          "macro_f1": 0.87144161878033,
+          "recall": {
+            "legit": 0.8735135135135135,
+            "sqli": 0.9978586723768736,
+            "privilege": 1.0,
+            "exfiltration": 0.7081545064377682,
+            "obfuscated": 0.7767857142857143
+          }
+        },
+        {
+          "fold": 3,
+          "train_rows": 7495,
+          "held_rows": 3699,
+          "macro_f1": 0.8552857442402383,
+          "recall": {
+            "legit": 0.8443243243243244,
+            "sqli": 0.9957081545064378,
+            "privilege": 1.0,
+            "exfiltration": 0.7191489361702128,
+            "obfuscated": 0.7488789237668162
+          }
+        }
+      ],
+      "mean_macro_f1": 0.8705611345170302,
+      "worst_class_recall": 0.7075606276747504,
+      "oof_recall": {
+        "legit": 0.8708697981782462,
+        "sqli": 0.9942857142857143,
+        "privilege": 1.0,
+        "exfiltration": 0.7075606276747504,
+        "obfuscated": 0.7860732232591529
+      },
+      "oof_confusion": [
+        [
+          4876,
+          27,
+          0,
+          355,
+          341
+        ],
+        [
+          7,
+          1392,
+          0,
+          1,
+          0
+        ],
+        [
+          0,
+          0,
+          1400,
+          0,
+          0
+        ],
+        [
+          409,
+          1,
+          0,
+          992,
+          0
+        ],
+        [
+          298,
+          0,
+          0,
+          0,
+          1095
+        ]
+      ]
+    },
+    {
+      "id": "247d300be525ce610c9f3b89ba85c517dbd4e27e6b369206d545b581f36bea8b",
+      "model": "logistic",
+      "view": "structure",
+      "params": {
+        "C": 100.0,
+        "class_weight": "balanced"
+      },
+      "fit_predict_seconds": 7.906,
+      "warnings": [],
+      "folds": [
+        {
+          "fold": 1,
+          "train_rows": 7397,
+          "held_rows": 3797,
+          "macro_f1": 0.8609773685955968,
+          "recall": {
+            "legit": 0.693522906793049,
+            "sqli": 0.9914346895074947,
+            "privilege": 1.0,
+            "exfiltration": 0.9570815450643777,
+            "obfuscated": 0.9659318637274549
+          }
+        },
+        {
+          "fold": 2,
+          "train_rows": 7496,
+          "held_rows": 3698,
+          "macro_f1": 0.8512705418709665,
+          "recall": {
+            "legit": 0.6691891891891892,
+            "sqli": 0.9914346895074947,
+            "privilege": 1.0,
+            "exfiltration": 0.9656652360515021,
+            "obfuscated": 0.9598214285714286
+          }
+        },
+        {
+          "fold": 3,
+          "train_rows": 7495,
+          "held_rows": 3699,
+          "macro_f1": 0.8465487317169362,
+          "recall": {
+            "legit": 0.6627027027027027,
+            "sqli": 0.9978540772532188,
+            "privilege": 1.0,
+            "exfiltration": 0.9744680851063829,
+            "obfuscated": 0.9417040358744395
+          }
+        }
+      ],
+      "mean_macro_f1": 0.8529322140611665,
+      "worst_class_recall": 0.6752991605643865,
+      "oof_recall": {
+        "legit": 0.6752991605643865,
+        "sqli": 0.9935714285714285,
+        "privilege": 1.0,
+        "exfiltration": 0.9657631954350927,
+        "obfuscated": 0.9562096195262024
+      },
+      "oof_confusion": [
+        [
+          3781,
+          27,
+          0,
+          1091,
+          700
+        ],
+        [
+          9,
+          1391,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          1400,
+          0,
+          0
+        ],
+        [
+          47,
+          1,
+          0,
+          1354,
+          0
+        ],
+        [
+          61,
+          0,
+          0,
+          0,
+          1332
+        ]
+      ]
+    },
+    {
+      "id": "bf13351b23fca105882ced1cf21b253e593fdbff8faf07c52e0b4509ac4904e0",
+      "model": "linear_svc",
+      "view": "structure",
+      "params": {
+        "C": 0.01,
+        "class_weight": null
+      },
+      "fit_predict_seconds": 1.61,
+      "warnings": [],
+      "folds": [
+        {
+          "fold": 1,
+          "train_rows": 7397,
+          "held_rows": 3797,
+          "macro_f1": 0.8547687399668507,
+          "recall": {
+            "legit": 0.875724065297525,
+            "sqli": 0.9785867237687366,
+            "privilege": 1.0,
+            "exfiltration": 0.5536480686695279,
+            "obfuscated": 0.845691382765531
+          }
+        },
+        {
+          "fold": 2,
+          "train_rows": 7496,
+          "held_rows": 3698,
+          "macro_f1": 0.85699910999538,
+          "recall": {
+            "legit": 0.8567567567567568,
+            "sqli": 0.9914346895074947,
+            "privilege": 1.0,
+            "exfiltration": 0.6437768240343348,
+            "obfuscated": 0.7991071428571429
+          }
+        },
+        {
+          "fold": 3,
+          "train_rows": 7495,
+          "held_rows": 3699,
+          "macro_f1": 0.8456732159421707,
+          "recall": {
+            "legit": 0.8562162162162162,
+            "sqli": 0.9957081545064378,
+            "privilege": 1.0,
+            "exfiltration": 0.6,
+            "obfuscated": 0.7690582959641256
+          }
+        }
+      ],
+      "mean_macro_f1": 0.8524803553014672,
+      "worst_class_recall": 0.5991440798858774,
+      "oof_recall": {
+        "legit": 0.8630112520092874,
+        "sqli": 0.9885714285714285,
+        "privilege": 1.0,
+        "exfiltration": 0.5991440798858774,
+        "obfuscated": 0.8061737257717158
+      },
+      "oof_confusion": [
+        [
+          4832,
+          0,
+          4,
+          389,
+          374
+        ],
+        [
+          12,
+          1384,
+          0,
+          0,
+          4
+        ],
+        [
+          0,
+          0,
+          1400,
+          0,
+          0
+        ],
+        [
+          561,
+          0,
+          0,
+          840,
+          1
+        ],
+        [
+          270,
+          0,
+          0,
+          0,
+          1123
+        ]
+      ]
+    },
+    {
+      "id": "2e1038eb13c29fb5eb067932ba658228e63cb60715068daeeea45fe0d70db246",
+      "model": "linear_svc",
+      "view": "structure",
+      "params": {
+        "C": 0.1,
+        "class_weight": null
+      },
+      "fit_predict_seconds": 4.109,
+      "warnings": [],
+      "folds": [
+        {
+          "fold": 1,
+          "train_rows": 7397,
+          "held_rows": 3797,
+          "macro_f1": 0.8586981231496648,
+          "recall": {
+            "legit": 0.8541337546076883,
+            "sqli": 0.9892933618843683,
+            "privilege": 1.0,
+            "exfiltration": 0.6437768240343348,
+            "obfuscated": 0.8276553106212425
+          }
+        },
+        {
+          "fold": 2,
+          "train_rows": 7496,
+          "held_rows": 3698,
+          "macro_f1": 0.856526498329546,
+          "recall": {
+            "legit": 0.8529729729729729,
+            "sqli": 1.0,
+            "privilege": 1.0,
+            "exfiltration": 0.6716738197424893,
+            "obfuscated": 0.7678571428571429
+          }
+        },
+        {
+          "fold": 3,
+          "train_rows": 7495,
+          "held_rows": 3699,
+          "macro_f1": 0.8491637133073462,
+          "recall": {
+            "legit": 0.8562162162162162,
+            "sqli": 0.9957081545064378,
+            "privilege": 1.0,
+            "exfiltration": 0.6404255319148936,
+            "obfuscated": 0.7466367713004485
+          }
+        }
+      ],
+      "mean_macro_f1": 0.8547961115955189,
+      "worst_class_recall": 0.651925820256776,
+      "oof_recall": {
+        "legit": 0.8544382925522415,
+        "sqli": 0.995,
+        "privilege": 1.0,
+        "exfiltration": 0.651925820256776,
+        "obfuscated": 0.782483847810481
+      },
+      "oof_confusion": [
+        [
+          4784,
+          25,
+          0,
+          416,
+          374
+        ],
+        [
+          3,
+          1393,
+          0,
+          0,
+          4
+        ],
+        [
+          0,
+          0,
+          1400,
+          0,
+          0
+        ],
+        [
+          487,
+          0,
+          0,
+          914,
+          1
+        ],
+        [
+          302,
+          0,
+          0,
+          1,
+          1090
+        ]
+      ]
+    },
+    {
+      "id": "78c41df377471bea411517078ce710759d828b136c0e35f75970b22602b9cc42",
+      "model": "linear_svc",
+      "view": "structure",
+      "params": {
+        "C": 1.0,
+        "class_weight": null
+      },
+      "fit_predict_seconds": 15.203,
+      "warnings": [],
+      "folds": [
+        {
+          "fold": 1,
+          "train_rows": 7397,
+          "held_rows": 3797,
+          "macro_f1": 0.86667423691569,
+          "recall": {
+            "legit": 0.855713533438652,
+            "sqli": 0.987152034261242,
+            "privilege": 1.0,
+            "exfiltration": 0.6716738197424893,
+            "obfuscated": 0.8517034068136272
+          }
+        },
+        {
+          "fold": 2,
+          "train_rows": 7496,
+          "held_rows": 3698,
+          "macro_f1": 0.8598023593249122,
+          "recall": {
+            "legit": 0.8567567567567568,
+            "sqli": 1.0,
+            "privilege": 1.0,
+            "exfiltration": 0.6931330472103004,
+            "obfuscated": 0.7566964285714286
+          }
+        },
+        {
+          "fold": 3,
+          "train_rows": 7495,
+          "held_rows": 3699,
+          "macro_f1": 0.8539209502204024,
+          "recall": {
+            "legit": 0.8589189189189189,
+            "sqli": 0.9957081545064378,
+            "privilege": 1.0,
+            "exfiltration": 0.6702127659574468,
+            "obfuscated": 0.7399103139013453
+          }
+        }
+      ],
+      "mean_macro_f1": 0.8601325154870015,
+      "worst_class_recall": 0.6783166904422254,
+      "oof_recall": {
+        "legit": 0.8571173423825683,
+        "sqli": 0.9942857142857143,
+        "privilege": 1.0,
+        "exfiltration": 0.6783166904422254,
+        "obfuscated": 0.7853553481694185
+      },
+      "oof_confusion": [
+        [
+          4799,
+          25,
+          0,
+          413,
+          362
+        ],
+        [
+          2,
+          1392,
+          0,
+          2,
+          4
+        ],
+        [
+          0,
+          0,
+          1400,
+          0,
+          0
+        ],
+        [
+          450,
+          0,
+          0,
+          951,
+          1
+        ],
+        [
+          298,
+          0,
+          0,
+          1,
+          1094
+        ]
+      ]
+    },
+    {
+      "id": "6475e17a9b5580ace8a3e1db0f689ac4453c976b0bd98c07cf099e064c54fe07",
+      "model": "linear_svc",
+      "view": "structure",
+      "params": {
+        "C": 10.0,
+        "class_weight": null
+      },
+      "fit_predict_seconds": 14.343,
+      "warnings": [],
+      "folds": [
+        {
+          "fold": 1,
+          "train_rows": 7397,
+          "held_rows": 3797,
+          "macro_f1": 0.8651945297198654,
+          "recall": {
+            "legit": 0.856766719325961,
+            "sqli": 0.9807280513918629,
+            "privilege": 1.0,
+            "exfiltration": 0.6652360515021459,
+            "obfuscated": 0.8517034068136272
+          }
+        },
+        {
+          "fold": 2,
+          "train_rows": 7496,
+          "held_rows": 3698,
+          "macro_f1": 0.8628565746752146,
+          "recall": {
+            "legit": 0.8610810810810811,
+            "sqli": 1.0,
+            "privilege": 1.0,
+            "exfiltration": 0.6974248927038627,
+            "obfuscated": 0.7611607142857143
+          }
+        },
+        {
+          "fold": 3,
+          "train_rows": 7495,
+          "held_rows": 3699,
+          "macro_f1": 0.8580916200437325,
+          "recall": {
+            "legit": 0.8637837837837837,
+            "sqli": 0.9935622317596566,
+            "privilege": 1.0,
+            "exfiltration": 0.6851063829787234,
+            "obfuscated": 0.742152466367713
+          }
+        }
+      ],
+      "mean_macro_f1": 0.8620475748129376,
+      "worst_class_recall": 0.6825962910128388,
+      "oof_recall": {
+        "legit": 0.8605108055009824,
+        "sqli": 0.9914285714285714,
+        "privilege": 1.0,
+        "exfiltration": 0.6825962910128388,
+        "obfuscated": 0.7875089734386217
+      },
+      "oof_confusion": [
+        [
+          4818,
+          25,
+          0,
+          393,
+          363
+        ],
+        [
+          4,
+          1388,
+          0,
+          4,
+          4
+        ],
+        [
+          0,
+          0,
+          1400,
+          0,
+          0
+        ],
+        [
+          444,
+          0,
+          0,
+          957,
+          1
+        ],
+        [
+          296,
+          0,
+          0,
+          0,
+          1097
+        ]
+      ]
+    },
+    {
+      "id": "23cf517de801d8ac58884a2f95df45cda3efe96103219057213431d6a0750db8",
+      "model": "linear_svc",
+      "view": "structure",
+      "params": {
+        "C": 0.01,
+        "class_weight": "balanced"
+      },
+      "fit_predict_seconds": 1.453,
+      "warnings": [],
+      "folds": [
+        {
+          "fold": 1,
+          "train_rows": 7397,
+          "held_rows": 3797,
+          "macro_f1": 0.861606823722284,
+          "recall": {
+            "legit": 0.718272775144813,
+            "sqli": 0.9807280513918629,
+            "privilege": 1.0,
+            "exfiltration": 0.8884120171673819,
+            "obfuscated": 0.9779559118236473
+          }
+        },
+        {
+          "fold": 2,
+          "train_rows": 7496,
+          "held_rows": 3698,
+          "macro_f1": 0.8477563020339514,
+          "recall": {
+            "legit": 0.6843243243243243,
+            "sqli": 0.9935760171306209,
+            "privilege": 1.0,
+            "exfiltration": 0.9098712446351931,
+            "obfuscated": 0.9397321428571429
+          }
+        },
+        {
+          "fold": 3,
+          "train_rows": 7495,
+          "held_rows": 3699,
+          "macro_f1": 0.8490807394726589,
+          "recall": {
+            "legit": 0.6810810810810811,
+            "sqli": 0.9957081545064378,
+            "privilege": 1.0,
+            "exfiltration": 0.9468085106382979,
+            "obfuscated": 0.9170403587443946
+          }
+        }
+      ],
+      "mean_macro_f1": 0.8528146217429647,
+      "worst_class_recall": 0.6947669226647616,
+      "oof_recall": {
+        "legit": 0.6947669226647616,
+        "sqli": 0.99,
+        "privilege": 1.0,
+        "exfiltration": 0.9151212553495007,
+        "obfuscated": 0.9461593682699211
+      },
+      "oof_confusion": [
+        [
+          3890,
+          0,
+          4,
+          1055,
+          650
+        ],
+        [
+          10,
+          1386,
+          0,
+          0,
+          4
+        ],
+        [
+          0,
+          0,
+          1400,
+          0,
+          0
+        ],
+        [
+          117,
+          0,
+          0,
+          1283,
+          2
+        ],
+        [
+          75,
+          0,
+          0,
+          0,
+          1318
+        ]
+      ]
+    },
+    {
+      "id": "1f2b78c777ad863c6263a33c46376a766ce4586b3b55b01f850e6d7e255fe34d",
+      "model": "linear_svc",
+      "view": "structure",
+      "params": {
+        "C": 0.1,
+        "class_weight": "balanced"
+      },
+      "fit_predict_seconds": 4.25,
+      "warnings": [],
+      "folds": [
+        {
+          "fold": 1,
+          "train_rows": 7397,
+          "held_rows": 3797,
+          "macro_f1": 0.8642812399505024,
+          "recall": {
+            "legit": 0.7377567140600316,
+            "sqli": 0.9850107066381156,
+            "privilege": 1.0,
+            "exfiltration": 0.8798283261802575,
+            "obfuscated": 0.9458917835671342
+          }
+        },
+        {
+          "fold": 2,
+          "train_rows": 7496,
+          "held_rows": 3698,
+          "macro_f1": 0.8603255132366933,
+          "recall": {
+            "legit": 0.7156756756756757,
+            "sqli": 1.0,
+            "privilege": 1.0,
+            "exfiltration": 0.9206008583690987,
+            "obfuscated": 0.9241071428571429
+          }
+        },
+        {
+          "fold": 3,
+          "train_rows": 7495,
+          "held_rows": 3699,
+          "macro_f1": 0.8574592682787697,
+          "recall": {
+            "legit": 0.7183783783783784,
+            "sqli": 0.9978540772532188,
+            "privilege": 1.0,
+            "exfiltration": 0.9276595744680851,
+            "obfuscated": 0.8901345291479821
+          }
+        }
+      ],
+      "mean_macro_f1": 0.8606886738219885,
+      "worst_class_recall": 0.724057867476335,
+      "oof_recall": {
+        "legit": 0.724057867476335,
+        "sqli": 0.9942857142857143,
+        "privilege": 1.0,
+        "exfiltration": 0.9094151212553495,
+        "obfuscated": 0.9210337401292176
+      },
+      "oof_confusion": [
+        [
+          4054,
+          0,
+          0,
+          981,
+          564
+        ],
+        [
+          3,
+          1392,
+          0,
+          0,
+          5
+        ],
+        [
+          0,
+          0,
+          1400,
+          0,
+          0
+        ],
+        [
+          125,
+          0,
+          0,
+          1275,
+          2
+        ],
+        [
+          109,
+          0,
+          0,
+          1,
+          1283
+        ]
+      ]
+    },
+    {
+      "id": "ac8dd1fcdcb9ac97360ca2d6b3c39e3236c036a4672e48b0f0b7b7d845848188",
+      "model": "linear_svc",
+      "view": "structure",
+      "params": {
+        "C": 1.0,
+        "class_weight": "balanced"
+      },
+      "fit_predict_seconds": 4.39,
+      "warnings": [],
+      "folds": [
+        {
+          "fold": 1,
+          "train_rows": 7397,
+          "held_rows": 3797,
+          "macro_f1": 0.8637850388511559,
+          "recall": {
+            "legit": 0.7340705634544498,
+            "sqli": 0.987152034261242,
+            "privilege": 1.0,
+            "exfiltration": 0.9055793991416309,
+            "obfuscated": 0.9418837675350702
+          }
+        },
+        {
+          "fold": 2,
+          "train_rows": 7496,
+          "held_rows": 3698,
+          "macro_f1": 0.8632228389638582,
+          "recall": {
+            "legit": 0.7221621621621621,
+            "sqli": 1.0,
+            "privilege": 1.0,
+            "exfiltration": 0.9313304721030042,
+            "obfuscated": 0.9174107142857143
+          }
+        },
+        {
+          "fold": 3,
+          "train_rows": 7495,
+          "held_rows": 3699,
+          "macro_f1": 0.8594407168901157,
+          "recall": {
+            "legit": 0.7329729729729729,
+            "sqli": 0.9935622317596566,
+            "privilege": 1.0,
+            "exfiltration": 0.9276595744680851,
+            "obfuscated": 0.8699551569506726
+          }
+        }
+      ],
+      "mean_macro_f1": 0.8621495315683765,
+      "worst_class_recall": 0.7297731737810323,
+      "oof_recall": {
+        "legit": 0.7297731737810323,
+        "sqli": 0.9935714285714285,
+        "privilege": 1.0,
+        "exfiltration": 0.9215406562054208,
+        "obfuscated": 0.9109834888729361
+      },
+      "oof_confusion": [
+        [
+          4086,
+          25,
+          0,
+          940,
+          548
+        ],
+        [
+          1,
+          1391,
+          0,
+          3,
+          5
+        ],
+        [
+          0,
+          0,
+          1400,
+          0,
+          0
+        ],
+        [
+          109,
+          0,
+          0,
+          1292,
+          1
+        ],
+        [
+          123,
+          0,
+          0,
+          1,
+          1269
+        ]
+      ]
+    },
+    {
+      "id": "d382590e4143a29f940e9d2cfa97f6e5586d678ca10c3bcdf950f5f1c0fcea3f",
+      "model": "linear_svc",
+      "view": "structure",
+      "params": {
+        "C": 10.0,
+        "class_weight": "balanced"
+      },
+      "fit_predict_seconds": 5.656,
+      "warnings": [],
+      "folds": [
+        {
+          "fold": 1,
+          "train_rows": 7397,
+          "held_rows": 3797,
+          "macro_f1": 0.8654588578310698,
+          "recall": {
+            "legit": 0.7367035281727224,
+            "sqli": 0.9850107066381156,
+            "privilege": 1.0,
+            "exfiltration": 0.9141630901287554,
+            "obfuscated": 0.9418837675350702
+          }
+        },
+        {
+          "fold": 2,
+          "train_rows": 7496,
+          "held_rows": 3698,
+          "macro_f1": 0.8650198864607763,
+          "recall": {
+            "legit": 0.7297297297297297,
+            "sqli": 1.0,
+            "privilege": 1.0,
+            "exfiltration": 0.9334763948497854,
+            "obfuscated": 0.9084821428571429
+          }
+        },
+        {
+          "fold": 3,
+          "train_rows": 7495,
+          "held_rows": 3699,
+          "macro_f1": 0.8620421030857306,
+          "recall": {
+            "legit": 0.7416216216216216,
+            "sqli": 0.9935622317596566,
+            "privilege": 1.0,
+            "exfiltration": 0.9234042553191489,
+            "obfuscated": 0.8699551569506726
+          }
+        }
+      ],
+      "mean_macro_f1": 0.8641736157925255,
+      "worst_class_recall": 0.7360242900517949,
+      "oof_recall": {
+        "legit": 0.7360242900517949,
+        "sqli": 0.9928571428571429,
+        "privilege": 1.0,
+        "exfiltration": 0.9236804564907275,
+        "obfuscated": 0.9081119885139985
+      },
+      "oof_confusion": [
+        [
+          4121,
+          25,
+          0,
+          907,
+          546
+        ],
+        [
+          1,
+          1390,
+          0,
+          4,
+          5
+        ],
+        [
+          0,
+          0,
+          1400,
+          0,
+          0
+        ],
+        [
+          106,
+          0,
+          0,
+          1295,
+          1
+        ],
+        [
+          128,
+          0,
+          0,
+          0,
+          1265
+        ]
+      ]
+    },
+    {
+      "id": "10d4d6e082d5375b8f02166693b4ecf34fbd5e2cf54520827d3d0d2b7a840354",
+      "model": "linear_svc",
+      "view": "structure",
+      "params": {
+        "C": 100.0,
+        "class_weight": null
+      },
+      "fit_predict_seconds": 7.391,
+      "warnings": [],
+      "folds": [
+        {
+          "fold": 1,
+          "train_rows": 7397,
+          "held_rows": 3797,
+          "macro_f1": 0.8651602740387991,
+          "recall": {
+            "legit": 0.856766719325961,
+            "sqli": 0.9785867237687366,
+            "privilege": 1.0,
+            "exfiltration": 0.6673819742489271,
+            "obfuscated": 0.8517034068136272
+          }
+        },
+        {
+          "fold": 2,
+          "train_rows": 7496,
+          "held_rows": 3698,
+          "macro_f1": 0.8632966582940668,
+          "recall": {
+            "legit": 0.8605405405405405,
+            "sqli": 1.0,
+            "privilege": 1.0,
+            "exfiltration": 0.7017167381974249,
+            "obfuscated": 0.7611607142857143
+          }
+        },
+        {
+          "fold": 3,
+          "train_rows": 7495,
+          "held_rows": 3699,
+          "macro_f1": 0.8594361677307429,
+          "recall": {
+            "legit": 0.8648648648648649,
+            "sqli": 0.9957081545064378,
+            "privilege": 1.0,
+            "exfiltration": 0.6893617021276596,
+            "obfuscated": 0.742152466367713
+          }
+        }
+      ],
+      "mean_macro_f1": 0.8626310333545364,
+      "worst_class_recall": 0.6861626248216833,
+      "oof_recall": {
+        "legit": 0.8606894088230042,
+        "sqli": 0.9914285714285714,
+        "privilege": 1.0,
+        "exfiltration": 0.6861626248216833,
+        "obfuscated": 0.7875089734386217
+      },
+      "oof_confusion": [
+        [
+          4819,
+          25,
+          0,
+          392,
+          363
+        ],
+        [
+          3,
+          1388,
+          0,
+          5,
+          4
+        ],
+        [
+          0,
+          0,
+          1400,
+          0,
+          0
+        ],
+        [
+          439,
+          0,
+          0,
+          962,
+          1
+        ],
+        [
+          296,
+          0,
+          0,
+          0,
+          1097
+        ]
+      ]
+    },
+    {
+      "id": "5309ad040242f651219542f2a30a9d3a63d02ac712393608ca32a3383e6f2631",
+      "model": "linear_svc",
+      "view": "structure",
+      "params": {
+        "C": 100.0,
+        "class_weight": "balanced"
+      },
+      "fit_predict_seconds": 6.016,
+      "warnings": [],
+      "folds": [
+        {
+          "fold": 1,
+          "train_rows": 7397,
+          "held_rows": 3797,
+          "macro_f1": 0.8654588578310698,
+          "recall": {
+            "legit": 0.7367035281727224,
+            "sqli": 0.9850107066381156,
+            "privilege": 1.0,
+            "exfiltration": 0.9141630901287554,
+            "obfuscated": 0.9418837675350702
+          }
+        },
+        {
+          "fold": 2,
+          "train_rows": 7496,
+          "held_rows": 3698,
+          "macro_f1": 0.8665977331630209,
+          "recall": {
+            "legit": 0.7329729729729729,
+            "sqli": 1.0,
+            "privilege": 1.0,
+            "exfiltration": 0.9356223175965666,
+            "obfuscated": 0.9084821428571429
+          }
+        },
+        {
+          "fold": 3,
+          "train_rows": 7495,
+          "held_rows": 3699,
+          "macro_f1": 0.8634498919434958,
+          "recall": {
+            "legit": 0.7448648648648649,
+            "sqli": 0.9957081545064378,
+            "privilege": 1.0,
+            "exfiltration": 0.9234042553191489,
+            "obfuscated": 0.8699551569506726
+          }
+        }
+      ],
+      "mean_macro_f1": 0.8651688276458621,
+      "worst_class_recall": 0.7381675299160564,
+      "oof_recall": {
+        "legit": 0.7381675299160564,
+        "sqli": 0.9935714285714285,
+        "privilege": 1.0,
+        "exfiltration": 0.9243937232524965,
+        "obfuscated": 0.9081119885139985
+      },
+      "oof_confusion": [
+        [
+          4133,
+          25,
+          0,
+          900,
+          541
+        ],
+        [
+          0,
+          1391,
+          0,
+          4,
+          5
+        ],
+        [
+          0,
+          0,
+          1400,
+          0,
+          0
+        ],
+        [
+          105,
+          0,
+          0,
+          1296,
+          1
+        ],
+        [
+          128,
+          0,
+          0,
+          0,
+          1265
+        ]
+      ]
+    },
+    {
+      "id": "ba61130fcda4a04d048239dbb96658123576d9fa128283dade73499799bc5e04",
+      "model": "random_forest",
+      "view": "structure",
+      "params": {
+        "max_depth": 12,
+        "min_samples_leaf": 1,
+        "class_weight": null
+      },
+      "fit_predict_seconds": 6.985,
+      "warnings": [],
+      "folds": [
+        {
+          "fold": 1,
+          "train_rows": 7397,
+          "held_rows": 3797,
+          "macro_f1": 0.8868169727568246,
+          "recall": {
+            "legit": 0.8609794628751974,
+            "sqli": 0.9914346895074947,
+            "privilege": 1.0,
+            "exfiltration": 0.7489270386266095,
+            "obfuscated": 0.8857715430861723
+          }
+        },
+        {
+          "fold": 2,
+          "train_rows": 7496,
+          "held_rows": 3698,
+          "macro_f1": 0.9039901123024222,
+          "recall": {
+            "legit": 0.8983783783783784,
+            "sqli": 1.0,
+            "privilege": 1.0,
+            "exfiltration": 0.759656652360515,
+            "obfuscated": 0.8861607142857143
+          }
+        },
+        {
+          "fold": 3,
+          "train_rows": 7495,
+          "held_rows": 3699,
+          "macro_f1": 0.9049526620964979,
+          "recall": {
+            "legit": 0.9194594594594595,
+            "sqli": 0.9978540772532188,
+            "privilege": 1.0,
+            "exfiltration": 0.7617021276595745,
+            "obfuscated": 0.8183856502242153
+          }
+        }
+      ],
+      "mean_macro_f1": 0.8985865823852482,
+      "worst_class_recall": 0.7567760342368046,
+      "oof_recall": {
+        "legit": 0.8926594034649045,
+        "sqli": 0.9964285714285714,
+        "privilege": 1.0,
+        "exfiltration": 0.7567760342368046,
+        "obfuscated": 0.864321608040201
+      },
+      "oof_confusion": [
+        [
+          4998,
+          51,
+          2,
+          204,
+          344
+        ],
+        [
+          5,
+          1395,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          1400,
+          0,
+          0
+        ],
+        [
+          341,
+          0,
+          0,
+          1061,
+          0
+        ],
+        [
+          189,
+          0,
+          0,
+          0,
+          1204
+        ]
+      ]
+    },
+    {
+      "id": "54671fd9c0a3f5b82363e0ef2ec75facf9d3987689e6722adfbfa9ee6e7f8f6a",
+      "model": "random_forest",
+      "view": "structure",
+      "params": {
+        "max_depth": 12,
+        "min_samples_leaf": 5,
+        "class_weight": null
+      },
+      "fit_predict_seconds": 6.234,
+      "warnings": [],
+      "folds": [
+        {
+          "fold": 1,
+          "train_rows": 7397,
+          "held_rows": 3797,
+          "macro_f1": 0.8851408318449527,
+          "recall": {
+            "legit": 0.8588730911005793,
+            "sqli": 0.9721627408993576,
+            "privilege": 1.0,
+            "exfiltration": 0.7467811158798283,
+            "obfuscated": 0.8997995991983968
+          }
+        },
+        {
+          "fold": 2,
+          "train_rows": 7496,
+          "held_rows": 3698,
+          "macro_f1": 0.897564668333221,
+          "recall": {
+            "legit": 0.8978378378378379,
+            "sqli": 0.974304068522484,
+            "privilege": 1.0,
+            "exfiltration": 0.7446351931330472,
+            "obfuscated": 0.875
+          }
+        },
+        {
+          "fold": 3,
+          "train_rows": 7495,
+          "held_rows": 3699,
+          "macro_f1": 0.8922768540495138,
+          "recall": {
+            "legit": 0.9027027027027027,
+            "sqli": 0.9849785407725322,
+            "privilege": 0.9978586723768736,
+            "exfiltration": 0.7468085106382979,
+            "obfuscated": 0.8094170403587444
+          }
+        }
+      ],
+      "mean_macro_f1": 0.8916607847425625,
+      "worst_class_recall": 0.746077032810271,
+      "oof_recall": {
+        "legit": 0.88622968387212,
+        "sqli": 0.9771428571428571,
+        "privilege": 0.9992857142857143,
+        "exfiltration": 0.746077032810271,
+        "obfuscated": 0.8628858578607322
+      },
+      "oof_confusion": [
+        [
+          4962,
+          25,
+          8,
+          215,
+          389
+        ],
+        [
+          32,
+          1368,
+          0,
+          0,
+          0
+        ],
+        [
+          1,
+          0,
+          1399,
+          0,
+          0
+        ],
+        [
+          356,
+          0,
+          0,
+          1046,
+          0
+        ],
+        [
+          191,
+          0,
+          0,
+          0,
+          1202
+        ]
+      ]
+    },
+    {
+      "id": "3504dce2d9a01ab1161b3970dcad8434d773bbd02facbad8fc57f6ab09931c45",
+      "model": "random_forest",
+      "view": "structure",
+      "params": {
+        "max_depth": null,
+        "min_samples_leaf": 1,
+        "class_weight": null
+      },
+      "fit_predict_seconds": 11.969,
+      "warnings": [],
+      "folds": [
+        {
+          "fold": 1,
+          "train_rows": 7397,
+          "held_rows": 3797,
+          "macro_f1": 0.9135171943440072,
+          "recall": {
+            "legit": 0.9031068983675619,
+            "sqli": 0.9935760171306209,
+            "privilege": 1.0,
+            "exfiltration": 0.8004291845493562,
+            "obfuscated": 0.9018036072144289
+          }
+        },
+        {
+          "fold": 2,
+          "train_rows": 7496,
+          "held_rows": 3698,
+          "macro_f1": 0.9281437159464175,
+          "recall": {
+            "legit": 0.9351351351351351,
+            "sqli": 1.0,
+            "privilege": 1.0,
+            "exfiltration": 0.8133047210300429,
+            "obfuscated": 0.8816964285714286
+          }
+        },
+        {
+          "fold": 3,
+          "train_rows": 7495,
+          "held_rows": 3699,
+          "macro_f1": 0.9339182953710837,
+          "recall": {
+            "legit": 0.9427027027027027,
+            "sqli": 1.0,
+            "privilege": 1.0,
+            "exfiltration": 0.8489361702127659,
+            "obfuscated": 0.8565022421524664
+          }
+        }
+      ],
+      "mean_macro_f1": 0.9251930685538362,
+      "worst_class_recall": 0.8209700427960057,
+      "oof_recall": {
+        "legit": 0.9267726379710662,
+        "sqli": 0.9978571428571429,
+        "privilege": 1.0,
+        "exfiltration": 0.8209700427960057,
+        "obfuscated": 0.8808327351040919
+      },
+      "oof_confusion": [
+        [
+          5189,
+          77,
+          0,
+          190,
+          143
+        ],
+        [
+          3,
+          1397,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          1400,
+          0,
+          0
+        ],
+        [
+          251,
+          0,
+          0,
+          1151,
+          0
+        ],
+        [
+          166,
+          0,
+          0,
+          0,
+          1227
+        ]
+      ]
+    },
+    {
+      "id": "2c008f1292d246672820f47e6f90744119baa4fa2788f3f61a5f2d4656d0822e",
+      "model": "random_forest",
+      "view": "structure",
+      "params": {
+        "max_depth": null,
+        "min_samples_leaf": 5,
+        "class_weight": null
+      },
+      "fit_predict_seconds": 7.438,
+      "warnings": [],
+      "folds": [
+        {
+          "fold": 1,
+          "train_rows": 7397,
+          "held_rows": 3797,
+          "macro_f1": 0.8963077372322571,
+          "recall": {
+            "legit": 0.8783570300157978,
+            "sqli": 0.974304068522484,
+            "privilege": 1.0,
+            "exfiltration": 0.7575107296137339,
+            "obfuscated": 0.8997995991983968
+          }
+        },
+        {
+          "fold": 2,
+          "train_rows": 7496,
+          "held_rows": 3698,
+          "macro_f1": 0.9019730288788402,
+          "recall": {
+            "legit": 0.9059459459459459,
+            "sqli": 0.9764453961456103,
+            "privilege": 1.0,
+            "exfiltration": 0.7553648068669528,
+            "obfuscated": 0.8727678571428571
+          }
+        },
+        {
+          "fold": 3,
+          "train_rows": 7495,
+          "held_rows": 3699,
+          "macro_f1": 0.9089655214030676,
+          "recall": {
+            "legit": 0.9286486486486486,
+            "sqli": 0.9849785407725322,
+            "privilege": 1.0,
+            "exfiltration": 0.7638297872340426,
+            "obfuscated": 0.827354260089686
+          }
+        }
+      ],
+      "mean_macro_f1": 0.9024154291713883,
+      "worst_class_recall": 0.7589158345221113,
+      "oof_recall": {
+        "legit": 0.904090016074299,
+        "sqli": 0.9785714285714285,
+        "privilege": 1.0,
+        "exfiltration": 0.7589158345221113,
+        "obfuscated": 0.867910983488873
+      },
+      "oof_confusion": [
+        [
+          5062,
+          26,
+          8,
+          179,
+          324
+        ],
+        [
+          30,
+          1370,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          1400,
+          0,
+          0
+        ],
+        [
+          338,
+          0,
+          0,
+          1064,
+          0
+        ],
+        [
+          184,
+          0,
+          0,
+          0,
+          1209
+        ]
+      ]
+    },
+    {
+      "id": "ffd9c7e75bbccaaee2d10f73e6ae6c6a8c9ca2b998bcbd8e5ed3f3189e6dc8a5",
+      "model": "random_forest",
+      "view": "structure",
+      "params": {
+        "max_depth": 12,
+        "min_samples_leaf": 1,
+        "class_weight": "balanced"
+      },
+      "fit_predict_seconds": 6.422,
+      "warnings": [],
+      "folds": [
+        {
+          "fold": 1,
+          "train_rows": 7397,
+          "held_rows": 3797,
+          "macro_f1": 0.8479044813487342,
+          "recall": {
+            "legit": 0.6440231700895208,
+            "sqli": 0.9935760171306209,
+            "privilege": 1.0,
+            "exfiltration": 0.9892703862660944,
+            "obfuscated": 0.9959919839679359
+          }
+        },
+        {
+          "fold": 2,
+          "train_rows": 7496,
+          "held_rows": 3698,
+          "macro_f1": 0.8403908954820112,
+          "recall": {
+            "legit": 0.6270270270270271,
+            "sqli": 1.0,
+            "privilege": 1.0,
+            "exfiltration": 0.9935622317596566,
+            "obfuscated": 0.9888392857142857
+          }
+        },
+        {
+          "fold": 3,
+          "train_rows": 7495,
+          "held_rows": 3699,
+          "macro_f1": 0.8518935323027632,
+          "recall": {
+            "legit": 0.66,
+            "sqli": 0.9892703862660944,
+            "privilege": 1.0,
+            "exfiltration": 0.9893617021276596,
+            "obfuscated": 0.9775784753363229
+          }
+        }
+      ],
+      "mean_macro_f1": 0.8467296363778362,
+      "worst_class_recall": 0.6436863725665297,
+      "oof_recall": {
+        "legit": 0.6436863725665297,
+        "sqli": 0.9942857142857143,
+        "privilege": 1.0,
+        "exfiltration": 0.9907275320970043,
+        "obfuscated": 0.9877961234745154
+      },
+      "oof_confusion": [
+        [
+          3604,
+          51,
+          8,
+          1105,
+          831
+        ],
+        [
+          8,
+          1392,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          1400,
+          0,
+          0
+        ],
+        [
+          13,
+          0,
+          0,
+          1389,
+          0
+        ],
+        [
+          17,
+          0,
+          0,
+          0,
+          1376
+        ]
+      ]
+    },
+    {
+      "id": "a455568ac301b36cd79918d70878a6ccc32d069d343124b4b534a3be87eb6c28",
+      "model": "random_forest",
+      "view": "structure",
+      "params": {
+        "max_depth": 12,
+        "min_samples_leaf": 5,
+        "class_weight": "balanced"
+      },
+      "fit_predict_seconds": 5.656,
+      "warnings": [],
+      "folds": [
+        {
+          "fold": 1,
+          "train_rows": 7397,
+          "held_rows": 3797,
+          "macro_f1": 0.8257521360824438,
+          "recall": {
+            "legit": 0.5934702474986835,
+            "sqli": 0.9764453961456103,
+            "privilege": 1.0,
+            "exfiltration": 0.9935622317596566,
+            "obfuscated": 0.9979959919839679
+          }
+        },
+        {
+          "fold": 2,
+          "train_rows": 7496,
+          "held_rows": 3698,
+          "macro_f1": 0.8213118404259561,
+          "recall": {
+            "legit": 0.585945945945946,
+            "sqli": 0.9764453961456103,
+            "privilege": 1.0,
+            "exfiltration": 0.9978540772532188,
+            "obfuscated": 0.9888392857142857
+          }
+        },
+        {
+          "fold": 3,
+          "train_rows": 7495,
+          "held_rows": 3699,
+          "macro_f1": 0.8353426765712664,
+          "recall": {
+            "legit": 0.6097297297297297,
+            "sqli": 0.9871244635193133,
+            "privilege": 1.0,
+            "exfiltration": 0.9957446808510638,
+            "obfuscated": 0.9820627802690582
+          }
+        }
+      ],
+      "mean_macro_f1": 0.8274688843598886,
+      "worst_class_recall": 0.5963564922307555,
+      "oof_recall": {
+        "legit": 0.5963564922307555,
+        "sqli": 0.98,
+        "privilege": 1.0,
+        "exfiltration": 0.9957203994293866,
+        "obfuscated": 0.9899497487437185
+      },
+      "oof_confusion": [
+        [
+          3339,
+          76,
+          25,
+          1253,
+          906
+        ],
+        [
+          28,
+          1372,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          1400,
+          0,
+          0
+        ],
+        [
+          6,
+          0,
+          0,
+          1396,
+          0
+        ],
+        [
+          14,
+          0,
+          0,
+          0,
+          1379
+        ]
+      ]
+    },
+    {
+      "id": "eb0b7199047d5cb7e5b76c17309c59da02484c7526de25974b8937347cb374cc",
+      "model": "random_forest",
+      "view": "structure",
+      "params": {
+        "max_depth": null,
+        "min_samples_leaf": 1,
+        "class_weight": "balanced"
+      },
+      "fit_predict_seconds": 12.985,
+      "warnings": [],
+      "folds": [
+        {
+          "fold": 1,
+          "train_rows": 7397,
+          "held_rows": 3797,
+          "macro_f1": 0.9118626812325601,
+          "recall": {
+            "legit": 0.8894154818325435,
+            "sqli": 0.9935760171306209,
+            "privilege": 1.0,
+            "exfiltration": 0.8261802575107297,
+            "obfuscated": 0.9078156312625251
+          }
+        },
+        {
+          "fold": 2,
+          "train_rows": 7496,
+          "held_rows": 3698,
+          "macro_f1": 0.9242807978328036,
+          "recall": {
+            "legit": 0.9210810810810811,
+            "sqli": 1.0,
+            "privilege": 1.0,
+            "exfiltration": 0.8326180257510729,
+            "obfuscated": 0.8794642857142857
+          }
+        },
+        {
+          "fold": 3,
+          "train_rows": 7495,
+          "held_rows": 3699,
+          "macro_f1": 0.9328144634165962,
+          "recall": {
+            "legit": 0.9356756756756757,
+            "sqli": 0.9978540772532188,
+            "privilege": 1.0,
+            "exfiltration": 0.8723404255319149,
+            "obfuscated": 0.8497757847533632
+          }
+        }
+      ],
+      "mean_macro_f1": 0.92298598082732,
+      "worst_class_recall": 0.8437945791726106,
+      "oof_recall": {
+        "legit": 0.91516342203965,
+        "sqli": 0.9971428571428571,
+        "privilege": 1.0,
+        "exfiltration": 0.8437945791726106,
+        "obfuscated": 0.8801148600143575
+      },
+      "oof_confusion": [
+        [
+          5124,
+          76,
+          0,
+          247,
+          152
+        ],
+        [
+          4,
+          1396,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          1400,
+          0,
+          0
+        ],
+        [
+          219,
+          0,
+          0,
+          1183,
+          0
+        ],
+        [
+          167,
+          0,
+          0,
+          0,
+          1226
+        ]
+      ]
+    },
+    {
+      "id": "2462a51935905f723dca8ccf1e7c01dacb89dc5af9186906890a62ca614f3abe",
+      "model": "random_forest",
+      "view": "structure",
+      "params": {
+        "max_depth": null,
+        "min_samples_leaf": 5,
+        "class_weight": "balanced"
+      },
+      "fit_predict_seconds": 7.656,
+      "warnings": [],
+      "folds": [
+        {
+          "fold": 1,
+          "train_rows": 7397,
+          "held_rows": 3797,
+          "macro_f1": 0.8556980229532198,
+          "recall": {
+            "legit": 0.6771985255397578,
+            "sqli": 0.9764453961456103,
+            "privilege": 1.0,
+            "exfiltration": 0.9721030042918455,
+            "obfuscated": 0.9939879759519038
+          }
+        },
+        {
+          "fold": 2,
+          "train_rows": 7496,
+          "held_rows": 3698,
+          "macro_f1": 0.8544781516244507,
+          "recall": {
+            "legit": 0.6832432432432433,
+            "sqli": 0.9764453961456103,
+            "privilege": 1.0,
+            "exfiltration": 0.9678111587982833,
+            "obfuscated": 0.9888392857142857
+          }
+        },
+        {
+          "fold": 3,
+          "train_rows": 7495,
+          "held_rows": 3699,
+          "macro_f1": 0.8646831329361664,
+          "recall": {
+            "legit": 0.6962162162162162,
+            "sqli": 0.9892703862660944,
+            "privilege": 1.0,
+            "exfiltration": 0.9851063829787234,
+            "obfuscated": 0.9798206278026906
+          }
+        }
+      ],
+      "mean_macro_f1": 0.8582864358379457,
+      "worst_class_recall": 0.6854795499196285,
+      "oof_recall": {
+        "legit": 0.6854795499196285,
+        "sqli": 0.9807142857142858,
+        "privilege": 1.0,
+        "exfiltration": 0.9750356633380884,
+        "obfuscated": 0.9877961234745154
+      },
+      "oof_confusion": [
+        [
+          3838,
+          51,
+          10,
+          851,
+          849
+        ],
+        [
+          27,
+          1373,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          1400,
+          0,
+          0
+        ],
+        [
+          35,
+          0,
+          0,
+          1367,
+          0
+        ],
+        [
+          17,
+          0,
+          0,
+          0,
+          1376
+        ]
+      ]
+    },
+    {
+      "id": "a6828e93a1f8ab35483e33fb5eb5aed90da607733eb91c93f95b321366f229ad",
+      "model": "logistic",
+      "view": "structure_tfidf",
+      "params": {
+        "C": 0.01,
+        "class_weight": null
+      },
+      "fit_predict_seconds": 4.422,
+      "warnings": [],
+      "folds": [
+        {
+          "fold": 1,
+          "train_rows": 7397,
+          "held_rows": 3797,
+          "macro_f1": 0.8683134855042356,
+          "recall": {
+            "legit": 0.8957345971563981,
+            "sqli": 0.9914346895074947,
+            "privilege": 1.0,
+            "exfiltration": 0.5879828326180258,
+            "obfuscated": 0.8276553106212425
+          }
+        },
+        {
+          "fold": 2,
+          "train_rows": 7496,
+          "held_rows": 3698,
+          "macro_f1": 0.8659164696980264,
+          "recall": {
+            "legit": 0.9027027027027027,
+            "sqli": 0.9764453961456103,
+            "privilege": 1.0,
+            "exfiltration": 0.592274678111588,
+            "obfuscated": 0.8035714285714286
+          }
+        },
+        {
+          "fold": 3,
+          "train_rows": 7495,
+          "held_rows": 3699,
+          "macro_f1": 0.8595557955460078,
+          "recall": {
+            "legit": 0.892972972972973,
+            "sqli": 0.9849785407725322,
+            "privilege": 1.0,
+            "exfiltration": 0.6085106382978723,
+            "obfuscated": 0.7600896860986547
+          }
+        }
+      ],
+      "mean_macro_f1": 0.8645952502494233,
+      "worst_class_recall": 0.5962910128388017,
+      "oof_recall": {
+        "legit": 0.8971244865154492,
+        "sqli": 0.9842857142857143,
+        "privilege": 1.0,
+        "exfiltration": 0.5962910128388017,
+        "obfuscated": 0.7982770997846375
+      },
+      "oof_confusion": [
+        [
+          5023,
+          0,
+          5,
+          278,
+          293
+        ],
+        [
+          21,
+          1378,
+          0,
+          1,
+          0
+        ],
+        [
+          0,
+          0,
+          1400,
+          0,
+          0
+        ],
+        [
+          566,
+          0,
+          0,
+          836,
+          0
+        ],
+        [
+          281,
+          0,
+          0,
+          0,
+          1112
+        ]
+      ]
+    },
+    {
+      "id": "71fc8391388d16c1d83e8abfff57bf5b7291ac702fcc83218ac18a700f6e0fe0",
+      "model": "logistic",
+      "view": "structure_tfidf",
+      "params": {
+        "C": 0.1,
+        "class_weight": null
+      },
+      "fit_predict_seconds": 7.343,
+      "warnings": [],
+      "folds": [
+        {
+          "fold": 1,
+          "train_rows": 7397,
+          "held_rows": 3797,
+          "macro_f1": 0.9263666442653242,
+          "recall": {
+            "legit": 0.9310163243812533,
+            "sqli": 0.9957173447537473,
+            "privilege": 1.0,
+            "exfiltration": 0.7982832618025751,
+            "obfuscated": 0.8957915831663327
+          }
+        },
+        {
+          "fold": 2,
+          "train_rows": 7496,
+          "held_rows": 3698,
+          "macro_f1": 0.9274667251029314,
+          "recall": {
+            "legit": 0.9378378378378378,
+            "sqli": 1.0,
+            "privilege": 1.0,
+            "exfiltration": 0.7854077253218884,
+            "obfuscated": 0.8950892857142857
+          }
+        },
+        {
+          "fold": 3,
+          "train_rows": 7495,
+          "held_rows": 3699,
+          "macro_f1": 0.925941467548288,
+          "recall": {
+            "legit": 0.9221621621621622,
+            "sqli": 0.9935622317596566,
+            "privilege": 1.0,
+            "exfiltration": 0.825531914893617,
+            "obfuscated": 0.8968609865470852
+          }
+        }
+      ],
+      "mean_macro_f1": 0.9265916123055146,
+      "worst_class_recall": 0.8031383737517832,
+      "oof_recall": {
+        "legit": 0.9303447044115021,
+        "sqli": 0.9964285714285714,
+        "privilege": 1.0,
+        "exfiltration": 0.8031383737517832,
+        "obfuscated": 0.8959081119885139
+      },
+      "oof_confusion": [
+        [
+          5209,
+          0,
+          1,
+          227,
+          162
+        ],
+        [
+          4,
+          1395,
+          0,
+          1,
+          0
+        ],
+        [
+          0,
+          0,
+          1400,
+          0,
+          0
+        ],
+        [
+          276,
+          0,
+          0,
+          1126,
+          0
+        ],
+        [
+          145,
+          0,
+          0,
+          0,
+          1248
+        ]
+      ]
+    },
+    {
+      "id": "9277f0430eeab03bee1da572988f7c764cce9ae3c0f8a56c5081729b1ba95f9a",
+      "model": "logistic",
+      "view": "structure_tfidf",
+      "params": {
+        "C": 1.0,
+        "class_weight": null
+      },
+      "fit_predict_seconds": 14.453,
+      "warnings": [],
+      "folds": [
+        {
+          "fold": 1,
+          "train_rows": 7397,
+          "held_rows": 3797,
+          "macro_f1": 0.9581548400330446,
+          "recall": {
+            "legit": 0.9578725645076356,
+            "sqli": 0.9935760171306209,
+            "privilege": 1.0,
+            "exfiltration": 0.924892703862661,
+            "obfuscated": 0.9138276553106213
+          }
+        },
+        {
+          "fold": 2,
+          "train_rows": 7496,
+          "held_rows": 3698,
+          "macro_f1": 0.9608446813946738,
+          "recall": {
+            "legit": 0.9713513513513513,
+            "sqli": 1.0,
+            "privilege": 1.0,
+            "exfiltration": 0.8776824034334764,
+            "obfuscated": 0.9308035714285714
+          }
+        },
+        {
+          "fold": 3,
+          "train_rows": 7495,
+          "held_rows": 3699,
+          "macro_f1": 0.9518065457389027,
+          "recall": {
+            "legit": 0.9491891891891892,
+            "sqli": 0.9935622317596566,
+            "privilege": 1.0,
+            "exfiltration": 0.8829787234042553,
+            "obfuscated": 0.9394618834080718
+          }
+        }
+      ],
+      "mean_macro_f1": 0.956935355722207,
+      "worst_class_recall": 0.8951497860199714,
+      "oof_recall": {
+        "legit": 0.9594570459010537,
+        "sqli": 0.9957142857142857,
+        "privilege": 1.0,
+        "exfiltration": 0.8951497860199714,
+        "obfuscated": 0.927494615936827
+      },
+      "oof_confusion": [
+        [
+          5372,
+          0,
+          0,
+          138,
+          89
+        ],
+        [
+          5,
+          1394,
+          0,
+          1,
+          0
+        ],
+        [
+          0,
+          0,
+          1400,
+          0,
+          0
+        ],
+        [
+          146,
+          0,
+          0,
+          1255,
+          1
+        ],
+        [
+          100,
+          0,
+          0,
+          1,
+          1292
+        ]
+      ]
+    },
+    {
+      "id": "7510e777b00477917c1a6f0048967b9fd9a4df92b0e4f3b14683fd470a961e1c",
+      "model": "logistic",
+      "view": "structure_tfidf",
+      "params": {
+        "C": 10.0,
+        "class_weight": null
+      },
+      "fit_predict_seconds": 16.0,
+      "warnings": [],
+      "folds": [
+        {
+          "fold": 1,
+          "train_rows": 7397,
+          "held_rows": 3797,
+          "macro_f1": 0.9684990453005422,
+          "recall": {
+            "legit": 0.9631384939441812,
+            "sqli": 0.9935760171306209,
+            "privilege": 1.0,
+            "exfiltration": 0.9527896995708155,
+            "obfuscated": 0.9458917835671342
+          }
+        },
+        {
+          "fold": 2,
+          "train_rows": 7496,
+          "held_rows": 3698,
+          "macro_f1": 0.9743583058026839,
+          "recall": {
+            "legit": 0.9772972972972973,
+            "sqli": 1.0,
+            "privilege": 1.0,
+            "exfiltration": 0.944206008583691,
+            "obfuscated": 0.9441964285714286
+          }
+        },
+        {
+          "fold": 3,
+          "train_rows": 7495,
+          "held_rows": 3699,
+          "macro_f1": 0.9622198080193431,
+          "recall": {
+            "legit": 0.961081081081081,
+            "sqli": 0.9935622317596566,
+            "privilege": 1.0,
+            "exfiltration": 0.9191489361702128,
+            "obfuscated": 0.9417040358744395
+          }
+        }
+      ],
+      "mean_macro_f1": 0.9683590530408565,
+      "worst_class_recall": 0.9386590584878745,
+      "oof_recall": {
+        "legit": 0.9671369887479907,
+        "sqli": 0.9957142857142857,
+        "privilege": 1.0,
+        "exfiltration": 0.9386590584878745,
+        "obfuscated": 0.9440057430007178
+      },
+      "oof_confusion": [
+        [
+          5415,
+          0,
+          0,
+          109,
+          75
+        ],
+        [
+          4,
+          1394,
+          0,
+          2,
+          0
+        ],
+        [
+          0,
+          0,
+          1400,
+          0,
+          0
+        ],
+        [
+          85,
+          0,
+          0,
+          1316,
+          1
+        ],
+        [
+          77,
+          0,
+          0,
+          1,
+          1315
+        ]
+      ]
+    },
+    {
+      "id": "d27939dc85b7f5f63fb24ebac91200ca5f1f12ec8fef8c3a065c4e49541f9f0f",
+      "model": "logistic",
+      "view": "structure_tfidf",
+      "params": {
+        "C": 0.01,
+        "class_weight": "balanced"
+      },
+      "fit_predict_seconds": 3.937,
+      "warnings": [],
+      "folds": [
+        {
+          "fold": 1,
+          "train_rows": 7397,
+          "held_rows": 3797,
+          "macro_f1": 0.837748064767131,
+          "recall": {
+            "legit": 0.6097946287519748,
+            "sqli": 0.9957173447537473,
+            "privilege": 1.0,
+            "exfiltration": 0.9871244635193133,
+            "obfuscated": 0.9959919839679359
+          }
+        },
+        {
+          "fold": 2,
+          "train_rows": 7496,
+          "held_rows": 3698,
+          "macro_f1": 0.8297604628258588,
+          "recall": {
+            "legit": 0.6005405405405405,
+            "sqli": 0.9785867237687366,
+            "privilege": 1.0,
+            "exfiltration": 0.9871244635193133,
+            "obfuscated": 0.9866071428571429
+          }
+        },
+        {
+          "fold": 3,
+          "train_rows": 7495,
+          "held_rows": 3699,
+          "macro_f1": 0.8323542036947668,
+          "recall": {
+            "legit": 0.5951351351351352,
+            "sqli": 0.9935622317596566,
+            "privilege": 1.0,
+            "exfiltration": 0.9957446808510638,
+            "obfuscated": 0.9977578475336323
+          }
+        }
+      ],
+      "mean_macro_f1": 0.8332875770959189,
+      "worst_class_recall": 0.601893195213431,
+      "oof_recall": {
+        "legit": 0.601893195213431,
+        "sqli": 0.9892857142857143,
+        "privilege": 1.0,
+        "exfiltration": 0.9900142653352354,
+        "obfuscated": 0.9935391241923905
+      },
+      "oof_confusion": [
+        [
+          3370,
+          0,
+          7,
+          1283,
+          939
+        ],
+        [
+          14,
+          1385,
+          0,
+          1,
+          0
+        ],
+        [
+          0,
+          0,
+          1400,
+          0,
+          0
+        ],
+        [
+          12,
+          0,
+          0,
+          1388,
+          2
+        ],
+        [
+          9,
+          0,
+          0,
+          0,
+          1384
+        ]
+      ]
+    },
+    {
+      "id": "ea5a1883f21ed0dc7c0247badb807ff4e94c8fda757cc945adb39519b6dfd5a4",
+      "model": "logistic",
+      "view": "structure_tfidf",
+      "params": {
+        "C": 0.1,
+        "class_weight": "balanced"
+      },
+      "fit_predict_seconds": 6.547,
+      "warnings": [],
+      "folds": [
+        {
+          "fold": 1,
+          "train_rows": 7397,
+          "held_rows": 3797,
+          "macro_f1": 0.8850287801439748,
+          "recall": {
+            "legit": 0.7414428646656135,
+            "sqli": 0.9957173447537473,
+            "privilege": 1.0,
+            "exfiltration": 0.9828326180257511,
+            "obfuscated": 0.9879759519038076
+          }
+        },
+        {
+          "fold": 2,
+          "train_rows": 7496,
+          "held_rows": 3698,
+          "macro_f1": 0.8887725939077888,
+          "recall": {
+            "legit": 0.7535135135135135,
+            "sqli": 1.0,
+            "privilege": 1.0,
+            "exfiltration": 0.9828326180257511,
+            "obfuscated": 0.984375
+          }
+        },
+        {
+          "fold": 3,
+          "train_rows": 7495,
+          "held_rows": 3699,
+          "macro_f1": 0.8826190865348436,
+          "recall": {
+            "legit": 0.7308108108108108,
+            "sqli": 0.9957081545064378,
+            "privilege": 1.0,
+            "exfiltration": 0.9957446808510638,
+            "obfuscated": 0.9955156950672646
+          }
+        }
+      ],
+      "mean_macro_f1": 0.8854734868622023,
+      "worst_class_recall": 0.741918199678514,
+      "oof_recall": {
+        "legit": 0.741918199678514,
+        "sqli": 0.9971428571428571,
+        "privilege": 1.0,
+        "exfiltration": 0.9871611982881597,
+        "obfuscated": 0.9892318736539842
+      },
+      "oof_confusion": [
+        [
+          4154,
+          0,
+          6,
+          869,
+          570
+        ],
+        [
+          4,
+          1396,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          1400,
+          0,
+          0
+        ],
+        [
+          18,
+          0,
+          0,
+          1384,
+          0
+        ],
+        [
+          15,
+          0,
+          0,
+          0,
+          1378
+        ]
+      ]
+    },
+    {
+      "id": "6024afe6eb88e835d9f59f6341ade82036297b66a3b36967b7f6f35d4a40356a",
+      "model": "logistic",
+      "view": "structure_tfidf",
+      "params": {
+        "C": 1.0,
+        "class_weight": "balanced"
+      },
+      "fit_predict_seconds": 12.688,
+      "warnings": [],
+      "folds": [
+        {
+          "fold": 1,
+          "train_rows": 7397,
+          "held_rows": 3797,
+          "macro_f1": 0.9348060078301618,
+          "recall": {
+            "legit": 0.8720379146919431,
+            "sqli": 0.9935760171306209,
+            "privilege": 1.0,
+            "exfiltration": 0.9828326180257511,
+            "obfuscated": 0.969939879759519
+          }
+        },
+        {
+          "fold": 2,
+          "train_rows": 7496,
+          "held_rows": 3698,
+          "macro_f1": 0.9403657638770765,
+          "recall": {
+            "legit": 0.8870270270270271,
+            "sqli": 1.0,
+            "privilege": 1.0,
+            "exfiltration": 0.9763948497854077,
+            "obfuscated": 0.96875
+          }
+        },
+        {
+          "fold": 3,
+          "train_rows": 7495,
+          "held_rows": 3699,
+          "macro_f1": 0.9377160850902462,
+          "recall": {
+            "legit": 0.8729729729729729,
+            "sqli": 0.9935622317596566,
+            "privilege": 1.0,
+            "exfiltration": 0.9872340425531915,
+            "obfuscated": 0.9865470852017937
+          }
+        }
+      ],
+      "mean_macro_f1": 0.9376292855991615,
+      "worst_class_recall": 0.8772995177710305,
+      "oof_recall": {
+        "legit": 0.8772995177710305,
+        "sqli": 0.9957142857142857,
+        "privilege": 1.0,
+        "exfiltration": 0.9821683309557775,
+        "obfuscated": 0.9748743718592965
+      },
+      "oof_confusion": [
+        [
+          4912,
+          0,
+          1,
+          437,
+          249
+        ],
+        [
+          5,
+          1394,
+          0,
+          1,
+          0
+        ],
+        [
+          0,
+          0,
+          1400,
+          0,
+          0
+        ],
+        [
+          25,
+          0,
+          0,
+          1377,
+          0
+        ],
+        [
+          34,
+          0,
+          0,
+          1,
+          1358
+        ]
+      ]
+    },
+    {
+      "id": "5e44d390e49c22ab24331df94c4ab801fb8556b51a8e44921221929f88a4057f",
+      "model": "logistic",
+      "view": "structure_tfidf",
+      "params": {
+        "C": 10.0,
+        "class_weight": "balanced"
+      },
+      "fit_predict_seconds": 14.672,
+      "warnings": [],
+      "folds": [
+        {
+          "fold": 1,
+          "train_rows": 7397,
+          "held_rows": 3797,
+          "macro_f1": 0.9547656907391898,
+          "recall": {
+            "legit": 0.9204844655081622,
+            "sqli": 0.9935760171306209,
+            "privilege": 1.0,
+            "exfiltration": 0.9763948497854077,
+            "obfuscated": 0.9679358717434869
+          }
+        },
+        {
+          "fold": 2,
+          "train_rows": 7496,
+          "held_rows": 3698,
+          "macro_f1": 0.9689256372227696,
+          "recall": {
+            "legit": 0.952972972972973,
+            "sqli": 1.0,
+            "privilege": 1.0,
+            "exfiltration": 0.9699570815450643,
+            "obfuscated": 0.9665178571428571
+          }
+        },
+        {
+          "fold": 3,
+          "train_rows": 7495,
+          "held_rows": 3699,
+          "macro_f1": 0.9579684137794608,
+          "recall": {
+            "legit": 0.9308108108108109,
+            "sqli": 0.9892703862660944,
+            "privilege": 1.0,
+            "exfiltration": 0.9744680851063829,
+            "obfuscated": 0.9663677130044843
+          }
+        }
+      ],
+      "mean_macro_f1": 0.9605532472471401,
+      "worst_class_recall": 0.934631184140025,
+      "oof_recall": {
+        "legit": 0.934631184140025,
+        "sqli": 0.9942857142857143,
+        "privilege": 1.0,
+        "exfiltration": 0.9736091298145506,
+        "obfuscated": 0.9669777458722182
+      },
+      "oof_confusion": [
+        [
+          5233,
+          0,
+          0,
+          237,
+          129
+        ],
+        [
+          4,
+          1392,
+          0,
+          4,
+          0
+        ],
+        [
+          0,
+          0,
+          1400,
+          0,
+          0
+        ],
+        [
+          36,
+          0,
+          0,
+          1365,
+          1
+        ],
+        [
+          45,
+          0,
+          0,
+          1,
+          1347
+        ]
+      ]
+    },
+    {
+      "id": "c81c6921f655ba2ac6319a0cbc5b82fc32179964c194afcb4a48e0929bc0dc56",
+      "model": "logistic",
+      "view": "structure_tfidf",
+      "params": {
+        "C": 100.0,
+        "class_weight": null
+      },
+      "fit_predict_seconds": 22.25,
+      "warnings": [],
+      "folds": [
+        {
+          "fold": 1,
+          "train_rows": 7397,
+          "held_rows": 3797,
+          "macro_f1": 0.9602426967818296,
+          "recall": {
+            "legit": 0.9531332280147446,
+            "sqli": 0.987152034261242,
+            "privilege": 1.0,
+            "exfiltration": 0.944206008583691,
+            "obfuscated": 0.9338677354709419
+          }
+        },
+        {
+          "fold": 2,
+          "train_rows": 7496,
+          "held_rows": 3698,
+          "macro_f1": 0.9740913137455184,
+          "recall": {
+            "legit": 0.9767567567567568,
+            "sqli": 0.9978586723768736,
+            "privilege": 1.0,
+            "exfiltration": 0.9463519313304721,
+            "obfuscated": 0.9441964285714286
+          }
+        },
+        {
+          "fold": 3,
+          "train_rows": 7495,
+          "held_rows": 3699,
+          "macro_f1": 0.9539084464974277,
+          "recall": {
+            "legit": 0.9432432432432433,
+            "sqli": 0.9978540772532188,
+            "privilege": 1.0,
+            "exfiltration": 0.9340425531914893,
+            "obfuscated": 0.9237668161434978
+          }
+        }
+      ],
+      "mean_macro_f1": 0.9627474856749253,
+      "worst_class_recall": 0.9339554917444365,
+      "oof_recall": {
+        "legit": 0.9576710126808359,
+        "sqli": 0.9942857142857143,
+        "privilege": 1.0,
+        "exfiltration": 0.9415121255349501,
+        "obfuscated": 0.9339554917444365
+      },
+      "oof_confusion": [
+        [
+          5362,
+          27,
+          0,
+          128,
+          82
+        ],
+        [
+          8,
+          1392,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          1400,
+          0,
+          0
+        ],
+        [
+          81,
+          0,
+          0,
+          1320,
+          1
+        ],
+        [
+          91,
+          0,
+          0,
+          1,
+          1301
+        ]
+      ]
+    },
+    {
+      "id": "59a2d9c3b328f059b10ba7ff435cf6a696c89f085d12528146dd1bf2a9632738",
+      "model": "logistic",
+      "view": "structure_tfidf",
+      "params": {
+        "C": 100.0,
+        "class_weight": "balanced"
+      },
+      "fit_predict_seconds": 21.359,
+      "warnings": [],
+      "folds": [
+        {
+          "fold": 1,
+          "train_rows": 7397,
+          "held_rows": 3797,
+          "macro_f1": 0.9522045776499184,
+          "recall": {
+            "legit": 0.9257503949447078,
+            "sqli": 0.987152034261242,
+            "privilege": 1.0,
+            "exfiltration": 0.9656652360515021,
+            "obfuscated": 0.9519038076152304
+          }
+        },
+        {
+          "fold": 2,
+          "train_rows": 7496,
+          "held_rows": 3698,
+          "macro_f1": 0.9706276035569961,
+          "recall": {
+            "legit": 0.9643243243243244,
+            "sqli": 0.9978586723768736,
+            "privilege": 1.0,
+            "exfiltration": 0.9592274678111588,
+            "obfuscated": 0.9508928571428571
+          }
+        },
+        {
+          "fold": 3,
+          "train_rows": 7495,
+          "held_rows": 3699,
+          "macro_f1": 0.9641955016558021,
+          "recall": {
+            "legit": 0.9513513513513514,
+            "sqli": 0.9978540772532188,
+            "privilege": 1.0,
+            "exfiltration": 0.9659574468085106,
+            "obfuscated": 0.9394618834080718
+          }
+        }
+      ],
+      "mean_macro_f1": 0.9623425609542388,
+      "worst_class_recall": 0.9469548133595285,
+      "oof_recall": {
+        "legit": 0.9469548133595285,
+        "sqli": 0.9942857142857143,
+        "privilege": 1.0,
+        "exfiltration": 0.963623395149786,
+        "obfuscated": 0.9475951184493898
+      },
+      "oof_confusion": [
+        [
+          5302,
+          27,
+          0,
+          165,
+          105
+        ],
+        [
+          8,
+          1392,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          1400,
+          0,
+          0
+        ],
+        [
+          50,
+          1,
+          0,
+          1351,
+          0
+        ],
+        [
+          72,
+          0,
+          0,
+          1,
+          1320
+        ]
+      ]
+    },
+    {
+      "id": "bad0e4c9957debc142d047cc3e1d3b46c85f56e0c6110158dd8676458a2d11f0",
+      "model": "linear_svc",
+      "view": "structure_tfidf",
+      "params": {
+        "C": 0.01,
+        "class_weight": null
+      },
+      "fit_predict_seconds": 2.985,
+      "warnings": [],
+      "folds": [
+        {
+          "fold": 1,
+          "train_rows": 7397,
+          "held_rows": 3797,
+          "macro_f1": 0.9091470683131749,
+          "recall": {
+            "legit": 0.909952606635071,
+            "sqli": 0.9785867237687366,
+            "privilege": 1.0,
+            "exfiltration": 0.7553648068669528,
+            "obfuscated": 0.9018036072144289
+          }
+        },
+        {
+          "fold": 2,
+          "train_rows": 7496,
+          "held_rows": 3698,
+          "macro_f1": 0.9171146122109224,
+          "recall": {
+            "legit": 0.9313513513513514,
+            "sqli": 0.9914346895074947,
+            "privilege": 1.0,
+            "exfiltration": 0.7467811158798283,
+            "obfuscated": 0.890625
+          }
+        },
+        {
+          "fold": 3,
+          "train_rows": 7495,
+          "held_rows": 3699,
+          "macro_f1": 0.9096782047474259,
+          "recall": {
+            "legit": 0.907027027027027,
+            "sqli": 0.9957081545064378,
+            "privilege": 1.0,
+            "exfiltration": 0.7680851063829788,
+            "obfuscated": 0.8856502242152466
+          }
+        }
+      ],
+      "mean_macro_f1": 0.9119799617571743,
+      "worst_class_recall": 0.7567760342368046,
+      "oof_recall": {
+        "legit": 0.9160564386497588,
+        "sqli": 0.9885714285714285,
+        "privilege": 1.0,
+        "exfiltration": 0.7567760342368046,
+        "obfuscated": 0.8930366116295765
+      },
+      "oof_confusion": [
+        [
+          5129,
+          0,
+          4,
+          246,
+          220
+        ],
+        [
+          12,
+          1384,
+          0,
+          0,
+          4
+        ],
+        [
+          0,
+          0,
+          1400,
+          0,
+          0
+        ],
+        [
+          340,
+          0,
+          0,
+          1061,
+          1
+        ],
+        [
+          149,
+          0,
+          0,
+          0,
+          1244
+        ]
+      ]
+    },
+    {
+      "id": "70af3fb5636f7889aae056a25705b5b7c35da83edd3138d88ec672d08325b2f6",
+      "model": "linear_svc",
+      "view": "structure_tfidf",
+      "params": {
+        "C": 0.1,
+        "class_weight": null
+      },
+      "fit_predict_seconds": 10.11,
+      "warnings": [],
+      "folds": [
+        {
+          "fold": 1,
+          "train_rows": 7397,
+          "held_rows": 3797,
+          "macro_f1": 0.9417783141721945,
+          "recall": {
+            "legit": 0.9246972090573986,
+            "sqli": 0.987152034261242,
+            "privilege": 1.0,
+            "exfiltration": 0.9141630901287554,
+            "obfuscated": 0.9298597194388778
+          }
+        },
+        {
+          "fold": 2,
+          "train_rows": 7496,
+          "held_rows": 3698,
+          "macro_f1": 0.9571985154151907,
+          "recall": {
+            "legit": 0.9681081081081081,
+            "sqli": 0.9935760171306209,
+            "privilege": 1.0,
+            "exfiltration": 0.869098712446352,
+            "obfuscated": 0.9285714285714286
+          }
+        },
+        {
+          "fold": 3,
+          "train_rows": 7495,
+          "held_rows": 3699,
+          "macro_f1": 0.9493897027430958,
+          "recall": {
+            "legit": 0.9464864864864865,
+            "sqli": 0.9978540772532188,
+            "privilege": 1.0,
+            "exfiltration": 0.874468085106383,
+            "obfuscated": 0.9349775784753364
+          }
+        }
+      ],
+      "mean_macro_f1": 0.949455510776827,
+      "worst_class_recall": 0.8858773181169758,
+      "oof_recall": {
+        "legit": 0.9462404000714413,
+        "sqli": 0.9928571428571429,
+        "privilege": 1.0,
+        "exfiltration": 0.8858773181169758,
+        "obfuscated": 0.9310839913854989
+      },
+      "oof_confusion": [
+        [
+          5298,
+          25,
+          0,
+          154,
+          122
+        ],
+        [
+          5,
+          1390,
+          0,
+          0,
+          5
+        ],
+        [
+          0,
+          0,
+          1400,
+          0,
+          0
+        ],
+        [
+          159,
+          0,
+          0,
+          1242,
+          1
+        ],
+        [
+          96,
+          0,
+          0,
+          0,
+          1297
+        ]
+      ]
+    },
+    {
+      "id": "cd85bed3912e73ad89b5c6524ba06de664f35da82826924b2f3d761ce6d1e0ae",
+      "model": "linear_svc",
+      "view": "structure_tfidf",
+      "params": {
+        "C": 1.0,
+        "class_weight": null
+      },
+      "fit_predict_seconds": 49.562,
+      "warnings": [],
+      "folds": [
+        {
+          "fold": 1,
+          "train_rows": 7397,
+          "held_rows": 3797,
+          "macro_f1": 0.9526749036631375,
+          "recall": {
+            "legit": 0.9362822538177988,
+            "sqli": 0.9828693790149893,
+            "privilege": 1.0,
+            "exfiltration": 0.9506437768240343,
+            "obfuscated": 0.9398797595190381
+          }
+        },
+        {
+          "fold": 2,
+          "train_rows": 7496,
+          "held_rows": 3698,
+          "macro_f1": 0.9719131647836143,
+          "recall": {
+            "legit": 0.9767567567567568,
+            "sqli": 0.9914346895074947,
+            "privilege": 1.0,
+            "exfiltration": 0.9334763948497854,
+            "obfuscated": 0.9464285714285714
+          }
+        },
+        {
+          "fold": 3,
+          "train_rows": 7495,
+          "held_rows": 3699,
+          "macro_f1": 0.962955350780668,
+          "recall": {
+            "legit": 0.9567567567567568,
+            "sqli": 0.9957081545064378,
+            "privilege": 1.0,
+            "exfiltration": 0.9276595744680851,
+            "obfuscated": 0.9506726457399103
+          }
+        }
+      ],
+      "mean_macro_f1": 0.9625144730758066,
+      "worst_class_recall": 0.9372325249643366,
+      "oof_recall": {
+        "legit": 0.9564207894266833,
+        "sqli": 0.99,
+        "privilege": 1.0,
+        "exfiltration": 0.9372325249643366,
+        "obfuscated": 0.9454414931801867
+      },
+      "oof_confusion": [
+        [
+          5355,
+          25,
+          0,
+          119,
+          100
+        ],
+        [
+          8,
+          1386,
+          0,
+          1,
+          5
+        ],
+        [
+          0,
+          0,
+          1400,
+          0,
+          0
+        ],
+        [
+          87,
+          0,
+          0,
+          1314,
+          1
+        ],
+        [
+          75,
+          0,
+          0,
+          1,
+          1317
+        ]
+      ]
+    },
+    {
+      "id": "1876abeb605c765a40680a97c40ae6bfc23c267958b5ddce8133a1fa5d47cfd4",
+      "model": "linear_svc",
+      "view": "structure_tfidf",
+      "params": {
+        "C": 10.0,
+        "class_weight": null
+      },
+      "fit_predict_seconds": 103.187,
+      "warnings": [],
+      "folds": [
+        {
+          "fold": 1,
+          "train_rows": 7397,
+          "held_rows": 3797,
+          "macro_f1": 0.9500934025322685,
+          "recall": {
+            "legit": 0.9368088467614534,
+            "sqli": 0.9678800856531049,
+            "privilege": 1.0,
+            "exfiltration": 0.9463519313304721,
+            "obfuscated": 0.9438877755511023
+          }
+        },
+        {
+          "fold": 2,
+          "train_rows": 7496,
+          "held_rows": 3698,
+          "macro_f1": 0.9735132738206909,
+          "recall": {
+            "legit": 0.9756756756756757,
+            "sqli": 0.9914346895074947,
+            "privilege": 1.0,
+            "exfiltration": 0.9463519313304721,
+            "obfuscated": 0.9486607142857143
+          }
+        },
+        {
+          "fold": 3,
+          "train_rows": 7495,
+          "held_rows": 3699,
+          "macro_f1": 0.9581541625406056,
+          "recall": {
+            "legit": 0.9508108108108108,
+            "sqli": 0.9957081545064378,
+            "privilege": 1.0,
+            "exfiltration": 0.9361702127659575,
+            "obfuscated": 0.9282511210762332
+          }
+        }
+      ],
+      "mean_macro_f1": 0.960586946297855,
+      "worst_class_recall": 0.9404163675520459,
+      "oof_recall": {
+        "legit": 0.9542775495624218,
+        "sqli": 0.985,
+        "privilege": 1.0,
+        "exfiltration": 0.9429386590584878,
+        "obfuscated": 0.9404163675520459
+      },
+      "oof_confusion": [
+        [
+          5343,
+          51,
+          0,
+          108,
+          97
+        ],
+        [
+          8,
+          1379,
+          0,
+          2,
+          11
+        ],
+        [
+          0,
+          0,
+          1400,
+          0,
+          0
+        ],
+        [
+          80,
+          0,
+          0,
+          1322,
+          0
+        ],
+        [
+          83,
+          0,
+          0,
+          0,
+          1310
+        ]
+      ]
+    },
+    {
+      "id": "6243e0cf68e836819b9d7bf70869081bbf0ccd7f2f1db3cd36904e8da47c9e02",
+      "model": "linear_svc",
+      "view": "structure_tfidf",
+      "params": {
+        "C": 0.01,
+        "class_weight": "balanced"
+      },
+      "fit_predict_seconds": 2.547,
+      "warnings": [],
+      "folds": [
+        {
+          "fold": 1,
+          "train_rows": 7397,
+          "held_rows": 3797,
+          "macro_f1": 0.896551211202477,
+          "recall": {
+            "legit": 0.7872564507635598,
+            "sqli": 0.9807280513918629,
+            "privilege": 1.0,
+            "exfiltration": 0.9570815450643777,
+            "obfuscated": 0.9819639278557114
+          }
+        },
+        {
+          "fold": 2,
+          "train_rows": 7496,
+          "held_rows": 3698,
+          "macro_f1": 0.9044137943981607,
+          "recall": {
+            "legit": 0.812972972972973,
+            "sqli": 0.9935760171306209,
+            "privilege": 1.0,
+            "exfiltration": 0.9420600858369099,
+            "obfuscated": 0.9709821428571429
+          }
+        },
+        {
+          "fold": 3,
+          "train_rows": 7495,
+          "held_rows": 3699,
+          "macro_f1": 0.9013015504662093,
+          "recall": {
+            "legit": 0.7983783783783783,
+            "sqli": 0.9957081545064378,
+            "privilege": 1.0,
+            "exfiltration": 0.9574468085106383,
+            "obfuscated": 0.9730941704035875
+          }
+        }
+      ],
+      "mean_macro_f1": 0.900755518688949,
+      "worst_class_recall": 0.7994284693695303,
+      "oof_recall": {
+        "legit": 0.7994284693695303,
+        "sqli": 0.99,
+        "privilege": 1.0,
+        "exfiltration": 0.9522111269614836,
+        "obfuscated": 0.9755922469490309
+      },
+      "oof_confusion": [
+        [
+          4476,
+          0,
+          4,
+          637,
+          482
+        ],
+        [
+          10,
+          1386,
+          0,
+          0,
+          4
+        ],
+        [
+          0,
+          0,
+          1400,
+          0,
+          0
+        ],
+        [
+          66,
+          0,
+          0,
+          1335,
+          1
+        ],
+        [
+          34,
+          0,
+          0,
+          0,
+          1359
+        ]
+      ]
+    },
+    {
+      "id": "2c768be79dd4c7bb30df318cad4ad8a280b6fa048ed3efdc9391d2734d55ea1f",
+      "model": "linear_svc",
+      "view": "structure_tfidf",
+      "params": {
+        "C": 0.1,
+        "class_weight": "balanced"
+      },
+      "fit_predict_seconds": 7.109,
+      "warnings": [],
+      "folds": [
+        {
+          "fold": 1,
+          "train_rows": 7397,
+          "held_rows": 3797,
+          "macro_f1": 0.9319676260112466,
+          "recall": {
+            "legit": 0.8778304370721433,
+            "sqli": 0.987152034261242,
+            "privilege": 1.0,
+            "exfiltration": 0.9678111587982833,
+            "obfuscated": 0.9619238476953907
+          }
+        },
+        {
+          "fold": 2,
+          "train_rows": 7496,
+          "held_rows": 3698,
+          "macro_f1": 0.9513472854559841,
+          "recall": {
+            "legit": 0.9237837837837838,
+            "sqli": 0.9957173447537473,
+            "privilege": 1.0,
+            "exfiltration": 0.9463519313304721,
+            "obfuscated": 0.9598214285714286
+          }
+        },
+        {
+          "fold": 3,
+          "train_rows": 7495,
+          "held_rows": 3699,
+          "macro_f1": 0.9467353086095656,
+          "recall": {
+            "legit": 0.9016216216216216,
+            "sqli": 0.9978540772532188,
+            "privilege": 1.0,
+            "exfiltration": 0.9659574468085106,
+            "obfuscated": 0.9753363228699552
+          }
+        }
+      ],
+      "mean_macro_f1": 0.9433500733589321,
+      "worst_class_recall": 0.9008751562779068,
+      "oof_recall": {
+        "legit": 0.9008751562779068,
+        "sqli": 0.9935714285714285,
+        "privilege": 1.0,
+        "exfiltration": 0.9600570613409415,
+        "obfuscated": 0.9655419956927495
+      },
+      "oof_confusion": [
+        [
+          5044,
+          25,
+          0,
+          331,
+          199
+        ],
+        [
+          4,
+          1391,
+          0,
+          0,
+          5
+        ],
+        [
+          0,
+          0,
+          1400,
+          0,
+          0
+        ],
+        [
+          55,
+          0,
+          0,
+          1346,
+          1
+        ],
+        [
+          48,
+          0,
+          0,
+          0,
+          1345
+        ]
+      ]
+    },
+    {
+      "id": "48f0d1797e19b12ea9e9d27cc916317727fc2263c10720182d44e6df6bf52584",
+      "model": "linear_svc",
+      "view": "structure_tfidf",
+      "params": {
+        "C": 1.0,
+        "class_weight": "balanced"
+      },
+      "fit_predict_seconds": 18.812,
+      "warnings": [],
+      "folds": [
+        {
+          "fold": 1,
+          "train_rows": 7397,
+          "held_rows": 3797,
+          "macro_f1": 0.9508095453590929,
+          "recall": {
+            "legit": 0.9220642443391258,
+            "sqli": 0.9850107066381156,
+            "privilege": 1.0,
+            "exfiltration": 0.9635193133047211,
+            "obfuscated": 0.9619238476953907
+          }
+        },
+        {
+          "fold": 2,
+          "train_rows": 7496,
+          "held_rows": 3698,
+          "macro_f1": 0.9709103153648375,
+          "recall": {
+            "legit": 0.967027027027027,
+            "sqli": 0.9892933618843683,
+            "privilege": 1.0,
+            "exfiltration": 0.9570815450643777,
+            "obfuscated": 0.953125
+          }
+        },
+        {
+          "fold": 3,
+          "train_rows": 7495,
+          "held_rows": 3699,
+          "macro_f1": 0.9597520003067608,
+          "recall": {
+            "legit": 0.9416216216216217,
+            "sqli": 0.9935622317596566,
+            "privilege": 1.0,
+            "exfiltration": 0.951063829787234,
+            "obfuscated": 0.9596412556053812
+          }
+        }
+      ],
+      "mean_macro_f1": 0.9604906203435637,
+      "worst_class_recall": 0.9433827469190927,
+      "oof_recall": {
+        "legit": 0.9433827469190927,
+        "sqli": 0.9892857142857143,
+        "privilege": 1.0,
+        "exfiltration": 0.9572039942938659,
+        "obfuscated": 0.9583632447954056
+      },
+      "oof_confusion": [
+        [
+          5282,
+          25,
+          0,
+          166,
+          126
+        ],
+        [
+          7,
+          1385,
+          0,
+          2,
+          6
+        ],
+        [
+          0,
+          0,
+          1400,
+          0,
+          0
+        ],
+        [
+          59,
+          0,
+          0,
+          1342,
+          1
+        ],
+        [
+          57,
+          0,
+          0,
+          1,
+          1335
+        ]
+      ]
+    },
+    {
+      "id": "35eeb462ef452ab0573a3abe61483726a020aefac6fb09af26f8bd2eef161a1b",
+      "model": "linear_svc",
+      "view": "structure_tfidf",
+      "params": {
+        "C": 10.0,
+        "class_weight": "balanced"
+      },
+      "fit_predict_seconds": 39.0,
+      "warnings": [],
+      "folds": [
+        {
+          "fold": 1,
+          "train_rows": 7397,
+          "held_rows": 3797,
+          "macro_f1": 0.9529699174873001,
+          "recall": {
+            "legit": 0.933649289099526,
+            "sqli": 0.9678800856531049,
+            "privilege": 1.0,
+            "exfiltration": 0.9656652360515021,
+            "obfuscated": 0.9559118236472945
+          }
+        },
+        {
+          "fold": 2,
+          "train_rows": 7496,
+          "held_rows": 3698,
+          "macro_f1": 0.9736384649979495,
+          "recall": {
+            "legit": 0.9718918918918918,
+            "sqli": 0.9914346895074947,
+            "privilege": 1.0,
+            "exfiltration": 0.9570815450643777,
+            "obfuscated": 0.953125
+          }
+        },
+        {
+          "fold": 3,
+          "train_rows": 7495,
+          "held_rows": 3699,
+          "macro_f1": 0.9579395743840899,
+          "recall": {
+            "legit": 0.9416216216216217,
+            "sqli": 0.9935622317596566,
+            "privilege": 1.0,
+            "exfiltration": 0.9553191489361702,
+            "obfuscated": 0.9439461883408071
+          }
+        }
+      ],
+      "mean_macro_f1": 0.9615159856231132,
+      "worst_class_recall": 0.9489194499017681,
+      "oof_recall": {
+        "legit": 0.9489194499017681,
+        "sqli": 0.9842857142857143,
+        "privilege": 1.0,
+        "exfiltration": 0.9593437945791726,
+        "obfuscated": 0.9511844938980617
+      },
+      "oof_confusion": [
+        [
+          5313,
+          51,
+          0,
+          124,
+          111
+        ],
+        [
+          10,
+          1378,
+          0,
+          3,
+          9
+        ],
+        [
+          0,
+          0,
+          1400,
+          0,
+          0
+        ],
+        [
+          57,
+          0,
+          0,
+          1345,
+          0
+        ],
+        [
+          68,
+          0,
+          0,
+          0,
+          1325
+        ]
+      ]
+    },
+    {
+      "id": "32891edf8e1a8a3c804c1dca47114b44d8b47baffc0eaf1041505a304a30e6c7",
+      "model": "linear_svc",
+      "view": "structure_tfidf",
+      "params": {
+        "C": 100.0,
+        "class_weight": "balanced"
+      },
+      "fit_predict_seconds": 62.969,
+      "warnings": [],
+      "folds": [
+        {
+          "fold": 1,
+          "train_rows": 7397,
+          "held_rows": 3797,
+          "macro_f1": 0.9447109127011387,
+          "recall": {
+            "legit": 0.9362822538177988,
+            "sqli": 0.9357601713062098,
+            "privilege": 1.0,
+            "exfiltration": 0.9506437768240343,
+            "obfuscated": 0.9438877755511023
+          }
+        },
+        {
+          "fold": 2,
+          "train_rows": 7496,
+          "held_rows": 3698,
+          "macro_f1": 0.9713567510175729,
+          "recall": {
+            "legit": 0.9724324324324324,
+            "sqli": 0.987152034261242,
+            "privilege": 1.0,
+            "exfiltration": 0.9463519313304721,
+            "obfuscated": 0.9508928571428571
+          }
+        },
+        {
+          "fold": 3,
+          "train_rows": 7495,
+          "held_rows": 3699,
+          "macro_f1": 0.9548932416704796,
+          "recall": {
+            "legit": 0.9464864864864865,
+            "sqli": 0.9935622317596566,
+            "privilege": 1.0,
+            "exfiltration": 0.9319148936170213,
+            "obfuscated": 0.9260089686098655
+          }
+        }
+      ],
+      "mean_macro_f1": 0.9569869684630637,
+      "worst_class_recall": 0.9404163675520459,
+      "oof_recall": {
+        "legit": 0.951598499732095,
+        "sqli": 0.9721428571428572,
+        "privilege": 1.0,
+        "exfiltration": 0.9429386590584878,
+        "obfuscated": 0.9404163675520459
+      },
+      "oof_confusion": [
+        [
+          5328,
+          52,
+          1,
+          113,
+          105
+        ],
+        [
+          10,
+          1361,
+          0,
+          3,
+          26
+        ],
+        [
+          0,
+          0,
+          1400,
+          0,
+          0
+        ],
+        [
+          80,
+          0,
+          0,
+          1322,
+          0
+        ],
+        [
+          83,
+          0,
+          0,
+          0,
+          1310
+        ]
+      ]
+    },
+    {
+      "id": "250344dd4a0b59e012577be9f2b11807c7ec5012b25c720123e4b8c47d88b7b1",
+      "model": "random_forest",
+      "view": "structure_tfidf",
+      "params": {
+        "max_depth": 12,
+        "min_samples_leaf": 1,
+        "class_weight": null
+      },
+      "fit_predict_seconds": 8.5,
+      "warnings": [],
+      "folds": [
+        {
+          "fold": 1,
+          "train_rows": 7397,
+          "held_rows": 3797,
+          "macro_f1": 0.9294743959616613,
+          "recall": {
+            "legit": 0.932596103212217,
+            "sqli": 0.9764453961456103,
+            "privilege": 1.0,
+            "exfiltration": 0.8390557939914163,
+            "obfuscated": 0.8917835671342685
+          }
+        },
+        {
+          "fold": 2,
+          "train_rows": 7496,
+          "held_rows": 3698,
+          "macro_f1": 0.9485299185301038,
+          "recall": {
+            "legit": 0.9718918918918918,
+            "sqli": 0.9764453961456103,
+            "privilege": 1.0,
+            "exfiltration": 0.8540772532188842,
+            "obfuscated": 0.8816964285714286
+          }
+        },
+        {
+          "fold": 3,
+          "train_rows": 7495,
+          "held_rows": 3699,
+          "macro_f1": 0.9475286361416515,
+          "recall": {
+            "legit": 0.9637837837837838,
+            "sqli": 0.9892703862660944,
+            "privilege": 1.0,
+            "exfiltration": 0.8553191489361702,
+            "obfuscated": 0.8901345291479821
+          }
+        }
+      ],
+      "mean_macro_f1": 0.9418443168778055,
+      "worst_class_recall": 0.8495007132667618,
+      "oof_recall": {
+        "legit": 0.955884979460618,
+        "sqli": 0.9807142857142858,
+        "privilege": 1.0,
+        "exfiltration": 0.8495007132667618,
+        "obfuscated": 0.8880114860014358
+      },
+      "oof_confusion": [
+        [
+          5352,
+          51,
+          11,
+          45,
+          140
+        ],
+        [
+          27,
+          1373,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          1400,
+          0,
+          0
+        ],
+        [
+          211,
+          0,
+          0,
+          1191,
+          0
+        ],
+        [
+          156,
+          0,
+          0,
+          0,
+          1237
+        ]
+      ]
+    },
+    {
+      "id": "9eefa8f10fd841151d81be1c5cdb718411a1a7071ef48e4e980d6265897f702d",
+      "model": "random_forest",
+      "view": "structure_tfidf",
+      "params": {
+        "max_depth": 12,
+        "min_samples_leaf": 5,
+        "class_weight": null
+      },
+      "fit_predict_seconds": 9.563,
+      "warnings": [],
+      "folds": [
+        {
+          "fold": 1,
+          "train_rows": 7397,
+          "held_rows": 3797,
+          "macro_f1": 0.9479750505010486,
+          "recall": {
+            "legit": 0.9699842022116903,
+            "sqli": 0.974304068522484,
+            "privilege": 1.0,
+            "exfiltration": 0.851931330472103,
+            "obfuscated": 0.8857715430861723
+          }
+        },
+        {
+          "fold": 2,
+          "train_rows": 7496,
+          "held_rows": 3698,
+          "macro_f1": 0.9459073218632256,
+          "recall": {
+            "legit": 0.9713513513513513,
+            "sqli": 0.974304068522484,
+            "privilege": 1.0,
+            "exfiltration": 0.8390557939914163,
+            "obfuscated": 0.8816964285714286
+          }
+        },
+        {
+          "fold": 3,
+          "train_rows": 7495,
+          "held_rows": 3699,
+          "macro_f1": 0.9365904688404253,
+          "recall": {
+            "legit": 0.9578378378378378,
+            "sqli": 0.9849785407725322,
+            "privilege": 1.0,
+            "exfiltration": 0.825531914893617,
+            "obfuscated": 0.8654708520179372
+          }
+        }
+      ],
+      "mean_macro_f1": 0.9434909470682332,
+      "worst_class_recall": 0.8388017118402282,
+      "oof_recall": {
+        "legit": 0.9664225754599035,
+        "sqli": 0.9778571428571429,
+        "privilege": 1.0,
+        "exfiltration": 0.8388017118402282,
+        "obfuscated": 0.8779612347451543
+      },
+      "oof_confusion": [
+        [
+          5411,
+          0,
+          19,
+          40,
+          129
+        ],
+        [
+          31,
+          1369,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          1400,
+          0,
+          0
+        ],
+        [
+          226,
+          0,
+          0,
+          1176,
+          0
+        ],
+        [
+          170,
+          0,
+          0,
+          0,
+          1223
+        ]
+      ]
+    },
+    {
+      "id": "b3edce1ff8d5dbfb7ea32c1c8dc69060d6584f4d9b273148914c67f46ee37607",
+      "model": "random_forest",
+      "view": "structure_tfidf",
+      "params": {
+        "max_depth": null,
+        "min_samples_leaf": 1,
+        "class_weight": null
+      },
+      "fit_predict_seconds": 18.047,
+      "warnings": [],
+      "folds": [
+        {
+          "fold": 1,
+          "train_rows": 7397,
+          "held_rows": 3797,
+          "macro_f1": 0.9544767196340651,
+          "recall": {
+            "legit": 0.9362822538177988,
+            "sqli": 0.9957173447537473,
+            "privilege": 1.0,
+            "exfiltration": 0.9613733905579399,
+            "obfuscated": 0.9278557114228457
+          }
+        },
+        {
+          "fold": 2,
+          "train_rows": 7496,
+          "held_rows": 3698,
+          "macro_f1": 0.9705918237576613,
+          "recall": {
+            "legit": 0.9745945945945946,
+            "sqli": 1.0,
+            "privilege": 1.0,
+            "exfiltration": 0.9356223175965666,
+            "obfuscated": 0.9330357142857143
+          }
+        },
+        {
+          "fold": 3,
+          "train_rows": 7495,
+          "held_rows": 3699,
+          "macro_f1": 0.9702675941527608,
+          "recall": {
+            "legit": 0.9664864864864865,
+            "sqli": 0.9978540772532188,
+            "privilege": 1.0,
+            "exfiltration": 0.9382978723404255,
+            "obfuscated": 0.9596412556053812
+          }
+        }
+      ],
+      "mean_macro_f1": 0.9651120458481625,
+      "worst_class_recall": 0.9396984924623115,
+      "oof_recall": {
+        "legit": 0.9589212359349883,
+        "sqli": 0.9978571428571429,
+        "privilege": 1.0,
+        "exfiltration": 0.9450784593437945,
+        "obfuscated": 0.9396984924623115
+      },
+      "oof_confusion": [
+        [
+          5369,
+          51,
+          6,
+          70,
+          103
+        ],
+        [
+          3,
+          1397,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          1400,
+          0,
+          0
+        ],
+        [
+          77,
+          0,
+          0,
+          1325,
+          0
+        ],
+        [
+          84,
+          0,
+          0,
+          0,
+          1309
+        ]
+      ]
+    },
+    {
+      "id": "fb379b69b21c50a0998bf02cbff8498165b8d0b678173eb013b92d8e09b4513b",
+      "model": "random_forest",
+      "view": "structure_tfidf",
+      "params": {
+        "max_depth": null,
+        "min_samples_leaf": 5,
+        "class_weight": null
+      },
+      "fit_predict_seconds": 11.141,
+      "warnings": [],
+      "folds": [
+        {
+          "fold": 1,
+          "train_rows": 7397,
+          "held_rows": 3797,
+          "macro_f1": 0.9440864294092149,
+          "recall": {
+            "legit": 0.9341758820431806,
+            "sqli": 0.9764453961456103,
+            "privilege": 1.0,
+            "exfiltration": 0.9356223175965666,
+            "obfuscated": 0.8977955911823647
+          }
+        },
+        {
+          "fold": 2,
+          "train_rows": 7496,
+          "held_rows": 3698,
+          "macro_f1": 0.9620113678744773,
+          "recall": {
+            "legit": 0.9718918918918918,
+            "sqli": 0.9785867237687366,
+            "privilege": 1.0,
+            "exfiltration": 0.9120171673819742,
+            "obfuscated": 0.921875
+          }
+        },
+        {
+          "fold": 3,
+          "train_rows": 7495,
+          "held_rows": 3699,
+          "macro_f1": 0.9578523013182367,
+          "recall": {
+            "legit": 0.9572972972972973,
+            "sqli": 0.9935622317596566,
+            "privilege": 1.0,
+            "exfiltration": 0.9085106382978724,
+            "obfuscated": 0.9327354260089686
+          }
+        }
+      ],
+      "mean_macro_f1": 0.9546500328673098,
+      "worst_class_recall": 0.9167264895908112,
+      "oof_recall": {
+        "legit": 0.9542775495624218,
+        "sqli": 0.9828571428571429,
+        "privilege": 1.0,
+        "exfiltration": 0.9186875891583453,
+        "obfuscated": 0.9167264895908112
+      },
+      "oof_confusion": [
+        [
+          5343,
+          25,
+          14,
+          81,
+          136
+        ],
+        [
+          24,
+          1376,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          1400,
+          0,
+          0
+        ],
+        [
+          114,
+          0,
+          0,
+          1288,
+          0
+        ],
+        [
+          116,
+          0,
+          0,
+          0,
+          1277
+        ]
+      ]
+    },
+    {
+      "id": "f39188839d33648cfae22d2976de1ece326070a8ecdf6f065e2452f9850b6499",
+      "model": "random_forest",
+      "view": "structure_tfidf",
+      "params": {
+        "max_depth": 12,
+        "min_samples_leaf": 1,
+        "class_weight": "balanced"
+      },
+      "fit_predict_seconds": 10.219,
+      "warnings": [],
+      "folds": [
+        {
+          "fold": 1,
+          "train_rows": 7397,
+          "held_rows": 3797,
+          "macro_f1": 0.8569228021944808,
+          "recall": {
+            "legit": 0.6835176408636124,
+            "sqli": 0.9935760171306209,
+            "privilege": 1.0,
+            "exfiltration": 0.9978540772532188,
+            "obfuscated": 0.9799599198396793
+          }
+        },
+        {
+          "fold": 2,
+          "train_rows": 7496,
+          "held_rows": 3698,
+          "macro_f1": 0.8745189858420443,
+          "recall": {
+            "legit": 0.7183783783783784,
+            "sqli": 1.0,
+            "privilege": 1.0,
+            "exfiltration": 1.0,
+            "obfuscated": 0.9933035714285714
+          }
+        },
+        {
+          "fold": 3,
+          "train_rows": 7495,
+          "held_rows": 3699,
+          "macro_f1": 0.8763288004334928,
+          "recall": {
+            "legit": 0.7156756756756757,
+            "sqli": 0.9978540772532188,
+            "privilege": 1.0,
+            "exfiltration": 1.0,
+            "obfuscated": 0.9932735426008968
+          }
+        }
+      ],
+      "mean_macro_f1": 0.8692568628233394,
+      "worst_class_recall": 0.7056617253080907,
+      "oof_recall": {
+        "legit": 0.7056617253080907,
+        "sqli": 0.9971428571428571,
+        "privilege": 1.0,
+        "exfiltration": 0.9992867332382311,
+        "obfuscated": 0.9885139985642498
+      },
+      "oof_confusion": [
+        [
+          3951,
+          113,
+          26,
+          784,
+          725
+        ],
+        [
+          4,
+          1396,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          1400,
+          0,
+          0
+        ],
+        [
+          1,
+          0,
+          0,
+          1401,
+          0
+        ],
+        [
+          16,
+          0,
+          0,
+          0,
+          1377
+        ]
+      ]
+    },
+    {
+      "id": "c16e98be6bd6e999c02a4cfa4d2c0627ea63f4f53df8cac72604eb15e2d33891",
+      "model": "random_forest",
+      "view": "structure_tfidf",
+      "params": {
+        "max_depth": 12,
+        "min_samples_leaf": 5,
+        "class_weight": "balanced"
+      },
+      "fit_predict_seconds": 7.969,
+      "warnings": [],
+      "folds": [
+        {
+          "fold": 1,
+          "train_rows": 7397,
+          "held_rows": 3797,
+          "macro_f1": 0.8395084779997262,
+          "recall": {
+            "legit": 0.6398104265402843,
+            "sqli": 0.9892933618843683,
+            "privilege": 1.0,
+            "exfiltration": 1.0,
+            "obfuscated": 0.9799599198396793
+          }
+        },
+        {
+          "fold": 2,
+          "train_rows": 7496,
+          "held_rows": 3698,
+          "macro_f1": 0.8604877418275194,
+          "recall": {
+            "legit": 0.6902702702702703,
+            "sqli": 0.9785867237687366,
+            "privilege": 1.0,
+            "exfiltration": 0.9978540772532188,
+            "obfuscated": 0.9933035714285714
+          }
+        },
+        {
+          "fold": 3,
+          "train_rows": 7495,
+          "held_rows": 3699,
+          "macro_f1": 0.8600781401787618,
+          "recall": {
+            "legit": 0.6762162162162162,
+            "sqli": 0.9978540772532188,
+            "privilege": 1.0,
+            "exfiltration": 1.0,
+            "obfuscated": 0.9932735426008968
+          }
+        }
+      ],
+      "mean_macro_f1": 0.8533581200020025,
+      "worst_class_recall": 0.6685122343275585,
+      "oof_recall": {
+        "legit": 0.6685122343275585,
+        "sqli": 0.9885714285714285,
+        "privilege": 1.0,
+        "exfiltration": 0.9992867332382311,
+        "obfuscated": 0.9885139985642498
+      },
+      "oof_confusion": [
+        [
+          3743,
+          113,
+          53,
+          901,
+          789
+        ],
+        [
+          16,
+          1384,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          1400,
+          0,
+          0
+        ],
+        [
+          1,
+          0,
+          0,
+          1401,
+          0
+        ],
+        [
+          16,
+          0,
+          0,
+          0,
+          1377
+        ]
+      ]
+    },
+    {
+      "id": "f72cd1d0671b0cf06f396f78597deef7d35f6cf96df4e3c1ab9aeded44f438a2",
+      "model": "random_forest",
+      "view": "structure_tfidf",
+      "params": {
+        "max_depth": null,
+        "min_samples_leaf": 1,
+        "class_weight": "balanced"
+      },
+      "fit_predict_seconds": 21.25,
+      "warnings": [],
+      "folds": [
+        {
+          "fold": 1,
+          "train_rows": 7397,
+          "held_rows": 3797,
+          "macro_f1": 0.9469676521520517,
+          "recall": {
+            "legit": 0.923117430226435,
+            "sqli": 0.9935760171306209,
+            "privilege": 1.0,
+            "exfiltration": 0.9527896995708155,
+            "obfuscated": 0.9278557114228457
+          }
+        },
+        {
+          "fold": 2,
+          "train_rows": 7496,
+          "held_rows": 3698,
+          "macro_f1": 0.9616487068114437,
+          "recall": {
+            "legit": 0.9567567567567568,
+            "sqli": 1.0,
+            "privilege": 1.0,
+            "exfiltration": 0.9399141630901288,
+            "obfuscated": 0.9263392857142857
+          }
+        },
+        {
+          "fold": 3,
+          "train_rows": 7495,
+          "held_rows": 3699,
+          "macro_f1": 0.967102950581908,
+          "recall": {
+            "legit": 0.9648648648648649,
+            "sqli": 0.9978540772532188,
+            "privilege": 1.0,
+            "exfiltration": 0.951063829787234,
+            "obfuscated": 0.9282511210762332
+          }
+        }
+      ],
+      "mean_macro_f1": 0.9585731031818011,
+      "worst_class_recall": 0.927494615936827,
+      "oof_recall": {
+        "legit": 0.9480264332916593,
+        "sqli": 0.9971428571428571,
+        "privilege": 1.0,
+        "exfiltration": 0.9479315263908702,
+        "obfuscated": 0.927494615936827
+      },
+      "oof_confusion": [
+        [
+          5308,
+          113,
+          7,
+          71,
+          100
+        ],
+        [
+          4,
+          1396,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          1400,
+          0,
+          0
+        ],
+        [
+          73,
+          0,
+          0,
+          1329,
+          0
+        ],
+        [
+          101,
+          0,
+          0,
+          0,
+          1292
+        ]
+      ]
+    },
+    {
+      "id": "70207d41877184b33864bdcc8f002837ce12f6ba55b5b499afcfe6bea024fd4a",
+      "model": "random_forest",
+      "view": "structure_tfidf",
+      "params": {
+        "max_depth": null,
+        "min_samples_leaf": 5,
+        "class_weight": "balanced"
+      },
+      "fit_predict_seconds": 12.562,
+      "warnings": [],
+      "folds": [
+        {
+          "fold": 1,
+          "train_rows": 7397,
+          "held_rows": 3797,
+          "macro_f1": 0.8903647971956772,
+          "recall": {
+            "legit": 0.7725118483412322,
+            "sqli": 0.9914346895074947,
+            "privilege": 1.0,
+            "exfiltration": 0.9892703862660944,
+            "obfuscated": 0.9679358717434869
+          }
+        },
+        {
+          "fold": 2,
+          "train_rows": 7496,
+          "held_rows": 3698,
+          "macro_f1": 0.927409667091041,
+          "recall": {
+            "legit": 0.8567567567567568,
+            "sqli": 0.9785867237687366,
+            "privilege": 1.0,
+            "exfiltration": 0.9914163090128756,
+            "obfuscated": 0.9888392857142857
+          }
+        },
+        {
+          "fold": 3,
+          "train_rows": 7495,
+          "held_rows": 3699,
+          "macro_f1": 0.9238254206392668,
+          "recall": {
+            "legit": 0.8416216216216216,
+            "sqli": 0.9978540772532188,
+            "privilege": 1.0,
+            "exfiltration": 0.9914893617021276,
+            "obfuscated": 0.9820627802690582
+          }
+        }
+      ],
+      "mean_macro_f1": 0.9138666283086616,
+      "worst_class_recall": 0.8231827111984283,
+      "oof_recall": {
+        "legit": 0.8231827111984283,
+        "sqli": 0.9892857142857143,
+        "privilege": 1.0,
+        "exfiltration": 0.9907275320970043,
+        "obfuscated": 0.9791816223977028
+      },
+      "oof_confusion": [
+        [
+          4609,
+          102,
+          24,
+          414,
+          450
+        ],
+        [
+          15,
+          1385,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          1400,
+          0,
+          0
+        ],
+        [
+          13,
+          0,
+          0,
+          1389,
+          0
+        ],
+        [
+          29,
+          0,
+          0,
+          0,
+          1364
+        ]
+      ]
+    }
+  ],
+  "folds": [
+    3797,
+    3698,
+    3699
+  ],
+  "best_by_view": [
+    {
+      "id": "af2a1fdfb52418df9dc7565a19c5fd33339d4e4d253c0de14292b4273c6dd648",
+      "model": "logistic",
+      "view": "structure",
+      "params": {
+        "C": 100.0,
+        "class_weight": null
+      },
+      "fit_predict_seconds": 9.063,
+      "warnings": [],
+      "folds": [
+        {
+          "fold": 1,
+          "train_rows": 7397,
+          "held_rows": 3797,
+          "macro_f1": 0.8849560405305221,
+          "recall": {
+            "legit": 0.8941548183254344,
+            "sqli": 0.9892933618843683,
+            "privilege": 1.0,
+            "exfiltration": 0.6952789699570815,
+            "obfuscated": 0.8276553106212425
+          }
+        },
+        {
+          "fold": 2,
+          "train_rows": 7496,
+          "held_rows": 3698,
+          "macro_f1": 0.87144161878033,
+          "recall": {
+            "legit": 0.8735135135135135,
+            "sqli": 0.9978586723768736,
+            "privilege": 1.0,
+            "exfiltration": 0.7081545064377682,
+            "obfuscated": 0.7767857142857143
+          }
+        },
+        {
+          "fold": 3,
+          "train_rows": 7495,
+          "held_rows": 3699,
+          "macro_f1": 0.8552857442402383,
+          "recall": {
+            "legit": 0.8443243243243244,
+            "sqli": 0.9957081545064378,
+            "privilege": 1.0,
+            "exfiltration": 0.7191489361702128,
+            "obfuscated": 0.7488789237668162
+          }
+        }
+      ],
+      "mean_macro_f1": 0.8705611345170302,
+      "worst_class_recall": 0.7075606276747504,
+      "oof_recall": {
+        "legit": 0.8708697981782462,
+        "sqli": 0.9942857142857143,
+        "privilege": 1.0,
+        "exfiltration": 0.7075606276747504,
+        "obfuscated": 0.7860732232591529
+      },
+      "oof_confusion": [
+        [
+          4876,
+          27,
+          0,
+          355,
+          341
+        ],
+        [
+          7,
+          1392,
+          0,
+          1,
+          0
+        ],
+        [
+          0,
+          0,
+          1400,
+          0,
+          0
+        ],
+        [
+          409,
+          1,
+          0,
+          992,
+          0
+        ],
+        [
+          298,
+          0,
+          0,
+          0,
+          1095
+        ]
+      ]
+    },
+    {
+      "id": "5309ad040242f651219542f2a30a9d3a63d02ac712393608ca32a3383e6f2631",
+      "model": "linear_svc",
+      "view": "structure",
+      "params": {
+        "C": 100.0,
+        "class_weight": "balanced"
+      },
+      "fit_predict_seconds": 6.016,
+      "warnings": [],
+      "folds": [
+        {
+          "fold": 1,
+          "train_rows": 7397,
+          "held_rows": 3797,
+          "macro_f1": 0.8654588578310698,
+          "recall": {
+            "legit": 0.7367035281727224,
+            "sqli": 0.9850107066381156,
+            "privilege": 1.0,
+            "exfiltration": 0.9141630901287554,
+            "obfuscated": 0.9418837675350702
+          }
+        },
+        {
+          "fold": 2,
+          "train_rows": 7496,
+          "held_rows": 3698,
+          "macro_f1": 0.8665977331630209,
+          "recall": {
+            "legit": 0.7329729729729729,
+            "sqli": 1.0,
+            "privilege": 1.0,
+            "exfiltration": 0.9356223175965666,
+            "obfuscated": 0.9084821428571429
+          }
+        },
+        {
+          "fold": 3,
+          "train_rows": 7495,
+          "held_rows": 3699,
+          "macro_f1": 0.8634498919434958,
+          "recall": {
+            "legit": 0.7448648648648649,
+            "sqli": 0.9957081545064378,
+            "privilege": 1.0,
+            "exfiltration": 0.9234042553191489,
+            "obfuscated": 0.8699551569506726
+          }
+        }
+      ],
+      "mean_macro_f1": 0.8651688276458621,
+      "worst_class_recall": 0.7381675299160564,
+      "oof_recall": {
+        "legit": 0.7381675299160564,
+        "sqli": 0.9935714285714285,
+        "privilege": 1.0,
+        "exfiltration": 0.9243937232524965,
+        "obfuscated": 0.9081119885139985
+      },
+      "oof_confusion": [
+        [
+          4133,
+          25,
+          0,
+          900,
+          541
+        ],
+        [
+          0,
+          1391,
+          0,
+          4,
+          5
+        ],
+        [
+          0,
+          0,
+          1400,
+          0,
+          0
+        ],
+        [
+          105,
+          0,
+          0,
+          1296,
+          1
+        ],
+        [
+          128,
+          0,
+          0,
+          0,
+          1265
+        ]
+      ]
+    },
+    {
+      "id": "3504dce2d9a01ab1161b3970dcad8434d773bbd02facbad8fc57f6ab09931c45",
+      "model": "random_forest",
+      "view": "structure",
+      "params": {
+        "max_depth": null,
+        "min_samples_leaf": 1,
+        "class_weight": null
+      },
+      "fit_predict_seconds": 11.969,
+      "warnings": [],
+      "folds": [
+        {
+          "fold": 1,
+          "train_rows": 7397,
+          "held_rows": 3797,
+          "macro_f1": 0.9135171943440072,
+          "recall": {
+            "legit": 0.9031068983675619,
+            "sqli": 0.9935760171306209,
+            "privilege": 1.0,
+            "exfiltration": 0.8004291845493562,
+            "obfuscated": 0.9018036072144289
+          }
+        },
+        {
+          "fold": 2,
+          "train_rows": 7496,
+          "held_rows": 3698,
+          "macro_f1": 0.9281437159464175,
+          "recall": {
+            "legit": 0.9351351351351351,
+            "sqli": 1.0,
+            "privilege": 1.0,
+            "exfiltration": 0.8133047210300429,
+            "obfuscated": 0.8816964285714286
+          }
+        },
+        {
+          "fold": 3,
+          "train_rows": 7495,
+          "held_rows": 3699,
+          "macro_f1": 0.9339182953710837,
+          "recall": {
+            "legit": 0.9427027027027027,
+            "sqli": 1.0,
+            "privilege": 1.0,
+            "exfiltration": 0.8489361702127659,
+            "obfuscated": 0.8565022421524664
+          }
+        }
+      ],
+      "mean_macro_f1": 0.9251930685538362,
+      "worst_class_recall": 0.8209700427960057,
+      "oof_recall": {
+        "legit": 0.9267726379710662,
+        "sqli": 0.9978571428571429,
+        "privilege": 1.0,
+        "exfiltration": 0.8209700427960057,
+        "obfuscated": 0.8808327351040919
+      },
+      "oof_confusion": [
+        [
+          5189,
+          77,
+          0,
+          190,
+          143
+        ],
+        [
+          3,
+          1397,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          1400,
+          0,
+          0
+        ],
+        [
+          251,
+          0,
+          0,
+          1151,
+          0
+        ],
+        [
+          166,
+          0,
+          0,
+          0,
+          1227
+        ]
+      ]
+    },
+    {
+      "id": "7510e777b00477917c1a6f0048967b9fd9a4df92b0e4f3b14683fd470a961e1c",
+      "model": "logistic",
+      "view": "structure_tfidf",
+      "params": {
+        "C": 10.0,
+        "class_weight": null
+      },
+      "fit_predict_seconds": 16.0,
+      "warnings": [],
+      "folds": [
+        {
+          "fold": 1,
+          "train_rows": 7397,
+          "held_rows": 3797,
+          "macro_f1": 0.9684990453005422,
+          "recall": {
+            "legit": 0.9631384939441812,
+            "sqli": 0.9935760171306209,
+            "privilege": 1.0,
+            "exfiltration": 0.9527896995708155,
+            "obfuscated": 0.9458917835671342
+          }
+        },
+        {
+          "fold": 2,
+          "train_rows": 7496,
+          "held_rows": 3698,
+          "macro_f1": 0.9743583058026839,
+          "recall": {
+            "legit": 0.9772972972972973,
+            "sqli": 1.0,
+            "privilege": 1.0,
+            "exfiltration": 0.944206008583691,
+            "obfuscated": 0.9441964285714286
+          }
+        },
+        {
+          "fold": 3,
+          "train_rows": 7495,
+          "held_rows": 3699,
+          "macro_f1": 0.9622198080193431,
+          "recall": {
+            "legit": 0.961081081081081,
+            "sqli": 0.9935622317596566,
+            "privilege": 1.0,
+            "exfiltration": 0.9191489361702128,
+            "obfuscated": 0.9417040358744395
+          }
+        }
+      ],
+      "mean_macro_f1": 0.9683590530408565,
+      "worst_class_recall": 0.9386590584878745,
+      "oof_recall": {
+        "legit": 0.9671369887479907,
+        "sqli": 0.9957142857142857,
+        "privilege": 1.0,
+        "exfiltration": 0.9386590584878745,
+        "obfuscated": 0.9440057430007178
+      },
+      "oof_confusion": [
+        [
+          5415,
+          0,
+          0,
+          109,
+          75
+        ],
+        [
+          4,
+          1394,
+          0,
+          2,
+          0
+        ],
+        [
+          0,
+          0,
+          1400,
+          0,
+          0
+        ],
+        [
+          85,
+          0,
+          0,
+          1316,
+          1
+        ],
+        [
+          77,
+          0,
+          0,
+          1,
+          1315
+        ]
+      ]
+    },
+    {
+      "id": "cd85bed3912e73ad89b5c6524ba06de664f35da82826924b2f3d761ce6d1e0ae",
+      "model": "linear_svc",
+      "view": "structure_tfidf",
+      "params": {
+        "C": 1.0,
+        "class_weight": null
+      },
+      "fit_predict_seconds": 49.562,
+      "warnings": [],
+      "folds": [
+        {
+          "fold": 1,
+          "train_rows": 7397,
+          "held_rows": 3797,
+          "macro_f1": 0.9526749036631375,
+          "recall": {
+            "legit": 0.9362822538177988,
+            "sqli": 0.9828693790149893,
+            "privilege": 1.0,
+            "exfiltration": 0.9506437768240343,
+            "obfuscated": 0.9398797595190381
+          }
+        },
+        {
+          "fold": 2,
+          "train_rows": 7496,
+          "held_rows": 3698,
+          "macro_f1": 0.9719131647836143,
+          "recall": {
+            "legit": 0.9767567567567568,
+            "sqli": 0.9914346895074947,
+            "privilege": 1.0,
+            "exfiltration": 0.9334763948497854,
+            "obfuscated": 0.9464285714285714
+          }
+        },
+        {
+          "fold": 3,
+          "train_rows": 7495,
+          "held_rows": 3699,
+          "macro_f1": 0.962955350780668,
+          "recall": {
+            "legit": 0.9567567567567568,
+            "sqli": 0.9957081545064378,
+            "privilege": 1.0,
+            "exfiltration": 0.9276595744680851,
+            "obfuscated": 0.9506726457399103
+          }
+        }
+      ],
+      "mean_macro_f1": 0.9625144730758066,
+      "worst_class_recall": 0.9372325249643366,
+      "oof_recall": {
+        "legit": 0.9564207894266833,
+        "sqli": 0.99,
+        "privilege": 1.0,
+        "exfiltration": 0.9372325249643366,
+        "obfuscated": 0.9454414931801867
+      },
+      "oof_confusion": [
+        [
+          5355,
+          25,
+          0,
+          119,
+          100
+        ],
+        [
+          8,
+          1386,
+          0,
+          1,
+          5
+        ],
+        [
+          0,
+          0,
+          1400,
+          0,
+          0
+        ],
+        [
+          87,
+          0,
+          0,
+          1314,
+          1
+        ],
+        [
+          75,
+          0,
+          0,
+          1,
+          1317
+        ]
+      ]
+    },
+    {
+      "id": "b3edce1ff8d5dbfb7ea32c1c8dc69060d6584f4d9b273148914c67f46ee37607",
+      "model": "random_forest",
+      "view": "structure_tfidf",
+      "params": {
+        "max_depth": null,
+        "min_samples_leaf": 1,
+        "class_weight": null
+      },
+      "fit_predict_seconds": 18.047,
+      "warnings": [],
+      "folds": [
+        {
+          "fold": 1,
+          "train_rows": 7397,
+          "held_rows": 3797,
+          "macro_f1": 0.9544767196340651,
+          "recall": {
+            "legit": 0.9362822538177988,
+            "sqli": 0.9957173447537473,
+            "privilege": 1.0,
+            "exfiltration": 0.9613733905579399,
+            "obfuscated": 0.9278557114228457
+          }
+        },
+        {
+          "fold": 2,
+          "train_rows": 7496,
+          "held_rows": 3698,
+          "macro_f1": 0.9705918237576613,
+          "recall": {
+            "legit": 0.9745945945945946,
+            "sqli": 1.0,
+            "privilege": 1.0,
+            "exfiltration": 0.9356223175965666,
+            "obfuscated": 0.9330357142857143
+          }
+        },
+        {
+          "fold": 3,
+          "train_rows": 7495,
+          "held_rows": 3699,
+          "macro_f1": 0.9702675941527608,
+          "recall": {
+            "legit": 0.9664864864864865,
+            "sqli": 0.9978540772532188,
+            "privilege": 1.0,
+            "exfiltration": 0.9382978723404255,
+            "obfuscated": 0.9596412556053812
+          }
+        }
+      ],
+      "mean_macro_f1": 0.9651120458481625,
+      "worst_class_recall": 0.9396984924623115,
+      "oof_recall": {
+        "legit": 0.9589212359349883,
+        "sqli": 0.9978571428571429,
+        "privilege": 1.0,
+        "exfiltration": 0.9450784593437945,
+        "obfuscated": 0.9396984924623115
+      },
+      "oof_confusion": [
+        [
+          5369,
+          51,
+          6,
+          70,
+          103
+        ],
+        [
+          3,
+          1397,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          1400,
+          0,
+          0
+        ],
+        [
+          77,
+          0,
+          0,
+          1325,
+          0
+        ],
+        [
+          84,
+          0,
+          0,
+          0,
+          1309
+        ]
+      ]
+    }
+  ],
+  "best_by_model": {
+    "logistic": {
+      "id": "7510e777b00477917c1a6f0048967b9fd9a4df92b0e4f3b14683fd470a961e1c",
+      "model": "logistic",
+      "view": "structure_tfidf",
+      "params": {
+        "C": 10.0,
+        "class_weight": null
+      },
+      "fit_predict_seconds": 16.0,
+      "warnings": [],
+      "folds": [
+        {
+          "fold": 1,
+          "train_rows": 7397,
+          "held_rows": 3797,
+          "macro_f1": 0.9684990453005422,
+          "recall": {
+            "legit": 0.9631384939441812,
+            "sqli": 0.9935760171306209,
+            "privilege": 1.0,
+            "exfiltration": 0.9527896995708155,
+            "obfuscated": 0.9458917835671342
+          }
+        },
+        {
+          "fold": 2,
+          "train_rows": 7496,
+          "held_rows": 3698,
+          "macro_f1": 0.9743583058026839,
+          "recall": {
+            "legit": 0.9772972972972973,
+            "sqli": 1.0,
+            "privilege": 1.0,
+            "exfiltration": 0.944206008583691,
+            "obfuscated": 0.9441964285714286
+          }
+        },
+        {
+          "fold": 3,
+          "train_rows": 7495,
+          "held_rows": 3699,
+          "macro_f1": 0.9622198080193431,
+          "recall": {
+            "legit": 0.961081081081081,
+            "sqli": 0.9935622317596566,
+            "privilege": 1.0,
+            "exfiltration": 0.9191489361702128,
+            "obfuscated": 0.9417040358744395
+          }
+        }
+      ],
+      "mean_macro_f1": 0.9683590530408565,
+      "worst_class_recall": 0.9386590584878745,
+      "oof_recall": {
+        "legit": 0.9671369887479907,
+        "sqli": 0.9957142857142857,
+        "privilege": 1.0,
+        "exfiltration": 0.9386590584878745,
+        "obfuscated": 0.9440057430007178
+      },
+      "oof_confusion": [
+        [
+          5415,
+          0,
+          0,
+          109,
+          75
+        ],
+        [
+          4,
+          1394,
+          0,
+          2,
+          0
+        ],
+        [
+          0,
+          0,
+          1400,
+          0,
+          0
+        ],
+        [
+          85,
+          0,
+          0,
+          1316,
+          1
+        ],
+        [
+          77,
+          0,
+          0,
+          1,
+          1315
+        ]
+      ]
+    },
+    "linear_svc": {
+      "id": "cd85bed3912e73ad89b5c6524ba06de664f35da82826924b2f3d761ce6d1e0ae",
+      "model": "linear_svc",
+      "view": "structure_tfidf",
+      "params": {
+        "C": 1.0,
+        "class_weight": null
+      },
+      "fit_predict_seconds": 49.562,
+      "warnings": [],
+      "folds": [
+        {
+          "fold": 1,
+          "train_rows": 7397,
+          "held_rows": 3797,
+          "macro_f1": 0.9526749036631375,
+          "recall": {
+            "legit": 0.9362822538177988,
+            "sqli": 0.9828693790149893,
+            "privilege": 1.0,
+            "exfiltration": 0.9506437768240343,
+            "obfuscated": 0.9398797595190381
+          }
+        },
+        {
+          "fold": 2,
+          "train_rows": 7496,
+          "held_rows": 3698,
+          "macro_f1": 0.9719131647836143,
+          "recall": {
+            "legit": 0.9767567567567568,
+            "sqli": 0.9914346895074947,
+            "privilege": 1.0,
+            "exfiltration": 0.9334763948497854,
+            "obfuscated": 0.9464285714285714
+          }
+        },
+        {
+          "fold": 3,
+          "train_rows": 7495,
+          "held_rows": 3699,
+          "macro_f1": 0.962955350780668,
+          "recall": {
+            "legit": 0.9567567567567568,
+            "sqli": 0.9957081545064378,
+            "privilege": 1.0,
+            "exfiltration": 0.9276595744680851,
+            "obfuscated": 0.9506726457399103
+          }
+        }
+      ],
+      "mean_macro_f1": 0.9625144730758066,
+      "worst_class_recall": 0.9372325249643366,
+      "oof_recall": {
+        "legit": 0.9564207894266833,
+        "sqli": 0.99,
+        "privilege": 1.0,
+        "exfiltration": 0.9372325249643366,
+        "obfuscated": 0.9454414931801867
+      },
+      "oof_confusion": [
+        [
+          5355,
+          25,
+          0,
+          119,
+          100
+        ],
+        [
+          8,
+          1386,
+          0,
+          1,
+          5
+        ],
+        [
+          0,
+          0,
+          1400,
+          0,
+          0
+        ],
+        [
+          87,
+          0,
+          0,
+          1314,
+          1
+        ],
+        [
+          75,
+          0,
+          0,
+          1,
+          1317
+        ]
+      ]
+    },
+    "random_forest": {
+      "id": "b3edce1ff8d5dbfb7ea32c1c8dc69060d6584f4d9b273148914c67f46ee37607",
+      "model": "random_forest",
+      "view": "structure_tfidf",
+      "params": {
+        "max_depth": null,
+        "min_samples_leaf": 1,
+        "class_weight": null
+      },
+      "fit_predict_seconds": 18.047,
+      "warnings": [],
+      "folds": [
+        {
+          "fold": 1,
+          "train_rows": 7397,
+          "held_rows": 3797,
+          "macro_f1": 0.9544767196340651,
+          "recall": {
+            "legit": 0.9362822538177988,
+            "sqli": 0.9957173447537473,
+            "privilege": 1.0,
+            "exfiltration": 0.9613733905579399,
+            "obfuscated": 0.9278557114228457
+          }
+        },
+        {
+          "fold": 2,
+          "train_rows": 7496,
+          "held_rows": 3698,
+          "macro_f1": 0.9705918237576613,
+          "recall": {
+            "legit": 0.9745945945945946,
+            "sqli": 1.0,
+            "privilege": 1.0,
+            "exfiltration": 0.9356223175965666,
+            "obfuscated": 0.9330357142857143
+          }
+        },
+        {
+          "fold": 3,
+          "train_rows": 7495,
+          "held_rows": 3699,
+          "macro_f1": 0.9702675941527608,
+          "recall": {
+            "legit": 0.9664864864864865,
+            "sqli": 0.9978540772532188,
+            "privilege": 1.0,
+            "exfiltration": 0.9382978723404255,
+            "obfuscated": 0.9596412556053812
+          }
+        }
+      ],
+      "mean_macro_f1": 0.9651120458481625,
+      "worst_class_recall": 0.9396984924623115,
+      "oof_recall": {
+        "legit": 0.9589212359349883,
+        "sqli": 0.9978571428571429,
+        "privilege": 1.0,
+        "exfiltration": 0.9450784593437945,
+        "obfuscated": 0.9396984924623115
+      },
+      "oof_confusion": [
+        [
+          5369,
+          51,
+          6,
+          70,
+          103
+        ],
+        [
+          3,
+          1397,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          1400,
+          0,
+          0
+        ],
+        [
+          77,
+          0,
+          0,
+          1325,
+          0
+        ],
+        [
+          84,
+          0,
+          0,
+          0,
+          1309
+        ]
+      ]
+    }
+  }
+}

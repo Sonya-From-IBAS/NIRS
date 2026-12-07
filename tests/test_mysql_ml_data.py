@@ -67,6 +67,22 @@ class MLDevelopmentDataTests(unittest.TestCase):
         reader.assert_not_called()
         self.assertIn("REPEATABLE READ, READ ONLY", conn.execute.call_args_list[0].args[0])
 
+    def test_open_diagnostics_are_separate_from_fit_and_validation_groups(self):
+        labels = [self.example(i)[1] for i in range(3)]
+        train = ml.Partition("train", [], [labels[0]])
+        validation = ml.Partition("validation", [], [labels[1]])
+        store = MagicMock()
+        conn = store.connect.return_value.__enter__.return_value
+        public = ml.Partition("diagnostic", [], [labels[2]])
+        with patch.object(ml, "_check_release"), patch.object(ml, "_read_partition", return_value=public) as reader:
+            self.assertIs(ml.load_open_diagnostic(store, train, validation), public)
+            reader.assert_called_once_with(conn, "diagnostic", 3210)
+            for other in (train, validation):
+                for key in ("group_id", "sql_sha256"):
+                    reader.return_value = ml.Partition("diagnostic", [], [{**labels[2], key: other.labels[0][key]}])
+                    with self.assertRaisesRegex(ValueError, key):
+                        ml.load_open_diagnostic(store, train, validation)
+
     def test_detects_group_or_exact_sql_shared_by_train_and_validation(self):
         _, a = self.example(1)
         _, b = self.example(2)

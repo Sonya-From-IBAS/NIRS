@@ -1,0 +1,97 @@
+{
+  "release": "mysql-sql-only-v3",
+  "bundle_sha256": "1ba61979e49202edb886bee2f5cd1c08874148f43bca30cd8c8679dfd8f055d5",
+  "target_version": "five-class-obfuscation-first-v1",
+  "feature_version": "mysql-sql-structure-v1",
+  "cv_fingerprint": "5aeb89b8751d3d540282b058882d293f891b7c18ad6aa5c5d94395d931698d4d",
+  "seed": 42,
+  "classes": [
+    "legit",
+    "sqli",
+    "privilege",
+    "exfiltration",
+    "obfuscated"
+  ],
+  "training": {
+    "rows": 11194,
+    "groups": 1266,
+    "classes": {
+      "legit": 5599,
+      "sqli": 1400,
+      "exfiltration": 1402,
+      "obfuscated": 1393,
+      "privilege": 1400
+    },
+    "target_basis": {
+      "obfuscation_unreviewed": 8404,
+      "obfuscation_confirmed": 1393,
+      "obfuscation_reviewed_false": 1397
+    }
+  },
+  "python": "3.12.4",
+  "packages": {
+    "numpy": "2.1.2",
+    "scipy": "1.14.1",
+    "scikit-learn": "1.5.2",
+    "joblib": "1.4.2",
+    "sqlglot": "30.38.0",
+    "threadpoolctl": "3.5.0"
+  },
+  "models": {
+    "logistic": {
+      "artifact_id": "236032fe11e0252a2e2c88176d504136b022bc963d9a68ea38457a6d9d88ad69",
+      "view": "structure_tfidf",
+      "params": {
+        "C": 10.0,
+        "class_weight": null
+      },
+      "cv_macro_f1": 0.9683590530408565,
+      "classifier_classes": [
+        "exfiltration",
+        "legit",
+        "obfuscated",
+        "privilege",
+        "sqli"
+      ],
+      "matrix_columns": 2473,
+      "warnings": []
+    },
+    "linear_svc": {
+      "artifact_id": "afcc3345041d1923b679bb0dd0bb220db0a5649ef8d7b534be6181354c45ac74",
+      "view": "structure_tfidf",
+      "params": {
+        "C": 1.0,
+        "class_weight": null
+      },
+      "cv_macro_f1": 0.9625144730758066,
+      "classifier_classes": [
+        "exfiltration",
+        "legit",
+        "obfuscated",
+        "privilege",
+        "sqli"
+      ],
+      "matrix_columns": 2473,
+      "warnings": []
+    },
+    "random_forest": {
+      "artifact_id": "d174117a876e2ae915263dd72e85aa2c13b2cb397ee094909cc3b48362505d09",
+      "view": "structure_tfidf",
+      "params": {
+        "max_depth": null,
+        "min_samples_leaf": 1,
+        "class_weight": null
+      },
+      "cv_macro_f1": 0.9651120458481625,
+      "classifier_classes": [
+        "exfiltration",
+        "legit",
+        "obfuscated",
+        "privilege",
+        "sqli"
+      ],
+      "matrix_columns": 2473,
+      "warnings": []
+    }
+  }
+}

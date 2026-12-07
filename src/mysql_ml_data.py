@@ -29,6 +29,10 @@ class Partition:
 def _aligned_partition(conn, split):
     if split not in DEVELOPMENT_ROWS:
         raise ValueError("ML preparation accepts only train and validation")
+    return _read_partition(conn, split, DEVELOPMENT_ROWS[split])
+
+
+def _read_partition(conn, split, expected_rows):
     membership = conn.execute("""
         SELECT sql_sha256, target_class, target_basis, group_id
         FROM nirs.mysql_sql_v3_targets WHERE release_id = %s AND split = %s
@@ -53,28 +57,44 @@ def _aligned_partition(conn, split):
             raise ValueError("unexpected five-class target")
         inputs.append({"sql_text": row["sql_text"], "features": row["features"]})
         labels.append(label)
-    if labels_by_hash or len(inputs) + ambiguous != DEVELOPMENT_ROWS[split]:
+    if labels_by_hash or len(inputs) + ambiguous != expected_rows:
         raise ValueError(f"incomplete {split} partition")
     return Partition(split, inputs, labels, ambiguous)
 
 
+def _check_release(conn):
+    conn.execute("SET TRANSACTION ISOLATION LEVEL REPEATABLE READ, READ ONLY")
+    active = conn.execute("""
+        SELECT release_id, bundle_sha256, feature_version
+        FROM nirs.mysql_sql_v2_active JOIN nirs.mysql_sql_v2_releases USING (release_id)
+        WHERE singleton
+    """).fetchone()
+    if active != {"release_id": BALANCED_RELEASE, "bundle_sha256": BUNDLE_SHA256,
+                  "feature_version": FEATURE_VERSION}:
+        raise ValueError("active database release differs from the pinned ML release")
+
+
 def load_development(store):
     with store.connect() as conn:
-        conn.execute("SET TRANSACTION ISOLATION LEVEL REPEATABLE READ, READ ONLY")
-        active = conn.execute("""
-            SELECT release_id, bundle_sha256, feature_version
-            FROM nirs.mysql_sql_v2_active JOIN nirs.mysql_sql_v2_releases USING (release_id)
-            WHERE singleton
-        """).fetchone()
-        if active != {"release_id": BALANCED_RELEASE, "bundle_sha256": BUNDLE_SHA256,
-                      "feature_version": FEATURE_VERSION}:
-            raise ValueError("active database release differs from the pinned ML release")
+        _check_release(conn)
         train = _aligned_partition(conn, "train")
         validation = _aligned_partition(conn, "validation")
     for key in ("group_id", "sql_sha256"):
         if {r[key] for r in train.labels}.intersection(r[key] for r in validation.labels):
             raise ValueError(f"{key} overlaps training and validation")
     return train, validation
+
+
+def load_open_diagnostic(store, train, validation):
+    """Read the fixed open diagnostic partition for evaluation of frozen models."""
+    with store.connect() as conn:
+        _check_release(conn)
+        diagnostic = _read_partition(conn, "diagnostic", 3210)
+    for key in ("group_id", "sql_sha256"):
+        known = {row[key] for partition in (train, validation) for row in partition.labels}
+        if any(row[key] in known for row in diagnostic.labels):
+            raise ValueError(f"{key} overlaps development and open diagnostics")
+    return diagnostic
 
 
 def training_folds(partition):
