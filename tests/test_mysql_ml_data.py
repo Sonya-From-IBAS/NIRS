@@ -15,7 +15,8 @@ class MLDevelopmentDataTests(unittest.TestCase):
         features = ml.extract_features(sql)
         features.pop("qa_parse_status")
         input_row = {"sql_sha256": key, "sql_text": sql, "features": features}
-        label = {"sql_sha256": key, "group_id": str(number), "obfuscated": None, "sql_class": "legit"}
+        label = {"sql_sha256": key, "group_id": str(number), "target_class": "legit",
+                 "target_basis": "obfuscation_unreviewed"}
         return input_row, label
 
     def test_alignment_uses_hash_and_does_not_expose_labels(self):
@@ -26,6 +27,19 @@ class MLDevelopmentDataTests(unittest.TestCase):
             batch = ml._aligned_partition(conn, "train")
         self.assertEqual(batch.labels, [a[1], b[1]])
         self.assertEqual(set(batch.inputs[0]), {"sql_text", "features"})
+
+    def test_only_reviewed_ambiguity_can_be_excluded(self):
+        a, b = self.example(1), self.example(2)
+        conn = MagicMock()
+        missing = {**b[1], "target_class": None}
+        with patch.dict(ml.DEVELOPMENT_ROWS, train=2), patch.object(ml, "read_model_inputs", return_value=[a[0], b[0]]):
+            conn.execute.return_value = [a[1], {**missing, "target_basis": "obfuscation_ambiguous"}]
+            batch = ml._aligned_partition(conn, "train")
+            self.assertEqual(batch.labels, [a[1]])
+            self.assertEqual(batch.excluded_ambiguous, 1)
+            conn.execute.return_value = [a[1], missing]
+            with self.assertRaisesRegex(ValueError, "five-class target"):
+                ml._aligned_partition(conn, "train")
 
     def test_rejects_missing_label_wrong_sql_or_extra_feature(self):
         row, label = self.example(3)
@@ -68,27 +82,24 @@ class MLDevelopmentDataTests(unittest.TestCase):
                 with self.assertRaisesRegex(ValueError, key):
                     ml.load_development(store)
 
-    def test_equal_input_bounds_and_unknown_obfuscation(self):
+    def test_equal_input_bounds_for_a_single_five_class_target(self):
         inputs = [{"sql_text": sql, "features": {"x": 1}}
                   for sql in ("SELECT 111", "SELECT 222", "SELECT 333", "SELECT COUNT(*)")]
-        labels = [{"sql_class": cls, "obfuscated": flag} for cls, flag in
-                  (("legit", True), ("legit", None), ("sqli", False), ("sqli", False))]
+        labels = [{"target_class": cls} for cls in ("obfuscated", "legit", "sqli", "sqli")]
         collisions = ml.representation_collisions(ml.Partition("train", inputs, labels))
         structure, both = collisions["structure"], collisions["structure_and_masked_text"]
-        self.assertEqual(structure["sql_class"]["minimum_errors"], 2)
-        self.assertEqual(both["sql_class"]["minimum_errors"], 1)
-        self.assertEqual(both["sql_class"]["mixed_rows_by_label_set"], {"legit / sqli": 3})
-        self.assertEqual(both["obfuscated"]["labeled_rows"], 3)
-        self.assertEqual(both["obfuscated"]["rows_in_mixed_signatures"], 2)
+        self.assertEqual(structure["minimum_errors"], 2)
+        self.assertEqual(both["minimum_errors"], 2)
+        self.assertEqual(both["mixed_rows_by_label_set"], {"legit / obfuscated / sqli": 3})
+        self.assertEqual(both["labeled_rows"], 4)
         with self.assertRaisesRegex(ValueError, "only use train"):
             ml.representation_collisions(ml.Partition("validation", inputs, labels))
 
-    def test_grouped_folds_are_repeatable_and_cover_both_tasks(self):
+    def test_grouped_folds_are_repeatable_and_cover_all_five_classes(self):
         labels = []
         for group in range(9):
-            for primary, obf in (("sqli", None), ("privilege", None), ("exfiltration", None),
-                                 ("legit", True), ("legit", False)):
-                labels.append({"sql_class": primary, "obfuscated": obf, "group_id": str(group)})
+            for target in ("sqli", "privilege", "exfiltration", "obfuscated", "legit"):
+                labels.append({"target_class": target, "group_id": str(group)})
         train = ml.Partition("train", [], labels)
         folds = [list(held) for _, held in ml.training_folds(train)]
         self.assertEqual(folds, [list(held) for _, held in ml.training_folds(train)])
@@ -98,7 +109,7 @@ class MLDevelopmentDataTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "only be built from train"):
             ml.training_folds(ml.Partition("validation", [], labels))
         with self.assertRaisesRegex(ValueError, "lacks required"):
-            ml.training_folds(ml.Partition("train", [], [r for r in labels if r["obfuscated"] is not False]))
+            ml.training_folds(ml.Partition("train", [], [r for r in labels if r["target_class"] != "obfuscated"]))
 
 
 if __name__ == "__main__":

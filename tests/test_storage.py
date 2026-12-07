@@ -62,6 +62,38 @@ class StorageIntegrationTests(unittest.TestCase):
             with patch("storage.ROOT", root), self.assertRaises(ValueError):
                 self.store.migrate()
 
+    def test_v3_target_preserves_provenance_and_gives_obfuscation_priority(self):
+        release = "mysql-sql-only-v3"
+        cases = []
+        for action in ("legit", "sqli", "privilege", "exfiltration"):
+            cases.extend([(action, True, {}, "obfuscated", "obfuscation_confirmed"),
+                          (action, False, {}, action, "obfuscation_reviewed_false"),
+                          (action, None, {}, action, "obfuscation_unreviewed")])
+        cases.append(("legit", None, {"auxiliary_review": "Ambiguous wording"}, None, "obfuscation_ambiguous"))
+        with self.store.connect() as conn, conn.transaction(force_rollback=True):
+            conn.execute("INSERT INTO nirs.mysql_sql_v2_groups VALUES (%s, 'fixture', 'train')", (release,))
+            expected = []
+            for idx, (action, flag, evidence, target, basis) in enumerate(cases, 1):
+                key = f"{idx:064x}"
+                conn.execute("""
+                    INSERT INTO nirs.mysql_sql_v2_records
+                        (release_id, sql_sha256, sql_text, sql_class, obfuscated, source, source_id, group_id, evidence)
+                    VALUES (%s, %s, %s, %s, %s, 'fixture', %s, 'fixture', %s)
+                """, (release, key, f"SELECT {idx}", action, flag, str(idx), Jsonb(evidence)))
+                expected.append({"sql_sha256": key, "action_class": action, "obfuscated": flag,
+                                 "target_class": target, "target_basis": basis})
+            conn.execute("""
+                INSERT INTO nirs.mysql_sql_v2_releases(release_id, feature_version, bundle_sha256, row_count)
+                VALUES (%s, 'fixture', %s, %s)
+            """, (release, "0" * 64, len(cases)))
+            self.assertEqual(conn.execute("SELECT COUNT(*) AS n FROM nirs.mysql_sql_v3_targets").fetchone()["n"], 0)
+            conn.execute("INSERT INTO nirs.mysql_sql_v2_active VALUES (true, %s)", (release,))
+            rows = conn.execute("""
+                SELECT sql_sha256, action_class, obfuscated, target_class, target_basis
+                FROM nirs.mysql_sql_v3_targets WHERE split = 'train' AND group_id = 'fixture' ORDER BY sql_sha256
+            """).fetchall()
+            self.assertEqual(rows, expected)
+
     def test_contract_roundtrip_keeps_context_labels_and_annotation_history(self):
         actual = self.store.dataset_records(self.dataset)
         self.assertEqual(actual, self.records)
