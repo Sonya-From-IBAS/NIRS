@@ -1,0 +1,135 @@
+{
+  "release": "mysql-sql-only-v3",
+  "split": "validation",
+  "rows": 1591,
+  "population_sha256": "2bb75a5b711ff16b6a2ddb7ec6ab3b802fa542f8836bc065ed466ffc4d7e6445",
+  "measured_utc": "2026-12-07T19:18:04.553214+00:00",
+  "passes": 3,
+  "seed": 42,
+  "scope": "Single raw SQL to class including preprocessing, sequential calls, models resident in memory.",
+  "warmup": "5 calls on a separate SQL per method and pass, then empty SQL masking cache.",
+  "exclusions": [
+    "SQL execution",
+    "model load",
+    "database read",
+    "prediction checks",
+    "LLM calls"
+  ],
+  "python": "3.12.4",
+  "os": "Windows-10-10.0.19045-SP0",
+  "cpu": "Intel64 Family 6 Model 60 Stepping 3, GenuineIntel",
+  "native_threads": 1,
+  "random_forest_n_jobs": 3,
+  "ml_artifacts": {
+    "logistic": "236032fe11e0252a2e2c88176d504136b022bc963d9a68ea38457a6d9d88ad69",
+    "linear_svc": "afcc3345041d1923b679bb0dd0bb220db0a5649ef8d7b534be6181354c45ac74",
+    "random_forest": "d174117a876e2ae915263dd72e85aa2c13b2cb397ee094909cc3b48362505d09"
+  },
+  "regex_freeze_commit": "409ee3f9d5d8490bb92da1474000ecad920575c7",
+  "methods": {
+    "regex": {
+      "calls": 4773,
+      "mean_ms": 0.12421391158600462,
+      "median_ms": 0.109,
+      "p95_ms": 0.24653999999999998,
+      "by_pass": [
+        {
+          "calls": 1591,
+          "mean_ms": 0.1305931489629164,
+          "median_ms": 0.1139,
+          "p95_ms": 0.27245
+        },
+        {
+          "calls": 1591,
+          "mean_ms": 0.12750163419233188,
+          "median_ms": 0.1096,
+          "p95_ms": 0.2534
+        },
+        {
+          "calls": 1591,
+          "mean_ms": 0.11454695160276557,
+          "median_ms": 0.1054,
+          "p95_ms": 0.2281
+        }
+      ]
+    },
+    "logistic": {
+      "calls": 4773,
+      "mean_ms": 2.5242315105803477,
+      "median_ms": 2.3564,
+      "p95_ms": 3.89028,
+      "by_pass": [
+        {
+          "calls": 1591,
+          "mean_ms": 2.653681898177247,
+          "median_ms": 2.4191,
+          "p95_ms": 4.12755
+        },
+        {
+          "calls": 1591,
+          "mean_ms": 2.5660414833438088,
+          "median_ms": 2.4304,
+          "p95_ms": 4.01705
+        },
+        {
+          "calls": 1591,
+          "mean_ms": 2.3529711502199877,
+          "median_ms": 2.2578,
+          "p95_ms": 3.58255
+        }
+      ]
+    },
+    "linear_svc": {
+      "calls": 4773,
+      "mean_ms": 2.510208652838885,
+      "median_ms": 2.3357,
+      "p95_ms": 4.016239999999999,
+      "by_pass": [
+        {
+          "calls": 1591,
+          "mean_ms": 2.664567881835324,
+          "median_ms": 2.4169,
+          "p95_ms": 4.34435
+        },
+        {
+          "calls": 1591,
+          "mean_ms": 2.51202922690132,
+          "median_ms": 2.3819,
+          "p95_ms": 4.07725
+        },
+        {
+          "calls": 1591,
+          "mean_ms": 2.3540288497800126,
+          "median_ms": 2.2298,
+          "p95_ms": 3.61605
+        }
+      ]
+    },
+    "random_forest": {
+      "calls": 4773,
+      "mean_ms": 31.380330337314057,
+      "median_ms": 28.026,
+      "p95_ms": 40.42672,
+      "by_pass": [
+        {
+          "calls": 1591,
+          "mean_ms": 34.18645543683218,
+          "median_ms": 37.1902,
+          "p95_ms": 41.3949
+        },
+        {
+          "calls": 1591,
+          "mean_ms": 30.676317787554996,
+          "median_ms": 27.8849,
+          "p95_ms": 40.01235
+        },
+        {
+          "calls": 1591,
+          "mean_ms": 29.278217787554997,
+          "median_ms": 27.6348,
+          "p95_ms": 39.78775
+        }
+      ]
+    }
+  }
+}
