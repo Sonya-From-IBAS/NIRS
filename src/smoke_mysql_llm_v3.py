@@ -55,16 +55,19 @@ def prepare():
     return system, samples
 
 
-def attempt(client, system, sample, gate, clock):
-    messages = [{"role": "system", "content": system},
-                {"role": "user", "content": json.dumps({"sql": sample["sql"]}, ensure_ascii=False)}]
-    gate.wait()
+def classify_once(client, messages):
+    """Time one five-class API request with the configured model and validate its JSON."""
     start = perf_counter()
-    result = dict(sample, start_s=round(start - clock, 4))
+    result = {}
     try:
         response = client.chat.completions.create(model=MODEL["model"], messages=messages, **MODEL["parameters"])
     except Exception as exc:
         result.update(status="api_error", error_type=type(exc).__name__, http_status=getattr(exc, "status_code", None))
+        headers = getattr(getattr(exc, "response", None), "headers", {})
+        try:
+            result["retry_after_s"] = max(0, float(headers["retry-after"]))
+        except (KeyError, TypeError, ValueError):
+            pass
     else:
         result["actual_model"] = response.model
         result["usage"] = response.usage.model_dump(exclude_none=True) if response.usage else None
@@ -79,8 +82,17 @@ def attempt(client, system, sample, gate, clock):
             result.update(status="ok", label=answer["label"], reason=answer["reason"])
         except (ValueError, TypeError):
             result["status"] = "invalid_response"
-    end = perf_counter()
-    result.update(elapsed_s=round(end - start, 4), completed_s=round(end - clock, 4))
+    result["elapsed_s"] = round(perf_counter() - start, 4)
+    return result
+
+
+def attempt(client, system, sample, gate, clock):
+    messages = [{"role": "system", "content": system},
+                {"role": "user", "content": json.dumps({"sql": sample["sql"]}, ensure_ascii=False)}]
+    gate.wait()
+    start = perf_counter()
+    result = {**sample, **classify_once(client, messages), "start_s": round(start - clock, 4),
+              "completed_s": round(perf_counter() - clock, 4)}
     save(FILES / f"response-{sample['id']}.json", result)
     return result
 

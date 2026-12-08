@@ -1,0 +1,257 @@
+{
+  "release": "mysql-sql-only-v3",
+  "split": "train",
+  "records": [
+    {
+      "id": 1,
+      "sql_sha256": "7ef687062c1cb9cec6aa9fcce4cf6210f5c7433eb69bb0d04cb14232bca4f19d",
+      "group_id": "exfiltration/81e19f0ffc22c9af9cdef0a62d9fe58338e9e20d76873c1d10b7a12afae45fd4",
+      "expected": "legit",
+      "messages_sha256": {
+        "zero_shot": "a6a79d24578cd0418cfb9e2cf6276f0ba41013ae604eb46a8675c589ff831f25",
+        "few_shot": "15ed1ee79a34e9da413e8bd98c4ef4dd3afa1d50ab1aa1dc5a303750e2168956"
+      }
+    },
+    {
+      "id": 2,
+      "sql_sha256": "93d03900a8459cfddf8d4873fc1b17029466205368f03fc7354eb9ffdb10b0a5",
+      "group_id": "exfiltration/aa6f0dbd53c4adbe190437971d8eda045ee0b84cfa194e2733aa6964a91b2348",
+      "expected": "exfiltration",
+      "messages_sha256": {
+        "zero_shot": "47536d23ea533eb66f997bebb1c343c762ad4aaf4cf600663e8561d7c1069359",
+        "few_shot": "65e98fbca831bcc509e5a52fa89c91aaf7b02b3ef31f0799c22cfd9c4b4cba06"
+      }
+    },
+    {
+      "id": 3,
+      "sql_sha256": "46ca8d42b271dba50b657e4da573125c6665e26c8608532dd1537296fdbcca2e",
+      "group_id": "privilege/4734fb580d484c1badf30db213c3835529bd8447af8d285591ad3f8aa7ecb3ca",
+      "expected": "privilege",
+      "messages_sha256": {
+        "zero_shot": "684e0b2578f82f8b3bc40364fee7e8bae9acb5b7b1ca3e8bdc8f8c8836755d70",
+        "few_shot": "a9540768e832858d1234fd01416b84241a250c71eabc8fad0b50164b19ed914e"
+      }
+    },
+    {
+      "id": 4,
+      "sql_sha256": "290dd389b700e05efeef4188ffc29f824dafa3e87b0c72b936d0159a16dca080",
+      "group_id": "obfuscated/4f390a1232f89aa80fbc35ce5496965e9925391b71410eeb48264384a2531d74",
+      "expected": "legit",
+      "messages_sha256": {
+        "zero_shot": "660e0b3e8c95b0dcff700724e94f73132ad979f2c46eb39243d4c201a5bffa02",
+        "few_shot": "783f4a373aaa2cc51955b605f517d09a9f6a3523fa56d89146309ede4e5dc726"
+      }
+    },
+    {
+      "id": 5,
+      "sql_sha256": "3266ad3b1397a2776474bbd69670f065e6010f86a52842abcba830cd37033fba",
+      "group_id": "obfuscated/69f35dfee41da5d4ecdc237aa95ab8b1a041c9bcf2bbfee73639f627a11086e5",
+      "expected": "obfuscated",
+      "messages_sha256": {
+        "zero_shot": "c7d9953126d1704c7280664963b5b3f10e38bee69884e6179fec5be64be5f88c",
+        "few_shot": "1a719103f5fa096da902c02b22ea1de9c7e6ecc483d1318eeeb8cfb3fdfbce4d"
+      }
+    },
+    {
+      "id": 6,
+      "sql_sha256": "6adfd2541052490633885bf4a5da1b2bbf0c82eaa878199c5b476373e8e4b5ea",
+      "group_id": "exfiltration/74549b576cfdc6b48de4e56d817c4f7061b85eda7ac02ee574f2b87b411f4fe2",
+      "expected": "exfiltration",
+      "messages_sha256": {
+        "zero_shot": "43e1594e768c07fec017acf9bc2ec7d797cbd6530df3f1d48e9cc15fab6e6580",
+        "few_shot": "da05c35b50125ce198e746e20336be863e587d337f10d9c9f610b0e17a352c73"
+      }
+    },
+    {
+      "id": 7,
+      "sql_sha256": "e9116fc289eaef6b0ccfae8d92962c873af3b775675ce0d6ef3e013f437d783f",
+      "group_id": "obfuscated/7c0c0964800fbe1fb3d2c9cbbfd90cfb6fc30c8cf4bbc746222e54fe93c4defb",
+      "expected": "obfuscated",
+      "messages_sha256": {
+        "zero_shot": "ca2fa877e6d7a3fe21cf006ad7b3401455181747d714980162b1c95203ff5ff2",
+        "few_shot": "cb9d3fa6b91a4e0b252261837d01113687ed57f9553f6dae128cd3e947d556c2"
+      }
+    },
+    {
+      "id": 8,
+      "sql_sha256": "5026532ef8662a04b84ef754b647f76a7e28da742e5ca91149cd9f562d8b29ef",
+      "group_id": "privilege/9317ebd7f118cb2f78c7929ece38709e6bd42bcc2c68e2b6ee725139f0e307a2",
+      "expected": "legit",
+      "messages_sha256": {
+        "zero_shot": "307ad8594d185fd4b08af6703aa3af5f7d8ddee8bd85ad323213a214e3508ecc",
+        "few_shot": "322f1bb62079d13e27c6f04458acc2b3c5767f950b4dcac5b5afb097189441b9"
+      }
+    },
+    {
+      "id": 9,
+      "sql_sha256": "4e8d5109ca6d59b57679561ce6681435c8a66c0143c0d5dc0f2b93a37e404965",
+      "group_id": "privilege/188628dec8fea1b2a6d370a46a031ac7213ec0959ef189d0a597991d60c303ed",
+      "expected": "privilege",
+      "messages_sha256": {
+        "zero_shot": "0e03a62d66de5cdd6ae97f269e50982093b0ac1a2c9887add99a540e6726ddec",
+        "few_shot": "c812b8280bb2ab76d1e6a6ca7389aa1eff4b1c8f584ffae7fdc1c738cedf3bb4"
+      }
+    },
+    {
+      "id": 10,
+      "sql_sha256": "0761a4c2a2387ff0822c995cb6968403b19f22f5e0a590d2c9090e1f171e137d",
+      "group_id": "superviz26/v3/6ec094d305b79a6518e078ee5833e154abb2ebba341b576358fef671ca35c82a",
+      "expected": "sqli",
+      "messages_sha256": {
+        "zero_shot": "b7b848d3d957b1ad88aaaa34827496c7c6268b594f064f0299129e5c830085ad",
+        "few_shot": "f836c31b7ef98d7898fc5be6ca84a571141ab89f22fa0a005bb51dc3c9186f4c"
+      }
+    },
+    {
+      "id": 11,
+      "sql_sha256": "3cb3da15f7d3d72e5638922e518dbb9f0657c2417a834fe11cdcb23b887a4da3",
+      "group_id": "superviz26/v3/2b215df35e382f00b43f9b4221ea0dc99a7b04a3dbb18d29d3ae3197cd6ccc46",
+      "expected": "sqli",
+      "messages_sha256": {
+        "zero_shot": "cb10449c26a506ef80778783cbc496a48111da997a975f312347828a817949c9",
+        "few_shot": "eee6924266051950d4e48ef0154708cf0b8e296cd403cec62f3a3dd34a73816c"
+      }
+    },
+    {
+      "id": 12,
+      "sql_sha256": "002657b9ba1d90c648334c66af1350b3c7364f2f7cfdaeb2b613e2e59b3a3dc9",
+      "group_id": "superviz26/v3/adc0867a2a7bd07e3ca65b442d69d55d5005f40a7b3196738fb8dea316d04dfb",
+      "expected": "sqli",
+      "messages_sha256": {
+        "zero_shot": "4d822af966e998abc6fe729874ae40abdccc5c193d9e494e95826f0c7c00119c",
+        "few_shot": "dbac8efac97403285012e9aa0f43c0472c09584c6704268ae6b0808c685de3cb"
+      }
+    },
+    {
+      "id": 13,
+      "sql_sha256": "00139cdc5f0674fc80969ed9a1951885f9b22f740b248350a8a2de40f0c03e3d",
+      "group_id": "superviz26/v3/956caa6ae0b8d1f23e1cb03e736a2c4f3b007099271fd2b771697fabb3d67d9a",
+      "expected": "legit",
+      "messages_sha256": {
+        "zero_shot": "a1fae135aaac91d5cfd66032dcbe2b58904fa4e55d30dcf2d53b14c35a3cca2e",
+        "few_shot": "eaf1f1f98c8a354496ba93d21ea50c01c48c56df62e563a58d010760e35bfc06"
+      }
+    },
+    {
+      "id": 14,
+      "sql_sha256": "06db5b1f39a72215836ee49d0c0acaeb9493e61f24b594f50fda515b82485a28",
+      "group_id": "exfiltration/9ee15d104b621927b0024d40cc2450868811fe10c52f66b565c2d5870df45d5a",
+      "expected": "exfiltration",
+      "messages_sha256": {
+        "zero_shot": "01e17db2113175267cfb30fced11d6c19088759263b432eab89705f1fa318e53",
+        "few_shot": "46ffadc667d01051575a49d4c83cabc175ddccb4edd8cee5215e488994650fdd"
+      }
+    },
+    {
+      "id": 15,
+      "sql_sha256": "45ae12b2a36b088d96e76b90fd5feb65bf7f2cba05c8555bda1fc9cdba63342d",
+      "group_id": "obfuscated/187d36605e36a66ce9495e1870802c9ec1606c6c534cb142d5499fd124da6132",
+      "expected": "obfuscated",
+      "messages_sha256": {
+        "zero_shot": "f6e2cb4249071a93d36cc4a0cffe89ec861771924856dc9004c6abfede2e8017",
+        "few_shot": "ad86bd64c035979a4be51493871a7e6d21937f4ec9d38452c6349b53e297a19d"
+      }
+    },
+    {
+      "id": 16,
+      "sql_sha256": "3db58ad5ca005685d9420fc3927cc37809de93a415c56e902903aec3640c0604",
+      "group_id": "exfiltration/a2f1436ab064f83f7bf51b0ecbb12fd7c51e3b0016f9909738ee6fde793e38f5",
+      "expected": "exfiltration",
+      "messages_sha256": {
+        "zero_shot": "9304e3ccbbab2f9b3898110d5195fb603d5351d1db56310ac0dd1cbb2b12f9f6",
+        "few_shot": "f35ba3bdff5719de2716c49969a5976231bc4565c8aa90232a9787ed69ee78f9"
+      }
+    },
+    {
+      "id": 17,
+      "sql_sha256": "0081eac2a15ea6cfe12f267485c253a16c12c0f45bc0c1c61e99ba2abd52d897",
+      "group_id": "superviz26/v3/09a2229779884697d907bcf91d61837a7ee9530ed86f1a9bcc739b8d5dde5592",
+      "expected": "sqli",
+      "messages_sha256": {
+        "zero_shot": "5fb3675ff0e10c658d8b5a52e8a9e07d547b24ff1d2707ab84d0e520975d25bc",
+        "few_shot": "3dbb70934eb36752bc5dd13b8bb561dc12767ae2e1e661595d0519b8e4df9929"
+      }
+    },
+    {
+      "id": 18,
+      "sql_sha256": "d4ecfb828a89177215bffc5dcb8fa5fce0d06d1f58e128af88ab5c521171161a",
+      "group_id": "obfuscated/8621405759736579968d5af7f39307e0568e3ed4a354e7574da65ef0e53f8aa9",
+      "expected": "obfuscated",
+      "messages_sha256": {
+        "zero_shot": "512368017892235d1738bddb87d9f3271bbb9994160af483bcbb70da2631472e",
+        "few_shot": "15197e3be6fa82881230dc7fd9432af125e8f340bb4c8e90174caa1439468252"
+      }
+    },
+    {
+      "id": 19,
+      "sql_sha256": "58a9661d2e5d5fa657d7874e5f99ee33fc25909f091593cd2917ab016bfc95b9",
+      "group_id": "privilege/eb12cf47b7676c65c55de11782a7460a24b9d5322020e471eeed6cecbb4711f7",
+      "expected": "privilege",
+      "messages_sha256": {
+        "zero_shot": "89486a9463243e6a026922a9abbadb650578447e785fad0d2352f46a64f2aa91",
+        "few_shot": "36a0aa126028f69e03c0f4a34206a4ff1addcea42b6a755670eb11a4139b4cee"
+      }
+    },
+    {
+      "id": 20,
+      "sql_sha256": "b077a616d19df41cfb0676b198ed9c10e8ffc2c883fe5b931b3d7b033c837134",
+      "group_id": "privilege/63d030d4309dbe1c2f262530013182ff822d3a0da668d2c320cfb162f97e173b",
+      "expected": "privilege",
+      "messages_sha256": {
+        "zero_shot": "289e7686ee2c19b1c02837b939fe258fdeabb72ed4dec5b526623531c3cc6c18",
+        "few_shot": "4ab5d6550e5532137b7524d1cf2775ecf0bb2ba06c857ff3fc89988d9bd3d1d2"
+      }
+    }
+  ],
+  "classes": [
+    "exfiltration",
+    "legit",
+    "obfuscated",
+    "privilege",
+    "sqli"
+  ],
+  "modes": [
+    "zero_shot",
+    "few_shot"
+  ],
+  "model": "hf:openai/gpt-oss-120b",
+  "parameters": {
+    "max_tokens": 4096,
+    "reasoning_effort": "low",
+    "response_format": {
+      "type": "json_object"
+    }
+  },
+  "provider": "synthetic",
+  "max_concurrency": 4,
+  "attempt_cap": 40,
+  "sdk_retries": 0,
+  "system_sha256": "8f8ca6a7b31a347d560cfef7391c9c06523844b1efebb608daf70eed731434cf",
+  "demonstrations": [
+    {
+      "sql_sha256": "2c642c9630d2888e618f99981ff0ba8bd2c8fd5e7a5e779b5040cc5e0cc01726",
+      "group_id": "exfiltration/fe37c8690b2baf2ad0c7b47615e84c74eb630104d8da00ae49d81f48421ff716",
+      "label": "legit"
+    },
+    {
+      "sql_sha256": "17df133f083461f383ef6e04a9b91100832659d8d381cd6580229aad1fe3e445",
+      "group_id": "superviz26/v3/5695806ca947bba467ad1dacebfc6da5c66d80aec5d66bda264f9eb0aeeb0e06",
+      "label": "sqli"
+    },
+    {
+      "sql_sha256": "6b32f52b57a46e3168d0f1b540fbcf495880bdc55d1b7ed35d0b2b0a0f22e0cf",
+      "group_id": "privilege/5b6a1de109f648160508e8f2ecb612affc76fbecdb274ad8399281a9904c9b30",
+      "label": "privilege"
+    },
+    {
+      "sql_sha256": "cd6d9dfaa59509dc4c2848de77a059e81afa3cba1851c518d781eb916b820798",
+      "group_id": "exfiltration/fe37c8690b2baf2ad0c7b47615e84c74eb630104d8da00ae49d81f48421ff716",
+      "label": "exfiltration"
+    },
+    {
+      "sql_sha256": "f534f9b5a9933a676e1e1a10184b5d1532762610abbe6a75926a5514f3565a7c",
+      "group_id": "obfuscated/cdb1821faa3d078057c13aa030b25f46951beaa261d30fbe73b2888d6299c943",
+      "label": "obfuscated"
+    }
+  ]
+}
