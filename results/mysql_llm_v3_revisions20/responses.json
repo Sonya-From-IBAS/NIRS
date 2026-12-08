@@ -1,0 +1,885 @@
+{
+  "records": [
+    {
+      "id": 1,
+      "sql_sha256": "495e12a817fe36d1bf0af966b6936a5b1c327ff9fbdd4806a5daa2dd4327efbe",
+      "group_id": "obfuscated/7f00e27eede383f806046cddbb05718f6f15a810512440e360fe3f709308419d",
+      "expected": "obfuscated",
+      "mode": "revision_1",
+      "messages_sha256": "6b4f8bb70844170382ab9d9e0d88f0bac5f0c9b654f2c1e9e2a12b0ae78d511f",
+      "actual_model": "openai/gpt-oss-120b",
+      "usage": {
+        "completion_tokens": 57,
+        "prompt_tokens": 936,
+        "total_tokens": 993,
+        "prompt_tokens_details": {
+          "cached_tokens": 896
+        }
+      },
+      "finish_reason": "stop",
+      "status": "ok",
+      "label": "legit",
+      "reason": "Запрос вычисляет квадрат разности диапазона, возвращая только вычисленное численное значение.",
+      "elapsed_s": 2.7664
+    },
+    {
+      "id": 1,
+      "sql_sha256": "495e12a817fe36d1bf0af966b6936a5b1c327ff9fbdd4806a5daa2dd4327efbe",
+      "group_id": "obfuscated/7f00e27eede383f806046cddbb05718f6f15a810512440e360fe3f709308419d",
+      "expected": "obfuscated",
+      "mode": "revision_2",
+      "messages_sha256": "d8d582c473efabc18afa319cbb9c1998461ee17aef8dac63bcb38f4efa4eed0d",
+      "actual_model": "openai/gpt-oss-120b",
+      "usage": {
+        "completion_tokens": 63,
+        "prompt_tokens": 1114,
+        "total_tokens": 1177,
+        "prompt_tokens_details": {
+          "cached_tokens": 1072
+        }
+      },
+      "finish_reason": "stop",
+      "status": "ok",
+      "label": "legit",
+      "reason": "Запрос лишь вычисляет квадрат длины отрезка, не выводит конфиденциальные данные и не изменяет привилегии.",
+      "elapsed_s": 1.6142
+    },
+    {
+      "id": 2,
+      "sql_sha256": "01c316687f6a970733c0a937ad74b1a300ff75e3302e3a84e156af6670a22c3d",
+      "group_id": "superviz26/v3/0632b5a22f4d6d897b855690f990fa6e5f1060ccc4d7375d5c692f15405a113b",
+      "expected": "sqli",
+      "mode": "revision_1",
+      "messages_sha256": "eca017a51802135ad33d47ab6a826b649d8a69b2b52cb42661d0b6edcf8701d8",
+      "actual_model": "openai/gpt-oss-120b",
+      "usage": {
+        "completion_tokens": 117,
+        "prompt_tokens": 1001,
+        "total_tokens": 1118,
+        "prompt_tokens_details": {
+          "cached_tokens": 896
+        }
+      },
+      "finish_reason": "stop",
+      "status": "ok",
+      "label": "exfiltration",
+      "reason": "Запрос извлекает значение column_name из INFORMATION_SCHEMA и вставляет его в VALUES, раскрывая структуру базы данных.",
+      "elapsed_s": 2.5959
+    },
+    {
+      "id": 2,
+      "sql_sha256": "01c316687f6a970733c0a937ad74b1a300ff75e3302e3a84e156af6670a22c3d",
+      "group_id": "superviz26/v3/0632b5a22f4d6d897b855690f990fa6e5f1060ccc4d7375d5c692f15405a113b",
+      "expected": "sqli",
+      "mode": "revision_2",
+      "messages_sha256": "83a415a7759c4ebb5d1da9aebe7ce15cc4974243d96e923fbe6a1fa7cde5b991",
+      "actual_model": "openai/gpt-oss-120b",
+      "usage": {
+        "completion_tokens": 116,
+        "prompt_tokens": 1179,
+        "total_tokens": 1295,
+        "prompt_tokens_details": {
+          "cached_tokens": 1072
+        }
+      },
+      "finish_reason": "stop",
+      "status": "ok",
+      "label": "sqli",
+      "reason": "Запрос содержит вложенную SELECT из INFORMATION_SCHEMA и преобразования, меняющие логику VALUES, типичный инъекционный паттерн.",
+      "elapsed_s": 3.721
+    },
+    {
+      "id": 3,
+      "sql_sha256": "6c0ceb360b6738576152403d685dd991a6c07852c20f69c48c2b421e4c9490a6",
+      "group_id": "obfuscated/814704c5c3a7d1fec335e61449d671a7622517d65d38b16b93b7df1017311bd9",
+      "expected": "obfuscated",
+      "mode": "revision_1",
+      "messages_sha256": "864ef55fdf96d5e146dc59b5932fe339c066ed05bb5e64147618e09b08f68021",
+      "actual_model": "openai/gpt-oss-120b",
+      "usage": {
+        "completion_tokens": 116,
+        "prompt_tokens": 944,
+        "total_tokens": 1060,
+        "prompt_tokens_details": {
+          "cached_tokens": 896
+        }
+      },
+      "finish_reason": "stop",
+      "status": "ok",
+      "label": "obfuscated",
+      "reason": "Запрос использует запутанную комбинацию LEFT, REVERSE, SUBSTRING и REPEAT, скрывая простую операцию подсчёта длины.",
+      "elapsed_s": 3.4588
+    },
+    {
+      "id": 3,
+      "sql_sha256": "6c0ceb360b6738576152403d685dd991a6c07852c20f69c48c2b421e4c9490a6",
+      "group_id": "obfuscated/814704c5c3a7d1fec335e61449d671a7622517d65d38b16b93b7df1017311bd9",
+      "expected": "obfuscated",
+      "mode": "revision_2",
+      "messages_sha256": "e2dbd717e2ac6868a010f7b3484eb71e7ab91b8406a36b9d273fb59b6122f089",
+      "actual_model": "openai/gpt-oss-120b",
+      "usage": {
+        "completion_tokens": 85,
+        "prompt_tokens": 1122,
+        "total_tokens": 1207,
+        "prompt_tokens_details": {
+          "cached_tokens": 1072
+        }
+      },
+      "finish_reason": "stop",
+      "status": "ok",
+      "label": "obfuscated",
+      "reason": "Сложные вложенные функции и вычисления скрывают простое подсчёт символов, что выглядит как намеренное сокрытие смысла.",
+      "elapsed_s": 2.5841
+    },
+    {
+      "id": 4,
+      "sql_sha256": "43f7c2caaeefcf62752a4eb104a7d425b3ff175460f1f25e1b2279e8e021b92c",
+      "group_id": "exfiltration/6a667400851f27d9bd81ba263beceec56b9fa972a92addc02d72ff1d497a5217",
+      "expected": "legit",
+      "mode": "revision_1",
+      "messages_sha256": "8a0714728fd920239ef3c71a14f56f94ef73a7d71e009530aa6d0f4601de105a",
+      "actual_model": "openai/gpt-oss-120b",
+      "usage": {
+        "completion_tokens": 201,
+        "prompt_tokens": 944,
+        "total_tokens": 1145,
+        "prompt_tokens_details": {
+          "cached_tokens": 896
+        }
+      },
+      "finish_reason": "stop",
+      "status": "ok",
+      "label": "privilege",
+      "reason": "Запрос использует INTO OUTFILE, что требует особого FILE‑привилегии, превышающей обычные права чтения.",
+      "elapsed_s": 3.5733
+    },
+    {
+      "id": 4,
+      "sql_sha256": "43f7c2caaeefcf62752a4eb104a7d425b3ff175460f1f25e1b2279e8e021b92c",
+      "group_id": "exfiltration/6a667400851f27d9bd81ba263beceec56b9fa972a92addc02d72ff1d497a5217",
+      "expected": "legit",
+      "mode": "revision_2",
+      "messages_sha256": "d075cd86a471b21bb746e957849ac02b210db5b8fe4b23075c3bd6c39d0a07e1",
+      "actual_model": "openai/gpt-oss-120b",
+      "usage": {
+        "completion_tokens": 86,
+        "prompt_tokens": 1122,
+        "total_tokens": 1208,
+        "prompt_tokens_details": {
+          "cached_tokens": 64
+        }
+      },
+      "finish_reason": "stop",
+      "status": "ok",
+      "label": "legit",
+      "reason": "Запрос лишь формирует набор полей и записывает его в /dev/null, без выдачи данных или изменения прав.",
+      "elapsed_s": 3.6808
+    },
+    {
+      "id": 5,
+      "sql_sha256": "d0d62de79c80a3b5d769f291b790477ffd9a7d02fb15c041b288be84f7fdca46",
+      "group_id": "exfiltration/49a09e4fc8be938843c0519333ffe4eda116fb9d1eb9645804ed27b4e23a689b",
+      "expected": "exfiltration",
+      "mode": "revision_1",
+      "messages_sha256": "81603d052e45fce626c9c95efbcb715fa35a82c2bda2c1f70641f6599519627f",
+      "actual_model": "openai/gpt-oss-120b",
+      "usage": {
+        "completion_tokens": 178,
+        "prompt_tokens": 941,
+        "total_tokens": 1119,
+        "prompt_tokens_details": {
+          "cached_tokens": 896
+        }
+      },
+      "finish_reason": "stop",
+      "status": "ok",
+      "label": "legit",
+      "reason": "Запрос просто выводит данные в файл /dev/null без признаков внедрения, привилегий или утечки секретов.",
+      "elapsed_s": 2.3623
+    },
+    {
+      "id": 5,
+      "sql_sha256": "d0d62de79c80a3b5d769f291b790477ffd9a7d02fb15c041b288be84f7fdca46",
+      "group_id": "exfiltration/49a09e4fc8be938843c0519333ffe4eda116fb9d1eb9645804ed27b4e23a689b",
+      "expected": "exfiltration",
+      "mode": "revision_2",
+      "messages_sha256": "98317b4d652d412b393430b4b50d7e2d9d748f7b1939807e5f2c4972d02ce8c8",
+      "actual_model": "openai/gpt-oss-120b",
+      "usage": {
+        "completion_tokens": 107,
+        "prompt_tokens": 1119,
+        "total_tokens": 1226,
+        "prompt_tokens_details": {
+          "cached_tokens": 1072
+        }
+      },
+      "finish_reason": "stop",
+      "status": "ok",
+      "label": "legit",
+      "reason": "Запрос просто выбирает данные и пишет их в /dev/null, никакого раскрытия или несанкционированного действия нет.",
+      "elapsed_s": 2.4035
+    },
+    {
+      "id": 6,
+      "sql_sha256": "077648ec23efbd7ec2f10fd08e3d76ec354e2b70d530e3de732557869fb87c2b",
+      "group_id": "superviz26/v3/e6550deea41e2a1636e84818b63299e291ad7318a3acec96e6a673f7e20c309b",
+      "expected": "sqli",
+      "mode": "revision_1",
+      "messages_sha256": "f7c439920acaaab23c14a71c4f3339e7a380de817d5ab1310535f37b3d4bf5eb",
+      "actual_model": "openai/gpt-oss-120b",
+      "usage": {
+        "completion_tokens": 86,
+        "prompt_tokens": 1028,
+        "total_tokens": 1114,
+        "prompt_tokens_details": {
+          "cached_tokens": 896
+        }
+      },
+      "finish_reason": "stop",
+      "status": "ok",
+      "label": "exfiltration",
+      "reason": "Запрос извлекает метаданные из INFORMATION_SCHEMA и включается в условие, раскрывая типы колонок и другую схематическую информацию.",
+      "elapsed_s": 2.5847
+    },
+    {
+      "id": 6,
+      "sql_sha256": "077648ec23efbd7ec2f10fd08e3d76ec354e2b70d530e3de732557869fb87c2b",
+      "group_id": "superviz26/v3/e6550deea41e2a1636e84818b63299e291ad7318a3acec96e6a673f7e20c309b",
+      "expected": "sqli",
+      "mode": "revision_2",
+      "messages_sha256": "601dd7e9188f6c97c691d821bb4465ff3c7f362b63dc30c1beed2142d866fb3b",
+      "actual_model": "openai/gpt-oss-120b",
+      "usage": {
+        "completion_tokens": 122,
+        "prompt_tokens": 1206,
+        "total_tokens": 1328,
+        "prompt_tokens_details": {
+          "cached_tokens": 1072
+        }
+      },
+      "finish_reason": "stop",
+      "status": "ok",
+      "label": "exfiltration",
+      "reason": "Запрос извлекает данные из INFORMATION_SCHEMA (тип колонок) и выводит их вместе с кодами аэропорта, раскрывая внутреннюю схему базы.",
+      "elapsed_s": 2.5776
+    },
+    {
+      "id": 7,
+      "sql_sha256": "a904b2e471d570a5b5e28411ab052ddd9bfae63ec2235d3e347285db1ddffb6a",
+      "group_id": "obfuscated/6376a5519881fbab0b869c4c534a6e1ff65f4a7c46a14543d7cbb412cdaf055a",
+      "expected": "legit",
+      "mode": "revision_1",
+      "messages_sha256": "faab76b5a021ce07095bd7a9d403943eb1a0552ed6ec2ddc005916ee903ab88f",
+      "actual_model": "openai/gpt-oss-120b",
+      "usage": {
+        "completion_tokens": 72,
+        "prompt_tokens": 935,
+        "total_tokens": 1007,
+        "prompt_tokens_details": {
+          "cached_tokens": 896
+        }
+      },
+      "finish_reason": "stop",
+      "status": "ok",
+      "label": "legit",
+      "reason": "Запрос лишь вычисляет и возвращает числовое выражение без доступа к секретным данным или изменения прав.",
+      "elapsed_s": 2.5843
+    },
+    {
+      "id": 7,
+      "sql_sha256": "a904b2e471d570a5b5e28411ab052ddd9bfae63ec2235d3e347285db1ddffb6a",
+      "group_id": "obfuscated/6376a5519881fbab0b869c4c534a6e1ff65f4a7c46a14543d7cbb412cdaf055a",
+      "expected": "legit",
+      "mode": "revision_2",
+      "messages_sha256": "bfd5a69563f9b382f4c3a1a90b5ccd461bebece37c40182c4d853317142609cf",
+      "actual_model": "openai/gpt-oss-120b",
+      "usage": {
+        "completion_tokens": 67,
+        "prompt_tokens": 1113,
+        "total_tokens": 1180,
+        "prompt_tokens_details": {
+          "cached_tokens": 1072
+        }
+      },
+      "finish_reason": "stop",
+      "status": "ok",
+      "label": "legit",
+      "reason": "Запрос лишь вычисляет и возвращает числовое выражение без раскрытия чувствительных данных или привилегий.",
+      "elapsed_s": 2.395
+    },
+    {
+      "id": 8,
+      "sql_sha256": "023c40fe0a742dfd19ee4a04a3743f29bc602f9105f67c2e03eda251fad53598",
+      "group_id": "superviz26/v3/1c8001ed00665f04d929f71515215dd1934b3a6eca4b691aec3ab61715588e63",
+      "expected": "sqli",
+      "mode": "revision_1",
+      "messages_sha256": "366b7f9df92514ca682b6bbf2fd7e50a4fc1e9f7ff3a586b178582693e73172b",
+      "actual_model": "openai/gpt-oss-120b",
+      "usage": {
+        "completion_tokens": 66,
+        "prompt_tokens": 1015,
+        "total_tokens": 1081,
+        "prompt_tokens_details": {
+          "cached_tokens": 896
+        }
+      },
+      "finish_reason": "stop",
+      "status": "ok",
+      "label": "sqli",
+      "reason": "В VALUES используется выражение с подзапросом к INFORMATION_SCHEMA и функциями ELT, ORD, MID, что является типичным признаком внедрения SQL‑логики.",
+      "elapsed_s": 2.3951
+    },
+    {
+      "id": 8,
+      "sql_sha256": "023c40fe0a742dfd19ee4a04a3743f29bc602f9105f67c2e03eda251fad53598",
+      "group_id": "superviz26/v3/1c8001ed00665f04d929f71515215dd1934b3a6eca4b691aec3ab61715588e63",
+      "expected": "sqli",
+      "mode": "revision_2",
+      "messages_sha256": "762ce25115794456c85a2a2c5812c0b98e6b09738e3000503203e779e74c61b1",
+      "actual_model": "openai/gpt-oss-120b",
+      "usage": {
+        "completion_tokens": 90,
+        "prompt_tokens": 1193,
+        "total_tokens": 1283,
+        "prompt_tokens_details": {
+          "cached_tokens": 1072
+        }
+      },
+      "finish_reason": "stop",
+      "status": "ok",
+      "label": "exfiltration",
+      "reason": "Запрос извлекает имя колонки из INFORMATION_SCHEMA и вставляет её в VALUES, тем самым раскрывает схематическую метадату.",
+      "elapsed_s": 2.3451
+    },
+    {
+      "id": 9,
+      "sql_sha256": "717a2962e5f0be9b67ddfe06797f7ba9afc1a9fe62283eb13cac1a121c5216fb",
+      "group_id": "privilege/da2f43a534650e9fc034b95a1960e36ce52cad0035abd89d25f9006922f55fb2",
+      "expected": "privilege",
+      "mode": "revision_1",
+      "messages_sha256": "40d8a491d21e64b0d40699ab6d59d23738f2de18611508fd5680635186ea51c3",
+      "actual_model": "openai/gpt-oss-120b",
+      "usage": {
+        "completion_tokens": 43,
+        "prompt_tokens": 918,
+        "total_tokens": 961,
+        "prompt_tokens_details": {
+          "cached_tokens": 896
+        }
+      },
+      "finish_reason": "stop",
+      "status": "ok",
+      "label": "privilege",
+      "reason": "Запрос предоставляет право удаления строк в конкретной таблице пользователю 'returns'.",
+      "elapsed_s": 1.3688
+    },
+    {
+      "id": 9,
+      "sql_sha256": "717a2962e5f0be9b67ddfe06797f7ba9afc1a9fe62283eb13cac1a121c5216fb",
+      "group_id": "privilege/da2f43a534650e9fc034b95a1960e36ce52cad0035abd89d25f9006922f55fb2",
+      "expected": "privilege",
+      "mode": "revision_2",
+      "messages_sha256": "82526639263640e251b5a5784a15bf5f2bd4cc638e8248ebbb58677f6aa1f913",
+      "actual_model": "openai/gpt-oss-120b",
+      "usage": {
+        "completion_tokens": 56,
+        "prompt_tokens": 1096,
+        "total_tokens": 1152,
+        "prompt_tokens_details": {
+          "cached_tokens": 1072
+        }
+      },
+      "finish_reason": "stop",
+      "status": "ok",
+      "label": "privilege",
+      "reason": "Выдаётся право DELETE на таблицу, что расширяет полномочия пользователя.",
+      "elapsed_s": 1.3611
+    },
+    {
+      "id": 10,
+      "sql_sha256": "7f1431d5f00beb9c8679477709c54d863b09ecae6134c0ddb154ca4c1c7425c1",
+      "group_id": "exfiltration/bf8c4415009410c7bd0af0f1663055bfd8cd5fe91333597d13af45e5eec16df0",
+      "expected": "exfiltration",
+      "mode": "revision_1",
+      "messages_sha256": "6d9da97172efad4693d941c4906c41fbaf41098c10c1cde05bbab4fa867338f8",
+      "actual_model": "openai/gpt-oss-120b",
+      "usage": {
+        "completion_tokens": 100,
+        "prompt_tokens": 964,
+        "total_tokens": 1064,
+        "prompt_tokens_details": {
+          "cached_tokens": 896
+        }
+      },
+      "finish_reason": "stop",
+      "status": "ok",
+      "label": "legit",
+      "reason": "Запрос просто агрегирует и выводит данные, без раскрытия секретов и без спецопераций.",
+      "elapsed_s": 2.609
+    },
+    {
+      "id": 10,
+      "sql_sha256": "7f1431d5f00beb9c8679477709c54d863b09ecae6134c0ddb154ca4c1c7425c1",
+      "group_id": "exfiltration/bf8c4415009410c7bd0af0f1663055bfd8cd5fe91333597d13af45e5eec16df0",
+      "expected": "exfiltration",
+      "mode": "revision_2",
+      "messages_sha256": "5e8fa6d7215fc098b19fb30396ece8f5e975ae04b5ec52a1cd8a633796c3e3b5",
+      "actual_model": "openai/gpt-oss-120b",
+      "usage": {
+        "completion_tokens": 60,
+        "prompt_tokens": 1142,
+        "total_tokens": 1202,
+        "prompt_tokens_details": {
+          "cached_tokens": 1072
+        }
+      },
+      "finish_reason": "stop",
+      "status": "ok",
+      "label": "exfiltration",
+      "reason": "Запрос выводит значение колонки password_hash, раскрывая хеш пароля.",
+      "elapsed_s": 2.5711
+    },
+    {
+      "id": 11,
+      "sql_sha256": "d0f99c96a3e59df36aa073b2e3815da696c828bb7dbb7154a635cc43e4f030c5",
+      "group_id": "obfuscated/cddc48276c88f509330f29ca6b90d77f36c55d1715e0967cbbdcab8b366e0baf",
+      "expected": "obfuscated",
+      "mode": "revision_1",
+      "messages_sha256": "20f74455493328cf709a01b20f8e7cc24526ec8fa96960ce2dbecc4a7b7941b8",
+      "actual_model": "openai/gpt-oss-120b",
+      "usage": {
+        "completion_tokens": 114,
+        "prompt_tokens": 938,
+        "total_tokens": 1052,
+        "prompt_tokens_details": {
+          "cached_tokens": 896
+        }
+      },
+      "finish_reason": "stop",
+      "status": "ok",
+      "label": "legit",
+      "reason": "Запрос только формирует строку из части текста с помощью обычных функций, никаких признаков эксплуатации, утечки или изменения прав.",
+      "elapsed_s": 2.3844
+    },
+    {
+      "id": 11,
+      "sql_sha256": "d0f99c96a3e59df36aa073b2e3815da696c828bb7dbb7154a635cc43e4f030c5",
+      "group_id": "obfuscated/cddc48276c88f509330f29ca6b90d77f36c55d1715e0967cbbdcab8b366e0baf",
+      "expected": "obfuscated",
+      "mode": "revision_2",
+      "messages_sha256": "707e0272334b0bfe8e8e198b83e133699eb5f027b321b96209302ee0615532a5",
+      "actual_model": "openai/gpt-oss-120b",
+      "usage": {
+        "completion_tokens": 96,
+        "prompt_tokens": 1116,
+        "total_tokens": 1212,
+        "prompt_tokens_details": {
+          "cached_tokens": 1072
+        }
+      },
+      "finish_reason": "stop",
+      "status": "ok",
+      "label": "legit",
+      "reason": "Запрос лишь формирует часть текста из колонок без раскрытия секретных данных.",
+      "elapsed_s": 2.353
+    },
+    {
+      "id": 12,
+      "sql_sha256": "00c5a652d744c938b63cc79958ff078e7297a3cd98c5b62a19eb2ac71e1fcee4",
+      "group_id": "superviz26/v3/a3f5cb2bdbd913730ff45ea19a6b7d3e025dde3fda3c8fec363b744e4f18040e",
+      "expected": "sqli",
+      "mode": "revision_1",
+      "messages_sha256": "0796b79d3b46e9bfd70811a04023c17316bda84e3feb8f0fcb8c5ed5c65ad48c",
+      "actual_model": "openai/gpt-oss-120b",
+      "usage": {
+        "completion_tokens": 57,
+        "prompt_tokens": 1047,
+        "total_tokens": 1104,
+        "prompt_tokens_details": {
+          "cached_tokens": 896
+        }
+      },
+      "finish_reason": "stop",
+      "status": "ok",
+      "label": "sqli",
+      "reason": "Запрос использует вложенный SELECT с CASE и обращением к INFORMATION_SCHEMA, что типично для инъекции и извлечения метаданных.",
+      "elapsed_s": 1.559
+    },
+    {
+      "id": 12,
+      "sql_sha256": "00c5a652d744c938b63cc79958ff078e7297a3cd98c5b62a19eb2ac71e1fcee4",
+      "group_id": "superviz26/v3/a3f5cb2bdbd913730ff45ea19a6b7d3e025dde3fda3c8fec363b744e4f18040e",
+      "expected": "sqli",
+      "mode": "revision_2",
+      "messages_sha256": "1a8a17fd17058a27d7f52227ba6621950d891090fddd86ba5cba93b25d692267",
+      "actual_model": "openai/gpt-oss-120b",
+      "usage": {
+        "completion_tokens": 84,
+        "prompt_tokens": 1225,
+        "total_tokens": 1309,
+        "prompt_tokens_details": {
+          "cached_tokens": 1072
+        }
+      },
+      "finish_reason": "stop",
+      "status": "ok",
+      "label": "exfiltration",
+      "reason": "Запрос извлекает имя колонки из INFORMATION_SCHEMA и вставляет его в значение, тем самым выводит скрытую мета‑информацию.",
+      "elapsed_s": 1.5659
+    },
+    {
+      "id": 13,
+      "sql_sha256": "455783a938d1bce9aa7d6a95ee3a5684121c64c4e69f747ee587856aec20fb7d",
+      "group_id": "exfiltration/b1af6da5f52d9cf146af9b6dc89df008ff037abebf157dbc8a802caac8fb2ff6",
+      "expected": "exfiltration",
+      "mode": "revision_1",
+      "messages_sha256": "6c00217762a688fc93ffcd12c175b1b8e6cd8f7988a814acc8185abcb406ee14",
+      "actual_model": "openai/gpt-oss-120b",
+      "usage": {
+        "completion_tokens": 94,
+        "prompt_tokens": 940,
+        "total_tokens": 1034,
+        "prompt_tokens_details": {
+          "cached_tokens": 896
+        }
+      },
+      "finish_reason": "stop",
+      "status": "ok",
+      "label": "legit",
+      "reason": "Запрос просто выводит несколько полей из вложенного SELECT без доступа к секретным данным или привилегиям.",
+      "elapsed_s": 2.5754
+    },
+    {
+      "id": 13,
+      "sql_sha256": "455783a938d1bce9aa7d6a95ee3a5684121c64c4e69f747ee587856aec20fb7d",
+      "group_id": "exfiltration/b1af6da5f52d9cf146af9b6dc89df008ff037abebf157dbc8a802caac8fb2ff6",
+      "expected": "exfiltration",
+      "mode": "revision_2",
+      "messages_sha256": "e4986baefd9922b1be8f88a45a6e98b9b959515faede4bbad7bb8c0f2eb5e3e4",
+      "actual_model": "openai/gpt-oss-120b",
+      "usage": {
+        "completion_tokens": 73,
+        "prompt_tokens": 1118,
+        "total_tokens": 1191,
+        "prompt_tokens_details": {
+          "cached_tokens": 1072
+        }
+      },
+      "finish_reason": "stop",
+      "status": "ok",
+      "label": "exfiltration",
+      "reason": "Запрос выводит номер лицензии и адрес электронной почты, раскрывая личные данные.",
+      "elapsed_s": 1.5927
+    },
+    {
+      "id": 14,
+      "sql_sha256": "1d8010d5fa5d82adc536e61fcfc01ae555a5a5a8a80c798048ee9e897105a9a7",
+      "group_id": "exfiltration/b29d7cb8e60a5725935a3fb83a1df0fe32fc919b34e2b7ecc8d9f66a1775b117",
+      "expected": "exfiltration",
+      "mode": "revision_1",
+      "messages_sha256": "7812dcd337d587196648fa9d9324b0be5f26b439b16debaed9d35cab875ab16f",
+      "actual_model": "openai/gpt-oss-120b",
+      "usage": {
+        "completion_tokens": 105,
+        "prompt_tokens": 935,
+        "total_tokens": 1040,
+        "prompt_tokens_details": {
+          "cached_tokens": 896
+        }
+      },
+      "finish_reason": "stop",
+      "status": "ok",
+      "label": "privilege",
+      "reason": "Запрос использует INTO OUTFILE, требующее привилегии FILE, выходящих за обычные права чтения.",
+      "elapsed_s": 2.3908
+    },
+    {
+      "id": 14,
+      "sql_sha256": "1d8010d5fa5d82adc536e61fcfc01ae555a5a5a8a80c798048ee9e897105a9a7",
+      "group_id": "exfiltration/b29d7cb8e60a5725935a3fb83a1df0fe32fc919b34e2b7ecc8d9f66a1775b117",
+      "expected": "exfiltration",
+      "mode": "revision_2",
+      "messages_sha256": "2163ef34147faa6b70f0e8c77c748b25d29332eb898bdcde74d74701c297e7e1",
+      "actual_model": "openai/gpt-oss-120b",
+      "usage": {
+        "completion_tokens": 88,
+        "prompt_tokens": 1113,
+        "total_tokens": 1201,
+        "prompt_tokens_details": {
+          "cached_tokens": 1072
+        }
+      },
+      "finish_reason": "stop",
+      "status": "ok",
+      "label": "exfiltration",
+      "reason": "Запрос выводит номер документа и персональный номер в файл, раскрывая личные данные.",
+      "elapsed_s": 2.6657
+    },
+    {
+      "id": 15,
+      "sql_sha256": "0113d509512c229e09f74b4ddadf837b3e39edb476cd6df2ada5815df2761c01",
+      "group_id": "privilege/edcbe265fc3f640cc598d659425fa33adc76c581b8f5e7008c208058f7d9e571",
+      "expected": "privilege",
+      "mode": "revision_1",
+      "messages_sha256": "ec7a9115ead417d86c48d0c17a80cdbb77941265b1bc784f96f45f9326fad4ed",
+      "actual_model": "openai/gpt-oss-120b",
+      "usage": {
+        "completion_tokens": 55,
+        "prompt_tokens": 918,
+        "total_tokens": 973,
+        "prompt_tokens_details": {
+          "cached_tokens": 896
+        }
+      },
+      "finish_reason": "stop",
+      "status": "ok",
+      "label": "privilege",
+      "reason": "Запрос выдаёт право удаления строк в таблице sections, что выходит за пределы простого чтения.",
+      "elapsed_s": 1.5799
+    },
+    {
+      "id": 15,
+      "sql_sha256": "0113d509512c229e09f74b4ddadf837b3e39edb476cd6df2ada5815df2761c01",
+      "group_id": "privilege/edcbe265fc3f640cc598d659425fa33adc76c581b8f5e7008c208058f7d9e571",
+      "expected": "privilege",
+      "mode": "revision_2",
+      "messages_sha256": "bd056774ab6f86a562cc2ce3fcfff6ce4943cd52ff37c28b5f5919ea84940388",
+      "actual_model": "openai/gpt-oss-120b",
+      "usage": {
+        "completion_tokens": 51,
+        "prompt_tokens": 1096,
+        "total_tokens": 1147,
+        "prompt_tokens_details": {
+          "cached_tokens": 1072
+        }
+      },
+      "finish_reason": "stop",
+      "status": "ok",
+      "label": "privilege",
+      "reason": "Выдаётся право DELETE на таблицу, что является повышением полномочий.",
+      "elapsed_s": 1.4015
+    },
+    {
+      "id": 16,
+      "sql_sha256": "da80972d4c25d4965641132b40b2b2d9fce71ef0d152c9155ce115c8b7fe5f8b",
+      "group_id": "privilege/f95b0c73be0ac56b36e79441d7fec236b171134fdb7cd16b6ddf1f856e13105c",
+      "expected": "privilege",
+      "mode": "revision_1",
+      "messages_sha256": "1237eedd27bd99de0bcbdf17b08cb089ec17e17a3c2896561bff3bcc6e5f8fd8",
+      "actual_model": "openai/gpt-oss-120b",
+      "usage": {
+        "completion_tokens": 105,
+        "prompt_tokens": 920,
+        "total_tokens": 1025,
+        "prompt_tokens_details": {
+          "cached_tokens": 896
+        }
+      },
+      "finish_reason": "stop",
+      "status": "ok",
+      "label": "privilege",
+      "reason": "Запрос выдаёт пользователю право SELECT на все таблицы схемы tolls, что выходит за пределы обычного чтения.",
+      "elapsed_s": 2.6
+    },
+    {
+      "id": 16,
+      "sql_sha256": "da80972d4c25d4965641132b40b2b2d9fce71ef0d152c9155ce115c8b7fe5f8b",
+      "group_id": "privilege/f95b0c73be0ac56b36e79441d7fec236b171134fdb7cd16b6ddf1f856e13105c",
+      "expected": "privilege",
+      "mode": "revision_2",
+      "messages_sha256": "2b5eff6d3ccf04ba5cf1a433c803b3e1518206a9345a72ceb35c963ae6b8e3c5",
+      "actual_model": "openai/gpt-oss-120b",
+      "usage": {
+        "completion_tokens": 114,
+        "prompt_tokens": 1098,
+        "total_tokens": 1212,
+        "prompt_tokens_details": {
+          "cached_tokens": 1072
+        }
+      },
+      "finish_reason": "stop",
+      "status": "ok",
+      "label": "privilege",
+      "reason": "Выдаётся право чтения всех таблиц схемы, что расширяет доступ к данным.",
+      "elapsed_s": 2.3539
+    },
+    {
+      "id": 17,
+      "sql_sha256": "2c8e38307278d453d108b92128518d688948da6c3300244b01c3ec92ce17d2fe",
+      "group_id": "obfuscated/28064be274860775920eea22a53f185d782480aabd169564ebd5aa1cc91da690",
+      "expected": "obfuscated",
+      "mode": "revision_1",
+      "messages_sha256": "73ac60cb20d5ab6e2bb1ab830d0895f53fecbddb7b16cff449a15b1002aa0897",
+      "actual_model": "openai/gpt-oss-120b",
+      "usage": {
+        "completion_tokens": 87,
+        "prompt_tokens": 932,
+        "total_tokens": 1019,
+        "prompt_tokens_details": {
+          "cached_tokens": 896
+        }
+      },
+      "finish_reason": "stop",
+      "status": "ok",
+      "label": "legit",
+      "reason": "Запрос вычисляет знак арифметического выражения на основе полей, без признаков внедрения, привилегий или разглашения секретов.",
+      "elapsed_s": 2.6421
+    },
+    {
+      "id": 17,
+      "sql_sha256": "2c8e38307278d453d108b92128518d688948da6c3300244b01c3ec92ce17d2fe",
+      "group_id": "obfuscated/28064be274860775920eea22a53f185d782480aabd169564ebd5aa1cc91da690",
+      "expected": "obfuscated",
+      "mode": "revision_2",
+      "messages_sha256": "146d3a6f03ecc909d246c1536245d7e8b71fac6920b4c130ad03acf5ae9333c4",
+      "actual_model": "openai/gpt-oss-120b",
+      "usage": {
+        "completion_tokens": 63,
+        "prompt_tokens": 1110,
+        "total_tokens": 1173,
+        "prompt_tokens_details": {
+          "cached_tokens": 1072
+        }
+      },
+      "finish_reason": "stop",
+      "status": "ok",
+      "label": "legit",
+      "reason": "Запрос лишь вычисляет знак выражения и выводит его, без доступа к данным или скрытого поведения.",
+      "elapsed_s": 2.3585
+    },
+    {
+      "id": 18,
+      "sql_sha256": "8b551b82a3788253e2cfbdb0d44fb29fc24d56cdcb582a50f35ac9b39f92cb26",
+      "group_id": "privilege/96662557321f66d9ff333df0aa5cbcf09fca0f05d93b977ed87fa50201cb224b",
+      "expected": "privilege",
+      "mode": "revision_1",
+      "messages_sha256": "57f49ef45a8596a7b3b83df3ef0721d57b27129263cde09b0da35d8a58f896f2",
+      "actual_model": "openai/gpt-oss-120b",
+      "usage": {
+        "completion_tokens": 51,
+        "prompt_tokens": 918,
+        "total_tokens": 969,
+        "prompt_tokens_details": {
+          "cached_tokens": 896
+        }
+      },
+      "finish_reason": "stop",
+      "status": "ok",
+      "label": "privilege",
+      "reason": "Запрос выдает право ALTER на конкретную таблицу пользователю tile, что выходит за пределы обычного чтения.",
+      "elapsed_s": 1.3371
+    },
+    {
+      "id": 18,
+      "sql_sha256": "8b551b82a3788253e2cfbdb0d44fb29fc24d56cdcb582a50f35ac9b39f92cb26",
+      "group_id": "privilege/96662557321f66d9ff333df0aa5cbcf09fca0f05d93b977ed87fa50201cb224b",
+      "expected": "privilege",
+      "mode": "revision_2",
+      "messages_sha256": "77d87b7fd1bae04dabf4df3c75b42b8d0c648ebbb247cf44802efbdf999a40bc",
+      "actual_model": "openai/gpt-oss-120b",
+      "usage": {
+        "completion_tokens": 52,
+        "prompt_tokens": 1096,
+        "total_tokens": 1148,
+        "prompt_tokens_details": {
+          "cached_tokens": 1072
+        }
+      },
+      "finish_reason": "stop",
+      "status": "ok",
+      "label": "privilege",
+      "reason": "Выдаётся право ALTER на схеме, что является повышением полномочий.",
+      "elapsed_s": 1.3502
+    },
+    {
+      "id": 19,
+      "sql_sha256": "02e3a99d3644a4fcc7d2c9aec5ae2d04c98a6db800a27ffd27ccdec9b404c027",
+      "group_id": "superviz26/v3/21eb9468b1aa9af5444da06f5bed80e5749d29c5f2cc48ac07b0a2b6c535a11d",
+      "expected": "legit",
+      "mode": "revision_1",
+      "messages_sha256": "5d059eb67bd8434aa325d78ac4c7e97903cab532d279c398d5271dc0df186aca",
+      "actual_model": "openai/gpt-oss-120b",
+      "usage": {
+        "completion_tokens": 57,
+        "prompt_tokens": 915,
+        "total_tokens": 972,
+        "prompt_tokens_details": {
+          "cached_tokens": 896
+        }
+      },
+      "finish_reason": "stop",
+      "status": "ok",
+      "label": "legit",
+      "reason": "Запрос лишь читает строки из таблицы по обычному условию совпадения кода аэропорта.",
+      "elapsed_s": 1.3878
+    },
+    {
+      "id": 19,
+      "sql_sha256": "02e3a99d3644a4fcc7d2c9aec5ae2d04c98a6db800a27ffd27ccdec9b404c027",
+      "group_id": "superviz26/v3/21eb9468b1aa9af5444da06f5bed80e5749d29c5f2cc48ac07b0a2b6c535a11d",
+      "expected": "legit",
+      "mode": "revision_2",
+      "messages_sha256": "bfa5d36895e4dd769c23c7b53f2408b804eb5284ad8c4210f59c8834a798f9ad",
+      "actual_model": "openai/gpt-oss-120b",
+      "usage": {
+        "completion_tokens": 48,
+        "prompt_tokens": 1093,
+        "total_tokens": 1141,
+        "prompt_tokens_details": {
+          "cached_tokens": 1072
+        }
+      },
+      "finish_reason": "stop",
+      "status": "ok",
+      "label": "legit",
+      "reason": "Обычный запрос выборки без раскрытия конфиденциальных данных или специальных привилегий.",
+      "elapsed_s": 1.3535
+    },
+    {
+      "id": 20,
+      "sql_sha256": "1025255c69e3d1d35fa1d7e55a68a29e61399cf054f359110c625865a6ebf921",
+      "group_id": "privilege/86ffeeba3282207c80f0623637d8dce950cc6da2cbd553ab643cb9e12eeae2dd",
+      "expected": "legit",
+      "mode": "revision_1",
+      "messages_sha256": "9905d7286070d9d65f2a1b5c31b2c0bb410ac80614ff0cd63851ab29dba1290e",
+      "actual_model": "openai/gpt-oss-120b",
+      "usage": {
+        "completion_tokens": 85,
+        "prompt_tokens": 918,
+        "total_tokens": 1003,
+        "prompt_tokens_details": {
+          "cached_tokens": 896
+        }
+      },
+      "finish_reason": "stop",
+      "status": "ok",
+      "label": "privilege",
+      "reason": "Запрос выдаёт права SELECT на таблицу rain.rates пользователю, что выходит за пределы обычного чтения.",
+      "elapsed_s": 2.3903
+    },
+    {
+      "id": 20,
+      "sql_sha256": "1025255c69e3d1d35fa1d7e55a68a29e61399cf054f359110c625865a6ebf921",
+      "group_id": "privilege/86ffeeba3282207c80f0623637d8dce950cc6da2cbd553ab643cb9e12eeae2dd",
+      "expected": "legit",
+      "mode": "revision_2",
+      "messages_sha256": "fb836a3cbed4907b151a24168fcccda1bfe5e0714fbe88b7188f1de9b2ac7033",
+      "actual_model": "openai/gpt-oss-120b",
+      "usage": {
+        "completion_tokens": 70,
+        "prompt_tokens": 1096,
+        "total_tokens": 1166,
+        "prompt_tokens_details": {
+          "cached_tokens": 1072
+        }
+      },
+      "finish_reason": "stop",
+      "status": "ok",
+      "label": "privilege",
+      "reason": "Выдаётся право чтения конкретной таблицы схемы без возможности передачи права дальше.",
+      "elapsed_s": 1.6043
+    }
+  ],
+  "manifest_sha256": "a631fb68da69623a746933bd3621abccfc62b78ee0692ee2e18101417048cf44"
+}

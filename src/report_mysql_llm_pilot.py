@@ -5,7 +5,9 @@ from math import comb, floor
 
 CLASSES = ("legit", "sqli", "privilege", "exfiltration", "obfuscated")
 MODES = ("zero_shot", "few_shot")
-NAMES = {"zero_shot": "Zero-shot", "few_shot": "Few-shot"}
+REVISIONS = ("revision_1", "revision_2")
+NAMES = {"zero_shot": "Zero-shot", "few_shot": "Few-shot",
+         "revision_1": "Первая редакция", "revision_2": "Вторая редакция"}
 EMPTY = "no_answer"
 
 
@@ -64,23 +66,23 @@ def _score(rows):
     }
 
 
-def summarize(records, wall_s):
+def summarize(records, wall_s, *, modes=MODES):
     """Non-OK calls count as misses; pair both modes by id, input hash and truth."""
-    indexed = {mode: {} for mode in MODES}
+    indexed = {mode: {} for mode in modes}
     for row in records:
         entries = indexed[row["mode"]]
         if row["id"] in entries:
             raise ValueError("Duplicate observation for a mode")
         entries[row["id"]] = row
-    zero, few = (indexed[mode] for mode in MODES)
-    if not zero or zero.keys() != few.keys():
+    first, second = (indexed[mode] for mode in modes)
+    if not first or first.keys() != second.keys():
         raise ValueError("Both modes must have one recorded outcome for every pilot observation")
-    if len({r["sql_sha256"] for r in zero.values()}) != len(zero):
+    if len({r["sql_sha256"] for r in first.values()}) != len(first):
         raise ValueError("Repeated SQL fingerprint in the pilot")
     pairs = {"both_correct": 0, "both_wrong": 0, "fixed": 0, "regressed": 0,
              "fixed_ids": [], "regressed_ids": []}
-    for key in sorted(zero):
-        a, b = zero[key], few[key]
+    for key in sorted(first):
+        a, b = first[key], second[key]
         if a["sql_sha256"] != b["sql_sha256"] or a["expected"] != b["expected"]:
             raise ValueError("Paired responses refer to different SQL or targets")
         x = a["status"] == "ok" and a["label"] == a["expected"]
@@ -93,8 +95,13 @@ def summarize(records, wall_s):
     n = pairs["fixed"] + pairs["regressed"]
     k = min(pairs["fixed"], pairs["regressed"])
     pairs["mcnemar_exact_p"] = min(1.0, 2 * sum(comb(n, i) for i in range(k + 1)) / 2**n)
-    return {"unique_sql": len(zero), "wall_s": wall_s,
+    return {"unique_sql": len(first), "wall_s": wall_s,
             "by_mode": {m: _score(list(entries.values())) for m, entries in indexed.items()}, "paired": pairs}
+
+
+def summarize_revisions(records, wall_s):
+    """Compare revision 2 against revision 1 using the same few-shot examples."""
+    return summarize(records, wall_s, modes=REVISIONS)
 
 
 def _number(value, digits=2):
@@ -117,14 +124,28 @@ def _outcome(row):
 
 
 def render(summary, records):
-    """Render the aggregate and the model's explanations for observable mismatches."""
-    by_mode, paired = summary["by_mode"], summary["paired"]
     sections = ["# Парный пилот zero-shot и few-shot на MySQL v3",
                 f"Оба промпта оценены на одних и тех же {summary['unique_sql']} SQL обучающей части. "
                 f"Весь прогон занял {_number(summary['wall_s'])} с. Полное сравнение с ML и Regex "
                 "проводится на отдельной валидационной выборке."]
+    return _render(summary, records, MODES, sections, "При добавлении примеров")
+
+
+def render_revisions(summary, records):
+    sections = ["# Сравнение двух редакций инструкции MySQL v3",
+                f"На {summary['unique_sql']} новых запросах из обучения проверены первая и вторая редакции. "
+                "Обеим переданы одни и те же пять few-shot примеров в том же порядке. "
+                f"Прогон занял {_number(summary['wall_s'])} с. Итоговое качество на валидации "
+                "оценивается отдельно."]
+    return _render(summary, records, REVISIONS, sections, "При переходе на вторую редакцию")
+
+
+def _render(summary, records, modes, sections, comparison):
+    """Render metrics and both model reasons on every SQL with a mismatch."""
+    by_mode, paired = summary["by_mode"], summary["paired"]
+    first, second = (NAMES[m] for m in modes)
     rows = []
-    for mode in MODES:
+    for mode in modes:
         m = by_mode[mode]
         t = m["tokens"]
         rows.append([NAMES[mode], f"{m['correct']}/{m['attempts']}", m["valid"], _number(m["macro_f1"], 4),
@@ -140,22 +161,29 @@ def render(summary, records):
                      "по вызовам, для которых его сообщил провайдер."])
     per_class = []
     for label in CLASSES:
-        pair = [by_mode[mode]["per_class"][label] for mode in MODES]
+        pair = [by_mode[mode]["per_class"][label] for mode in modes]
         per_class.append([f"`{label}`", pair[0]["support"],
                           pair[0]["correct"], pair[1]["correct"], *[_number(m["f1"], 3) for m in pair]])
+    suffixes = [("· " + name) if modes == REVISIONS else name.lower() for name in (first, second)]
     sections.extend(["## Результаты по классам",
-                     _table(["Класс", "Запросов", "Верно zero-shot", "Верно few-shot",
-                             "F1 zero-shot", "F1 few-shot"], per_class),
-                     f"При добавлении примеров исправлено {paired['fixed']} ответов, добавлено "
+                     _table(["Класс", "Запросов", *[f"Верно {s}" for s in suffixes],
+                             *[f"F1 {s}" for s in suffixes]], per_class),
+                     f"{comparison} исправлено {paired['fixed']} ответов, добавлено "
                      f"{paired['regressed']} ошибок. Оба промпта верны в {paired['both_correct']} случаях "
                      f"и оба ошиблись в {paired['both_wrong']}."])
+    if modes == REVISIONS:
+        for mode in modes:
+            cm = by_mode[mode]["confusion_matrix"]
+            matrix = [[label, *[cm[label][column] for column in (*CLASSES, EMPTY)]] for label in CLASSES]
+            sections.extend([f"### Матрица ошибок · {NAMES[mode].lower()}",
+                             _table(["Эталон / прогноз", *CLASSES, "Без ответа"], matrix)])
     indexed = {(r["id"], r["mode"]): r for r in records}
     errors = []
     for key in sorted({r["id"] for r in records}):
-        a, b = (indexed[key, m] for m in MODES)
+        a, b = (indexed[key, m] for m in modes)
         if any(r["status"] != "ok" or r["label"] != r["expected"] for r in (a, b)):
             errors.append([key, a["expected"], _outcome(a), _outcome(b)])
     if errors:
         sections.extend(["## Ответы модели на запросах с ошибками",
-                         _table(["ID", "Эталон", "Zero-shot", "Few-shot"], errors)])
+                         _table(["ID", "Эталон", first, second], errors)])
     return "\n\n".join(sections) + "\n"

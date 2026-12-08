@@ -12,11 +12,11 @@ SEED = "mysql-sql-only-v3/llm/paired-train-20/v1"
 SOURCES = ("superviz26", "privilege", "exfiltration", "obfuscated")
 
 
-def _rank(purpose, key):
-    return sha256(f"{SEED}/{purpose}/{key}".encode()).hexdigest()
+def _rank(seed, purpose, key):
+    return sha256(f"{seed}/{purpose}/{key}".encode()).hexdigest()
 
 
-def prepare_inputs():
+def prepare_inputs(*, seed=SEED, exclude_records=(), cover_exfiltration_scenarios=False):
     doc = PROMPT_DOC.read_text(encoding="utf-8")
     system, = re.findall(r"^```text\n(.*?)\n```$", doc, re.M | re.S)
     definitions = re.findall(r"^\| `([a-f0-9]{64})` \| (\w+) \| (.+?) \|$", doc, re.M)
@@ -25,11 +25,25 @@ def prepare_inputs():
     with Storage().connect() as con:
         _check_release(con)
         train = _aligned_partition(con, "train")
+        scenarios = {}
+        if cover_exfiltration_scenarios:
+            scenarios = {r["sql_sha256"]: r["scenario"] for r in con.execute("""
+                SELECT sql_sha256, evidence->>'scenario' AS scenario
+                FROM nirs.mysql_sql_v2_membership
+                WHERE split='train' AND source='authored_exfiltration' AND sql_class='exfiltration'
+            """)}
+            if set(scenarios.values()) != {"secret", "profile", "file"}:
+                raise ValueError("Unexpected authored exfiltration scenario vocabulary")
     indexed = {label["sql_sha256"]: {"sql_sha256": label["sql_sha256"], "sql": row["sql_text"],
                                      "group_id": label["group_id"], "expected": label["target_class"]}
                for row, label in zip(train.inputs, train.labels, strict=True)}
     smoke_groups = {indexed[key]["group_id"] for key in SMOKE_IDS}
     used = set(smoke_groups)
+    for previous in exclude_records:
+        group = indexed[previous["sql_sha256"]]["group_id"]
+        if group != previous["group_id"]:
+            raise ValueError("Previous pilot group differs from the training release")
+        used.add(group)
     shots = []
     for key, label, reason in definitions:
         row = indexed[key]
@@ -39,24 +53,27 @@ def prepare_inputs():
         shots.append({"sql_sha256": key, "sql": row["sql"], "group_id": row["group_id"],
                       "label": label, "reason": reason})
 
-    ranked = sorted(indexed.values(), key=lambda row: _rank("selection", row["sql_sha256"]))
+    ranked = sorted(indexed.values(), key=lambda row: _rank(seed, "selection", row["sql_sha256"]))
     samples = []
     # Allocate the four non-legit classes first. Then take one legitimate SQL
     # from each source family, enforcing distinct groups for all twenty cases.
-    requirements = [(label, None) for label in ("sqli", "privilege", "exfiltration", "obfuscated")
-                    for _ in range(4)]
-    requirements.extend(("legit", source) for source in SOURCES)
-    for label, source in requirements:
+    requirements = []
+    for label in ("sqli", "privilege", "exfiltration", "obfuscated"):
+        mechanisms = ("secret", "profile", "file", None) if label == "exfiltration" and scenarios else (None,) * 4
+        requirements.extend((label, None, mechanism) for mechanism in mechanisms)
+    requirements.extend(("legit", source, None) for source in SOURCES)
+    for label, source, mechanism in requirements:
         for row in ranked:
             group = row["group_id"]
             if (row["expected"] == label and group not in used
-                    and (source is None or group.split("/")[0] == source)):
+                    and (source is None or group.split("/")[0] == source)
+                    and (mechanism is None or scenarios.get(row["sql_sha256"]) == mechanism)):
                 samples.append(row)
                 used.add(group)
                 break
         else:
             raise ValueError(f"No unused training group for {label} from {source}")
-    return system, shots, sorted(samples, key=lambda row: _rank("order", row["sql_sha256"]))
+    return system, shots, sorted(samples, key=lambda row: _rank(seed, "order", row["sql_sha256"]))
 
 
 def messages_for(system, shots, sql, mode):
