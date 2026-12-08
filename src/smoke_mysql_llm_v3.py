@@ -55,12 +55,12 @@ def prepare():
     return system, samples
 
 
-def classify_once(client, messages):
+def classify_once(client, messages, model=MODEL):
     """Time one five-class API request with the configured model and validate its JSON."""
     start = perf_counter()
     result = {}
     try:
-        response = client.chat.completions.create(model=MODEL["model"], messages=messages, **MODEL["parameters"])
+        response = client.chat.completions.create(model=model["model"], messages=messages, **model["parameters"])
     except Exception as exc:
         result.update(status="api_error", error_type=type(exc).__name__, http_status=getattr(exc, "status_code", None))
         headers = getattr(getattr(exc, "response", None), "headers", {})

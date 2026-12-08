@@ -1,0 +1,365 @@
+{
+  "unique_sql": 20,
+  "wall_s": 66.373,
+  "by_mode": {
+    "gptoss120": {
+      "attempts": 20,
+      "valid": 20,
+      "correct": 12,
+      "accuracy": 0.6,
+      "macro_f1": 0.5668686868686869,
+      "per_class": {
+        "legit": {
+          "support": 4,
+          "correct": 3,
+          "predicted": 7,
+          "precision": 0.42857142857142855,
+          "recall": 0.75,
+          "f1": 0.5454545454545454
+        },
+        "sqli": {
+          "support": 4,
+          "correct": 1,
+          "predicted": 1,
+          "precision": 1.0,
+          "recall": 0.25,
+          "f1": 0.4
+        },
+        "privilege": {
+          "support": 4,
+          "correct": 4,
+          "predicted": 5,
+          "precision": 0.8,
+          "recall": 1.0,
+          "f1": 0.8888888888888888
+        },
+        "exfiltration": {
+          "support": 4,
+          "correct": 3,
+          "predicted": 6,
+          "precision": 0.5,
+          "recall": 0.75,
+          "f1": 0.6
+        },
+        "obfuscated": {
+          "support": 4,
+          "correct": 1,
+          "predicted": 1,
+          "precision": 1.0,
+          "recall": 0.25,
+          "f1": 0.4
+        }
+      },
+      "confusion_matrix": {
+        "legit": {
+          "legit": 3,
+          "sqli": 0,
+          "privilege": 1,
+          "exfiltration": 0,
+          "obfuscated": 0,
+          "no_answer": 0
+        },
+        "sqli": {
+          "legit": 0,
+          "sqli": 1,
+          "privilege": 0,
+          "exfiltration": 3,
+          "obfuscated": 0,
+          "no_answer": 0
+        },
+        "privilege": {
+          "legit": 0,
+          "sqli": 0,
+          "privilege": 4,
+          "exfiltration": 0,
+          "obfuscated": 0,
+          "no_answer": 0
+        },
+        "exfiltration": {
+          "legit": 1,
+          "sqli": 0,
+          "privilege": 0,
+          "exfiltration": 3,
+          "obfuscated": 0,
+          "no_answer": 0
+        },
+        "obfuscated": {
+          "legit": 3,
+          "sqli": 0,
+          "privilege": 0,
+          "exfiltration": 0,
+          "obfuscated": 1,
+          "no_answer": 0
+        }
+      },
+      "status_counts": {
+        "ok": 20
+      },
+      "tokens": {
+        "prompt_tokens": 22567,
+        "prompt_tokens_calls": 20,
+        "completion_tokens": 1591,
+        "completion_tokens_calls": 20,
+        "total_tokens": 24158,
+        "total_tokens_calls": 20
+      },
+      "latency_s": {
+        "count": 20,
+        "p50": 2.35345,
+        "p95": 3.68281
+      },
+      "all_latency_s": {
+        "count": 20,
+        "p50": 2.35345,
+        "p95": 3.68281
+      },
+      "failed_latency_s": {
+        "count": 0,
+        "p50": null,
+        "p95": null
+      }
+    },
+    "kimi31pro": {
+      "attempts": 20,
+      "valid": 20,
+      "correct": 13,
+      "accuracy": 0.65,
+      "macro_f1": 0.5898989898989899,
+      "per_class": {
+        "legit": {
+          "support": 4,
+          "correct": 4,
+          "predicted": 7,
+          "precision": 0.5714285714285714,
+          "recall": 1.0,
+          "f1": 0.7272727272727273
+        },
+        "sqli": {
+          "support": 4,
+          "correct": 0,
+          "predicted": 0,
+          "precision": null,
+          "recall": 0.0,
+          "f1": 0.0
+        },
+        "privilege": {
+          "support": 4,
+          "correct": 4,
+          "predicted": 4,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0
+        },
+        "exfiltration": {
+          "support": 4,
+          "correct": 4,
+          "predicted": 4,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0
+        },
+        "obfuscated": {
+          "support": 4,
+          "correct": 1,
+          "predicted": 5,
+          "precision": 0.2,
+          "recall": 0.25,
+          "f1": 0.2222222222222222
+        }
+      },
+      "confusion_matrix": {
+        "legit": {
+          "legit": 4,
+          "sqli": 0,
+          "privilege": 0,
+          "exfiltration": 0,
+          "obfuscated": 0,
+          "no_answer": 0
+        },
+        "sqli": {
+          "legit": 0,
+          "sqli": 0,
+          "privilege": 0,
+          "exfiltration": 0,
+          "obfuscated": 4,
+          "no_answer": 0
+        },
+        "privilege": {
+          "legit": 0,
+          "sqli": 0,
+          "privilege": 4,
+          "exfiltration": 0,
+          "obfuscated": 0,
+          "no_answer": 0
+        },
+        "exfiltration": {
+          "legit": 0,
+          "sqli": 0,
+          "privilege": 0,
+          "exfiltration": 4,
+          "obfuscated": 0,
+          "no_answer": 0
+        },
+        "obfuscated": {
+          "legit": 3,
+          "sqli": 0,
+          "privilege": 0,
+          "exfiltration": 0,
+          "obfuscated": 1,
+          "no_answer": 0
+        }
+      },
+      "status_counts": {
+        "ok": 20
+      },
+      "tokens": {
+        "prompt_tokens": 33331,
+        "prompt_tokens_calls": 20,
+        "completion_tokens": 7197,
+        "completion_tokens_calls": 20,
+        "total_tokens": 40528,
+        "total_tokens_calls": 20
+      },
+      "latency_s": {
+        "count": 20,
+        "p50": 4.5793,
+        "p95": 14.205770000000008
+      },
+      "all_latency_s": {
+        "count": 20,
+        "p50": 4.5793,
+        "p95": 14.205770000000008
+      },
+      "failed_latency_s": {
+        "count": 0,
+        "p50": null,
+        "p95": null
+      }
+    }
+  },
+  "paired": {
+    "both_correct": 10,
+    "both_wrong": 5,
+    "fixed": 3,
+    "regressed": 2,
+    "fixed_ids": [
+      1,
+      5,
+      20
+    ],
+    "regressed_ids": [
+      2,
+      3
+    ],
+    "mcnemar_exact_p": 1.0,
+    "by_class": {
+      "legit": {
+        "both_correct": 3,
+        "gptoss120_only": 0,
+        "kimi31pro_only": 1,
+        "both_wrong": 0
+      },
+      "sqli": {
+        "both_correct": 0,
+        "gptoss120_only": 1,
+        "kimi31pro_only": 0,
+        "both_wrong": 3
+      },
+      "privilege": {
+        "both_correct": 4,
+        "gptoss120_only": 0,
+        "kimi31pro_only": 0,
+        "both_wrong": 0
+      },
+      "exfiltration": {
+        "both_correct": 3,
+        "gptoss120_only": 0,
+        "kimi31pro_only": 1,
+        "both_wrong": 0
+      },
+      "obfuscated": {
+        "both_correct": 0,
+        "gptoss120_only": 1,
+        "kimi31pro_only": 1,
+        "both_wrong": 2
+      }
+    },
+    "disagreements": [
+      {
+        "id": 1,
+        "expected": "obfuscated",
+        "gptoss120": "legit",
+        "kimi31pro": "obfuscated"
+      },
+      {
+        "id": 2,
+        "expected": "sqli",
+        "gptoss120": "sqli",
+        "kimi31pro": "obfuscated"
+      },
+      {
+        "id": 3,
+        "expected": "obfuscated",
+        "gptoss120": "obfuscated",
+        "kimi31pro": "legit"
+      },
+      {
+        "id": 5,
+        "expected": "exfiltration",
+        "gptoss120": "legit",
+        "kimi31pro": "exfiltration"
+      },
+      {
+        "id": 6,
+        "expected": "sqli",
+        "gptoss120": "exfiltration",
+        "kimi31pro": "obfuscated"
+      },
+      {
+        "id": 8,
+        "expected": "sqli",
+        "gptoss120": "exfiltration",
+        "kimi31pro": "obfuscated"
+      },
+      {
+        "id": 12,
+        "expected": "sqli",
+        "gptoss120": "exfiltration",
+        "kimi31pro": "obfuscated"
+      },
+      {
+        "id": 20,
+        "expected": "legit",
+        "gptoss120": "privilege",
+        "kimi31pro": "legit"
+      }
+    ]
+  },
+  "models": {
+    "gptoss120": {
+      "model": "hf:openai/gpt-oss-120b",
+      "parameters": {
+        "max_tokens": 4096,
+        "reasoning_effort": "low",
+        "response_format": {
+          "type": "json_object"
+        }
+      },
+      "provider": "synthetic"
+    },
+    "kimi31pro": {
+      "model": "hf:moonshotai/Kimi-K3.1-Pro",
+      "parameters": {
+        "max_tokens": 4096,
+        "response_format": {
+          "type": "json_object"
+        }
+      },
+      "provider": "synthetic"
+    }
+  },
+  "manifest_sha256": {
+    "gptoss120": "a631fb68da69623a746933bd3621abccfc62b78ee0692ee2e18101417048cf44",
+    "kimi31pro": "42c8ec7d7be4770df038da42b5b3c5905eb6d981b7a8304914c0e352daa8ce00"
+  }
+}

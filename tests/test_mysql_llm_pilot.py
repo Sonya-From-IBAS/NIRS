@@ -2,15 +2,33 @@ import sys
 import tempfile
 import unittest
 from pathlib import Path
-from unittest.mock import patch
+from unittest.mock import Mock, patch
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "src"))
 import run_mysql_llm_pilot as pilot
+from run_mysql_llm_kimi import MODEL as KIMI
 from mysql_llm_pilot_inputs import messages_for
 from mysql_ml_data import TARGET_CLASSES
 
 
 class PilotTest(unittest.TestCase):
+    def test_selected_model_reaches_client_with_its_own_parameters(self):
+        client = Mock()
+        call = client.chat.completions.create
+        response = call.return_value
+        response.model = "moonshotai/Kimi-K3.1-Pro"
+        response.usage = None
+        choice = Mock(finish_reason="stop")
+        choice.message.content = '{"label":"legit","reason":"Обычная выборка."}'
+        response.choices = [choice]
+        messages = [{"role": "user", "content": '{"sql":"SELECT 1"}'}]
+        request = {"id": 1, "mode": KIMI["name"], "messages_sha256": pilot.digest(messages)}, messages
+        with tempfile.TemporaryDirectory() as name:
+            row, sent = pilot.attempt(client, request, Path(name), KIMI)
+        call.assert_called_once_with(model=KIMI["model"], messages=messages, **KIMI["parameters"])
+        self.assertTrue(sent)
+        self.assertEqual((row["actual_model"], row["status"]), (response.model, "ok"))
+
     def test_only_demonstrations_differ(self):
         shots = [{"sql": "SELECT 1", "label": c, "reason": "demo"} for c in sorted(TARGET_CLASSES)]
         zero = messages_for("system", shots, "SELECT 2", "zero_shot")

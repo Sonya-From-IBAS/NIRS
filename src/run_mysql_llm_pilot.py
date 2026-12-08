@@ -69,7 +69,7 @@ def freeze(revisions=False):
     return requests, manifest
 
 
-def attempt(client, request, local=None):
+def attempt(client, request, local=None, model=MODEL):
     meta, messages = request
     local = LOCAL if local is None else local
     stem = f"{meta['id']:02d}-{meta['mode']}"
@@ -88,7 +88,7 @@ def attempt(client, request, local=None):
     # Persist the reservation before sending. Never re-send an uncertain attempt.
     with reservation.open("x", encoding="ascii") as f:
         f.write(meta["messages_sha256"])
-    data = {**meta, **classify_once(client, messages)}
+    data = {**meta, **classify_once(client, messages, model)}
     save(receipt, data)
     return data, True
 
