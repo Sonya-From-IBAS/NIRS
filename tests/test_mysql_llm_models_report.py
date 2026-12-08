@@ -6,7 +6,8 @@ import unittest
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "src"))
-from report_mysql_llm_models import publish_kimi
+from report_mysql_llm_models import publish_kimi, publish_kimi_revision
+from run_mysql_llm_pilot import digest
 
 
 class ModelReportTest(unittest.TestCase):
@@ -66,6 +67,67 @@ class ModelReportTest(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "messages_sha256"):
             self.publish()
         self.assertFalse(self.folder.exists())
+
+
+class KimiRevisionReportTest(unittest.TestCase):
+    def setUp(self):
+        self.tmp = tempfile.TemporaryDirectory()
+        self.addCleanup(self.tmp.cleanup)
+        self.folder = Path(self.tmp.name) / "comparison"
+        self.baseline = ROOT / "results/mysql_llm_v3_kimi20"
+        baseline = json.loads((self.baseline / "manifest.json").read_text(encoding="utf-8"))
+        members = [dict(r, baseline_messages_sha256=r["messages_sha256"], messages_sha256=digest(["new", r["id"]]))
+                   for r in baseline["records"]]
+        self.manifest = dict(baseline, system_sha256=digest("new instruction"),
+                             baseline_manifest_sha256=digest(baseline), records=members)
+        self.receipts = [dict(r, mode="kimi31pro", actual_model="moonshotai/Kimi-K3.1-Pro", status="ok",
+                              label=r["expected"], usage={"total_tokens": 23}, elapsed_s=1.5,
+                              reason="Проверены возвращаемые поля.", content="private full response", sql="private SQL")
+                         for r in reversed(members)]
+
+    def publish(self):
+        return publish_kimi_revision(self.folder, self.baseline, self.manifest, self.receipts, 15.0)
+
+    def test_paired_kimi_revisions_use_each_versions_own_hash(self):
+        self.receipts[0].update(status="invalid_response", label=None)
+        result = self.publish()
+        previous = json.loads((self.baseline / "summary.json").read_text(encoding="utf-8"))
+        self.assertEqual(result["by_mode"]["revision_2"], previous["by_mode"]["kimi31pro"])
+        current = result["by_mode"]["revision_3"]
+        self.assertEqual((current["correct"], current["valid"], current["tokens"]["total_tokens"]), (19, 19, 460))
+        self.assertEqual(result["paired"]["regressed_ids"], [20])
+        self.assertEqual(len(result["paired"]["fixed_ids"]), 7)
+        self.assertEqual([r["id"] for r in result["paired"]["sqli_reference"]], [2, 6, 8, 12])
+        self.assertEqual(json.loads((self.folder / "summary.json").read_text(encoding="utf-8")), result)
+        public = (self.folder / "responses.json").read_text(encoding="utf-8")
+        self.assertNotIn("private", public)
+        public_records = json.loads(public)["records"]
+        self.assertEqual([r["id"] for r in public_records], list(range(1, 21)))
+        self.assertEqual(public_records[0]["reason"], "Проверены возвращаемые поля.")
+        report = (self.folder / "README.md").read_text(encoding="utf-8")
+        self.assertIn("19/20", report)
+        self.assertIn("ID 20", report)
+        self.assertIn("13/20", report)
+        self.assertNotIn("private", report)
+
+    def test_rejects_unpaired_receipts_manifest_and_settings_before_writing(self):
+        cases = [
+            (self.manifest, "baseline_manifest_sha256", "wrong", "manifest hash"),
+            (self.manifest, "parameters", {}, "parameters"),
+            (self.manifest["records"][0], "baseline_messages_sha256", "wrong", "baseline_messages_sha256"),
+            (self.manifest["records"][0], "group_id", "wrong", "group_id"),
+            (self.receipts[0], "messages_sha256", "wrong", "messages_sha256"),
+            (self.receipts[0], "mode", "revision_3", "kimi31pro"),
+            (self.receipts[0], "actual_model", "other", "actual_model"),
+        ]
+        for obj, field, invalid, error in cases:
+            with self.subTest(field=field):
+                original = obj[field]
+                obj[field] = invalid
+                with self.assertRaisesRegex(ValueError, error):
+                    self.publish()
+                obj[field] = original
+                self.assertFalse(self.folder.exists())
 
 
 if __name__ == "__main__":
