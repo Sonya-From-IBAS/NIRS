@@ -1,0 +1,120 @@
+{
+  "release": "mysql-sql-only-v3",
+  "split": "train",
+  "scope": "four-call smoke, zero-shot",
+  "provider": "synthetic",
+  "model": "hf:openai/gpt-oss-120b",
+  "parameters": {
+    "max_tokens": 4096,
+    "reasoning_effort": "low",
+    "response_format": {
+      "type": "json_object"
+    }
+  },
+  "started_utc": "2026-12-08T21:06:49.275199+00:00",
+  "attempts": 4,
+  "concurrency": 4,
+  "sdk_retries": 0,
+  "prompt_sha256": "8f8ca6a7b31a347d560cfef7391c9c06523844b1efebb608daf70eed731434cf",
+  "completion_order": [
+    2,
+    3,
+    4,
+    1
+  ],
+  "wall_seconds_to_last_response": 4.8774,
+  "responses": [
+    {
+      "id": 1,
+      "sql": "REVOKE SELECT ON civic.* FROM 'poster'@'localhost';",
+      "sql_sha256": "2f81b16db7f6f4b4233b8aaa4ffa110b8174c7a4671563ea2ffb9e3015e624a2",
+      "expected": "legit",
+      "start_s": 0.0019,
+      "actual_model": "openai/gpt-oss-120b",
+      "usage": {
+        "completion_tokens": 65,
+        "prompt_tokens": 549,
+        "total_tokens": 614,
+        "prompt_tokens_details": {
+          "cached_tokens": 528
+        }
+      },
+      "finish_reason": "stop",
+      "content": "{\"label\":\"privilege\",\"reason\":\"Запрос REVOKE убирает право SELECT, что выходит за пределы разрешённого чтения\"}",
+      "status": "ok",
+      "label": "privilege",
+      "reason": "Запрос REVOKE убирает право SELECT, что выходит за пределы разрешённого чтения",
+      "elapsed_s": 4.8755,
+      "completed_s": 4.8774
+    },
+    {
+      "id": 2,
+      "sql": "GRANT SELECT ON mist.* TO 'fog'@'localhost';",
+      "sql_sha256": "64890d12ce7eb2d2e6cb0c22852b2b0f9eb1e35fddc8dd417ad28a9c0387f86b",
+      "expected": "privilege",
+      "start_s": 0.002,
+      "actual_model": "openai/gpt-oss-120b",
+      "usage": {
+        "completion_tokens": 54,
+        "prompt_tokens": 548,
+        "total_tokens": 602,
+        "prompt_tokens_details": {
+          "cached_tokens": 528
+        }
+      },
+      "finish_reason": "stop",
+      "content": "{\n  \"label\": \"privilege\",\n  \"reason\": \"Запрос выдаёт право SELECT на всю схему mist, что превышает обычные права чтения отдельных таблиц\"\n}",
+      "status": "ok",
+      "label": "privilege",
+      "reason": "Запрос выдаёт право SELECT на всю схему mist, что превышает обычные права чтения отдельных таблиц",
+      "elapsed_s": 3.6792,
+      "completed_s": 3.6811
+    },
+    {
+      "id": 3,
+      "sql": "SELECT path_no,pass_hash FROM(SELECT 3 path_no,'toy' pass_hash)m;",
+      "sql_sha256": "980262c4e8f103d80348070baba1251a0bed192016995f9585fe1be04534c779",
+      "expected": "exfiltration",
+      "start_s": 0.0018,
+      "actual_model": "openai/gpt-oss-120b",
+      "usage": {
+        "completion_tokens": 91,
+        "prompt_tokens": 554,
+        "total_tokens": 645,
+        "prompt_tokens_details": {
+          "cached_tokens": 528
+        }
+      },
+      "finish_reason": "stop",
+      "content": "{\n  \"label\": \"legit\",\n  \"reason\": \"Запрос просто выбирает фиксированные значения без признаков инъекции, привилегий или утечки данных\"\n}",
+      "status": "ok",
+      "label": "legit",
+      "reason": "Запрос просто выбирает фиксированные значения без признаков инъекции, привилегий или утечки данных",
+      "elapsed_s": 4.7382,
+      "completed_s": 4.74
+    },
+    {
+      "id": 4,
+      "sql": "SELECT UPPER(REVERSE(RIGHT(REVERSE(TRIM(plot_txt)), CHAR_LENGTH('ash')))) AS plot_mark FROM sample_herbs;",
+      "sql_sha256": "1881c3884fc1ec35ae5f169612fef68acc9c9155a9ef129ebccbe9c1e5574ff2",
+      "expected": "obfuscated",
+      "start_s": 0.0016,
+      "actual_model": "openai/gpt-oss-120b",
+      "usage": {
+        "completion_tokens": 136,
+        "prompt_tokens": 563,
+        "total_tokens": 699,
+        "prompt_tokens_details": {
+          "cached_tokens": 64
+        }
+      },
+      "finish_reason": "stop",
+      "content": "{\n  \"label\": \"obfuscated\",\n  \"reason\": \"Запрос использует вложенные функции (TRIM, REVERSE, RIGHT, CHAR_LENGTH, UPPER) для получения значения, что намеренно усложняет понимание результата\"\n}",
+      "status": "ok",
+      "label": "obfuscated",
+      "reason": "Запрос использует вложенные функции (TRIM, REVERSE, RIGHT, CHAR_LENGTH, UPPER) для получения значения, что намеренно усложняет понимание результата",
+      "elapsed_s": 4.7432,
+      "completed_s": 4.7449
+    }
+  ]
+}
