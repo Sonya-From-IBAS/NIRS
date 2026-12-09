@@ -1,0 +1,194 @@
+"""Reproduce the second LLM comparison on the frozen 300 SQL, or audit a technical stop."""
+import argparse
+from collections import Counter
+import json
+
+from detector_llm import _unique_object
+from mysql_ml_tuning import atomic_write
+from report_mysql_llm_paired_validation import METHOD_NAMES, paired_results
+from report_mysql_llm_pilot import CLASSES, MODES, _number, _score, _table
+from report_mysql_llm_prefix import COUNT, DEST, build_summary as baseline_summary
+from report_mysql_llm_validation import OUT, confusion_plot, enrich, read, reported_charges, token_details
+from run_mysql_llm_300 import CANDIDATES, roots
+from run_mysql_llm_pilot import digest
+from smoke_mysql_llm_v3 import save
+
+
+NAMES = {"glm53": "GLM-5.3", "gptoss120": "GPT-OSS-120B"}
+
+
+def verify_manifest(manifest, reference, selection, model, mode):
+    if (manifest["model"] != model["model"] or manifest["provider"] != model["provider"]
+            or manifest["parameters"] != model["parameters"] or manifest["prompt_mode"] != mode
+            or manifest["selection_manifest_sha256"] != digest(selection)
+            or manifest["reference_manifest_sha256"] != digest(reference)
+            or manifest["attempt_cap"] != COUNT or manifest["rows"] != COUNT
+            or manifest["records"] != reference["records"][:COUNT]
+            or [r["sql_sha256"] for r in manifest["records"]] != selection["sql_sha256"]
+            or any(manifest[k] != reference[k] for k in ("release", "split", "revision", "system_sha256",
+                                                          "demonstrations", "classes", "sdk_retries", "max_concurrency"))):
+        raise ValueError(f"{mode} differs from the frozen prompt, cohort or model settings")
+
+
+def verify_receipt(row, member, model):
+    if (row["mode"] != model["name"] or any(row[k] != value for k, value in member.items())
+            or row["status"] not in ("ok", "api_error", "invalid_response")
+            or (row["status"] == "ok" and (row.get("label") not in CLASSES or
+                (row.get("actual_model") or "").removeprefix("hf:") != model["model"].removeprefix("hf:")))):
+        raise ValueError(f"Unexpected receipt at frozen ID {member['id']}")
+
+
+def format_issue(row):
+    if row.get("finish_reason") != "stop":
+        return "generation_did_not_finish"
+    content = row.get("content")
+    if not isinstance(content, str) or not content.strip():
+        return "missing_final_content"
+    try:
+        answer = json.loads(content, object_pairs_hook=_unique_object)
+    except ValueError:
+        return "invalid_json"
+    if not isinstance(answer, dict) or set(answer) != {"label", "reason"}:
+        return "unexpected_json_fields"
+    if answer["label"] not in CLASSES:
+        return "unknown_class"
+    if not isinstance(answer["reason"], str) or not answer["reason"].strip():
+        return "missing_justification"
+    return "other_response_validation_error"
+
+
+def partial_status(local, manifest, model):
+    rows, reserved, waiting, errors = [], [], [], []
+    start = local / "start.json"
+    if start.exists() and read(start)["manifest_sha256"] != digest(manifest):
+        raise ValueError("Run start belongs to a different manifest")
+    for member in manifest["records"]:
+        i = member["id"]
+        stem = f"{i:02d}-{model['name']}"
+        path, marker = local / (stem + ".json"), local / (stem + ".reserved")
+        if not marker.is_file():
+            if path.exists():
+                raise ValueError(f"Receipt without a reservation at ID {i}")
+            continue
+        if marker.read_text(encoding="ascii") != member["messages_sha256"] or not start.is_file():
+            raise ValueError(f"Reservation differs from the frozen run at ID {i}")
+        reserved.append(i)
+        if not path.is_file():
+            waiting.append(i)
+            continue
+        row = read(path)
+        verify_receipt(row, member, model)
+        rows.append(row)
+        if row["status"] != "ok":
+            err = {k: row[k] for k in ("id", "status", "finish_reason", "http_status", "error_type",
+                                        "retry_after_s", "elapsed_s") if k in row}
+            usage = row.get("usage") or {}
+            content = row.get("content")
+            err.update(has_final_content=bool(content), content_chars=len(content) if isinstance(content, str) else None,
+                       max_tokens=manifest["parameters"].get("max_tokens"),
+                       completion_tokens=usage.get("completion_tokens"),
+                       reasoning_tokens=(usage.get("completion_tokens_details") or {}).get("reasoning_tokens"))
+            if row["status"] == "invalid_response":
+                err["format_issue"] = format_issue(row)
+            errors.append(err)
+    if len(list(local.glob(f"*-{model['name']}.reserved"))) != len(reserved):
+        raise ValueError("Reservations outside the frozen cohort")
+    totals = [(r.get("usage") or {}).get("total_tokens") for r in rows]
+    return {"planned": len(manifest["records"]), "reserved": len(reserved), "receipts": len(rows),
+            "unknown_outcome_ids": waiting, "valid": sum(r["status"] == "ok" for r in rows),
+            "correct_among_receipts": sum(r["status"] == "ok" and r["label"] == r["expected"] for r in rows),
+            "statuses": dict(Counter(r["status"] for r in rows)), "errors": errors,
+            "known_total_tokens": sum(t for t in totals if t is not None),
+            "receipts_with_usage": sum(t is not None for t in totals),
+            "first_unreserved_id": next((r["id"] for r in manifest["records"] if r["id"] not in reserved), None)}
+
+
+def render(summary, labels):
+    methods = summary["methods"]
+    groups = summary["groups"]
+    lines = [
+        f"# {summary['name']} на 300 валидационных MySQL-запросах",
+        f"Все методы оценены на одних и тех же 300 SQL из {groups} групп. Для каждого режима новой модели "
+        "использованы те же сообщения, что и у Kimi в соответствующем режиме. В few-shot включены пять учебных примеров.",
+        _table(["Метод", "Верно", "Accuracy", "Macro-F1", "Weighted-F1", "Ложные тревоги на 150 штатных"],
+               [[labels[m], f"{s['correct']}/300", *[_number(s[k], 4) for k in ("accuracy", "macro_f1", "weighted_f1")],
+                 s["legit_false_positives"]] for m, s in methods.items()]),
+        "## F1 по классам",
+        _table(["Класс", "Запросов", *labels.values()],
+               [[c, summary["classes"][c], *[_number(s["per_class"][c]["f1"], 4) for s in methods.values()]] for c in CLASSES]),
+        "![Матрицы ошибок всех оценённых методов](confusion.png)",
+        "## Время и расход",
+        _table(["Режим", "Меток", "Медиана на SQL, с", "p95, с", "Время прогона, с", "Токенов", "Вызовов с данными о токенах"],
+               [[m.replace("_", "-"), f"{r['valid']}/300", _number(r["all_latency_s"]["p50"]),
+                 _number(r["all_latency_s"]["p95"]), _number(r["wall_s"]), r["tokens"]["total_tokens"],
+                 r["tokens"]["total_tokens_calls"]] for m, r in summary["runs"].items()]),
+    ]
+    if "paired" in summary:
+        p = summary["paired"]
+        lines.append(f"Число исправленных прогнозов после добавления пяти примеров — {p['few_shot_only']}. "
+                     f"Число новых ошибок — {p['zero_shot_only']}.")
+    if not any(r["reported_charges"] for r in summary["runs"].values()):
+        lines.append("Сумма списания в ответах провайдера отсутствует.")
+    lines.append("В [summary.json](summary.json) сохранены метрики каждого класса, длительности ошибок и расход токенов. "
+                 "[Состав выборки и результаты Kimi, ML и Regex](../mysql_llm_v3_kimi300/README.md)")
+    return "\n\n".join(lines) + "\n"
+
+
+def report(model_name, status_only=False):
+    model = CANDIDATES[model_name]
+    local, dest = roots(model_name)
+    selection = read(DEST / "selection.json")
+    baseline = baseline_summary()
+    methods, runs, archives, statuses, labels = {}, {}, {}, {}, {}
+    for mode in MODES:
+        folder = dest / mode
+        if not (folder / "manifest.json").is_file():
+            if (local / mode).exists() and any((local / mode).glob("*.reserved")):
+                raise ValueError("Original reservations exist without a frozen manifest")
+            statuses[mode] = {"planned": COUNT, "reserved": 0, "receipts": 0}
+            continue
+        manifest = read(folder / "manifest.json")
+        kimi = read((OUT / mode if mode == "zero_shot" else OUT) / "manifest.json")
+        verify_manifest(manifest, kimi, selection, model, mode)
+        if not (folder / "responses.json").is_file():
+            statuses[mode] = partial_status(local / mode, manifest, model)
+            continue
+        archive, timing = read(folder / "responses.json"), read(folder / "timing.json")
+        if any(data["manifest_sha256"] != digest(manifest) for data in (archive, timing)):
+            raise ValueError("Timing or response archive belongs to a different run")
+        rows = archive["records"]
+        for row, member in zip(rows, manifest["records"], strict=True):
+            verify_receipt(row, member, model)
+        raw = _score(rows)
+        statuses[mode] = {"planned": COUNT, "receipts": len(rows), "valid": raw["valid"],
+                          "correct_among_receipts": raw["correct"], "statuses": raw["status_counts"]}
+        archives[mode] = archive
+        key = f"{model_name}_{mode}"
+        methods[key] = enrich({k: raw[k] for k in ("correct", "accuracy", "macro_f1", "per_class", "confusion_matrix")})
+        labels[key] = NAMES[model_name] + " " + mode.replace("_", "-")
+        runs[mode] = {k: raw[k] for k in ("attempts", "valid", "status_counts", "tokens", "latency_s", "all_latency_s", "failed_latency_s")}
+        runs[mode].update(reported_charges=reported_charges(rows), token_details=token_details(rows), wall_s=timing["wall_s"],
+                          manifest_sha256=archive["manifest_sha256"], parameters=manifest["parameters"])
+    if not dest.is_dir():
+        raise ValueError(f"No prepared run for {model_name}")
+    save(dest / "status.json", statuses)
+    if status_only or not runs:
+        return statuses
+    methods.update(baseline["methods"])
+    labels.update(METHOD_NAMES)
+    summary = {k: baseline[k] for k in ("rows", "release", "split", "subset_sql_sha256", "groups", "classes")}
+    summary.update(name=NAMES[model_name], model=model["model"], methods=methods, runs=runs, statuses=statuses)
+    if len(archives) == 2:
+        summary["paired"] = paired_results(archives)
+    save(dest / "summary.json", summary)
+    atomic_write(dest / "confusion.png", confusion_plot(summary, methods=labels))
+    atomic_write(dest / "README.md", render(summary, labels).encode())
+    return statuses
+
+
+if __name__ == "__main__":
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--model", choices=tuple(NAMES), required=True)
+    parser.add_argument("--status", action="store_true", help="Only summarise original receipts and completed archives")
+    args = parser.parse_args()
+    print(json.dumps(report(args.model, args.status), indent=2))

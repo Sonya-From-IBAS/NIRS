@@ -3,13 +3,14 @@ import argparse
 from collections import Counter
 from hashlib import sha256
 import json
+from pathlib import Path
 
 from detector_llm import MODELS
 from mysql_llm_validation_inputs import OUT as KIMI_500, prepare_validation_inputs
 from prepare_mysql_llm_validation import fingerprint
 from run_mysql_llm_kimi import _freeze_manifest
 from run_mysql_llm_pilot import MODES, digest
-from run_mysql_llm_validation import run_validation
+from run_mysql_llm_validation import confirmed_prefix, run_validation
 from storage import ROOT
 
 
@@ -64,18 +65,27 @@ def prepare(model, mode, selection, out):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--model", choices=tuple(CANDIDATES), required=True)
+    parser.add_argument("--resume-zero-checkpoint", type=Path, help="Reviewed original zero-shot receipts to retain")
+    parser.add_argument("--resume-few-checkpoint", type=Path, help="Reviewed original few-shot receipts to retain")
     parser.add_argument("--send", action="store_true", help="Up to 300 zero-shot then 300 few-shot API calls")
     args = parser.parse_args()
     model = CANDIDATES[args.model]
     local, out = roots(args.model)
     selection = json.loads(SELECTION.read_text(encoding="utf-8"))
     prepared = [prepare(model, mode, selection, out) for mode in MODES]
+    checkpoints = {"zero_shot": args.resume_zero_checkpoint, "few_shot": args.resume_few_checkpoint}
+    for manifest, _ in prepared:
+        mode = manifest["prompt_mode"]
+        if checkpoints[mode]:
+            attempted, valid = confirmed_prefix(manifest, checkpoints[mode], local / mode, model=model)
+            print(f"Verified {mode} checkpoint: {attempted} retained, {valid} valid, next ID {attempted + 1}",
+                  flush=True)
     for manifest, requests in prepared:
         mode = manifest["prompt_mode"]
         print(f"Verified {len(requests)} {mode} inputs for {model['model']}", flush=True)
         if args.send:
             run_validation(manifest, requests, model=model, expected_rows=COUNT, local=local / mode,
-                           out=out / mode, lock_dir=local)
+                           out=out / mode, lock_dir=local, checkpoint=checkpoints[mode])
 
 
 if __name__ == "__main__":

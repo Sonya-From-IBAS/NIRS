@@ -14,18 +14,20 @@ def read(path):
     return json.loads(path.read_text(encoding="utf-8"))
 
 
-def checkpoint(mode, stopped_on, local_root=LOCAL, out_root=OUT):
+def checkpoint(mode, stopped_on, local_root=LOCAL, out_root=OUT, *, model=MODEL):
     if mode not in ("zero_shot", "few_shot"):
         raise ValueError(f"Unknown validation mode {mode}")
-    local, out = (local_root, out_root) if mode == "few_shot" else (local_root / mode, out_root / mode)
+    few_subdir = "" if model["name"] == MODEL["name"] else "few_shot"
+    subdir = few_subdir if mode == "few_shot" else "zero_shot"
+    local, out = local_root / subdir, out_root / subdir
     manifest = read(out / "manifest.json")
     manifest_hash = digest(manifest)
-    if (manifest["prompt_mode"] != mode or manifest["model"] != MODEL["model"]
+    if (manifest["prompt_mode"] != mode or manifest["model"] != model["model"]
             or read(local / "start.json")["manifest_sha256"] != manifest_hash):
         raise ValueError("Saved run and manifest must match the selected mode and model")
 
     members = manifest["records"]
-    model_name = MODEL["name"]
+    model_name = model["name"]
     stems = {p.stem for ext in ("json", "reserved") for p in local.glob(f"*-{model_name}.{ext}")}
     count = len(stems)
     if (count > len(members) or stems != {f"{i:02d}-{model_name}" for i in range(1, count + 1)}
@@ -43,7 +45,7 @@ def checkpoint(mode, stopped_on, local_root=LOCAL, out_root=OUT):
             raise ValueError(f"Original receipt differs from the frozen request for ID {i}")
         if (row["status"] not in ("ok", "invalid_response", "api_error")
                 or (row["status"] == "ok" and (row.get("label") not in manifest["classes"]
-                    or (row.get("actual_model") or "").removeprefix("hf:") != MODEL["model"].removeprefix("hf:")))):
+                    or (row.get("actual_model") or "").removeprefix("hf:") != model["model"].removeprefix("hf:")))):
             raise ValueError(f"Unrecognized status, label or model for ID {i}")
         if i == stopped_on:
             if row["status"] == "ok":
@@ -63,7 +65,7 @@ def checkpoint(mode, stopped_on, local_root=LOCAL, out_root=OUT):
         "planned": len(members), "statuses": dict(Counter(r["status"] for r in rows)),
         "correct": sum(r["status"] == "ok" and r["label"] == r["expected"] for r in rows),
         "next_unsent_id": members[count]["id"] if count < len(members) else None,
-        "few_shot_attempted": len(list(local_root.glob(f"*-{model_name}.reserved"))),
+        "few_shot_attempted": len(list((local_root / few_subdir).glob(f"*-{model_name}.reserved"))),
         "stopped_on": stop, "total_tokens": sum(tokens) if all(t is not None for t in tokens) else None,
         "records": rows,
     }
@@ -77,8 +79,14 @@ def checkpoint(mode, stopped_on, local_root=LOCAL, out_root=OUT):
 
 
 if __name__ == "__main__":
+    from run_mysql_llm_300 import CANDIDATES, roots
+
     parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--model", choices=(MODEL["name"], *CANDIDATES), default=MODEL["name"])
     parser.add_argument("--mode", choices=("zero_shot", "few_shot"), required=True)
     parser.add_argument("--stopped-on", type=int, required=True, help="ID identified in the runner STOP line")
     args = parser.parse_args()
-    print(checkpoint(args.mode, args.stopped_on))
+    if args.model in CANDIDATES:
+        print(checkpoint(args.mode, args.stopped_on, *roots(args.model), model=CANDIDATES[args.model]))
+    else:
+        print(checkpoint(args.mode, args.stopped_on))

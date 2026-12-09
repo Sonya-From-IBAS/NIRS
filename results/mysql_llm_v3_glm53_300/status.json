@@ -1,0 +1,44 @@
+{
+  "zero_shot": {
+    "planned": 300,
+    "reserved": 5,
+    "receipts": 5,
+    "unknown_outcome_ids": [],
+    "valid": 4,
+    "correct_among_receipts": 4,
+    "statuses": {
+      "ok": 4,
+      "invalid_response": 1
+    },
+    "errors": [
+      {
+        "id": 3,
+        "status": "invalid_response",
+        "finish_reason": "length",
+        "elapsed_s": 126.4081,
+        "has_final_content": false,
+        "content_chars": 0,
+        "max_tokens": 8192,
+        "completion_tokens": 8192,
+        "reasoning_tokens": null,
+        "format_issue": "generation_did_not_finish"
+      }
+    ],
+    "known_total_tokens": 14627,
+    "receipts_with_usage": 5,
+    "first_unreserved_id": 6
+  },
+  "few_shot": {
+    "planned": 300,
+    "reserved": 0,
+    "receipts": 0,
+    "unknown_outcome_ids": [],
+    "valid": 0,
+    "correct_among_receipts": 0,
+    "statuses": {},
+    "errors": [],
+    "known_total_tokens": 0,
+    "receipts_with_usage": 0,
+    "first_unreserved_id": 1
+  }
+}
