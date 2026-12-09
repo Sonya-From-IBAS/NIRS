@@ -123,12 +123,19 @@ def reported_charges(rows):
     return {unit: {"amount": sum(amounts), "calls": len(amounts)} for unit, amounts in charges.items()}
 
 
+def token_detail(usage, group, field):
+    """Some providers return a token breakdown directly in usage instead of nesting it."""
+    usage = usage or {}
+    nested = (usage.get(group) or {}).get(field)
+    return nested if nested is not None else usage.get(field)
+
+
 def token_details(rows):
     totals = {}
     for group, fields in (("prompt_tokens_details", ("cached_tokens", "created_cache_tokens")),
                           ("completion_tokens_details", ("reasoning_tokens",))):
         for field in fields:
-            values = [((r.get("usage") or {}).get(group) or {}).get(field) for r in rows]
+            values = [token_detail(r.get("usage"), group, field) for r in rows]
             known = [n for n in values if n is not None]
             if known:
                 totals[field] = {"tokens": sum(known), "calls": len(known)}

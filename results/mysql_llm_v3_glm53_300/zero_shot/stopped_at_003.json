@@ -17,7 +17,7 @@
     "final_content_present": false,
     "max_tokens": 8192,
     "completion_tokens": 8192,
-    "reasoning_tokens": null
+    "reasoning_tokens": 8192
   },
   "total_tokens": 14627,
   "records": [

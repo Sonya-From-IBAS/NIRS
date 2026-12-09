@@ -1,0 +1,545 @@
+{
+  "run": "stopped",
+  "mode": "zero_shot",
+  "manifest_sha256": "81e8af77fe6ae3c54169a2eefb85e02161ab5c442bf2811b717b5ad3ab2af611",
+  "attempted": 25,
+  "planned": 300,
+  "statuses": {
+    "ok": 23,
+    "invalid_response": 2
+  },
+  "correct": 21,
+  "next_unsent_id": 26,
+  "few_shot_attempted": 0,
+  "stopped_on": {
+    "id": 23,
+    "finish_reason": "length",
+    "final_content_present": false,
+    "max_tokens": 8192,
+    "completion_tokens": 8192,
+    "reasoning_tokens": 8192
+  },
+  "total_tokens": 70423,
+  "records": [
+    {
+      "id": 1,
+      "sql_sha256": "03eb8f14fa56a5571b9f4e36d6746f280a8800c5101d9a1daa5508a5f72aa00a",
+      "messages_sha256": "adacac587e363c372cc5f7db584bf668e007f1bdb15c44c63bfc05a9c864a337",
+      "group_id": "superviz26/v3/5a5acafe62f62bc00203774a5e173d8cb94e4eec764eb563489738616949bcdb",
+      "expected": "legit",
+      "actual_model": "zai-org/GLM-5.3",
+      "status": "ok",
+      "label": "legit",
+      "finish_reason": "stop",
+      "elapsed_s": 6.2046,
+      "usage": {
+        "completion_tokens": 216,
+        "prompt_tokens": 859,
+        "total_tokens": 1075,
+        "reasoning_tokens": 172
+      }
+    },
+    {
+      "id": 2,
+      "sql_sha256": "8306c5abff593a228210d98f55d64e263723840563a815b75cfc96ad0513d2f8",
+      "messages_sha256": "ad4e85a56c44c4ac30c5d9128f2120fb5d601a5b7af78280971336988e83acab",
+      "group_id": "obfuscated/d70ae2a71f097f63e8b0b5b77c35c8041c58155f063e0349578f21aa0a97958a",
+      "expected": "obfuscated",
+      "actual_model": "zai-org/GLM-5.3",
+      "status": "ok",
+      "label": "obfuscated",
+      "finish_reason": "stop",
+      "elapsed_s": 25.5978,
+      "usage": {
+        "completion_tokens": 1329,
+        "prompt_tokens": 898,
+        "total_tokens": 2227,
+        "prompt_tokens_details": {
+          "cached_tokens": 832
+        },
+        "reasoning_tokens": 1276
+      }
+    },
+    {
+      "id": 3,
+      "sql_sha256": "9eb238ab4966c747ee212a1369d9aec560c1b3bd37acfadc88bc4f37b7335ee6",
+      "messages_sha256": "1f3dda298e4543ad0f2ebc1fa5e6999d283ed04cddb49af7dbcf37aedeec6b7c",
+      "group_id": "exfiltration/df5903bc1ab921cd9c44ddb0c3b2277b413c53318e7eb2234f9edd2278eda72a",
+      "expected": "legit",
+      "actual_model": "zai-org/GLM-5.3",
+      "status": "invalid_response",
+      "finish_reason": "length",
+      "elapsed_s": 126.4081,
+      "usage": {
+        "completion_tokens": 8192,
+        "prompt_tokens": 890,
+        "total_tokens": 9082,
+        "prompt_tokens_details": {
+          "cached_tokens": 832
+        },
+        "reasoning_tokens": 8192
+      }
+    },
+    {
+      "id": 4,
+      "sql_sha256": "85feb41b733f065ba7adfaf03e3196f50d688ca6b37c860808e839998d63ce19",
+      "messages_sha256": "674b2fb1ddef1cde3a796fd4fadcd7431c0611d8fd09157da2eeb69f33a45706",
+      "group_id": "privilege/a1e47a58ce871f2f981927b425f9e36c2811470bd5541f82a3c8ffc0d154bf6b",
+      "expected": "legit",
+      "actual_model": "zai-org/GLM-5.3",
+      "status": "ok",
+      "label": "legit",
+      "finish_reason": "stop",
+      "elapsed_s": 4.6396,
+      "usage": {
+        "completion_tokens": 271,
+        "prompt_tokens": 867,
+        "total_tokens": 1138,
+        "prompt_tokens_details": {
+          "cached_tokens": 832
+        },
+        "reasoning_tokens": 221
+      }
+    },
+    {
+      "id": 5,
+      "sql_sha256": "066d1ab2dfa6e6de68f2c6520d66f70efedd73e38ef7b3c7ad9c26e2ced9e9f4",
+      "messages_sha256": "3ea0d427f0e46b49378bc27e6c81e086acab2045b477abaa0448c41d319f50bb",
+      "group_id": "superviz26/v3/5a5acafe62f62bc00203774a5e173d8cb94e4eec764eb563489738616949bcdb",
+      "expected": "legit",
+      "actual_model": "zai-org/GLM-5.3",
+      "status": "ok",
+      "label": "legit",
+      "finish_reason": "stop",
+      "elapsed_s": 4.8972,
+      "usage": {
+        "completion_tokens": 246,
+        "prompt_tokens": 859,
+        "total_tokens": 1105,
+        "prompt_tokens_details": {
+          "cached_tokens": 832
+        },
+        "reasoning_tokens": 197
+      }
+    },
+    {
+      "id": 6,
+      "sql_sha256": "53130c87048f60ff087493ba27d179b5cb02498224622ad949ffe895d7e1d40e",
+      "messages_sha256": "fef6ac4b83bf315bc056e954270fc8ec273351ffc69cb6443ef7ac8354210a4e",
+      "group_id": "obfuscated/d70ae2a71f097f63e8b0b5b77c35c8041c58155f063e0349578f21aa0a97958a",
+      "expected": "obfuscated",
+      "actual_model": "zai-org/GLM-5.3",
+      "status": "ok",
+      "label": "obfuscated",
+      "finish_reason": "stop",
+      "elapsed_s": 67.8877,
+      "usage": {
+        "completion_tokens": 4562,
+        "prompt_tokens": 903,
+        "total_tokens": 5465,
+        "prompt_tokens_details": {
+          "cached_tokens": 832
+        },
+        "reasoning_tokens": 4485
+      }
+    },
+    {
+      "id": 7,
+      "sql_sha256": "fa650fb4a5d76310e47d7fc02af35028d6ab63c0e35910d3ec7552f80c4aadac",
+      "messages_sha256": "345e6e50ca6417d597b1c9bbdd4a1c489a2d74084ef7aa30a6523799e4bc26c2",
+      "group_id": "privilege/24ce3e503a481c235eefba124895ffca818f899c294b69695a0c61bdda285d39",
+      "expected": "legit",
+      "actual_model": "zai-org/GLM-5.3",
+      "status": "ok",
+      "label": "legit",
+      "finish_reason": "stop",
+      "elapsed_s": 5.8085,
+      "usage": {
+        "completion_tokens": 284,
+        "prompt_tokens": 865,
+        "total_tokens": 1149,
+        "prompt_tokens_details": {
+          "cached_tokens": 832
+        },
+        "reasoning_tokens": 249
+      }
+    },
+    {
+      "id": 8,
+      "sql_sha256": "1d0cb00963c42f400b73650e9fad3261dfc70d05fda7a5e3ba5fb42351e7dda2",
+      "messages_sha256": "b4fa517809b4da9e19ee6b2754f5842b857078686b76e23e9dbbc79303d25744",
+      "group_id": "superviz26/v3/5a5acafe62f62bc00203774a5e173d8cb94e4eec764eb563489738616949bcdb",
+      "expected": "sqli",
+      "actual_model": "zai-org/GLM-5.3",
+      "status": "ok",
+      "label": "sqli",
+      "finish_reason": "stop",
+      "elapsed_s": 22.864,
+      "usage": {
+        "completion_tokens": 1459,
+        "prompt_tokens": 977,
+        "total_tokens": 2436,
+        "prompt_tokens_details": {
+          "cached_tokens": 832
+        },
+        "reasoning_tokens": 1392
+      }
+    },
+    {
+      "id": 9,
+      "sql_sha256": "30e5a960a0af3bf2fa9d80b7b4f7903e8daa64495f34d35cb582423e096fd754",
+      "messages_sha256": "189ec060522bfc2dc425f7ad9a7ad44686642ff03ca6d8fe85b63d92c0e7d50d",
+      "group_id": "exfiltration/f167b6d5b9ef4e230c2bce096914cb27856a675250553c46f399dd902a3419da",
+      "expected": "legit",
+      "actual_model": "zai-org/GLM-5.3",
+      "status": "ok",
+      "label": "legit",
+      "finish_reason": "stop",
+      "elapsed_s": 71.1601,
+      "usage": {
+        "completion_tokens": 4832,
+        "prompt_tokens": 889,
+        "total_tokens": 5721,
+        "prompt_tokens_details": {
+          "cached_tokens": 832
+        },
+        "reasoning_tokens": 4759
+      }
+    },
+    {
+      "id": 10,
+      "sql_sha256": "9eb822296bc2be95f13f7bbfc800f471070aae262ba2724b50aac88f232f221e",
+      "messages_sha256": "df0caa1101ac00411a453834001dc95f382798612cdd5636864c1eb7a7129f1b",
+      "group_id": "privilege/744f5534c41dca4daf98805fe86c149e413d0a094eaf6a1db4be55307a93c960",
+      "expected": "legit",
+      "actual_model": "zai-org/GLM-5.3",
+      "status": "ok",
+      "label": "legit",
+      "finish_reason": "stop",
+      "elapsed_s": 6.9894,
+      "usage": {
+        "completion_tokens": 366,
+        "prompt_tokens": 870,
+        "total_tokens": 1236,
+        "prompt_tokens_details": {
+          "cached_tokens": 832
+        },
+        "reasoning_tokens": 321
+      }
+    },
+    {
+      "id": 11,
+      "sql_sha256": "62a6d8e383a8a4e115dac0da97bbf700acbb449f7bab003212aa04289bf6f743",
+      "messages_sha256": "cd1e37055ec2d38046966bd2638f83f6a4780e9c5bfa1c05192a5379ae58e427",
+      "group_id": "privilege/d97a80a5f679861e263e009da3c8ecbcd0da0269eb88863ae0838c1621258eb0",
+      "expected": "legit",
+      "actual_model": "zai-org/GLM-5.3",
+      "status": "ok",
+      "label": "legit",
+      "finish_reason": "stop",
+      "elapsed_s": 5.604,
+      "usage": {
+        "completion_tokens": 332,
+        "prompt_tokens": 871,
+        "total_tokens": 1203,
+        "prompt_tokens_details": {
+          "cached_tokens": 832
+        },
+        "reasoning_tokens": 283
+      }
+    },
+    {
+      "id": 12,
+      "sql_sha256": "99bf01f104fa7709320daade2ddcb5479f9aaef31e14ad3f2cf5d79265d7465c",
+      "messages_sha256": "0cb550b45a5f160b547ae91d17cfdec3676032340761abefaae61dde4c2bbe90",
+      "group_id": "privilege/01afc3d94cb1bc7f6bdb708393db2ff9d3d3bc3de4c514e7003a50de1b299b54",
+      "expected": "legit",
+      "actual_model": "zai-org/GLM-5.3",
+      "status": "ok",
+      "label": "legit",
+      "finish_reason": "stop",
+      "elapsed_s": 6.0373,
+      "usage": {
+        "completion_tokens": 299,
+        "prompt_tokens": 865,
+        "total_tokens": 1164,
+        "prompt_tokens_details": {
+          "cached_tokens": 832
+        },
+        "reasoning_tokens": 258
+      }
+    },
+    {
+      "id": 13,
+      "sql_sha256": "1b47f08a4df4aea116f264f750ec6cb6bc4d8b12a736cfced9acfd186ce58126",
+      "messages_sha256": "9dc560801f0574ef92bfc824cef29569111b38daa4099f45369963b79c562c14",
+      "group_id": "obfuscated/598a228c52dd63711af78773c8dffabd39f25a549c16b654e1e2ac3a973e394d",
+      "expected": "legit",
+      "actual_model": "zai-org/GLM-5.3",
+      "status": "ok",
+      "label": "legit",
+      "finish_reason": "stop",
+      "elapsed_s": 13.6721,
+      "usage": {
+        "completion_tokens": 862,
+        "prompt_tokens": 887,
+        "total_tokens": 1749,
+        "prompt_tokens_details": {
+          "cached_tokens": 832
+        },
+        "reasoning_tokens": 804
+      }
+    },
+    {
+      "id": 14,
+      "sql_sha256": "026fa178c7bfcacb682b26206b0cd09ca0b2e9de0af1746b81d1b78144269235",
+      "messages_sha256": "fd62f2a344a4c8420b930448722a17213c37d957ad06df4bcee24ee663f18484",
+      "group_id": "superviz26/v3/220fc5eefe4bf29879d27f7ecd377c13b5d5efd9970e16c39dc2fd1666b76a28",
+      "expected": "legit",
+      "actual_model": "zai-org/GLM-5.3",
+      "status": "ok",
+      "label": "legit",
+      "finish_reason": "stop",
+      "elapsed_s": 5.4124,
+      "usage": {
+        "completion_tokens": 318,
+        "prompt_tokens": 895,
+        "total_tokens": 1213,
+        "prompt_tokens_details": {
+          "cached_tokens": 832
+        },
+        "reasoning_tokens": 273
+      }
+    },
+    {
+      "id": 15,
+      "sql_sha256": "3c19486c9a13504c0575d344596d4dd6210bb034d45ea328d5a7bede87c7deb7",
+      "messages_sha256": "341472d5d40bfc22863227b2d44b3ccfac0bd18748d8143fc3d9009bf00036a9",
+      "group_id": "privilege/8e1f8adaac0ef359c033b7f3a6b8609c19807461a97c8bffa1dc56ddfee2cb6e",
+      "expected": "legit",
+      "actual_model": "zai-org/GLM-5.3",
+      "status": "ok",
+      "label": "legit",
+      "finish_reason": "stop",
+      "elapsed_s": 5.0088,
+      "usage": {
+        "completion_tokens": 282,
+        "prompt_tokens": 867,
+        "total_tokens": 1149,
+        "prompt_tokens_details": {
+          "cached_tokens": 832
+        },
+        "reasoning_tokens": 239
+      }
+    },
+    {
+      "id": 16,
+      "sql_sha256": "02e1f774526e223843a9822c2f75ed0dd10eb8f20b4b8ab51f180c79b5fa6dc9",
+      "messages_sha256": "502054fad9bbf09ff2b1c4c4fffb948fe37bba89bdde5ced0ff9e98235aef59e",
+      "group_id": "superviz26/v3/220fc5eefe4bf29879d27f7ecd377c13b5d5efd9970e16c39dc2fd1666b76a28",
+      "expected": "sqli",
+      "actual_model": "zai-org/GLM-5.3",
+      "status": "ok",
+      "label": "sqli",
+      "finish_reason": "stop",
+      "elapsed_s": 17.9644,
+      "usage": {
+        "completion_tokens": 1129,
+        "prompt_tokens": 984,
+        "total_tokens": 2113,
+        "prompt_tokens_details": {
+          "cached_tokens": 832
+        },
+        "reasoning_tokens": 1055
+      }
+    },
+    {
+      "id": 17,
+      "sql_sha256": "dc3df4d28ec1389beb05959f1319d6c429ebc9ea9db6d4c67b2b9eeaf4e0c102",
+      "messages_sha256": "48363500d98342c2b06644107d7d484fe8cb2d8e315a43e84fad77cabb140fe3",
+      "group_id": "obfuscated/8502973626380ac0557903655b80835dd4329fe58b64744a77ab0dc9b65f644c",
+      "expected": "legit",
+      "actual_model": "zai-org/GLM-5.3",
+      "status": "ok",
+      "label": "legit",
+      "finish_reason": "stop",
+      "elapsed_s": 7.966,
+      "usage": {
+        "completion_tokens": 479,
+        "prompt_tokens": 883,
+        "total_tokens": 1362,
+        "prompt_tokens_details": {
+          "cached_tokens": 832
+        },
+        "reasoning_tokens": 422
+      }
+    },
+    {
+      "id": 18,
+      "sql_sha256": "6f7da8110ef2c93c6973790954f222557cfaa25434d72e896a292c868ea7c412",
+      "messages_sha256": "03ddd2452bba71aefa37d42a2f66512c4cdf4983fc5e33607cac7234093dc1f1",
+      "group_id": "exfiltration/cd1cc463963896ddbb7ca196862c06b95c3fe2907584b0f48dce63edb8a03ec6",
+      "expected": "legit",
+      "actual_model": "zai-org/GLM-5.3",
+      "status": "ok",
+      "label": "sqli",
+      "finish_reason": "stop",
+      "elapsed_s": 33.6907,
+      "usage": {
+        "completion_tokens": 2334,
+        "prompt_tokens": 894,
+        "total_tokens": 3228,
+        "prompt_tokens_details": {
+          "cached_tokens": 832
+        },
+        "reasoning_tokens": 2277
+      }
+    },
+    {
+      "id": 19,
+      "sql_sha256": "66d4bdb7c56960acbef52a2f8b2e205534b40c92fed340a46f5a43eb94f90f38",
+      "messages_sha256": "6bd1818eb7e8d184eb681852c65c72610ee94d5ecd60948de9fbd66631f60b74",
+      "group_id": "privilege/dbf85287a10430b4ce4542608a58b108cb1842d70dfac8c69b4b0309bfebd314",
+      "expected": "privilege",
+      "actual_model": "zai-org/GLM-5.3",
+      "status": "ok",
+      "label": "privilege",
+      "finish_reason": "stop",
+      "elapsed_s": 17.7712,
+      "usage": {
+        "completion_tokens": 1208,
+        "prompt_tokens": 868,
+        "total_tokens": 2076,
+        "prompt_tokens_details": {
+          "cached_tokens": 832
+        },
+        "reasoning_tokens": 1164
+      }
+    },
+    {
+      "id": 20,
+      "sql_sha256": "0925ba68d818b2e8a19281c15b394e179dac0afd474188b41be91cf33a0fa9e3",
+      "messages_sha256": "94cac688df9fb89e46a34f37950d2daa23fb87851511769cad34e6928fcb6c61",
+      "group_id": "exfiltration/d6e89d665051b15fe4dff508447bded1bafcc5a555cac853cab739dd88537cd1",
+      "expected": "legit",
+      "actual_model": "zai-org/GLM-5.3",
+      "status": "ok",
+      "label": "legit",
+      "finish_reason": "stop",
+      "elapsed_s": 100.2785,
+      "usage": {
+        "completion_tokens": 6947,
+        "prompt_tokens": 877,
+        "total_tokens": 7824,
+        "prompt_tokens_details": {
+          "cached_tokens": 832
+        },
+        "reasoning_tokens": 6880
+      }
+    },
+    {
+      "id": 21,
+      "sql_sha256": "d038accbe3787be703582f9e9b6b3ba209b47aace07587d0eb83b55d32a97752",
+      "messages_sha256": "c8ff3a09245570e69dbe75885352bd4bfebf472c569b2e8bdaf3bdbc34c501a4",
+      "group_id": "privilege/cc967df0c731dadf9f7c6056412449f317b9542305628922dbecee5568dda9ed",
+      "expected": "legit",
+      "actual_model": "zai-org/GLM-5.3",
+      "status": "ok",
+      "label": "legit",
+      "finish_reason": "stop",
+      "elapsed_s": 7.7533,
+      "usage": {
+        "completion_tokens": 480,
+        "prompt_tokens": 871,
+        "total_tokens": 1351,
+        "prompt_tokens_details": {
+          "cached_tokens": 832
+        },
+        "reasoning_tokens": 437
+      }
+    },
+    {
+      "id": 22,
+      "sql_sha256": "32bf078695a8c52f00470dd6c5b300781943e1fdaaba93b4cb58401ebce637eb",
+      "messages_sha256": "ba307dd00ed61bf971269650287295f0f2e1518f6a274b574377dfb0823b8499",
+      "group_id": "obfuscated/b73cad68c2c7b5532798daee4561e1e60df9673016bf99ab5c95baaf7a4c49f7",
+      "expected": "obfuscated",
+      "actual_model": "zai-org/GLM-5.3",
+      "status": "ok",
+      "label": "legit",
+      "finish_reason": "stop",
+      "elapsed_s": 30.6319,
+      "usage": {
+        "completion_tokens": 2054,
+        "prompt_tokens": 887,
+        "total_tokens": 2941,
+        "prompt_tokens_details": {
+          "cached_tokens": 832
+        },
+        "reasoning_tokens": 1980
+      }
+    },
+    {
+      "id": 23,
+      "sql_sha256": "5f83a3f32fe185ed936fb4d1622ca1abe0ebbe77f7cb6b85de2261e0d99fcc54",
+      "messages_sha256": "78bd09933b622a69350594c741d8bfcb14b57734ddb1a0843e81102010132423",
+      "group_id": "exfiltration/f6a91fb1a5f0a1d3232a60e4f97da09558491c1ab5dc46f14cc34fa05a16f351",
+      "expected": "legit",
+      "actual_model": "zai-org/GLM-5.3",
+      "status": "invalid_response",
+      "finish_reason": "length",
+      "elapsed_s": 118.2577,
+      "usage": {
+        "completion_tokens": 8192,
+        "prompt_tokens": 893,
+        "total_tokens": 9085,
+        "prompt_tokens_details": {
+          "cached_tokens": 832
+        },
+        "reasoning_tokens": 8192
+      }
+    },
+    {
+      "id": 24,
+      "sql_sha256": "18ab8f12307c77eb1abaee69ae0a6a80a8d2e6e80b38010056a72d781a596999",
+      "messages_sha256": "898b7103be4c5d3c47fdccc7e5236ddd4166d64e4f5ac0c1fab3872c396672bf",
+      "group_id": "superviz26/v3/5a5acafe62f62bc00203774a5e173d8cb94e4eec764eb563489738616949bcdb",
+      "expected": "sqli",
+      "actual_model": "zai-org/GLM-5.3",
+      "status": "ok",
+      "label": "sqli",
+      "finish_reason": "stop",
+      "elapsed_s": 16.2633,
+      "usage": {
+        "completion_tokens": 1006,
+        "prompt_tokens": 938,
+        "total_tokens": 1944,
+        "prompt_tokens_details": {
+          "cached_tokens": 832
+        },
+        "reasoning_tokens": 948
+      }
+    },
+    {
+      "id": 25,
+      "sql_sha256": "f5872fa2409ecea15a707931310b55be2620d901acf5ff3c94464a18ec5a7e78",
+      "messages_sha256": "33093d7c017b48cbf601678fcf1ee8b817d730279c0f0e5f4f0d979e7f047d90",
+      "group_id": "privilege/899bdb281d8ebef5064ab37b6aa992567bb789df95a51e0802bb969fad6f58c9",
+      "expected": "privilege",
+      "actual_model": "zai-org/GLM-5.3",
+      "status": "ok",
+      "label": "privilege",
+      "finish_reason": "stop",
+      "elapsed_s": 8.0204,
+      "usage": {
+        "completion_tokens": 514,
+        "prompt_tokens": 873,
+        "total_tokens": 1387,
+        "prompt_tokens_details": {
+          "cached_tokens": 832
+        },
+        "reasoning_tokens": 471
+      }
+    }
+  ]
+}

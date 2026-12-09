@@ -3,6 +3,7 @@ import argparse
 from collections import Counter
 import json
 
+from report_mysql_llm_validation import token_detail
 from run_mysql_llm_validation import LOCAL, MODEL, OUT, digest, save
 
 
@@ -54,7 +55,7 @@ def checkpoint(mode, stopped_on, local_root=LOCAL, out_root=OUT, *, model=MODEL)
             stop = {
                 "id": i, "finish_reason": row.get("finish_reason"), "final_content_present": bool(row.get("content")),
                 "max_tokens": manifest["parameters"]["max_tokens"], "completion_tokens": usage.get("completion_tokens"),
-                "reasoning_tokens": (usage.get("completion_tokens_details") or {}).get("reasoning_tokens"),
+                "reasoning_tokens": token_detail(usage, "completion_tokens_details", "reasoning_tokens"),
             }
             stop.update({k: row[k] for k in ("http_status", "error_type") if k in row})
         rows.append({k: row[k] for k in FIELDS if k in row})

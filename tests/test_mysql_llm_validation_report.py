@@ -9,7 +9,7 @@ import unittest
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "src"))
 from report_mysql_llm_validation import (KIMI, KIMI_MODEL, NAMES, RESULTS, SUBSET_DIR, align, digest,
-                                         publish, read, reported_charges)
+                                         publish, read, reported_charges, token_details)
 
 
 class ValidationReportTest(unittest.TestCase):
@@ -118,3 +118,12 @@ class ValidationReportTest(unittest.TestCase):
         self.assertEqual(reported_charges([{"usage": {"total_tokens": 17}}]), {})
         self.assertEqual(reported_charges([{"usage": {"cost": 0.}}, {"billing": {"amount": 2., "currency": "EUR"}}]),
                          {"unspecified": {"amount": 0., "calls": 1}, "EUR": {"amount": 2., "calls": 1}})
+
+    def test_counts_reasoning_once_per_call_in_nested_and_flat_receipts(self):
+        usages = [{"reasoning_tokens": 8192},
+                  {"reasoning_tokens": 4, "completion_tokens_details": {"reasoning_tokens": 4}},
+                  {"reasoning_tokens": 8, "completion_tokens_details": {"reasoning_tokens": None}},
+                  {"reasoning_tokens": 3, "completion_tokens_details": {"reasoning_tokens": 0}},
+                  {"reasoning_tokens": 0}, {"reasoning_tokens": None}, None]
+        self.assertEqual(token_details([{"usage": u} for u in usages]),
+                         {"reasoning_tokens": {"tokens": 8204, "calls": 5}})

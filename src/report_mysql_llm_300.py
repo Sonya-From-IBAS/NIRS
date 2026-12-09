@@ -1,6 +1,7 @@
 """Reproduce the second LLM comparison on the frozen 300 SQL, or audit a technical stop."""
 import argparse
 from collections import Counter
+from datetime import datetime
 import json
 
 from detector_llm import _unique_object
@@ -8,7 +9,7 @@ from mysql_ml_tuning import atomic_write
 from report_mysql_llm_paired_validation import METHOD_NAMES, paired_results
 from report_mysql_llm_pilot import CLASSES, MODES, _number, _score, _table
 from report_mysql_llm_prefix import COUNT, DEST, build_summary as baseline_summary
-from report_mysql_llm_validation import OUT, confusion_plot, enrich, read, reported_charges, token_details
+from report_mysql_llm_validation import OUT, confusion_plot, enrich, read, reported_charges, token_detail, token_details
 from run_mysql_llm_300 import CANDIDATES, roots
 from run_mysql_llm_pilot import digest
 from smoke_mysql_llm_v3 import save
@@ -57,6 +58,46 @@ def format_issue(row):
     return "other_response_validation_error"
 
 
+def session_timing(local, folder, model, manifest_hash, count, timing=None):
+    """Split the original on-disk intervals at reviewed stops, excluding operator pauses."""
+    cuts = set()
+    for path in folder.glob("stopped_at_*.json"):
+        checkpoint = read(path)
+        if checkpoint["manifest_sha256"] != manifest_hash:
+            raise ValueError(f"Checkpoint from another run at {path}")
+        if 0 < checkpoint["attempted"] < count:
+            cuts.add(checkpoint["attempted"])
+    if timing and timing.get("resumed_after"):
+        cuts.add(timing["resumed_after"])
+    start = local / "start.json"
+    first = read(start).get("started_utc") if start.is_file() else None
+    result = {"wall_s": timing["wall_s"] if timing else None, "active_s": None, "session_intervals_s": []}
+    boundaries = [0, *sorted(cuts), count]
+    for begin, end in zip(boundaries, boundaries[1:]):
+        if end == begin:
+            continue
+        if timing and end == count and timing.get("current_session_s") is not None:
+            length = timing["current_session_s"]
+        elif timing and begin == 0 and end == timing.get("resumed_after"):
+            length = timing.get("previous_interval_s")
+        else:
+            receipts = [local / f"{i:02d}-{model['name']}.json" for i in range(begin + 1, end + 1)]
+            markers = [p.with_suffix(".reserved") for p in receipts]
+            length = None
+            if all(p.is_file() for p in receipts + markers) and (begin or first):
+                # The last completed call in a parallel wave can have any request ID.
+                started = min(p.stat().st_mtime for p in markers) if begin else datetime.fromisoformat(first).timestamp()
+                finished = max(p.stat().st_mtime for p in receipts)
+                length = finished - started if finished >= started else None
+                if end == count and first and not timing:
+                    result["wall_s"] = finished - datetime.fromisoformat(first).timestamp()
+        result["session_intervals_s"].append(length)
+    intervals = result["session_intervals_s"]
+    if intervals and all(s is not None for s in intervals):
+        result["active_s"] = sum(intervals)
+    return result
+
+
 def partial_status(local, manifest, model):
     rows, reserved, waiting, errors = [], [], [], []
     start = local / "start.json"
@@ -87,7 +128,7 @@ def partial_status(local, manifest, model):
             err.update(has_final_content=bool(content), content_chars=len(content) if isinstance(content, str) else None,
                        max_tokens=manifest["parameters"].get("max_tokens"),
                        completion_tokens=usage.get("completion_tokens"),
-                       reasoning_tokens=(usage.get("completion_tokens_details") or {}).get("reasoning_tokens"))
+                       reasoning_tokens=token_detail(usage, "completion_tokens_details", "reasoning_tokens"))
             if row["status"] == "invalid_response":
                 err["format_issue"] = format_issue(row)
             errors.append(err)
@@ -118,10 +159,13 @@ def render(summary, labels):
                [[c, summary["classes"][c], *[_number(s["per_class"][c]["f1"], 4) for s in methods.values()]] for c in CLASSES]),
         "![Матрицы ошибок всех оценённых методов](confusion.png)",
         "## Время и расход",
-        _table(["Режим", "Меток", "Медиана на SQL, с", "p95, с", "Время прогона, с", "Токенов", "Вызовов с данными о токенах"],
+        _table(["Режим", "Меток", "Медиана на SQL, с", "p95, с", "Время обработки, с", "От первого старта до завершения, с", "Токенов", "Вызовов с данными о токенах"],
                [[m.replace("_", "-"), f"{r['valid']}/300", _number(r["all_latency_s"]["p50"]),
-                 _number(r["all_latency_s"]["p95"]), _number(r["wall_s"]), r["tokens"]["total_tokens"],
+                 _number(r["all_latency_s"]["p95"]), _number(r["active_s"]), _number(r["wall_s"]), r["tokens"]["total_tokens"],
                  r["tokens"]["total_tokens_calls"]] for m, r in summary["runs"].items()]),
+        "Время обработки суммирует периоды отправки и ожидания ответов до и после возобновления. "
+        "Продолжительность прерванного периода оценена по моменту сохранения последнего ответа. "
+        "От первого старта до завершения учитываются также ручные паузы.",
     ]
     if "paired" in summary:
         p = summary["paired"]
@@ -152,6 +196,7 @@ def report(model_name, status_only=False):
         verify_manifest(manifest, kimi, selection, model, mode)
         if not (folder / "responses.json").is_file():
             statuses[mode] = partial_status(local / mode, manifest, model)
+            statuses[mode]["timing"] = session_timing(local / mode, folder, model, digest(manifest), statuses[mode]["reserved"])
             continue
         archive, timing = read(folder / "responses.json"), read(folder / "timing.json")
         if any(data["manifest_sha256"] != digest(manifest) for data in (archive, timing)):
@@ -167,7 +212,9 @@ def report(model_name, status_only=False):
         methods[key] = enrich({k: raw[k] for k in ("correct", "accuracy", "macro_f1", "per_class", "confusion_matrix")})
         labels[key] = NAMES[model_name] + " " + mode.replace("_", "-")
         runs[mode] = {k: raw[k] for k in ("attempts", "valid", "status_counts", "tokens", "latency_s", "all_latency_s", "failed_latency_s")}
-        runs[mode].update(reported_charges=reported_charges(rows), token_details=token_details(rows), wall_s=timing["wall_s"],
+        durations = session_timing(local / mode, folder, model, digest(manifest), len(rows), timing)
+        statuses[mode]["timing"] = durations
+        runs[mode].update(reported_charges=reported_charges(rows), token_details=token_details(rows), **durations,
                           manifest_sha256=archive["manifest_sha256"], parameters=manifest["parameters"])
     if not dest.is_dir():
         raise ValueError(f"No prepared run for {model_name}")

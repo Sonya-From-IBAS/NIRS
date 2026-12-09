@@ -1,13 +1,34 @@
+import os
 import sys
 import unittest
 from pathlib import Path
 from tempfile import TemporaryDirectory
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "src"))
-from report_mysql_llm_300 import CANDIDATES, digest, partial_status, save, verify_receipt
+from report_mysql_llm_300 import CANDIDATES, digest, partial_status, save, session_timing, verify_receipt
 
 
 class Model300ReportTest(unittest.TestCase):
+    def test_completed_and_interrupted_sessions_exclude_operator_pauses(self):
+        model = CANDIDATES["glm53"]
+        epoch = 1735689600  # 2025-01-01 00:00:00 UTC
+        with TemporaryDirectory() as temp:
+            folder = Path(temp)
+            save(folder / "start.json", {"started_utc": "2025-01-01T00:00:00+00:00"})
+            times = [(0, 15), (1, 10), (100, 115), (101, 130)]
+            for i, (began, ended) in enumerate(times, 1):
+                for suffix, stamp in (("reserved", began), ("json", ended)):
+                    p = folder / f"{i:02d}-glm53.{suffix}"
+                    p.touch()
+                    os.utime(p, (epoch + stamp, epoch + stamp))
+            save(folder / "stopped_at_001.json", {"attempted": 2, "manifest_sha256": "hash"})
+            partial = session_timing(folder, folder, model, "hash", 4)
+            self.assertEqual(partial, {"wall_s": 130, "active_s": 45, "session_intervals_s": [15, 30]})
+            save(folder / "stopped_at_004.json", {"attempted": 4, "manifest_sha256": "hash"})
+            finished = session_timing(folder, folder, model, "hash", 5,
+                                      {"wall_s": 204, "resumed_after": 4, "previous_interval_s": 130, "current_session_s": 4})
+        self.assertEqual(finished, {"wall_s": 204, "active_s": 49, "session_intervals_s": [15, 30, 4]})
+
     def test_partial_status_distinguishes_failure_unknown_and_unreserved(self):
         model = CANDIDATES["glm53"]
         rows = [dict(id=i, messages_sha256=str(i), expected="legit") for i in range(1, 4)]

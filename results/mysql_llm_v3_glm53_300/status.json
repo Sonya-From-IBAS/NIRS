@@ -1,14 +1,14 @@
 {
   "zero_shot": {
     "planned": 300,
-    "reserved": 5,
-    "receipts": 5,
+    "reserved": 25,
+    "receipts": 25,
     "unknown_outcome_ids": [],
-    "valid": 4,
-    "correct_among_receipts": 4,
+    "valid": 23,
+    "correct_among_receipts": 21,
     "statuses": {
-      "ok": 4,
-      "invalid_response": 1
+      "ok": 23,
+      "invalid_response": 2
     },
     "errors": [
       {
@@ -20,13 +20,33 @@
         "content_chars": 0,
         "max_tokens": 8192,
         "completion_tokens": 8192,
-        "reasoning_tokens": null,
+        "reasoning_tokens": 8192,
+        "format_issue": "generation_did_not_finish"
+      },
+      {
+        "id": 23,
+        "status": "invalid_response",
+        "finish_reason": "length",
+        "elapsed_s": 118.2577,
+        "has_final_content": false,
+        "content_chars": 0,
+        "max_tokens": 8192,
+        "completion_tokens": 8192,
+        "reasoning_tokens": 8192,
         "format_issue": "generation_did_not_finish"
       }
     ],
-    "known_total_tokens": 14627,
-    "receipts_with_usage": 5,
-    "first_unreserved_id": 6
+    "known_total_tokens": 70423,
+    "receipts_with_usage": 25,
+    "first_unreserved_id": 26,
+    "timing": {
+      "wall_s": 686.1151444911957,
+      "active_s": 456.8306951522827,
+      "session_intervals_s": [
+        135.42302775382996,
+        321.40766739845276
+      ]
+    }
   },
   "few_shot": {
     "planned": 300,
@@ -39,6 +59,11 @@
     "errors": [],
     "known_total_tokens": 0,
     "receipts_with_usage": 0,
-    "first_unreserved_id": 1
+    "first_unreserved_id": 1,
+    "timing": {
+      "wall_s": null,
+      "active_s": null,
+      "session_intervals_s": []
+    }
   }
 }
