@@ -10,13 +10,13 @@ from mysql_llm_validation_inputs import OUT as KIMI_500, prepare_validation_inpu
 from prepare_mysql_llm_validation import fingerprint
 from run_mysql_llm_kimi import _freeze_manifest
 from run_mysql_llm_pilot import MODES, digest
-from run_mysql_llm_validation import confirmed_prefix, run_validation
+from run_mysql_llm_validation import LENGTH_CONTINUATION_MODELS, confirmed_prefix, run_validation
 from storage import ROOT
 
 
 COUNT = 300
 SELECTION = ROOT / "results/mysql_llm_v3_kimi300/selection.json"
-CANDIDATES = {m["name"]: m for m in MODELS if m["name"] in ("gptoss120", "glm53")}
+CANDIDATES = {m["name"]: m for m in MODELS if m["name"] in ("gptoss120", "glm53", "qwen38")}
 
 
 def roots(model_name):
@@ -68,11 +68,15 @@ def main():
     parser.add_argument("--resume-zero-checkpoint", type=Path, help="Reviewed original zero-shot receipts to retain")
     parser.add_argument("--resume-few-checkpoint", type=Path, help="Reviewed original few-shot receipts to retain")
     parser.add_argument("--continue-on-length", action="store_true",
-                        help="Keep a GLM-5.3 token-limit outcome as a missing label and continue")
+                        help="Keep a token-limit outcome as a missing label and continue")
+    parser.add_argument("--continue-on-empty", action="store_true",
+                        help="Keep a completed Qwen call with empty final content as a missing label")
     parser.add_argument("--send", action="store_true", help="Up to 300 zero-shot then 300 few-shot API calls")
     args = parser.parse_args()
-    if args.continue_on_length and args.model != "glm53":
-        parser.error("--continue-on-length requires --model glm53")
+    if args.continue_on_length and args.model not in LENGTH_CONTINUATION_MODELS:
+        parser.error(f"--continue-on-length is not configured for {args.model}")
+    if args.continue_on_empty and args.model != "qwen38":
+        parser.error("--continue-on-empty requires --model qwen38")
     model = CANDIDATES[args.model]
     local, out = roots(args.model)
     selection = json.loads(SELECTION.read_text(encoding="utf-8"))
@@ -90,7 +94,7 @@ def main():
         if args.send:
             run_validation(manifest, requests, model=model, expected_rows=COUNT, local=local / mode,
                            out=out / mode, lock_dir=local, checkpoint=checkpoints[mode],
-                           continue_on_length=args.continue_on_length)
+                           continue_on_length=args.continue_on_length, continue_on_empty=args.continue_on_empty)
 
 
 if __name__ == "__main__":

@@ -15,9 +15,22 @@ from run_mysql_llm_pilot import digest
 
 class ModelPrefixTest(unittest.TestCase):
     def test_truncation_is_counted_once_and_next_sql_is_processed(self):
-        model = prefix.CANDIDATES["glm53"]
+        for name in ("glm53", "qwen38"):
+            with self.subTest(model=name):
+                self.check_missing_label_and_cached_replay(prefix.CANDIDATES[name], {"finish_reason": "length"},
+                                                          "finish=length", continue_on_length=True)
+
+    def test_qwen_empty_final_content_is_counted_once_and_next_sql_is_processed(self):
+        for content in (None, ""):
+            with self.subTest(content=content):
+                self.check_missing_label_and_cached_replay(
+                    prefix.CANDIDATES["qwen38"], {"finish_reason": "stop", "content": content},
+                    "empty final content", continue_on_empty=True,
+                )
+
+    def check_missing_label_and_cached_replay(self, model, missing, reason, **flags):
         replies = [
-            {"actual_model": model["model"], "status": "invalid_response", "finish_reason": "length"},
+            {"actual_model": model["model"], "status": "invalid_response", **missing},
             {"actual_model": model["model"], "status": "ok", "label": "legit", "reason": "Aggregate."},
         ]
         requests = []
@@ -30,24 +43,42 @@ class ModelPrefixTest(unittest.TestCase):
                 patch("run_mysql_llm_pilot.classify_once", side_effect=replies) as api:
             for new_calls in (2, 0):
                 with redirect_stdout(StringIO()) as output:
-                    self.assertEqual(runner.dispatch(requests, 4, Path(name), model=model,
-                                                     continue_on_length=True), new_calls)
-                self.assertIn("NO LABEL ID 1, finish=length", output.getvalue())
+                    self.assertEqual(runner.dispatch(requests, 4, Path(name), model=model, **flags), new_calls)
+                self.assertIn(f"NO LABEL ID 1, {reason}", output.getvalue())
                 self.assertIn("PORTION DONE 1-2, valid 1/2", output.getvalue())
             self.assertEqual(api.call_count, 2)
 
     def test_continue_on_length_preserves_other_stop_conditions(self):
-        model = prefix.CANDIDATES["glm53"]
-        base = {"actual_model": model["model"], "status": "invalid_response", "finish_reason": "length"}
         cases = ({"actual_model": "different"}, {"finish_reason": "stop"},
                  {"status": "api_error", "http_status": 429})
+        for name in ("glm53", "qwen38"):
+            model = prefix.CANDIDATES[name]
+            base = {"actual_model": model["model"], "status": "invalid_response", "finish_reason": "length"}
+            for updates in cases:
+                with self.subTest(model=name, updates=updates), \
+                        patch.object(runner, "create_client", return_value=nullcontext(None)), \
+                        patch.object(runner, "attempt", return_value=(base | updates, True)) as api, \
+                        redirect_stdout(StringIO()):
+                    with self.assertRaisesRegex(RuntimeError, "ID 1"):
+                        runner.dispatch([({"id": 1}, []), ({"id": 2}, [])], 4, model=model, continue_on_length=True)
+                    self.assertEqual(api.call_count, 1)
+
+    def test_continue_on_empty_requires_an_explicit_empty_completed_qwen_reply(self):
+        model = prefix.CANDIDATES["qwen38"]
+        base = {"actual_model": model["model"], "status": "invalid_response", "finish_reason": "stop"}
+        cases = ({}, {"content": "{bad"}, {"content": " "}, {"content": "", "finish_reason": "length"},
+                 {"content": "", "actual_model": "different"}, {"content": "", "status": "api_error"})
         for updates in cases:
             with self.subTest(updates=updates), \
                     patch.object(runner, "create_client", return_value=nullcontext(None)), \
                     patch.object(runner, "attempt", return_value=(base | updates, True)) as api, \
-                    redirect_stdout(StringIO()), self.assertRaisesRegex(RuntimeError, "ID 1"):
-                runner.dispatch([({"id": 1}, []), ({"id": 2}, [])], 4, model=model, continue_on_length=True)
-            self.assertEqual(api.call_count, 1)
+                    redirect_stdout(StringIO()):
+                with self.assertRaisesRegex(RuntimeError, "ID 1"):
+                    runner.dispatch([({"id": 1}, []), ({"id": 2}, [])], 4, model=model, continue_on_empty=True)
+                self.assertEqual(api.call_count, 1)
+        with patch.object(runner, "create_client") as client, self.assertRaisesRegex(ValueError, "only for Qwen"):
+            runner.dispatch([], 4, model=prefix.CANDIDATES["glm53"], continue_on_empty=True)
+        client.assert_not_called()
 
     def test_checkpoint_is_opt_in_and_only_applied_to_its_mode(self):
         def fake_prepare(model, mode, selection, out):

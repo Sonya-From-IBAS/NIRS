@@ -1,0 +1,42 @@
+{
+  "zero_shot": {
+    "planned": 300,
+    "receipts": 300,
+    "valid": 271,
+    "correct_among_receipts": 245,
+    "statuses": {
+      "ok": 271,
+      "invalid_response": 29
+    },
+    "length_outcomes": 28,
+    "timing": {
+      "wall_s": 3581.793455,
+      "active_s": 3486.531620555659,
+      "session_intervals_s": [
+        107.513667345047,
+        3368.749941110611,
+        10.268012100001215
+      ]
+    }
+  },
+  "few_shot": {
+    "planned": 300,
+    "receipts": 300,
+    "valid": 270,
+    "correct_among_receipts": 249,
+    "statuses": {
+      "ok": 270,
+      "invalid_response": 30
+    },
+    "length_outcomes": 2,
+    "timing": {
+      "wall_s": 1814.093325,
+      "active_s": 1692.5343115618743,
+      "session_intervals_s": [
+        44.34624409675598,
+        12.289939165115356,
+        1635.898128300003
+      ]
+    }
+  }
+}

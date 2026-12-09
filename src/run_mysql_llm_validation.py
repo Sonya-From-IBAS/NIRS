@@ -18,6 +18,7 @@ from storage import ROOT
 LOCAL = ROOT / ".local/mysql_llm_v3/validation500"
 OUT = ROOT / "results/mysql_llm_v3_kimi500"
 PORTION_SIZE = 25
+LENGTH_CONTINUATION_MODELS = ("glm53", "qwen38")
 
 
 def collect(manifest, local=None, out=None, *, model=MODEL):
@@ -68,10 +69,12 @@ def confirmed_prefix(manifest, checkpoint, local, *, model=MODEL):
 
 
 def dispatch(requests, concurrency, local=None, *, resume_after=0, previous_valid=0, model=MODEL,
-             continue_on_length=False):
+             continue_on_length=False, continue_on_empty=False):
     """Announce each portion and apply the same failure policy to new and cached receipts."""
-    if continue_on_length and model["name"] != "glm53":
-        raise ValueError("Continuing after a token limit is configured only for glm53")
+    if continue_on_length and model["name"] not in LENGTH_CONTINUATION_MODELS:
+        raise ValueError(f"Continuing after a token limit is not configured for {model['name']}")
+    if continue_on_empty and model["name"] != "qwen38":
+        raise ValueError("Continuing after empty final content is configured only for Qwen")
     local = LOCAL if local is None else local
     completed, new_calls = previous_valid, 0
     with create_client(model) as client, ThreadPoolExecutor(max_workers=concurrency) as pool:
@@ -98,6 +101,11 @@ def dispatch(requests, concurrency, local=None, *, resume_after=0, previous_vali
                             and row.get("finish_reason") == "length"):
                         print(f"NO LABEL ID {request_id}, finish=length. Continuing.", flush=True)
                         continue
+                    if (continue_on_empty and same_model and row["status"] == "invalid_response"
+                            and row.get("finish_reason") == "stop" and "content" in row
+                            and row["content"] in (None, "")):
+                        print(f"NO LABEL ID {request_id}, empty final content. Continuing.", flush=True)
+                        continue
                     if row["status"] != "ok" or not same_model:
                         detail = (f"ID {request_id}, status={row['status']}, HTTP={row.get('http_status')}, "
                                   f"type={row.get('error_type')}, finish={row.get('finish_reason')}, model={actual_model}")
@@ -117,7 +125,7 @@ def run(manifest, requests, checkpoint=None):
 
 
 def run_validation(manifest, requests, *, model, expected_rows, local, out, lock_dir, checkpoint=None,
-                   continue_on_length=False):
+                   continue_on_length=False, continue_on_empty=False):
     if (len(requests) != expected_rows or manifest["attempt_cap"] != len(requests)
             or any(manifest[k] != model[k] for k in ("model", "provider", "parameters"))
             or manifest["sdk_retries"] != 0 or manifest["max_concurrency"] != 4):
@@ -147,7 +155,8 @@ def run_validation(manifest, requests, *, model, expected_rows, local, out, lock
         print(f"Starting {mode} ({len(requests)} SQL)", flush=True)
         session_start = perf_counter()
         new_calls = dispatch(requests, manifest["max_concurrency"], local, resume_after=resume_after,
-                             previous_valid=previous_valid, model=model, continue_on_length=continue_on_length)
+                             previous_valid=previous_valid, model=model, continue_on_length=continue_on_length,
+                             continue_on_empty=continue_on_empty)
         session_s = perf_counter() - session_start
         end = datetime.now(timezone.utc)
         timing_file = out / "timing.json"

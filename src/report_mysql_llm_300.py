@@ -1,4 +1,4 @@
-"""Reproduce the second LLM comparison on the frozen 300 SQL, or audit a technical stop."""
+"""Report an LLM validation run on the frozen 300 SQL or inspect an interrupted run."""
 import argparse
 from collections import Counter
 from datetime import datetime
@@ -17,7 +17,7 @@ from run_mysql_llm_pilot import digest
 from smoke_mysql_llm_v3 import save
 
 
-NAMES = {"glm53": "GLM-5.3", "gptoss120": "GPT-OSS-120B"}
+NAMES = {"glm53": "GLM-5.3", "gptoss120": "GPT-OSS-120B", "qwen38": "Qwen3.8-27B"}
 
 
 def compare_predictions(rows, kimi_archive, local_predictions):
@@ -192,7 +192,7 @@ def render(summary, labels):
                [[m.replace("_", "-"), "Kimi " + m.replace("_", "-") if name == "kimi" else "LinearSVC",
                  p["both_correct"], p["model_only"], p["reference_only"], p["both_wrong"]]
                 for m, r in summary["runs"].items() for name, p in r["paired_with_baselines"].items()]),
-        "Окончание генерации по лимиту токенов до получения метки учитывается как ошибка классификации.",
+        "Все 300 запросов входят в расчёт метрик. Ответ без допустимой метки учитывается как ошибка.",
         "## Время и расход",
         _table(["Режим", "Модель", "Замеров времени", "Среднее, с", "Медиана, с", "p95, с",
                 "Токенов на рассуждение в среднем", "Вызовов с разбивкой", "Лимит выхода", "Достигли лимита"],

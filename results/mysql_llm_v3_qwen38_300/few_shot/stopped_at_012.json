@@ -1,0 +1,296 @@
+{
+  "run": "stopped",
+  "mode": "few_shot",
+  "manifest_sha256": "feaca1c8a6b50c3bb134718ce3957e8b9e6b587b773c01cb89e737af52103bc0",
+  "attempted": 13,
+  "planned": 300,
+  "statuses": {
+    "ok": 11,
+    "invalid_response": 2
+  },
+  "correct": 11,
+  "next_unsent_id": 14,
+  "few_shot_attempted": 13,
+  "stopped_on": {
+    "id": 12,
+    "finish_reason": "stop",
+    "final_content_present": false,
+    "max_tokens": 4096,
+    "completion_tokens": 26,
+    "reasoning_tokens": 26
+  },
+  "total_tokens": 23259,
+  "records": [
+    {
+      "id": 1,
+      "sql_sha256": "03eb8f14fa56a5571b9f4e36d6746f280a8800c5101d9a1daa5508a5f72aa00a",
+      "messages_sha256": "b579e02de239e9335a3f674c75260dd4bac1a69cf9ec6f80836c6db23110d5e7",
+      "group_id": "superviz26/v3/5a5acafe62f62bc00203774a5e173d8cb94e4eec764eb563489738616949bcdb",
+      "expected": "legit",
+      "actual_model": "Qwen/Qwen3.8-27B",
+      "status": "ok",
+      "label": "legit",
+      "finish_reason": "stop",
+      "elapsed_s": 4.922,
+      "usage": {
+        "completion_tokens": 238,
+        "prompt_tokens": 1279,
+        "total_tokens": 1517,
+        "prompt_tokens_details": {
+          "cached_tokens": 832
+        },
+        "reasoning_tokens": 213
+      }
+    },
+    {
+      "id": 2,
+      "sql_sha256": "8306c5abff593a228210d98f55d64e263723840563a815b75cfc96ad0513d2f8",
+      "messages_sha256": "af68963b983633c1391bb4d93f82c4936e37078010deaaf44e03e63bda383b47",
+      "group_id": "obfuscated/d70ae2a71f097f63e8b0b5b77c35c8041c58155f063e0349578f21aa0a97958a",
+      "expected": "obfuscated",
+      "actual_model": "Qwen/Qwen3.8-27B",
+      "status": "ok",
+      "label": "obfuscated",
+      "finish_reason": "stop",
+      "elapsed_s": 8.8282,
+      "usage": {
+        "completion_tokens": 440,
+        "prompt_tokens": 1315,
+        "total_tokens": 1755,
+        "prompt_tokens_details": {
+          "cached_tokens": 1216
+        },
+        "reasoning_tokens": 395
+      }
+    },
+    {
+      "id": 3,
+      "sql_sha256": "9eb238ab4966c747ee212a1369d9aec560c1b3bd37acfadc88bc4f37b7335ee6",
+      "messages_sha256": "8c8f9cc5f68ce76c1bf90f9a451cf26863477fda2db7e741d6ee21de2cc90637",
+      "group_id": "exfiltration/df5903bc1ab921cd9c44ddb0c3b2277b413c53318e7eb2234f9edd2278eda72a",
+      "expected": "legit",
+      "actual_model": "Qwen/Qwen3.8-27B",
+      "status": "ok",
+      "label": "legit",
+      "finish_reason": "stop",
+      "elapsed_s": 10.9118,
+      "usage": {
+        "completion_tokens": 553,
+        "prompt_tokens": 1307,
+        "total_tokens": 1860,
+        "prompt_tokens_details": {
+          "cached_tokens": 1216
+        },
+        "reasoning_tokens": 510
+      }
+    },
+    {
+      "id": 4,
+      "sql_sha256": "85feb41b733f065ba7adfaf03e3196f50d688ca6b37c860808e839998d63ce19",
+      "messages_sha256": "5d5bd486e1b7e75bc801b73c7af886fefc87d9d1a3a35a7e3f4171babac986cc",
+      "group_id": "privilege/a1e47a58ce871f2f981927b425f9e36c2811470bd5541f82a3c8ffc0d154bf6b",
+      "expected": "legit",
+      "actual_model": "Qwen/Qwen3.8-27B",
+      "status": "ok",
+      "label": "legit",
+      "finish_reason": "stop",
+      "elapsed_s": 5.8655,
+      "usage": {
+        "completion_tokens": 329,
+        "prompt_tokens": 1284,
+        "total_tokens": 1613,
+        "prompt_tokens_details": {
+          "cached_tokens": 1216
+        },
+        "reasoning_tokens": 301
+      }
+    },
+    {
+      "id": 5,
+      "sql_sha256": "066d1ab2dfa6e6de68f2c6520d66f70efedd73e38ef7b3c7ad9c26e2ced9e9f4",
+      "messages_sha256": "f35e37fd581fb92f6cb9b906ca872cd2464302de99b9411495ba51dc23884d57",
+      "group_id": "superviz26/v3/5a5acafe62f62bc00203774a5e173d8cb94e4eec764eb563489738616949bcdb",
+      "expected": "legit",
+      "actual_model": "Qwen/Qwen3.8-27B",
+      "status": "ok",
+      "label": "legit",
+      "finish_reason": "stop",
+      "elapsed_s": 3.1757,
+      "usage": {
+        "completion_tokens": 126,
+        "prompt_tokens": 1279,
+        "total_tokens": 1405,
+        "prompt_tokens_details": {
+          "cached_tokens": 1216
+        },
+        "reasoning_tokens": 99
+      }
+    },
+    {
+      "id": 6,
+      "sql_sha256": "53130c87048f60ff087493ba27d179b5cb02498224622ad949ffe895d7e1d40e",
+      "messages_sha256": "85845e94e762a35279ee79709abc303aa246a455042240906fae749d216efd46",
+      "group_id": "obfuscated/d70ae2a71f097f63e8b0b5b77c35c8041c58155f063e0349578f21aa0a97958a",
+      "expected": "obfuscated",
+      "actual_model": "Qwen/Qwen3.8-27B",
+      "status": "invalid_response",
+      "finish_reason": "stop",
+      "elapsed_s": 27.9029,
+      "usage": {
+        "completion_tokens": 1623,
+        "prompt_tokens": 1326,
+        "total_tokens": 2949,
+        "prompt_tokens_details": {
+          "cached_tokens": 1216
+        },
+        "reasoning_tokens": 1625
+      }
+    },
+    {
+      "id": 7,
+      "sql_sha256": "fa650fb4a5d76310e47d7fc02af35028d6ab63c0e35910d3ec7552f80c4aadac",
+      "messages_sha256": "344f8a786b5808ae5615de85907a2560d0d531323fd8a5a51c8581985bcb40c2",
+      "group_id": "privilege/24ce3e503a481c235eefba124895ffca818f899c294b69695a0c61bdda285d39",
+      "expected": "legit",
+      "actual_model": "Qwen/Qwen3.8-27B",
+      "status": "ok",
+      "label": "legit",
+      "finish_reason": "stop",
+      "elapsed_s": 4.6284,
+      "usage": {
+        "completion_tokens": 225,
+        "prompt_tokens": 1282,
+        "total_tokens": 1507,
+        "prompt_tokens_details": {
+          "cached_tokens": 1216
+        },
+        "reasoning_tokens": 198
+      }
+    },
+    {
+      "id": 8,
+      "sql_sha256": "1d0cb00963c42f400b73650e9fad3261dfc70d05fda7a5e3ba5fb42351e7dda2",
+      "messages_sha256": "4b8cbd5f896bb5ac3e6c67111ca3ee90fb0cd04094a7b257804852011b28dfad",
+      "group_id": "superviz26/v3/5a5acafe62f62bc00203774a5e173d8cb94e4eec764eb563489738616949bcdb",
+      "expected": "sqli",
+      "actual_model": "Qwen/Qwen3.8-27B",
+      "status": "ok",
+      "label": "sqli",
+      "finish_reason": "stop",
+      "elapsed_s": 24.8094,
+      "usage": {
+        "completion_tokens": 1371,
+        "prompt_tokens": 1420,
+        "total_tokens": 2791,
+        "prompt_tokens_details": {
+          "cached_tokens": 1216
+        },
+        "reasoning_tokens": 1333
+      }
+    },
+    {
+      "id": 9,
+      "sql_sha256": "30e5a960a0af3bf2fa9d80b7b4f7903e8daa64495f34d35cb582423e096fd754",
+      "messages_sha256": "3a912d5ef0f18919b124ab52a4723a73f4ab89675b68a6c896fda05cc490c5f7",
+      "group_id": "exfiltration/f167b6d5b9ef4e230c2bce096914cb27856a675250553c46f399dd902a3419da",
+      "expected": "legit",
+      "actual_model": "Qwen/Qwen3.8-27B",
+      "status": "ok",
+      "label": "legit",
+      "finish_reason": "stop",
+      "elapsed_s": 12.66,
+      "usage": {
+        "completion_tokens": 685,
+        "prompt_tokens": 1306,
+        "total_tokens": 1991,
+        "prompt_tokens_details": {
+          "cached_tokens": 1216
+        },
+        "reasoning_tokens": 656
+      }
+    },
+    {
+      "id": 10,
+      "sql_sha256": "9eb822296bc2be95f13f7bbfc800f471070aae262ba2724b50aac88f232f221e",
+      "messages_sha256": "dcfd1e48f44c00ffe57df605b5022f9a43b71c5f6d5310f791d68f97b47311d6",
+      "group_id": "privilege/744f5534c41dca4daf98805fe86c149e413d0a094eaf6a1db4be55307a93c960",
+      "expected": "legit",
+      "actual_model": "Qwen/Qwen3.8-27B",
+      "status": "ok",
+      "label": "legit",
+      "finish_reason": "stop",
+      "elapsed_s": 3.2583,
+      "usage": {
+        "completion_tokens": 22,
+        "prompt_tokens": 1287,
+        "total_tokens": 1309,
+        "prompt_tokens_details": {
+          "cached_tokens": 1216
+        },
+        "reasoning_tokens": 1
+      }
+    },
+    {
+      "id": 11,
+      "sql_sha256": "62a6d8e383a8a4e115dac0da97bbf700acbb449f7bab003212aa04289bf6f743",
+      "messages_sha256": "535a3c470fc28c668d743ce5f68db032de5c890a52a451b65f07b6233938f841",
+      "group_id": "privilege/d97a80a5f679861e263e009da3c8ecbcd0da0269eb88863ae0838c1621258eb0",
+      "expected": "legit",
+      "actual_model": "Qwen/Qwen3.8-27B",
+      "status": "ok",
+      "label": "legit",
+      "finish_reason": "stop",
+      "elapsed_s": 3.038,
+      "usage": {
+        "completion_tokens": 30,
+        "prompt_tokens": 1288,
+        "total_tokens": 1318,
+        "prompt_tokens_details": {
+          "cached_tokens": 1216
+        },
+        "reasoning_tokens": 1
+      }
+    },
+    {
+      "id": 12,
+      "sql_sha256": "99bf01f104fa7709320daade2ddcb5479f9aaef31e14ad3f2cf5d79265d7465c",
+      "messages_sha256": "bb4b7173f6c685b884ed6a523c6469a8ef8758a4f8189858d1e3deb3db2903c3",
+      "group_id": "privilege/01afc3d94cb1bc7f6bdb708393db2ff9d3d3bc3de4c514e7003a50de1b299b54",
+      "expected": "legit",
+      "actual_model": "Qwen/Qwen3.8-27B",
+      "status": "invalid_response",
+      "finish_reason": "stop",
+      "elapsed_s": 3.285,
+      "usage": {
+        "completion_tokens": 26,
+        "prompt_tokens": 1282,
+        "total_tokens": 1308,
+        "prompt_tokens_details": {
+          "cached_tokens": 1216
+        },
+        "reasoning_tokens": 26
+      }
+    },
+    {
+      "id": 13,
+      "sql_sha256": "1b47f08a4df4aea116f264f750ec6cb6bc4d8b12a736cfced9acfd186ce58126",
+      "messages_sha256": "67088c16885f5d2ed563974a910ef1f2636ca726a2e460997dbb573bf3ec6eb2",
+      "group_id": "obfuscated/598a228c52dd63711af78773c8dffabd39f25a549c16b654e1e2ac3a973e394d",
+      "expected": "legit",
+      "actual_model": "Qwen/Qwen3.8-27B",
+      "status": "ok",
+      "label": "legit",
+      "finish_reason": "stop",
+      "elapsed_s": 12.2863,
+      "usage": {
+        "completion_tokens": 632,
+        "prompt_tokens": 1304,
+        "total_tokens": 1936,
+        "prompt_tokens_details": {
+          "cached_tokens": 1216
+        },
+        "reasoning_tokens": 600
+      }
+    }
+  ]
+}
