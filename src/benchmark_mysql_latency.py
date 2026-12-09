@@ -30,6 +30,8 @@ PASSES = 3
 SEED = 42
 OUTPUT = ROOT / "results/mysql_inference_time_v3.json"
 SUBSET_OUTPUT = ROOT / "results/mysql_llm_v3_kimi500/local_timing.json"
+PREFIX_DIR = ROOT / "results/mysql_llm_v3_kimi300"
+PREFIX_ROWS = 300
 LOCAL_BUNDLE = ROOT / ".local/superviz26_balanced/bundle.jsonl"
 
 
@@ -90,19 +92,43 @@ def frozen_subset_samples(parent_ids):
     return [(key, sql_by_id[key]) for key in selected]
 
 
-def main(*, validation_500=False):
+def kimi_prefix(samples):
+    """Keep the original request IDs and ordering across both Kimi configurations."""
+    folder = SUBSET_OUTPUT.parent
+    fields = ("id", "sql_sha256", "expected", "group_id")
+    cohorts = []
+    for path in (folder / "manifest.json", folder / "zero_shot/manifest.json"):
+        manifest = json.loads(path.read_text(encoding="utf-8"))
+        members = [{k: row[k] for k in fields} for row in manifest["records"]]
+        if (manifest["release"] != BALANCED_RELEASE or manifest["split"] != "validation"
+                or [r["id"] for r in members] != list(range(1, SIZE + 1))
+                or [r["sql_sha256"] for r in members] != [key for key, _ in samples]):
+            raise ValueError(f"{path} differs from the original ordered validation selection")
+        cohorts.append(members)
+    if cohorts[0] != cohorts[1]:
+        raise ValueError("The two Kimi modes differ in event identity, label or group")
+    return cohorts[0][:PREFIX_ROWS]
+
+
+def main(*, validation_500=False, validation_300=False):
     store = Storage()
     _, regex_commit = committed_freeze(REGEX_DIR)
     ml = published(ML_DIR / "predictions.csv.gz", {name: name for name in MODELS})
     regex = published(REGEX_DIR / "predictions.csv.gz", {"regex": "prediction"})
     if regex.keys() != ml.keys():
         raise ValueError("Published validation prediction IDs differ")
-    if validation_500:
+    use_subset = validation_500 or validation_300
+    prefix_records = []
+    if use_subset:
         samples = frozen_subset_samples(ml.keys())
+        if validation_300:
+            prefix_records = kimi_prefix(samples)
+            samples = samples[:PREFIX_ROWS]
     else:
         samples = database_samples(store, ml.keys())
     ids = {key for key, _ in samples}
     expected = {key: ml[key] | regex[key] for key in ids}
+    prefix_by_id = {r["sql_sha256"]: r for r in prefix_records}
     manifest = json.loads((ML_DIR / "models.json").read_text(encoding="utf-8"))
     detectors = {"regex": regex_label}
     artifacts = {}
@@ -110,7 +136,7 @@ def main(*, validation_500=False):
     for name in MODELS:
         artifacts[name] = manifest["models"][name]["artifact_id"]
         artifact_id = artifacts[name]
-        if validation_500:
+        if use_subset:
             path = store.artifact_path(f"objects/{artifact_id[:2]}/{artifact_id}.joblib")
             if file_hash(path) != artifact_id:
                 raise ValueError(f"{name} differs from its frozen artifact hash")
@@ -140,6 +166,8 @@ def main(*, validation_500=False):
                     end = perf_counter_ns()
                     if label != expected[key][name]:
                         raise ValueError(f"{name} disagrees with published prediction for {key}")
+                    if prefix_records and turn == 0:
+                        prefix_by_id[key][name] = label
                     elapsed.append(end - start)
                 times[name].extend(elapsed)
                 by_pass[name].append(stats(elapsed))
@@ -158,17 +186,26 @@ def main(*, validation_500=False):
         "methods": {name: {**stats(values), "by_pass": by_pass[name]} for name, values in times.items()},
     }
     output = OUTPUT
-    if validation_500:
-        output = SUBSET_OUTPUT
+    if use_subset:
+        output = PREFIX_DIR / "local_timing.json" if validation_300 else SUBSET_OUTPUT
         output.parent.mkdir(parents=True, exist_ok=True)
         report["cohort_manifest"] = "results/mysql_llm_v3/validation_500.json"
         report["parent_sql_sha256"] = PARENT_HASH
         report["bundle_sha256"] = BUNDLE_SHA256
+    if validation_300:
+        report["cohort_manifest"] = "results/mysql_llm_v3_kimi500/manifest.json"
+        report["selection"] = "First 300 Kimi validation records in original request ID order."
+        predictions = {"release": BALANCED_RELEASE, "split": "validation", "records": prefix_records}
+        atomic_write(PREFIX_DIR / "local_predictions.json",
+                     (json.dumps(predictions, indent=2, allow_nan=False) + "\n").encode())
     atomic_write(output, (json.dumps(report, indent=2, allow_nan=False) + "\n").encode())
     print(output.name, flush=True)
 
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--validation-500", action="store_true", help="Time the frozen LLM validation cohort")
-    main(validation_500=parser.parse_args().validation_500)
+    subset = parser.add_mutually_exclusive_group()
+    subset.add_argument("--validation-500", action="store_true", help="Time the frozen LLM validation cohort")
+    subset.add_argument("--validation-300", action="store_true",
+                        help="Rerun on the first 300 frozen Kimi requests and save fresh predictions")
+    main(**vars(parser.parse_args()))
