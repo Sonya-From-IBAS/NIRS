@@ -220,6 +220,8 @@ def render(summary, labels):
         lines.append("Сумма списания в ответах провайдера отсутствует.")
     lines.append("В [summary.json](summary.json) сохранены метрики каждого класса, длительности ошибок и расход токенов. "
                  "[Состав выборки и результаты Kimi, ML и Regex](../mysql_llm_v3_kimi300/README.md)")
+    if summary.get("model") == CANDIDATES["glm53"]["model"]:
+        lines.append("[Пересчёт после повторной классификации пропусков GLM с лимитом 16 384](retry_16384/README.md)")
     return "\n\n".join(lines) + "\n"
 
 

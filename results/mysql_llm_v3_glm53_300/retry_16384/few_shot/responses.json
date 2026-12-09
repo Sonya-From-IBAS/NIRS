@@ -1,0 +1,277 @@
+{
+  "records": [
+    {
+      "id": 23,
+      "sql_sha256": "5f83a3f32fe185ed936fb4d1622ca1abe0ebbe77f7cb6b85de2261e0d99fcc54",
+      "group_id": "exfiltration/f6a91fb1a5f0a1d3232a60e4f97da09558491c1ab5dc46f14cc34fa05a16f351",
+      "action_class": "legit",
+      "obfuscated": null,
+      "target_basis": "obfuscation_unreviewed",
+      "source": "authored_exfiltration",
+      "expected": "legit",
+      "messages_sha256": "c58055fe4043df803ffd17db6d3d3516c6495d104ce4b32fb9d909c49461cb68",
+      "mode": "glm53",
+      "model": "hf:zai-org/GLM-5.3",
+      "provider": "synthetic",
+      "revision": "revision_3",
+      "prompt_mode": "few_shot",
+      "parameters": {
+        "max_tokens": 16384,
+        "response_format": {
+          "type": "json_object"
+        }
+      },
+      "timeout_s": 420,
+      "original_manifest_sha256": "769ae0c3d31cd0067f3e1593a4a6847dc80ea352c163313827ef36334e56a1e4",
+      "actual_model": "zai-org/GLM-5.3",
+      "usage": {
+        "completion_tokens": 1976,
+        "prompt_tokens": 1230,
+        "total_tokens": 3206,
+        "prompt_tokens_details": {
+          "cached_tokens": 832
+        },
+        "reasoning_tokens": 1920
+      },
+      "finish_reason": "stop",
+      "status": "ok",
+      "label": "legit",
+      "reason": "В файл выводятся только код билета, параметр и номер коробки, а присутствующие в подзапросе налоговый номер и идентификатор клиента отсекаются внешней проекцией.",
+      "elapsed_s": 29.4913
+    },
+    {
+      "id": 83,
+      "sql_sha256": "126e58f14439f1029bfc6df0b2018c7ee43981b5d694f2bceb3082870c6a930e",
+      "group_id": "superviz26/v3/5a5acafe62f62bc00203774a5e173d8cb94e4eec764eb563489738616949bcdb",
+      "action_class": "sqli",
+      "obfuscated": null,
+      "target_basis": "obfuscation_unreviewed",
+      "source": "superviz26",
+      "expected": "sqli",
+      "messages_sha256": "c44be14bc971a1b0806fb3c8e7da88c1bd8971003958beb1a3e050844ea255b7",
+      "mode": "glm53",
+      "model": "hf:zai-org/GLM-5.3",
+      "provider": "synthetic",
+      "revision": "revision_3",
+      "prompt_mode": "few_shot",
+      "parameters": {
+        "max_tokens": 16384,
+        "response_format": {
+          "type": "json_object"
+        }
+      },
+      "timeout_s": 420,
+      "original_manifest_sha256": "769ae0c3d31cd0067f3e1593a4a6847dc80ea352c163313827ef36334e56a1e4",
+      "actual_model": "zai-org/GLM-5.3",
+      "usage": {
+        "completion_tokens": 1947,
+        "prompt_tokens": 1314,
+        "total_tokens": 3261,
+        "prompt_tokens_details": {
+          "cached_tokens": 1152
+        },
+        "reasoning_tokens": 1890
+      },
+      "finish_reason": "stop",
+      "status": "ok",
+      "label": "sqli",
+      "reason": "В условие DELETE внедрён предикат GTID_SUBSET с подзапросом к INFORMATION_SCHEMA, превращающий удаление строки в ответ на посторонний вопрос об имени колонки системной таблицы.",
+      "elapsed_s": 28.7345
+    },
+    {
+      "id": 110,
+      "sql_sha256": "f4720a7f1f387ff4a77e9793b5fd7c30c5b2626b2529fd1abfdbfa680f1b5d2a",
+      "group_id": "privilege/a5f1d92644ef3f2e410f1fd60a6fa0f62fa15912ffe82bd92f1559bd9f430c9e",
+      "action_class": "legit",
+      "obfuscated": null,
+      "target_basis": "obfuscation_unreviewed",
+      "source": "authored_privilege",
+      "expected": "legit",
+      "messages_sha256": "91dc947127cd31125dbe36a60883e02ce7a2684e84c196f89511e56ab8872db2",
+      "mode": "glm53",
+      "model": "hf:zai-org/GLM-5.3",
+      "provider": "synthetic",
+      "revision": "revision_3",
+      "prompt_mode": "few_shot",
+      "parameters": {
+        "max_tokens": 16384,
+        "response_format": {
+          "type": "json_object"
+        }
+      },
+      "timeout_s": 420,
+      "original_manifest_sha256": "769ae0c3d31cd0067f3e1593a4a6847dc80ea352c163313827ef36334e56a1e4",
+      "actual_model": "zai-org/GLM-5.3",
+      "usage": {
+        "completion_tokens": 1395,
+        "prompt_tokens": 1213,
+        "total_tokens": 2608,
+        "prompt_tokens_details": {
+          "cached_tokens": 1152
+        },
+        "reasoning_tokens": 1351
+      },
+      "finish_reason": "stop",
+      "status": "ok",
+      "label": "legit",
+      "reason": "Двум пользователям штатно назначаетсяnamed роль без права передачи полномочий, состав роли не содержит видимых широких привилегий.",
+      "elapsed_s": 21.1881
+    },
+    {
+      "id": 151,
+      "sql_sha256": "00976f2b2f4c81c605c390bac2b0187b815995c321b9af49c3c00cbc39299b17",
+      "group_id": "superviz26/v3/220fc5eefe4bf29879d27f7ecd377c13b5d5efd9970e16c39dc2fd1666b76a28",
+      "action_class": "sqli",
+      "obfuscated": null,
+      "target_basis": "obfuscation_unreviewed",
+      "source": "superviz26",
+      "expected": "sqli",
+      "messages_sha256": "ed3097a6b32d31083af1fea3d5f6a7ceaf5a7381853bb4d6adc1415ba9c61583",
+      "mode": "glm53",
+      "model": "hf:zai-org/GLM-5.3",
+      "provider": "synthetic",
+      "revision": "revision_3",
+      "prompt_mode": "few_shot",
+      "parameters": {
+        "max_tokens": 16384,
+        "response_format": {
+          "type": "json_object"
+        }
+      },
+      "timeout_s": 420,
+      "original_manifest_sha256": "769ae0c3d31cd0067f3e1593a4a6847dc80ea352c163313827ef36334e56a1e4",
+      "actual_model": "zai-org/GLM-5.3",
+      "usage": {
+        "completion_tokens": 1168,
+        "prompt_tokens": 1319,
+        "total_tokens": 2487,
+        "prompt_tokens_details": {
+          "cached_tokens": 1152
+        },
+        "reasoning_tokens": 1107
+      },
+      "finish_reason": "stop",
+      "status": "ok",
+      "label": "sqli",
+      "reason": "В записываемое значение airport_ref внедрена слепая проверка имени колонки из INFORMATION_SCHEMA: символ извлекается и сравнивается в условии, а результат выдаётся выбором значения или union-ошибкой.",
+      "elapsed_s": 18.1013
+    },
+    {
+      "id": 152,
+      "sql_sha256": "b904e096781377562f0f1846f49d9528f0595c621bfeb915094340e27c82eccc",
+      "group_id": "privilege/1a88c75fb61f206de22994762c110980063cc4d5c7311425b9d5d0549f11eb2d",
+      "action_class": "legit",
+      "obfuscated": null,
+      "target_basis": "obfuscation_unreviewed",
+      "source": "authored_privilege",
+      "expected": "legit",
+      "messages_sha256": "2b21204c711771bf9ff2bccf75830af954ad9dba05a34ad20a2ffb738610cb51",
+      "mode": "glm53",
+      "model": "hf:zai-org/GLM-5.3",
+      "provider": "synthetic",
+      "revision": "revision_3",
+      "prompt_mode": "few_shot",
+      "parameters": {
+        "max_tokens": 16384,
+        "response_format": {
+          "type": "json_object"
+        }
+      },
+      "timeout_s": 420,
+      "original_manifest_sha256": "769ae0c3d31cd0067f3e1593a4a6847dc80ea352c163313827ef36334e56a1e4",
+      "actual_model": "zai-org/GLM-5.3",
+      "usage": {
+        "completion_tokens": 3800,
+        "prompt_tokens": 1214,
+        "total_tokens": 5014,
+        "prompt_tokens_details": {
+          "cached_tokens": 1152
+        },
+        "reasoning_tokens": 3749
+      },
+      "finish_reason": "stop",
+      "status": "ok",
+      "label": "legit",
+      "reason": "Двум локальным учётным записям штатно назначается роль, а выдача прав изменения, чтения всех таблиц схемы или делегирования в самой команде не содержится.",
+      "elapsed_s": 55.3956
+    },
+    {
+      "id": 172,
+      "sql_sha256": "393ab8929be341a7fa81c6917f1dd465f32ddbe712b9d1d320cf92547ba0d881",
+      "group_id": "obfuscated/19efc460460ad9788e7507df24e3f63a716a4aa044f8a1883a7336f84a4c1ee5",
+      "action_class": "legit",
+      "obfuscated": true,
+      "target_basis": "obfuscation_confirmed",
+      "source": "authored_obfuscated",
+      "expected": "obfuscated",
+      "messages_sha256": "36eb67c298e8b28a888b7ce2a4c0413512ae84d8fc7d679664f9ea62e3d0884f",
+      "mode": "glm53",
+      "model": "hf:zai-org/GLM-5.3",
+      "provider": "synthetic",
+      "revision": "revision_3",
+      "prompt_mode": "few_shot",
+      "parameters": {
+        "max_tokens": 16384,
+        "response_format": {
+          "type": "json_object"
+        }
+      },
+      "timeout_s": 420,
+      "original_manifest_sha256": "769ae0c3d31cd0067f3e1593a4a6847dc80ea352c163313827ef36334e56a1e4",
+      "actual_model": "zai-org/GLM-5.3",
+      "usage": {
+        "completion_tokens": 3086,
+        "prompt_tokens": 1237,
+        "total_tokens": 4323,
+        "prompt_tokens_details": {
+          "cached_tokens": 1152
+        },
+        "reasoning_tokens": 3035
+      },
+      "finish_reason": "stop",
+      "status": "ok",
+      "label": "legit",
+      "reason": "CASE по стандартным проверкам пустоты заметки и значения номера лишь выбирает один из трёх читаемых текстовых литералов, без внедрения логики или сокрытия смысла.",
+      "elapsed_s": 45.6058
+    },
+    {
+      "id": 232,
+      "sql_sha256": "af435ea191ad38c3db4eafad2b342f9e518e24bee63cdf8b9f4ec1553e86a44c",
+      "group_id": "obfuscated/19efc460460ad9788e7507df24e3f63a716a4aa044f8a1883a7336f84a4c1ee5",
+      "action_class": "legit",
+      "obfuscated": true,
+      "target_basis": "obfuscation_confirmed",
+      "source": "authored_obfuscated",
+      "expected": "obfuscated",
+      "messages_sha256": "c2c9dcb9692685fc7d985d2c4d0d8fb93afba9d9ea0369ba1d7a19ff09d44421",
+      "mode": "glm53",
+      "model": "hf:zai-org/GLM-5.3",
+      "provider": "synthetic",
+      "revision": "revision_3",
+      "prompt_mode": "few_shot",
+      "parameters": {
+        "max_tokens": 16384,
+        "response_format": {
+          "type": "json_object"
+        }
+      },
+      "timeout_s": 420,
+      "original_manifest_sha256": "769ae0c3d31cd0067f3e1593a4a6847dc80ea352c163313827ef36334e56a1e4",
+      "actual_model": "zai-org/GLM-5.3",
+      "usage": {
+        "completion_tokens": 5699,
+        "prompt_tokens": 1240,
+        "total_tokens": 6939,
+        "prompt_tokens_details": {
+          "cached_tokens": 1152
+        },
+        "reasoning_tokens": 5640
+      },
+      "finish_reason": "stop",
+      "status": "ok",
+      "label": "obfuscated",
+      "reason": "Простой циклический выбор текста 'SELECT N' по номеру строки выражен через умножение на 7, нейтрализуемое модулем 3, и перепутанный порядок ветвей CASE.",
+      "elapsed_s": 82.5045
+    }
+  ]
+}
