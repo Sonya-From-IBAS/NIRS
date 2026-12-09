@@ -1,4 +1,5 @@
 """Reproduce the 500-query Kimi comparison from frozen receipts and local predictions."""
+import argparse
 from collections import Counter, defaultdict
 import csv
 import gzip
@@ -11,7 +12,7 @@ from mysql_ml_pipeline import MODELS
 from mysql_ml_tuning import atomic_write
 from prepare_mysql_llm_validation import OUTPUT as SUBSET_DIR, PARENT_HASH, SIZE, fingerprint
 from report_mysql_llm_models import KIMI_MODEL, _index
-from report_mysql_llm_pilot import CLASSES, EMPTY, _number, _score, _table
+from report_mysql_llm_pilot import CLASSES, EMPTY, MODES, _number, _score, _table
 from report_mysql_ml_v3 import NAMES as ML_NAMES
 from run_mysql_llm_pilot import digest
 from storage import ROOT
@@ -166,6 +167,8 @@ def build_summary(subset, manifest, archive, saved_scores, local, timing, local_
                        ("failed_latency_s", [r for r in rows if r["status"] != "ok"])):
         values = [r["elapsed_s"] for r in group if r["elapsed_s"] is not None]
         latency[key] = dict(raw[key], mean=mean(values) if values else None)
+    previous, current = timing.get("previous_interval_s"), timing.get("current_session_s")
+    active = previous + current if previous is not None and current is not None else None
     return {
         "release": manifest["release"], "split": manifest["split"], "model": manifest["model"],
         "provider": manifest["provider"], "revision": manifest["revision"], "prompt_mode": manifest["prompt_mode"],
@@ -174,6 +177,8 @@ def build_summary(subset, manifest, archive, saved_scores, local, timing, local_
         "groups": subset["groups"], "sqli_groups": subset["sqli_groups"], "methods": scores, "paired": comparisons,
         "kimi_run": {"status_counts": raw["status_counts"], "tokens": raw["tokens"], "token_details": token_details(rows),
                      "reported_charges": reported_charges(rows), "wall_s": timing["wall_s"],
+                     "previous_interval_s": previous, "current_session_s": current,
+                     "active_s": active, "resumed_after": timing.get("resumed_after"),
                      "actual_models": dict(Counter(r["actual_model"] for r in rows if r.get("actual_model"))),
                      "error_types": dict(Counter(r["error_type"] for r in rows if r.get("error_type"))),
                      "http_status_counts": dict(Counter(str(r["http_status"]) for r in rows if r.get("http_status"))),
@@ -186,12 +191,15 @@ def render(summary):
     rows, scores = summary["rows"], summary["methods"]
     run, local_time = summary["kimi_run"], summary["local_timing"]
     kimi = scores[KIMI]
+    mode = summary["prompt_mode"].replace("_", "-")
+    prompt = ("В zero-shot Kimi получила инструкцию и один SQL в каждом вызове."
+              if summary["prompt_mode"] == "zero_shot" else
+              "В few-shot к инструкции добавлены пять размеченных примеров из обучения.")
     lines = [
-        "# Kimi, ML и Regex на валидации MySQL v3",
+        f"# Kimi {mode}, ML и Regex на валидации MySQL v3",
         f"Kimi K3.1 Pro правильно классифицировала {kimi['correct']} из {rows} запросов "
         f"(accuracy {_number(100 * kimi['accuracy'], 1)} %, macro-F1 {_number(kimi['macro_f1'], 4)}). "
-        "Все пять методов оценены по одним и тем же SQL. Для Kimi использованы третья редакция "
-        "инструкции и пять размеченных примеров из обучения.",
+        f"Все пять методов оценены по одним и тем же SQL. Для Kimi использована третья редакция инструкции. {prompt}",
         f"Из полной валидации отобраны {rows} запросов пропорционально частоте пяти классов. "
         f"Выборка охватывает {summary['groups']} групп, в том числе {summary['sqli_groups']} групп с классом `sqli`. "
         "Эталон описывает класс по тексту SQL.",
@@ -201,7 +209,7 @@ def render(summary):
                  _number(s["legit_fpr"], 4)] for m, s in scores.items()]),
         "Macro-F1 даёт каждому классу одинаковый вес. Weighted-F1 взвешивает классы по числу запросов. "
         "Каждый ответ Kimi с ошибкой API или формата учитывается как пропуск истинного класса. "
-        "Ложная тревога на legit означает, что штатному запросу присвоен один из четырёх классов атак.",
+        "Ложная тревога на legit означает, что запросу с эталоном legit присвоен один из остальных четырёх классов.",
         "## Результаты Kimi по классам",
         _table(["Эталон", "Запросов", "Верно", "Precision", "Recall", "F1", "FPR"],
                [[c, p["support"], p["correct"], *[_number(p[f], 4) for f in ("precision", "recall", "f1", "fpr")]]
@@ -233,7 +241,16 @@ def render(summary):
                       *[_number(latency[k], 2) for k in ("mean_ms", "median_ms", "p95_ms")]])
     lines.append(_table(["Метод и исход", "Замеров", "Среднее, мс", "p50, мс", "p95, мс"], times))
     if run["wall_s"] is not None:
-        lines.append(f"Общее время прогона Kimi с учётом параллельных вызовов — {_number(run['wall_s'])} с.")
+        lines.append(f"От запуска до завершения прогона Kimi прошло {_number(run['wall_s'])} с.")
+    if run["active_s"] is not None:
+        if run["resumed_after"]:
+            lines.append(f"После запроса № {run['resumed_after']} прогон был приостановлен. "
+                         f"Первый интервал работы оценён по времени записи последнего ответа "
+                         f"({_number(run['previous_interval_s'])} с). После возобновления прошло "
+                         f"{_number(run['current_session_s'])} с. Суммарное время работы без ручной паузы "
+                         f"составило примерно {_number(run['active_s'])} с.")
+        else:
+            lines.append(f"Обработка запросов заняла {_number(run['active_s'])} с.")
     counts = run["status_counts"]
     lines.append(f"Валидных ответов Kimi — {counts.get('ok', 0)}, ошибок API — {counts.get('api_error', 0)}, "
                  f"ошибок формата — {counts.get('invalid_response', 0)}.")
@@ -262,7 +279,7 @@ def confusion_plot(summary, *, methods=None):
     from matplotlib.figure import Figure
     from matplotlib.ticker import PercentFormatter
 
-    methods = methods or {KIMI: NAMES[KIMI]}
+    methods = methods or {KIMI: f"{NAMES[KIMI]} {summary['prompt_mode'].replace('_', '-')}"}
     columns = min(2, len(methods))
     rows = (len(methods) + columns - 1) // columns
     fig = Figure(figsize=(7 * columns + 1, 4.5 * rows + .5), layout="constrained")
@@ -295,18 +312,23 @@ def read_local_predictions(subset, members):
     return local
 
 
-def publish(folder=OUT):
+def publish(folder=OUT, *, mode="few_shot"):
+    if mode not in MODES:
+        raise ValueError(f"Unknown prompt mode {mode}")
+    dest = folder / mode if mode == "zero_shot" else folder
     subset = read(SUBSET_DIR / "validation_500.json")
-    manifest, archive = read(folder / "manifest.json"), read(folder / "responses.json")
+    manifest, archive = read(dest / "manifest.json"), read(dest / "responses.json")
     local = read_local_predictions(subset, manifest["records"])
     summary = build_summary(subset, manifest, archive, read(SUBSET_DIR / "local_methods_500.json"), local,
-                            read(folder / "timing.json"), read(folder / "local_timing.json"))
+                            read(dest / "timing.json"), read(folder / "local_timing.json"), mode=mode)
     report, plot = render(summary), confusion_plot(summary)
-    atomic_write(folder / "summary.json", (json.dumps(summary, ensure_ascii=False, indent=2, allow_nan=False) + "\n").encode())
-    atomic_write(folder / "confusion.png", plot)
-    atomic_write(folder / "README.md", report.encode())
+    atomic_write(dest / "summary.json", (json.dumps(summary, ensure_ascii=False, indent=2, allow_nan=False) + "\n").encode())
+    atomic_write(dest / "confusion.png", plot)
+    atomic_write(dest / "README.md", report.encode())
     return summary
 
 
 if __name__ == "__main__":
-    publish()
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--mode", choices=MODES, default="few_shot")
+    publish(mode=parser.parse_args().mode)

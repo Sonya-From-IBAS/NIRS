@@ -39,12 +39,33 @@ class ValidationReportTest(unittest.TestCase):
                           "methods": {m: {"calls": 1500, "mean_ms": 3., "median_ms": 2., "p95_ms": 7.}
                                       for m in NAMES if m != KIMI}}
 
-    def run_report(self):
-        files = {"manifest.json": self.manifest, "responses.json": self.archive, "local_timing.json": self.benchmark,
-                 "timing.json": {"wall_s": 70., "manifest_sha256": self.archive["manifest_sha256"]}}
+    def run_report(self, mode="few_shot", **intervals):
+        manifest = dict(self.manifest, prompt_mode=mode)
+        archive = dict(self.archive, manifest_sha256=digest(manifest))
+        dest = self.folder / "zero_shot" if mode == "zero_shot" else self.folder
+        dest.mkdir(exist_ok=True)
+        (self.folder / "local_timing.json").write_text(json.dumps(self.benchmark), encoding="utf-8")
+        files = {"manifest.json": manifest, "responses.json": archive,
+                 "timing.json": {"wall_s": 70., "manifest_sha256": archive["manifest_sha256"], **intervals}}
         for name, value in files.items():
-            (self.folder / name).write_text(json.dumps(value), encoding="utf-8")
-        return publish(self.folder)
+            (dest / name).write_text(json.dumps(value), encoding="utf-8")
+        return publish(self.folder, mode=mode)
+
+    def test_zero_shot_report_keeps_wall_time_and_separate_active_intervals(self):
+        self.run_report()
+        few_readme = (self.folder / "README.md").read_text(encoding="utf-8")
+        self.assertIn("пять размеченных примеров", few_readme)
+        summary = self.run_report("zero_shot", previous_interval_s=10., current_session_s=50., resumed_after=95)
+        run = summary["kimi_run"]
+        self.assertEqual((run["wall_s"], run["active_s"], run["resumed_after"]), (70., 60., 95))
+        dest = self.folder / "zero_shot"
+        self.assertEqual(read(dest / "summary.json"), summary)
+        self.assertTrue((dest / "confusion.png").read_bytes().startswith(b"\x89PNG"))
+        zero_readme = (dest / "README.md").read_text(encoding="utf-8")
+        self.assertIn("zero-shot", zero_readme)
+        self.assertNotIn("пять размеченных примеров", zero_readme)
+        self.assertIn("без ручной паузы", zero_readme)
+        self.assertEqual((self.folder / "README.md").read_text(encoding="utf-8"), few_readme)
 
     def test_quality_failures_paired_timing_and_tokens_share_the_same_ids(self):
         a, b = [r for r in self.rows if r["expected"] == "legit"][:2]
