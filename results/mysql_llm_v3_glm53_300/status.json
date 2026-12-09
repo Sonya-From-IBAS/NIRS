@@ -1,69 +1,41 @@
 {
   "zero_shot": {
     "planned": 300,
-    "reserved": 25,
-    "receipts": 25,
-    "unknown_outcome_ids": [],
-    "valid": 23,
-    "correct_among_receipts": 21,
+    "receipts": 300,
+    "valid": 286,
+    "correct_among_receipts": 242,
     "statuses": {
-      "ok": 23,
-      "invalid_response": 2
+      "ok": 286,
+      "invalid_response": 14
     },
-    "errors": [
-      {
-        "id": 3,
-        "status": "invalid_response",
-        "finish_reason": "length",
-        "elapsed_s": 126.4081,
-        "has_final_content": false,
-        "content_chars": 0,
-        "max_tokens": 8192,
-        "completion_tokens": 8192,
-        "reasoning_tokens": 8192,
-        "format_issue": "generation_did_not_finish"
-      },
-      {
-        "id": 23,
-        "status": "invalid_response",
-        "finish_reason": "length",
-        "elapsed_s": 118.2577,
-        "has_final_content": false,
-        "content_chars": 0,
-        "max_tokens": 8192,
-        "completion_tokens": 8192,
-        "reasoning_tokens": 8192,
-        "format_issue": "generation_did_not_finish"
-      }
-    ],
-    "known_total_tokens": 70423,
-    "receipts_with_usage": 25,
-    "first_unreserved_id": 26,
+    "length_outcomes": 14,
     "timing": {
-      "wall_s": 686.1151444911957,
-      "active_s": 456.8306951522827,
+      "wall_s": 6265.569266,
+      "active_s": 5425.49920245228,
       "session_intervals_s": [
         135.42302775382996,
-        321.40766739845276
+        321.40766739845276,
+        4968.668507299997
       ]
     }
   },
   "few_shot": {
     "planned": 300,
-    "reserved": 0,
-    "receipts": 0,
-    "unknown_outcome_ids": [],
-    "valid": 0,
-    "correct_among_receipts": 0,
-    "statuses": {},
-    "errors": [],
-    "known_total_tokens": 0,
-    "receipts_with_usage": 0,
-    "first_unreserved_id": 1,
+    "receipts": 300,
+    "valid": 293,
+    "correct_among_receipts": 287,
+    "statuses": {
+      "ok": 293,
+      "invalid_response": 7
+    },
+    "length_outcomes": 6,
     "timing": {
-      "wall_s": null,
-      "active_s": null,
-      "session_intervals_s": []
+      "wall_s": 3389.20152,
+      "active_s": 3350.897101606315,
+      "session_intervals_s": [
+        1687.366426706314,
+        1663.530674900001
+      ]
     }
   }
 }

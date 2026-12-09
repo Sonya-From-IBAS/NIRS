@@ -5,7 +5,8 @@ from pathlib import Path
 from tempfile import TemporaryDirectory
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "src"))
-from report_mysql_llm_300 import CANDIDATES, compare_predictions, digest, partial_status, save, session_timing, verify_receipt
+from report_mysql_llm_300 import (CANDIDATES, compare_predictions, digest, partial_status, response_profile,
+                                 save, session_timing, verify_receipt)
 
 
 class Model300ReportTest(unittest.TestCase):
@@ -18,8 +19,17 @@ class Model300ReportTest(unittest.TestCase):
                      finish_reason="length" if label is None else "stop")
                 for row, label in zip(inputs, ("legit", None, "legit", "sqli", None))]
         svc = [dict(row, linear_svc=label) for row, label in zip(inputs[:4], ("sqli", "sqli", "legit", "legit"))]
-        counts, length = compare_predictions(candidate, kimi[::-1], svc[::-1])
-        self.assertEqual(length, 1)
+        for r, latency in zip(kimi, [2, 4, 6, 8, 999]):
+            r["elapsed_s"] = latency
+        kimi[0]["usage"] = {"reasoning_tokens": 0}
+        kimi[2]["usage"] = {"completion_tokens_details": {"reasoning_tokens": 18}}
+        counts, selected = compare_predictions(candidate, kimi[::-1], svc[::-1])
+        profile = response_profile(selected, 4096)
+        self.assertEqual((profile["calls"], profile["length_outcomes"], profile["length_rate"]), (4, 1, .25))
+        self.assertEqual(profile["reasoning_tokens"], {"mean": 9, "calls": 2, "tokens": 18})
+        self.assertEqual(profile["latency_s"]["mean"], 5)
+        self.assertEqual(profile["latency_s"]["p50"], 5)
+        self.assertAlmostEqual(profile["latency_s"]["p95"], 7.7)
         self.assertEqual(counts["kimi"], dict(both_correct=1, model_only=1, reference_only=1, both_wrong=1))
         self.assertEqual(counts["linear_svc"], dict(both_correct=0, model_only=2, reference_only=2, both_wrong=0))
         kimi[0]["messages_sha256"] = "another-prompt"

@@ -3,12 +3,13 @@ import argparse
 from collections import Counter
 from datetime import datetime
 import json
+from statistics import mean
 
 from detector_llm import _unique_object
 from mysql_ml_tuning import atomic_write
 from report_mysql_llm_models import _compare_inputs, _index, _paired_details
 from report_mysql_llm_paired_validation import METHOD_NAMES, paired_results
-from report_mysql_llm_pilot import CLASSES, MODES, _number, _score, _table
+from report_mysql_llm_pilot import CLASSES, MODES, _latency, _number, _score, _table
 from report_mysql_llm_prefix import COUNT, DEST, build_summary as baseline_summary
 from report_mysql_llm_validation import OUT, confusion_plot, enrich, read, reported_charges, token_detail, token_details
 from run_mysql_llm_300 import CANDIDATES, roots
@@ -29,7 +30,19 @@ def compare_predictions(rows, kimi_archive, local_predictions):
         _compare_inputs(candidate, reference, keys)
         by_class, _ = _paired_details(candidate, reference, modes=("model", "reference"))
         comparisons[name] = {k: sum(c[k] for c in by_class.values()) for k in next(iter(by_class.values()))}
-    return comparisons, sum(r.get("finish_reason") == "length" for r in kimi.values())
+    return comparisons, list(kimi.values())
+
+
+def response_profile(rows, max_tokens):
+    elapsed = [r["elapsed_s"] for r in rows if r.get("elapsed_s") is not None]
+    reasoning = token_details(rows).get("reasoning_tokens", {"calls": 0, "tokens": None})
+    reached_limit = sum(r.get("finish_reason") == "length" for r in rows)
+    return {
+        "calls": len(rows), "max_tokens": max_tokens, "length_outcomes": reached_limit,
+        "length_rate": reached_limit / len(rows),
+        "latency_s": {**_latency(elapsed), "mean": mean(elapsed) if elapsed else None},
+        "reasoning_tokens": {**reasoning, "mean": reasoning["tokens"] / reasoning["calls"] if reasoning["calls"] else None},
+    }
 
 
 def verify_manifest(manifest, reference, selection, model, mode):
@@ -180,14 +193,20 @@ def render(summary, labels):
                  p["both_correct"], p["model_only"], p["reference_only"], p["both_wrong"]]
                 for m, r in summary["runs"].items() for name, p in r["paired_with_baselines"].items()]),
         "Окончание генерации по лимиту токенов до получения метки учитывается как ошибка классификации.",
-        _table(["Режим", f"Лимит {summary['name']}, токенов", f"Ответов length у {summary['name']}",
-                "Лимит Kimi, токенов", "Ответов length у Kimi"],
-               [[m.replace("_", "-"), r["parameters"]["max_tokens"], r["length_outcomes"],
-                 r["kimi_max_tokens"], r["kimi_length_outcomes"]] for m, r in summary["runs"].items()]),
         "## Время и расход",
-        _table(["Режим", "Меток", "Медиана на SQL, с", "p95, с", "Время обработки, с", "От первого старта до завершения, с", "Токенов", "Вызовов с данными о токенах"],
-               [[m.replace("_", "-"), f"{r['valid']}/300", _number(r["all_latency_s"]["p50"]),
-                 _number(r["all_latency_s"]["p95"]), _number(r["active_s"]), _number(r["wall_s"]), r["tokens"]["total_tokens"],
+        _table(["Режим", "Модель", "Замеров времени", "Среднее, с", "Медиана, с", "p95, с",
+                "Токенов на рассуждение в среднем", "Вызовов с разбивкой", "Лимит выхода", "Достигли лимита"],
+               [[m.replace("_", "-"), summary["name"] if name == "model" else "Kimi", p["latency_s"]["count"],
+                 *[_number(p["latency_s"][metric]) for metric in ("mean", "p50", "p95")],
+                 _number(p["reasoning_tokens"]["mean"], 1), f"{p['reasoning_tokens']['calls']}/{p['calls']}",
+                 p["max_tokens"], f"{p['length_outcomes']}/{p['calls']} ({_number(p['length_rate'] * 100, 1)} %)"]
+                for m, r in summary["runs"].items() for name, p in r["response_profiles"].items()]),
+        "Замер охватывает весь вызов API для одного SQL и включает попытки без метки. "
+        "Провайдер не указывает отдельно время ожидания в очереди. "
+        "Средний расход токенов на рассуждение рассчитан по вызовам, для которых провайдер передал этот счётчик.",
+        _table(["Режим", "Модель", "Меток", "Время обработки, с", "От первого старта до завершения, с", "Токенов", "Вызовов с данными о токенах"],
+               [[m.replace("_", "-"), summary["name"], f"{r['valid']}/300",
+                 _number(r["active_s"]), _number(r["wall_s"]), r["tokens"]["total_tokens"],
                  r["tokens"]["total_tokens_calls"]] for m, r in summary["runs"].items()]),
         "Время обработки суммирует периоды отправки и ожидания ответов до и после возобновления. "
         "Продолжительность прерванного периода оценена по моменту сохранения последнего ответа. "
@@ -243,10 +262,13 @@ def report(model_name, status_only=False):
         runs[mode] = {k: raw[k] for k in ("attempts", "valid", "status_counts", "tokens", "latency_s", "all_latency_s", "failed_latency_s")}
         durations = session_timing(local / mode, folder, model, digest(manifest), len(rows), timing)
         statuses[mode]["timing"] = durations
-        comparisons, kimi_length = compare_predictions(rows, read(kimi_dir / "responses.json")["records"],
+        comparisons, kimi_rows = compare_predictions(rows, read(kimi_dir / "responses.json")["records"],
                                                        read(DEST / "local_predictions.json")["records"])
+        profiles = {"model": response_profile(rows, manifest["parameters"]["max_tokens"]),
+                    "kimi": response_profile(kimi_rows, kimi["parameters"]["max_tokens"])}
         runs[mode].update(length_outcomes=length_outcomes, kimi_max_tokens=kimi["parameters"]["max_tokens"],
-                          kimi_length_outcomes=kimi_length, paired_with_baselines=comparisons,
+                          kimi_length_outcomes=profiles["kimi"]["length_outcomes"], paired_with_baselines=comparisons,
+                          response_profiles=profiles,
                           reported_charges=reported_charges(rows), token_details=token_details(rows), **durations,
                           manifest_sha256=archive["manifest_sha256"], parameters=manifest["parameters"])
     if not dest.is_dir():

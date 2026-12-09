@@ -1,0 +1,11 @@
+{
+  "started_utc": "2026-12-09T14:20:59.098782+00:00",
+  "manifest_sha256": "769ae0c3d31cd0067f3e1593a4a6847dc80ea352c163313827ef36334e56a1e4",
+  "finished_utc": "2026-12-09T15:17:28.300302+00:00",
+  "session_new_calls": 146,
+  "new_calls": 300,
+  "wall_s": 3389.20152,
+  "current_session_s": 1663.530674900001,
+  "previous_interval_s": 1687.366426706314,
+  "resumed_after": 154
+}
