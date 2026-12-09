@@ -27,7 +27,7 @@ def read(path):
     return json.loads(path.read_text(encoding="utf-8"))
 
 
-def align(subset, manifest, archive):
+def align(subset, manifest, archive, *, mode="few_shot"):
     ids = subset["sql_sha256"]
     if (len(ids) != SIZE or len(set(ids)) != SIZE or subset["rows"] != SIZE
             or subset["parent_sql_sha256"] != PARENT_HASH
@@ -36,7 +36,7 @@ def align(subset, manifest, archive):
     if (manifest["release"] != subset["release"] or manifest["split"] != subset["split"]
             or manifest["release"] != "mysql-sql-only-v3" or manifest["split"] != "validation"
             or manifest["model"] != KIMI_MODEL or manifest["revision"] != "revision_3"
-            or manifest["prompt_mode"] != "few_shot"):
+            or manifest["prompt_mode"] != mode):
         raise ValueError("Expected the frozen Kimi revision-3 five-class validation")
     if (manifest["selection_manifest_sha256"] != digest(subset)
             or manifest["subset_sql_sha256"] != subset["subset_sql_sha256"]):
@@ -134,8 +134,8 @@ def token_details(rows):
     return totals
 
 
-def build_summary(subset, manifest, archive, saved_scores, local, timing, local_time):
-    rows = align(subset, manifest, archive)
+def build_summary(subset, manifest, archive, saved_scores, local, timing, local_time, *, mode="few_shot"):
+    rows = align(subset, manifest, archive, mode=mode)
     if timing["manifest_sha256"] != archive["manifest_sha256"]:
         raise ValueError("Elapsed run time refers to a different request manifest")
     truth = [r["expected"] for r in rows]
@@ -255,37 +255,50 @@ def render(summary):
     return "\n\n".join(lines) + "\n"
 
 
-def confusion_plot(summary):
+def confusion_plot(summary, *, methods=None):
     from io import BytesIO
     import numpy as np
     from matplotlib.backends.backend_agg import FigureCanvasAgg
     from matplotlib.figure import Figure
     from matplotlib.ticker import PercentFormatter
 
-    cm = summary["methods"][KIMI]["confusion_matrix"]
-    counts = np.asarray([[cm[c][p] for p in (*CLASSES, EMPTY)] for c in CLASSES])
-    fractions = counts / counts.sum(axis=1, keepdims=True)
-    fig = Figure(figsize=(8, 5), layout="constrained")
+    methods = methods or {KIMI: NAMES[KIMI]}
+    columns = min(2, len(methods))
+    rows = (len(methods) + columns - 1) // columns
+    fig = Figure(figsize=(7 * columns + 1, 4.5 * rows + .5), layout="constrained")
     FigureCanvasAgg(fig)
-    ax = fig.subplots()
-    im = ax.imshow(fractions, vmin=0, vmax=1, cmap="Blues", interpolation="nearest")
-    for (i, j), n in np.ndenumerate(counts):
-        ax.text(j, i, str(n), ha="center", va="center", color="white" if fractions[i, j] > .58 else "#172734")
-    ax.set_xticks(range(len(CLASSES) + 1), labels=[*CLASSES, "без ответа"], rotation=30, ha="right")
-    ax.set_yticks(range(len(CLASSES)), labels=CLASSES)
-    ax.set(xlabel="Прогноз", ylabel="Эталон", title=f"Kimi K3.1 Pro · {summary['rows']} запросов валидации")
-    fig.colorbar(im, ax=ax, shrink=.8, label="Доля внутри эталонного класса", format=PercentFormatter(1))
+    axes = fig.subplots(rows, columns, squeeze=False)
+    for ax, (method, name) in zip(axes.flat, methods.items()):
+        cm = summary["methods"][method]["confusion_matrix"]
+        counts = np.asarray([[cm[c][p] for p in (*CLASSES, EMPTY)] for c in CLASSES])
+        fractions = counts / counts.sum(axis=1, keepdims=True)
+        im = ax.imshow(fractions, vmin=0, vmax=1, cmap="Blues", interpolation="nearest")
+        for (i, j), n in np.ndenumerate(counts):
+            ax.text(j, i, str(n), ha="center", va="center", color="white" if fractions[i, j] > .58 else "#172734")
+        ax.set_xticks(range(len(CLASSES) + 1), labels=[*CLASSES, "без ответа"], rotation=30, ha="right")
+        ax.set_yticks(range(len(CLASSES)), labels=CLASSES)
+        title = name if len(methods) > 1 else f"{name} · {summary['rows']} запросов валидации"
+        ax.set(xlabel="Прогноз", ylabel="Эталон", title=title)
+    if len(methods) > 1:
+        fig.suptitle(f"Матрицы ошибок · {summary['rows']} запросов валидации")
+    for ax in axes.flat[len(methods):]:
+        ax.set_visible(False)
+    fig.colorbar(im, ax=axes.ravel().tolist(), shrink=.8, label="Доля внутри эталонного класса", format=PercentFormatter(1))
     output = BytesIO()
     fig.savefig(output, format="png", dpi=180, facecolor="white")
     return output.getvalue()
 
 
+def read_local_predictions(subset, members):
+    local = local_predictions(subset, members, RESULTS / "mysql_ml_v3/predictions.csv.gz", {m: m for m in MODELS})
+    local.update(local_predictions(subset, members, RESULTS / "mysql_regex_v3/predictions.csv.gz", {"regex": "prediction"}))
+    return local
+
+
 def publish(folder=OUT):
     subset = read(SUBSET_DIR / "validation_500.json")
     manifest, archive = read(folder / "manifest.json"), read(folder / "responses.json")
-    members = manifest["records"]
-    local = local_predictions(subset, members, RESULTS / "mysql_ml_v3/predictions.csv.gz", {m: m for m in MODELS})
-    local.update(local_predictions(subset, members, RESULTS / "mysql_regex_v3/predictions.csv.gz", {"regex": "prediction"}))
+    local = read_local_predictions(subset, manifest["records"])
     summary = build_summary(subset, manifest, archive, read(SUBSET_DIR / "local_methods_500.json"), local,
                             read(folder / "timing.json"), read(folder / "local_timing.json"))
     report, plot = render(summary), confusion_plot(summary)

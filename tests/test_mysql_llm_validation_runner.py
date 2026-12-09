@@ -2,7 +2,8 @@ import json
 import sys
 import tempfile
 import unittest
-from contextlib import nullcontext
+from contextlib import nullcontext, redirect_stdout
+from io import StringIO
 from pathlib import Path
 from unittest.mock import patch
 
@@ -15,7 +16,7 @@ class ValidationRunnerTest(unittest.TestCase):
         requests = [({"id": i}, []) for i in range(1, 21)]
         denied = {"id": 1, "status": "api_error", "http_status": 402}
         with patch.object(runner, "create_client", return_value=nullcontext(None)), \
-                patch.object(runner, "attempt", return_value=(denied, True)) as api:
+                patch.object(runner, "attempt", return_value=(denied, True)) as api, redirect_stdout(StringIO()):
             with self.assertRaisesRegex(RuntimeError, "402"):
                 runner.dispatch(requests, 4)
         api.assert_called_once()
@@ -32,3 +33,30 @@ class ValidationRunnerTest(unittest.TestCase):
                 rows = runner.collect(manifest)
                 self.assertEqual(rows[0]["error_type"], "interrupted_unknown_outcome")
                 self.assertEqual(json.loads((folder / "responses.json").read_text(encoding="utf-8"))["records"], rows)
+
+    def test_first_invalid_or_rate_limited_result_blocks_further_waves(self):
+        requests = [({"id": i}, []) for i in range(1, 51)]
+        for failure in ({"status": "invalid_response", "finish_reason": "length"},
+                        {"status": "api_error", "http_status": 429}):
+            def reply(client, req, folder, model):
+                row = {"id": req[0]["id"], "actual_model": model["model"], "status": "ok"}
+                if row["id"] == 2:
+                    row.update(failure)
+                return row, True
+            with self.subTest(failure=failure), patch.object(runner, "create_client", return_value=nullcontext(None)), \
+                    patch.object(runner, "attempt", side_effect=reply) as api, redirect_stdout(StringIO()) as output:
+                with self.assertRaisesRegex(RuntimeError, "ID 2"):
+                    runner.dispatch(requests, 4)
+                self.assertEqual(sorted(call.args[1][0]["id"] for call in api.call_args_list), [1, 2, 3, 4, 5])
+                self.assertNotIn("PORTION DONE", output.getvalue())
+
+    def test_progress_marks_each_completed_portion(self):
+        requests = [({"id": i}, []) for i in range(1, 28)]
+        with patch.object(runner, "create_client", return_value=nullcontext(None)), \
+                patch.object(runner, "attempt", return_value=({"status": "ok", "actual_model": runner.MODEL["model"]}, True)), \
+                redirect_stdout(StringIO()) as output:
+            self.assertEqual(runner.dispatch(requests, 4), 27)
+        self.assertEqual(output.getvalue().splitlines(), [
+            "PORTION START 1-25 of 27", "PORTION DONE 1-25, valid 25/27",
+            "PORTION START 26-27 of 27", "PORTION DONE 26-27, valid 27/27",
+        ])

@@ -1,4 +1,5 @@
-"""Reproduce the 500 validation requests with the exact revision-3 Kimi prompt."""
+"""Freeze zero-shot or few-shot requests for the same 500 revision-3 Kimi validation rows."""
+import argparse
 from hashlib import sha256
 import json
 import re
@@ -103,8 +104,10 @@ def _pilot_prompt(train):
     return pilot, system, shots
 
 
-def prepare_validation_inputs():
+def prepare_validation_inputs(mode="few_shot"):
     """Return a frozen manifest and (local scoring metadata, model messages) for each SQL."""
+    if mode not in {"few_shot", "zero_shot"}:
+        raise ValueError(f"Unknown prompt mode: {mode}")
     train, validation = _partitions(_bundle_rows(BUNDLE) if BUNDLE.is_file() else _database_rows())
     selection = json.loads((OUTPUT / "validation_500.json").read_text(encoding="utf-8"))
     if digest(selection) != SELECTION_SHA256 or selection_manifest(validation.values()) != selection:
@@ -116,7 +119,7 @@ def prepare_validation_inputs():
     records, requests = [], []
     for index, key in enumerate(selection["sql_sha256"], 1):
         row = validation[key]
-        messages = messages_for(system, shots, row["sql_text"], "few_shot")
+        messages = messages_for(system, shots, row["sql_text"], mode)
         member = {k: row[k] for k in ("sql_sha256", "group_id", "action_class", "obfuscated", "target_basis", "source")}
         record = {"id": index, **member, "expected": row["target_class"], "messages_sha256": digest(messages)}
         records.append(record)
@@ -130,10 +133,17 @@ def prepare_validation_inputs():
                     parent_rows=len(validation), parent_sql_sha256=selection["parent_sql_sha256"],
                     subset_sql_sha256=selection["subset_sql_sha256"], class_counts=selection["classes"],
                     groups=selection["groups"], sqli_groups=selection["sqli_groups"], records=records)
-    _freeze_manifest(OUT / "manifest.json", manifest)
+    folder = OUT
+    if mode == "zero_shot":
+        manifest.update(prompt_mode=mode, demonstrations=[])
+        folder = OUT / mode
+    _freeze_manifest(folder / "manifest.json", manifest)
     return manifest, requests
 
 
 if __name__ == "__main__":
-    manifest, requests = prepare_validation_inputs()
-    print(f"Verified {len(requests)} frozen validation requests, {manifest['model']}, {manifest['revision']}")
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--mode", choices=("few_shot", "zero_shot"), default="few_shot")
+    manifest, requests = prepare_validation_inputs(parser.parse_args().mode)
+    print(f"Verified {len(requests)} frozen validation requests, {manifest['model']}, "
+          f"{manifest['revision']}, {manifest['prompt_mode']}")
