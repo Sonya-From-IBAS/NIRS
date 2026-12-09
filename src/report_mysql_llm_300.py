@@ -6,6 +6,7 @@ import json
 
 from detector_llm import _unique_object
 from mysql_ml_tuning import atomic_write
+from report_mysql_llm_models import _compare_inputs, _index, _paired_details
 from report_mysql_llm_paired_validation import METHOD_NAMES, paired_results
 from report_mysql_llm_pilot import CLASSES, MODES, _number, _score, _table
 from report_mysql_llm_prefix import COUNT, DEST, build_summary as baseline_summary
@@ -16,6 +17,19 @@ from smoke_mysql_llm_v3 import save
 
 
 NAMES = {"glm53": "GLM-5.3", "gptoss120": "GPT-OSS-120B"}
+
+
+def compare_predictions(rows, kimi_archive, local_predictions):
+    candidate = _index(rows)
+    kimi = {i: row for i, row in _index(kimi_archive).items() if i in candidate}
+    svc = _index([dict(row, label=row["linear_svc"], status="ok") for row in local_predictions])
+    fields = ("sql_sha256", "group_id", "expected")
+    comparisons = {}
+    for name, reference, keys in (("kimi", kimi, (*fields, "messages_sha256")), ("linear_svc", svc, fields)):
+        _compare_inputs(candidate, reference, keys)
+        by_class, _ = _paired_details(candidate, reference, modes=("model", "reference"))
+        comparisons[name] = {k: sum(c[k] for c in by_class.values()) for k in next(iter(by_class.values()))}
+    return comparisons, sum(r.get("finish_reason") == "length" for r in kimi.values())
 
 
 def verify_manifest(manifest, reference, selection, model, mode):
@@ -137,6 +151,7 @@ def partial_status(local, manifest, model):
     totals = [(r.get("usage") or {}).get("total_tokens") for r in rows]
     return {"planned": len(manifest["records"]), "reserved": len(reserved), "receipts": len(rows),
             "unknown_outcome_ids": waiting, "valid": sum(r["status"] == "ok" for r in rows),
+            "length_outcomes": sum(r.get("finish_reason") == "length" for r in rows),
             "correct_among_receipts": sum(r["status"] == "ok" and r["label"] == r["expected"] for r in rows),
             "statuses": dict(Counter(r["status"] for r in rows)), "errors": errors,
             "known_total_tokens": sum(t for t in totals if t is not None),
@@ -158,6 +173,17 @@ def render(summary, labels):
         _table(["Класс", "Запросов", *labels.values()],
                [[c, summary["classes"][c], *[_number(s["per_class"][c]["f1"], 4) for s in methods.values()]] for c in CLASSES]),
         "![Матрицы ошибок всех оценённых методов](confusion.png)",
+        "## Сопоставление прогнозов на одних и тех же SQL",
+        _table(["Режим", "Сравниваем с", "Оба верны", f"Верна только {summary['name']}",
+                "Верен только второй метод", "Ошиблись оба"],
+               [[m.replace("_", "-"), "Kimi " + m.replace("_", "-") if name == "kimi" else "LinearSVC",
+                 p["both_correct"], p["model_only"], p["reference_only"], p["both_wrong"]]
+                for m, r in summary["runs"].items() for name, p in r["paired_with_baselines"].items()]),
+        "Окончание генерации по лимиту токенов до получения метки учитывается как ошибка классификации.",
+        _table(["Режим", f"Лимит {summary['name']}, токенов", f"Ответов length у {summary['name']}",
+                "Лимит Kimi, токенов", "Ответов length у Kimi"],
+               [[m.replace("_", "-"), r["parameters"]["max_tokens"], r["length_outcomes"],
+                 r["kimi_max_tokens"], r["kimi_length_outcomes"]] for m, r in summary["runs"].items()]),
         "## Время и расход",
         _table(["Режим", "Меток", "Медиана на SQL, с", "p95, с", "Время обработки, с", "От первого старта до завершения, с", "Токенов", "Вызовов с данными о токенах"],
                [[m.replace("_", "-"), f"{r['valid']}/300", _number(r["all_latency_s"]["p50"]),
@@ -192,7 +218,8 @@ def report(model_name, status_only=False):
             statuses[mode] = {"planned": COUNT, "reserved": 0, "receipts": 0}
             continue
         manifest = read(folder / "manifest.json")
-        kimi = read((OUT / mode if mode == "zero_shot" else OUT) / "manifest.json")
+        kimi_dir = OUT / mode if mode == "zero_shot" else OUT
+        kimi = read(kimi_dir / "manifest.json")
         verify_manifest(manifest, kimi, selection, model, mode)
         if not (folder / "responses.json").is_file():
             statuses[mode] = partial_status(local / mode, manifest, model)
@@ -205,8 +232,10 @@ def report(model_name, status_only=False):
         for row, member in zip(rows, manifest["records"], strict=True):
             verify_receipt(row, member, model)
         raw = _score(rows)
+        length_outcomes = sum(r.get("finish_reason") == "length" for r in rows)
         statuses[mode] = {"planned": COUNT, "receipts": len(rows), "valid": raw["valid"],
-                          "correct_among_receipts": raw["correct"], "statuses": raw["status_counts"]}
+                          "correct_among_receipts": raw["correct"], "statuses": raw["status_counts"],
+                          "length_outcomes": length_outcomes}
         archives[mode] = archive
         key = f"{model_name}_{mode}"
         methods[key] = enrich({k: raw[k] for k in ("correct", "accuracy", "macro_f1", "per_class", "confusion_matrix")})
@@ -214,7 +243,11 @@ def report(model_name, status_only=False):
         runs[mode] = {k: raw[k] for k in ("attempts", "valid", "status_counts", "tokens", "latency_s", "all_latency_s", "failed_latency_s")}
         durations = session_timing(local / mode, folder, model, digest(manifest), len(rows), timing)
         statuses[mode]["timing"] = durations
-        runs[mode].update(reported_charges=reported_charges(rows), token_details=token_details(rows), **durations,
+        comparisons, kimi_length = compare_predictions(rows, read(kimi_dir / "responses.json")["records"],
+                                                       read(DEST / "local_predictions.json")["records"])
+        runs[mode].update(length_outcomes=length_outcomes, kimi_max_tokens=kimi["parameters"]["max_tokens"],
+                          kimi_length_outcomes=kimi_length, paired_with_baselines=comparisons,
+                          reported_charges=reported_charges(rows), token_details=token_details(rows), **durations,
                           manifest_sha256=archive["manifest_sha256"], parameters=manifest["parameters"])
     if not dest.is_dir():
         raise ValueError(f"No prepared run for {model_name}")

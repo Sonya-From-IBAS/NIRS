@@ -5,10 +5,27 @@ from pathlib import Path
 from tempfile import TemporaryDirectory
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "src"))
-from report_mysql_llm_300 import CANDIDATES, digest, partial_status, save, session_timing, verify_receipt
+from report_mysql_llm_300 import CANDIDATES, compare_predictions, digest, partial_status, save, session_timing, verify_receipt
 
 
 class Model300ReportTest(unittest.TestCase):
+    def test_paired_comparisons_align_ids_and_include_missing_labels(self):
+        inputs = [dict(id=i, sql_sha256=str(i), messages_sha256=str(i), expected="legit", group_id="g")
+                  for i in range(1, 6)]
+        candidate = [dict(row, label=label, status="invalid_response" if label is None else "ok")
+                     for row, label in zip(inputs[:4], ("legit", "legit", None, "obfuscated"))]
+        kimi = [dict(row, label=label, status="invalid_response" if label is None else "ok",
+                     finish_reason="length" if label is None else "stop")
+                for row, label in zip(inputs, ("legit", None, "legit", "sqli", None))]
+        svc = [dict(row, linear_svc=label) for row, label in zip(inputs[:4], ("sqli", "sqli", "legit", "legit"))]
+        counts, length = compare_predictions(candidate, kimi[::-1], svc[::-1])
+        self.assertEqual(length, 1)
+        self.assertEqual(counts["kimi"], dict(both_correct=1, model_only=1, reference_only=1, both_wrong=1))
+        self.assertEqual(counts["linear_svc"], dict(both_correct=0, model_only=2, reference_only=2, both_wrong=0))
+        kimi[0]["messages_sha256"] = "another-prompt"
+        with self.assertRaisesRegex(ValueError, "messages_sha256"):
+            compare_predictions(candidate, kimi, svc)
+
     def test_completed_and_interrupted_sessions_exclude_operator_pauses(self):
         model = CANDIDATES["glm53"]
         epoch = 1735689600  # 2025-01-01 00:00:00 UTC
