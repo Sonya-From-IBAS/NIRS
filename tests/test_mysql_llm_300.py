@@ -14,6 +14,41 @@ from run_mysql_llm_pilot import digest
 
 
 class ModelPrefixTest(unittest.TestCase):
+    def test_truncation_is_counted_once_and_next_sql_is_processed(self):
+        model = prefix.CANDIDATES["glm53"]
+        replies = [
+            {"actual_model": model["model"], "status": "invalid_response", "finish_reason": "length"},
+            {"actual_model": model["model"], "status": "ok", "label": "legit", "reason": "Aggregate."},
+        ]
+        requests = []
+        for i in (1, 2):
+            messages = [{"role": "user", "content": f"SELECT {i}"}]
+            meta = {"id": i, "mode": model["name"], "messages_sha256": digest(messages)}
+            requests.append((meta, messages))
+        with tempfile.TemporaryDirectory() as name, \
+                patch.object(runner, "create_client", return_value=nullcontext(None)), \
+                patch("run_mysql_llm_pilot.classify_once", side_effect=replies) as api:
+            for new_calls in (2, 0):
+                with redirect_stdout(StringIO()) as output:
+                    self.assertEqual(runner.dispatch(requests, 4, Path(name), model=model,
+                                                     continue_on_length=True), new_calls)
+                self.assertIn("NO LABEL ID 1, finish=length", output.getvalue())
+                self.assertIn("PORTION DONE 1-2, valid 1/2", output.getvalue())
+            self.assertEqual(api.call_count, 2)
+
+    def test_continue_on_length_preserves_other_stop_conditions(self):
+        model = prefix.CANDIDATES["glm53"]
+        base = {"actual_model": model["model"], "status": "invalid_response", "finish_reason": "length"}
+        cases = ({"actual_model": "different"}, {"finish_reason": "stop"},
+                 {"status": "api_error", "http_status": 429})
+        for updates in cases:
+            with self.subTest(updates=updates), \
+                    patch.object(runner, "create_client", return_value=nullcontext(None)), \
+                    patch.object(runner, "attempt", return_value=(base | updates, True)) as api, \
+                    redirect_stdout(StringIO()), self.assertRaisesRegex(RuntimeError, "ID 1"):
+                runner.dispatch([({"id": 1}, []), ({"id": 2}, [])], 4, model=model, continue_on_length=True)
+            self.assertEqual(api.call_count, 1)
+
     def test_checkpoint_is_opt_in_and_only_applied_to_its_mode(self):
         def fake_prepare(model, mode, selection, out):
             return {"prompt_mode": mode}, []

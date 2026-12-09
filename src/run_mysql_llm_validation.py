@@ -67,8 +67,11 @@ def confirmed_prefix(manifest, checkpoint, local, *, model=MODEL):
     return len(rows), valid
 
 
-def dispatch(requests, concurrency, local=None, *, resume_after=0, previous_valid=0, model=MODEL):
-    """Announce each portion and stop admissions on the first failure, including cached errors."""
+def dispatch(requests, concurrency, local=None, *, resume_after=0, previous_valid=0, model=MODEL,
+             continue_on_length=False):
+    """Announce each portion and apply the same failure policy to new and cached receipts."""
+    if continue_on_length and model["name"] != "glm53":
+        raise ValueError("Continuing after a token limit is configured only for glm53")
     local = LOCAL if local is None else local
     completed, new_calls = previous_valid, 0
     with create_client(model) as client, ThreadPoolExecutor(max_workers=concurrency) as pool:
@@ -89,12 +92,17 @@ def dispatch(requests, concurrency, local=None, *, resume_after=0, previous_vali
                         print(f"STOP ID {request_id} local error {type(exc).__name__}", flush=True)
                         raise
                     actual_model = row.get("actual_model") or ""
-                    if row["status"] != "ok" or actual_model.removeprefix("hf:") != model["model"].removeprefix("hf:"):
+                    same_model = actual_model.removeprefix("hf:") == model["model"].removeprefix("hf:")
+                    new_calls += int(sent)
+                    if (continue_on_length and same_model and row["status"] == "invalid_response"
+                            and row.get("finish_reason") == "length"):
+                        print(f"NO LABEL ID {request_id}, finish=length. Continuing.", flush=True)
+                        continue
+                    if row["status"] != "ok" or not same_model:
                         detail = (f"ID {request_id}, status={row['status']}, HTTP={row.get('http_status')}, "
                                   f"type={row.get('error_type')}, finish={row.get('finish_reason')}, model={actual_model}")
                         print(f"STOP {detail}. In-flight calls will finish.", flush=True)
                         raise RuntimeError(detail)
-                    new_calls += int(sent)
                     completed += 1
                 cursor += len(wave)
             print(f"PORTION DONE {start + 1}-{stop}, valid {completed}/{len(requests)}", flush=True)
@@ -108,7 +116,8 @@ def run(manifest, requests, checkpoint=None):
                    lock_dir=LOCAL, checkpoint=checkpoint)
 
 
-def run_validation(manifest, requests, *, model, expected_rows, local, out, lock_dir, checkpoint=None):
+def run_validation(manifest, requests, *, model, expected_rows, local, out, lock_dir, checkpoint=None,
+                   continue_on_length=False):
     if (len(requests) != expected_rows or manifest["attempt_cap"] != len(requests)
             or any(manifest[k] != model[k] for k in ("model", "provider", "parameters"))
             or manifest["sdk_retries"] != 0 or manifest["max_concurrency"] != 4):
@@ -138,7 +147,7 @@ def run_validation(manifest, requests, *, model, expected_rows, local, out, lock
         print(f"Starting {mode} ({len(requests)} SQL)", flush=True)
         session_start = perf_counter()
         new_calls = dispatch(requests, manifest["max_concurrency"], local, resume_after=resume_after,
-                             previous_valid=previous_valid, model=model)
+                             previous_valid=previous_valid, model=model, continue_on_length=continue_on_length)
         session_s = perf_counter() - session_start
         end = datetime.now(timezone.utc)
         timing_file = out / "timing.json"

@@ -67,8 +67,12 @@ def main():
     parser.add_argument("--model", choices=tuple(CANDIDATES), required=True)
     parser.add_argument("--resume-zero-checkpoint", type=Path, help="Reviewed original zero-shot receipts to retain")
     parser.add_argument("--resume-few-checkpoint", type=Path, help="Reviewed original few-shot receipts to retain")
+    parser.add_argument("--continue-on-length", action="store_true",
+                        help="Keep a GLM-5.3 token-limit outcome as a missing label and continue")
     parser.add_argument("--send", action="store_true", help="Up to 300 zero-shot then 300 few-shot API calls")
     args = parser.parse_args()
+    if args.continue_on_length and args.model != "glm53":
+        parser.error("--continue-on-length requires --model glm53")
     model = CANDIDATES[args.model]
     local, out = roots(args.model)
     selection = json.loads(SELECTION.read_text(encoding="utf-8"))
@@ -85,7 +89,8 @@ def main():
         print(f"Verified {len(requests)} {mode} inputs for {model['model']}", flush=True)
         if args.send:
             run_validation(manifest, requests, model=model, expected_rows=COUNT, local=local / mode,
-                           out=out / mode, lock_dir=local, checkpoint=checkpoints[mode])
+                           out=out / mode, lock_dir=local, checkpoint=checkpoints[mode],
+                           continue_on_length=args.continue_on_length)
 
 
 if __name__ == "__main__":
