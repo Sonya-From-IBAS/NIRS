@@ -1,0 +1,47 @@
+import json
+import sys
+import tempfile
+import unittest
+from contextlib import nullcontext, redirect_stdout
+from io import StringIO
+from pathlib import Path
+from unittest.mock import patch
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "src"))
+import run_mysql_llm_300 as prefix
+import run_mysql_llm_validation as runner
+from run_mysql_llm_pilot import digest
+
+
+class ModelPrefixTest(unittest.TestCase):
+    def test_run_uses_requested_model_and_keeps_separate_receipts_for_each_mode(self):
+        model = prefix.CANDIDATES["glm53"]
+        messages = [{"role": "user", "content": "SELECT 1"}]
+        member = dict(id=1, sql_sha256="sql", group_id="grp", expected="legit",
+                      messages_sha256=digest(messages))
+        meta = {**member, "mode": model["name"]}
+        manifest = {k: model[k] for k in ("model", "provider", "parameters")}
+        manifest.update(attempt_cap=1, records=[member], max_concurrency=4, sdk_retries=0)
+        reply = dict(status="ok", actual_model=model["model"], label="legit")
+        with tempfile.TemporaryDirectory() as name, redirect_stdout(StringIO()), \
+                patch.object(runner, "create_client", return_value=nullcontext("client")) as clients, \
+                patch("run_mysql_llm_pilot.classify_once", return_value=reply) as service:
+            root = Path(name)
+            for mode in ("zero_shot", "few_shot", "few_shot"):
+                manifest["prompt_mode"] = mode
+                path = root / "out" / mode
+                runner.run_validation(manifest, [(meta, messages)], model=model, expected_rows=1,
+                                      local=root / mode, out=path, lock_dir=root)
+                archive = json.loads((path / "responses.json").read_text(encoding="utf-8"))
+                self.assertEqual(archive["records"], [{**meta, **reply}])
+                self.assertTrue((root / mode / "01-glm53.reserved").is_file())
+            self.assertTrue(all(call.args == (model,) for call in clients.call_args_list))
+            self.assertEqual(service.call_count, 2)
+            service.assert_called_with("client", messages, model)
+
+    def test_rejects_reordered_prefix_before_dispatch(self):
+        selection = json.loads(prefix.SELECTION.read_text(encoding="utf-8"))
+        manifest = json.loads((prefix.KIMI_500 / "manifest.json").read_text(encoding="utf-8"))
+        selection["sql_sha256"][:2] = reversed(selection["sql_sha256"][:2])
+        with self.assertRaisesRegex(ValueError, "original validation prefix"):
+            prefix.prefix_inputs(manifest, [], selection, prefix.CANDIDATES["glm53"])
