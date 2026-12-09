@@ -14,6 +14,30 @@ from run_mysql_llm_pilot import digest
 
 
 class ModelPrefixTest(unittest.TestCase):
+    def test_checkpoint_is_opt_in_and_only_applied_to_its_mode(self):
+        def fake_prepare(model, mode, selection, out):
+            return {"prompt_mode": mode}, []
+
+        with patch.object(prefix, "prepare", side_effect=fake_prepare), \
+                patch.object(prefix, "confirmed_prefix", return_value=(5, 4)) as verify, \
+                patch.object(prefix, "run_validation") as run, redirect_stdout(StringIO()):
+            argv = ["run", "--model", "glm53", "--send"]
+            with patch.object(sys, "argv", argv):
+                prefix.main()
+            self.assertEqual([call.kwargs["checkpoint"] for call in run.call_args_list], [None, None])
+            verify.assert_not_called()
+            run.reset_mock()
+            with patch.object(sys, "argv", argv + ["--resume-zero-checkpoint", "stop.json"]):
+                prefix.main()
+            self.assertEqual([call.kwargs["checkpoint"] for call in run.call_args_list], [Path("stop.json"), None])
+            self.assertEqual(verify.call_args.args[0]["prompt_mode"], "zero_shot")
+            run.reset_mock()
+            verify.side_effect = ValueError("does not match")
+            with patch.object(sys, "argv", argv + ["--resume-few-checkpoint", "wrong.json"]), \
+                    self.assertRaisesRegex(ValueError, "does not match"):
+                prefix.main()
+            run.assert_not_called()
+
     def test_run_uses_requested_model_and_keeps_separate_receipts_for_each_mode(self):
         model = prefix.CANDIDATES["glm53"]
         messages = [{"role": "user", "content": "SELECT 1"}]
