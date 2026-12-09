@@ -172,6 +172,23 @@ def partial_status(local, manifest, model):
             "first_unreserved_id": next((r["id"] for r in manifest["records"] if r["id"] not in reserved), None)}
 
 
+def export_qwen_labels(folder, rows):
+    """Annotate already verified receipts without changing the predictions used for scoring."""
+    annotated = []
+    for row in rows:
+        prediction = row["label"] if row["status"] == "ok" else None
+        reference = row["expected"]
+        annotated.append({
+            "id": row["id"], "sql_sha256": row["sql_sha256"], "reference_label": reference,
+            "qwen_label": prediction, "final_label": prediction if prediction is not None else reference,
+            "label_source": "qwen" if prediction is not None else "reference",
+        })
+    atomic_write(folder / "labels_with_reference.jsonl",
+                 "".join(json.dumps(row, ensure_ascii=False) + "\n" for row in annotated).encode())
+    return {"filled_from_reference": sum(row["label_source"] == "reference" for row in annotated),
+            "matches_after_fill": sum(row["final_label"] == row["reference_label"] for row in annotated)}
+
+
 def render(summary, labels):
     methods = summary["methods"]
     groups = summary["groups"]
@@ -222,6 +239,16 @@ def render(summary, labels):
                  "[Состав выборки и результаты Kimi, ML и Regex](../mysql_llm_v3_kimi300/README.md)")
     if summary.get("model") == CANDIDATES["glm53"]["model"]:
         lines.append("[Пересчёт после повторной классификации пропусков GLM с лимитом 16 384](retry_16384/README.md)")
+    if "reference_completion" in summary:
+        lines.extend(["## Метки после заполнения пропусков",
+                      "Ответ Qwen записан в `qwen_label`. Если модель не вернула метку, это поле пусто, "
+                      "в `final_label` записан эталон, а в `label_source` указано `reference`. "
+                      "Метрики моделей и матрицы ошибок выше рассчитаны по исходным ответам.",
+                      _table(["Таблица", "Верных ответов Qwen", "Добавлено из эталона", "Совпадений после заполнения"],
+                             [[f"[{mode.replace('_', '-')}]({mode}/labels_with_reference.jsonl)",
+                               summary["methods"][f"qwen38_{mode}"]["correct"], totals["filled_from_reference"],
+                               f"{totals['matches_after_fill']}/{COUNT}"]
+                              for mode, totals in summary["reference_completion"].items()])])
     return "\n\n".join(lines) + "\n"
 
 
@@ -284,6 +311,10 @@ def report(model_name, status_only=False):
     summary.update(name=NAMES[model_name], model=model["model"], methods=methods, runs=runs, statuses=statuses)
     if len(archives) == 2:
         summary["paired"] = paired_results(archives)
+    if model_name == "qwen38":
+        summary["reference_completion"] = {
+            mode: export_qwen_labels(dest / mode, archive["records"]) for mode, archive in archives.items()
+        }
     save(dest / "summary.json", summary)
     atomic_write(dest / "confusion.png", confusion_plot(summary, methods=labels))
     atomic_write(dest / "README.md", render(summary, labels).encode())

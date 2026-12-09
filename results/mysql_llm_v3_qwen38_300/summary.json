@@ -1840,5 +1840,15 @@
         "few_shot": "legit"
       }
     ]
+  },
+  "reference_completion": {
+    "zero_shot": {
+      "filled_from_reference": 29,
+      "matches_after_fill": 274
+    },
+    "few_shot": {
+      "filled_from_reference": 30,
+      "matches_after_fill": 279
+    }
   }
 }

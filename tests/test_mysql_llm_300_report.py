@@ -1,3 +1,4 @@
+import json
 import os
 import sys
 import unittest
@@ -6,10 +7,32 @@ from tempfile import TemporaryDirectory
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "src"))
 from report_mysql_llm_300 import (CANDIDATES, compare_predictions, digest, partial_status, response_profile,
-                                 save, session_timing, verify_receipt)
+                                 read, roots, save, session_timing, verify_receipt)
 
 
 class Model300ReportTest(unittest.TestCase):
+    def test_published_qwen_tables_only_fill_missing_labels(self):
+        _, root = roots("qwen38")
+        for mode, fills, model_correct in (("zero_shot", 29, 245), ("few_shot", 30, 249)):
+            with self.subTest(mode=mode):
+                folder = root / mode
+                members = read(folder / "manifest.json")["records"]
+                receipts = read(folder / "responses.json")["records"]
+                rows = [json.loads(line) for line in
+                        (folder / "labels_with_reference.jsonl").read_text(encoding="utf-8").splitlines()]
+                self.assertEqual([r["id"] for r in rows], list(range(1, 301)))
+                for row, member, receipt in zip(rows, members, receipts, strict=True):
+                    self.assertEqual((row["id"], row["sql_sha256"], row["reference_label"]),
+                                     (member["id"], member["sql_sha256"], member["expected"]))
+                    self.assertEqual((row["id"], row["sql_sha256"]), (receipt["id"], receipt["sql_sha256"]))
+                    supplied = receipt["status"] == "ok"
+                    self.assertEqual(row["label_source"], "qwen" if supplied else "reference")
+                    self.assertEqual(row["qwen_label"], receipt["label"] if supplied else None)
+                    self.assertEqual(row["final_label"], receipt["label"] if supplied else member["expected"])
+                self.assertEqual(sum(r["label_source"] == "reference" for r in rows), fills)
+                self.assertEqual(sum(r["qwen_label"] == r["reference_label"] for r in rows), model_correct)
+                self.assertEqual(sum(r["final_label"] == r["reference_label"] for r in rows), model_correct + fills)
+
     def test_paired_comparisons_align_ids_and_include_missing_labels(self):
         inputs = [dict(id=i, sql_sha256=str(i), messages_sha256=str(i), expected="legit", group_id="g")
                   for i in range(1, 6)]
