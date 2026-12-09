@@ -66,8 +66,9 @@ def render(summary):
         "В знаменатель входят все запросы. Ошибка API или формата ответа считается пропуском эталонного класса. "
         "Ложная тревога на legit означает, что штатному запросу присвоен класс атаки.",
         "## Что изменили пять примеров",
-        f"Few-shot исправил {pairwise['few_shot_only']} ответов zero-shot и внёс {pairwise['zero_shot_only']} новых ошибок. "
-        f"Оба режима дали верный класс на {pairwise['both_correct']} запросах и ошиблись на {pairwise['both_wrong']}.",
+        f"После добавления примеров число исправленных ответов составило {pairwise['few_shot_only']}, "
+        f"число новых ошибок — {pairwise['zero_shot_only']}. Совпали с эталоном в обоих режимах "
+        f"{pairwise['both_correct']} из {total} прогнозов. Оба режима ошиблись в {pairwise['both_wrong']} случаях.",
         _table(["Эталон", "Запросов", "Верны оба", "Верен только zero-shot", "Верен только few-shot", "Ошиблись оба"],
                [[label, sum(p.values()), p["both_correct"], p["zero_shot_only"], p["few_shot_only"], p["both_wrong"]]
                 for label, p in pairwise["by_class"].items()]),
@@ -95,17 +96,24 @@ def render(summary):
     for method, t in summary["local_timing"]["methods"].items():
         times.append([METHOD_NAMES[method], t["calls"], *[_number(t[k]) for k in ("mean_ms", "median_ms", "p95_ms")]])
     sections.extend([
-        _table(["Режим Kimi", "Валидные ответы", "Ошибки API", "Ошибки формата", "Время прогона, с"],
+        _table(["Режим Kimi", "Валидные ответы", "Ошибки API", "Ошибки формата", "Время работы, с", "От старта до завершения, с"],
                [[METHOD_NAMES[m], *[run["status_counts"].get(k, 0) for k in ("ok", "api_error", "invalid_response")],
-                 _number(run["wall_s"])] for m, run in runs.items()]),
+                 _number(run.get("active_s")), _number(run["wall_s"])] for m, run in runs.items()]),
         _table(["Метод и исход", "Замеров", "Среднее, мс", "p50, мс", "p95, мс"], times),
-        f"Для Kimi измерено время отдельного вызова API. Полное время прогона включает ожидание при параллельных вызовах. "
+        "Для Kimi измерено время отдельного вызова API. Время работы складывается из интервалов обработки при параллельных вызовах. "
+        "Время от старта до завершения включает ручную паузу после остановки zero-shot. "
         f"Для локальных методов выполнено {summary['local_timing']['passes']} прохода по выборке с предобработкой "
         "и получением класса загруженным детектором.",
         _table(["Режим Kimi", "Токены", "По данным провайдера", "Вызовов с данными"], tokens),
-        "В [summary.json](summary.json) доступны метрики по классам, номера исправленных и ухудшенных ответов, "
-        "сведения об использовании кэша и суммы, которые вернул провайдер.",
     ])
+    charges = [[METHOD_NAMES[m], unit, value["amount"], value["calls"]]
+               for m, run in runs.items() for unit, value in run["reported_charges"].items()]
+    if charges:
+        sections.append(_table(["Режим Kimi", "Валюта", "Сумма по данным провайдера", "Вызовов с суммой"], charges))
+    else:
+        sections.append("Провайдер не указал списанную сумму ни для одного вызова.")
+    sections.append("Метрики по классам, ID исправленных и ухудшенных ответов и детализация токенов "
+                    "собраны в [summary.json](summary.json).")
     return "\n\n".join(sections) + "\n"
 
 
