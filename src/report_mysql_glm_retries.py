@@ -1,4 +1,6 @@
 """Re-score the original GLM-5.3 cohort after one higher-limit attempt per missing answer."""
+import json
+
 from mysql_ml_tuning import atomic_write
 from report_mysql_llm_300 import CANDIDATES, verify_manifest, verify_receipt
 from report_mysql_llm_models import _index
@@ -15,6 +17,7 @@ _, ORIGINAL = roots(MODEL["name"])
 FOLDER = ORIGINAL / "retry_16384"
 LIMIT = 16_384
 EXPECTED_MISSES = {"zero_shot": 14, "few_shot": 7}
+REFERENCE_FILL_IDS = {208, 221}
 
 
 def metrics(rows):
@@ -64,6 +67,24 @@ def rescore(manifest, original_archive, repeats):
     }
 
 
+def zero_shot_label_table(manifest, originals, retries):
+    """Keep the two reference-sourced labels separate from all GLM decisions."""
+    by_id = _index(retries)
+    labels = []
+    for member, first in zip(manifest["records"], originals, strict=True):
+        i = member["id"]
+        row = by_id.get(i, first)
+        needs_reference = row["status"] != "ok"
+        if needs_reference != (i in REFERENCE_FILL_IDS):
+            raise ValueError(f"Unexpected zero-shot label source for ID {i}")
+        model_label = None if needs_reference else row["label"]
+        source = "glm_retry" if i in by_id else "glm"
+        labels.append({"id": i, "sql_sha256": member["sql_sha256"], "reference_label": member["expected"],
+                       "glm_label": model_label, "final_label": member["expected"] if needs_reference else model_label,
+                       "label_source": "reference" if needs_reference else source})
+    return labels
+
+
 def render(summary):
     runs = summary["runs"]
     quality, usage = [], []
@@ -87,6 +108,12 @@ def render(summary):
                [[c, runs["zero_shot"]["after"]["per_class"][c]["support"],
                  *[_number(runs[m][stage]["per_class"][c]["f1"], 4) for m in MODES for stage in ("before", "after")]]
                 for c in CLASSES]),
+        "## Заполненные метки zero-shot",
+        "Для № 208 добавлена метка `legit`, для № 221 — `exfiltration`. Обе взяты из эталонной разметки. "
+        "В [построчной таблице](zero_shot/labels_with_reference.jsonl) источник указан в `label_source`, "
+        "результат заполнения — в `final_label`, а ответ GLM — в `glm_label`. "
+        f"В заполненной таблице совпадений с эталоном — {summary['reference_completion']['matches']}/{COUNT}, "
+        f"из них {runs['zero_shot']['after']['correct']} получены от GLM.",
         "## Расход с учётом первичных попыток",
         _table(["Режим", "Повторов", "Принято при повторе", "Верно при повторе", "Токенов на повторы",
                 "Всего вызовов", "Известный расход токенов", "Вызовов с данными о расходе"], usage),
@@ -105,9 +132,17 @@ def main():
         manifest = read(folder / "manifest.json")
         reference = OUT / mode if mode == "zero_shot" else OUT
         verify_manifest(manifest, read(reference / "manifest.json"), selection, MODEL, mode)
-        runs[mode] = rescore(manifest, read(folder / "responses.json"), read(FOLDER / mode / "responses.json")["records"])
+        original = read(folder / "responses.json")
+        retries = read(FOLDER / mode / "responses.json")["records"]
+        runs[mode] = rescore(manifest, original, retries)
+        if mode == "zero_shot":
+            labels = zero_shot_label_table(manifest, original["records"], retries)
     result = {"release": selection["release"], "split": selection["split"], "rows_per_mode": COUNT,
-              "subset_sql_sha256": selection["subset_sql_sha256"], "retry_limit": LIMIT, "runs": runs}
+              "subset_sql_sha256": selection["subset_sql_sha256"], "retry_limit": LIMIT, "runs": runs,
+              "reference_completion": {"mode": "zero_shot", "filled_ids": sorted(REFERENCE_FILL_IDS),
+                                       "matches": sum(r["final_label"] == r["reference_label"] for r in labels)}}
+    atomic_write(FOLDER / "zero_shot/labels_with_reference.jsonl",
+                 "".join(json.dumps(r, ensure_ascii=False) + "\n" for r in labels).encode())
     save(FOLDER / "summary.json", result)
     atomic_write(FOLDER / "README.md", render(result).encode())
 

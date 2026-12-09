@@ -742,5 +742,13 @@
         }
       ]
     }
+  },
+  "reference_completion": {
+    "mode": "zero_shot",
+    "filled_ids": [
+      208,
+      221
+    ],
+    "matches": 247
   }
 }

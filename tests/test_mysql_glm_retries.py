@@ -3,7 +3,7 @@ import unittest
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "src"))
-from report_mysql_glm_retries import LIMIT, ORIGINAL, digest, read, rescore
+from report_mysql_glm_retries import FOLDER, LIMIT, ORIGINAL, digest, read, rescore, zero_shot_label_table
 
 
 class GlmRetryReportTest(unittest.TestCase):
@@ -34,3 +34,12 @@ class GlmRetryReportTest(unittest.TestCase):
         for records in (self.fixture[:-1], [dict(self.fixture[0], prompt_mode="few_shot"), *self.fixture[1:]]):
             with self.assertRaises(ValueError):
                 rescore(self.manifest, self.original, records)
+
+    def test_reference_fill_preserves_model_decisions(self):
+        retries = read(FOLDER / "zero_shot/responses.json")["records"]
+        rows = zero_shot_label_table(self.manifest, self.original["records"], retries)
+        filled = [r for r in rows if r["label_source"] == "reference"]
+        self.assertEqual([(r["id"], r["glm_label"], r["final_label"]) for r in filled],
+                         [(208, None, "legit"), (221, None, "exfiltration")])
+        self.assertEqual(len(rows), 300)
+        self.assertTrue(all(r["glm_label"] == r["final_label"] for r in rows if r["label_source"] != "reference"))
