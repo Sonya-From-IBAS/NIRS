@@ -1,0 +1,38 @@
+{
+  "zero_shot": {
+    "planned": 300,
+    "receipts": 300,
+    "valid": 299,
+    "correct_among_receipts": 174,
+    "statuses": {
+      "ok": 299,
+      "invalid_response": 1
+    },
+    "length_outcomes": 0,
+    "timing": {
+      "wall_s": 291.619762,
+      "active_s": 237.57710177634,
+      "session_intervals_s": [
+        112.52805137634277,
+        125.04905039999721
+      ]
+    }
+  },
+  "few_shot": {
+    "planned": 300,
+    "receipts": 300,
+    "valid": 300,
+    "correct_among_receipts": 192,
+    "statuses": {
+      "ok": 300
+    },
+    "length_outcomes": 0,
+    "timing": {
+      "wall_s": 251.901392,
+      "active_s": 251.89355519999663,
+      "session_intervals_s": [
+        251.89355519999663
+      ]
+    }
+  }
+}

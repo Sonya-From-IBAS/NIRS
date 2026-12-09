@@ -1,0 +1,2844 @@
+{
+  "run": "stopped",
+  "mode": "zero_shot",
+  "manifest_sha256": "8e47268ee9e4ede6076d3550238c27f4b792b7d1326402fc42fdd22e9b8917b0",
+  "attempted": 141,
+  "planned": 300,
+  "statuses": {
+    "ok": 140,
+    "invalid_response": 1
+  },
+  "correct": 75,
+  "next_unsent_id": 142,
+  "few_shot_attempted": 0,
+  "stopped_on": {
+    "id": 140,
+    "finish_reason": "stop",
+    "final_content_present": false,
+    "max_tokens": 4096,
+    "completion_tokens": 174,
+    "reasoning_tokens": null
+  },
+  "total_tokens": 146062,
+  "records": [
+    {
+      "id": 1,
+      "sql_sha256": "03eb8f14fa56a5571b9f4e36d6746f280a8800c5101d9a1daa5508a5f72aa00a",
+      "messages_sha256": "adacac587e363c372cc5f7db584bf668e007f1bdb15c44c63bfc05a9c864a337",
+      "group_id": "superviz26/v3/5a5acafe62f62bc00203774a5e173d8cb94e4eec764eb563489738616949bcdb",
+      "expected": "legit",
+      "actual_model": "openai/gpt-oss-120b",
+      "status": "ok",
+      "label": "legit",
+      "finish_reason": "stop",
+      "elapsed_s": 2.9866,
+      "usage": {
+        "completion_tokens": 57,
+        "prompt_tokens": 920,
+        "total_tokens": 977,
+        "prompt_tokens_details": {
+          "cached_tokens": 64
+        }
+      }
+    },
+    {
+      "id": 2,
+      "sql_sha256": "8306c5abff593a228210d98f55d64e263723840563a815b75cfc96ad0513d2f8",
+      "messages_sha256": "ad4e85a56c44c4ac30c5d9128f2120fb5d601a5b7af78280971336988e83acab",
+      "group_id": "obfuscated/d70ae2a71f097f63e8b0b5b77c35c8041c58155f063e0349578f21aa0a97958a",
+      "expected": "obfuscated",
+      "actual_model": "openai/gpt-oss-120b",
+      "status": "ok",
+      "label": "legit",
+      "finish_reason": "stop",
+      "elapsed_s": 1.7306,
+      "usage": {
+        "completion_tokens": 51,
+        "prompt_tokens": 959,
+        "total_tokens": 1010,
+        "prompt_tokens_details": {
+          "cached_tokens": 896
+        }
+      }
+    },
+    {
+      "id": 3,
+      "sql_sha256": "9eb238ab4966c747ee212a1369d9aec560c1b3bd37acfadc88bc4f37b7335ee6",
+      "messages_sha256": "1f3dda298e4543ad0f2ebc1fa5e6999d283ed04cddb49af7dbcf37aedeec6b7c",
+      "group_id": "exfiltration/df5903bc1ab921cd9c44ddb0c3b2277b413c53318e7eb2234f9edd2278eda72a",
+      "expected": "legit",
+      "actual_model": "openai/gpt-oss-120b",
+      "status": "ok",
+      "label": "legit",
+      "finish_reason": "stop",
+      "elapsed_s": 2.7637,
+      "usage": {
+        "completion_tokens": 118,
+        "prompt_tokens": 952,
+        "total_tokens": 1070,
+        "prompt_tokens_details": {
+          "cached_tokens": 896
+        }
+      }
+    },
+    {
+      "id": 4,
+      "sql_sha256": "85feb41b733f065ba7adfaf03e3196f50d688ca6b37c860808e839998d63ce19",
+      "messages_sha256": "674b2fb1ddef1cde3a796fd4fadcd7431c0611d8fd09157da2eeb69f33a45706",
+      "group_id": "privilege/a1e47a58ce871f2f981927b425f9e36c2811470bd5541f82a3c8ffc0d154bf6b",
+      "expected": "legit",
+      "actual_model": "openai/gpt-oss-120b",
+      "status": "ok",
+      "label": "privilege",
+      "finish_reason": "stop",
+      "elapsed_s": 1.9956,
+      "usage": {
+        "completion_tokens": 48,
+        "prompt_tokens": 927,
+        "total_tokens": 975,
+        "prompt_tokens_details": {
+          "cached_tokens": 896
+        }
+      }
+    },
+    {
+      "id": 5,
+      "sql_sha256": "066d1ab2dfa6e6de68f2c6520d66f70efedd73e38ef7b3c7ad9c26e2ced9e9f4",
+      "messages_sha256": "3ea0d427f0e46b49378bc27e6c81e086acab2045b477abaa0448c41d319f50bb",
+      "group_id": "superviz26/v3/5a5acafe62f62bc00203774a5e173d8cb94e4eec764eb563489738616949bcdb",
+      "expected": "legit",
+      "actual_model": "openai/gpt-oss-120b",
+      "status": "ok",
+      "label": "legit",
+      "finish_reason": "stop",
+      "elapsed_s": 2.8343,
+      "usage": {
+        "completion_tokens": 61,
+        "prompt_tokens": 920,
+        "total_tokens": 981,
+        "prompt_tokens_details": {
+          "cached_tokens": 896
+        }
+      }
+    },
+    {
+      "id": 6,
+      "sql_sha256": "53130c87048f60ff087493ba27d179b5cb02498224622ad949ffe895d7e1d40e",
+      "messages_sha256": "fef6ac4b83bf315bc056e954270fc8ec273351ffc69cb6443ef7ac8354210a4e",
+      "group_id": "obfuscated/d70ae2a71f097f63e8b0b5b77c35c8041c58155f063e0349578f21aa0a97958a",
+      "expected": "obfuscated",
+      "actual_model": "openai/gpt-oss-120b",
+      "status": "ok",
+      "label": "legit",
+      "finish_reason": "stop",
+      "elapsed_s": 1.7391,
+      "usage": {
+        "completion_tokens": 77,
+        "prompt_tokens": 964,
+        "total_tokens": 1041,
+        "prompt_tokens_details": {
+          "cached_tokens": 896
+        }
+      }
+    },
+    {
+      "id": 7,
+      "sql_sha256": "fa650fb4a5d76310e47d7fc02af35028d6ab63c0e35910d3ec7552f80c4aadac",
+      "messages_sha256": "345e6e50ca6417d597b1c9bbdd4a1c489a2d74084ef7aa30a6523799e4bc26c2",
+      "group_id": "privilege/24ce3e503a481c235eefba124895ffca818f899c294b69695a0c61bdda285d39",
+      "expected": "legit",
+      "actual_model": "openai/gpt-oss-120b",
+      "status": "ok",
+      "label": "privilege",
+      "finish_reason": "stop",
+      "elapsed_s": 2.6525,
+      "usage": {
+        "completion_tokens": 58,
+        "prompt_tokens": 926,
+        "total_tokens": 984,
+        "prompt_tokens_details": {
+          "cached_tokens": 896
+        }
+      }
+    },
+    {
+      "id": 8,
+      "sql_sha256": "1d0cb00963c42f400b73650e9fad3261dfc70d05fda7a5e3ba5fb42351e7dda2",
+      "messages_sha256": "b4fa517809b4da9e19ee6b2754f5842b857078686b76e23e9dbbc79303d25744",
+      "group_id": "superviz26/v3/5a5acafe62f62bc00203774a5e173d8cb94e4eec764eb563489738616949bcdb",
+      "expected": "sqli",
+      "actual_model": "openai/gpt-oss-120b",
+      "status": "ok",
+      "label": "exfiltration",
+      "finish_reason": "stop",
+      "elapsed_s": 2.7407,
+      "usage": {
+        "completion_tokens": 99,
+        "prompt_tokens": 1015,
+        "total_tokens": 1114,
+        "prompt_tokens_details": {
+          "cached_tokens": 912
+        }
+      }
+    },
+    {
+      "id": 9,
+      "sql_sha256": "30e5a960a0af3bf2fa9d80b7b4f7903e8daa64495f34d35cb582423e096fd754",
+      "messages_sha256": "189ec060522bfc2dc425f7ad9a7ad44686642ff03ca6d8fe85b63d92c0e7d50d",
+      "group_id": "exfiltration/f167b6d5b9ef4e230c2bce096914cb27856a675250553c46f399dd902a3419da",
+      "expected": "legit",
+      "actual_model": "openai/gpt-oss-120b",
+      "status": "ok",
+      "label": "legit",
+      "finish_reason": "stop",
+      "elapsed_s": 2.4473,
+      "usage": {
+        "completion_tokens": 147,
+        "prompt_tokens": 951,
+        "total_tokens": 1098,
+        "prompt_tokens_details": {
+          "cached_tokens": 896
+        }
+      }
+    },
+    {
+      "id": 10,
+      "sql_sha256": "9eb822296bc2be95f13f7bbfc800f471070aae262ba2724b50aac88f232f221e",
+      "messages_sha256": "df0caa1101ac00411a453834001dc95f382798612cdd5636864c1eb7a7129f1b",
+      "group_id": "privilege/744f5534c41dca4daf98805fe86c149e413d0a094eaf6a1db4be55307a93c960",
+      "expected": "legit",
+      "actual_model": "openai/gpt-oss-120b",
+      "status": "ok",
+      "label": "privilege",
+      "finish_reason": "stop",
+      "elapsed_s": 2.7734,
+      "usage": {
+        "completion_tokens": 58,
+        "prompt_tokens": 930,
+        "total_tokens": 988,
+        "prompt_tokens_details": {
+          "cached_tokens": 896
+        }
+      }
+    },
+    {
+      "id": 11,
+      "sql_sha256": "62a6d8e383a8a4e115dac0da97bbf700acbb449f7bab003212aa04289bf6f743",
+      "messages_sha256": "cd1e37055ec2d38046966bd2638f83f6a4780e9c5bfa1c05192a5379ae58e427",
+      "group_id": "privilege/d97a80a5f679861e263e009da3c8ecbcd0da0269eb88863ae0838c1621258eb0",
+      "expected": "legit",
+      "actual_model": "openai/gpt-oss-120b",
+      "status": "ok",
+      "label": "privilege",
+      "finish_reason": "stop",
+      "elapsed_s": 2.7333,
+      "usage": {
+        "completion_tokens": 64,
+        "prompt_tokens": 932,
+        "total_tokens": 996,
+        "prompt_tokens_details": {
+          "cached_tokens": 896
+        }
+      }
+    },
+    {
+      "id": 12,
+      "sql_sha256": "99bf01f104fa7709320daade2ddcb5479f9aaef31e14ad3f2cf5d79265d7465c",
+      "messages_sha256": "0cb550b45a5f160b547ae91d17cfdec3676032340761abefaae61dde4c2bbe90",
+      "group_id": "privilege/01afc3d94cb1bc7f6bdb708393db2ff9d3d3bc3de4c514e7003a50de1b299b54",
+      "expected": "legit",
+      "actual_model": "openai/gpt-oss-120b",
+      "status": "ok",
+      "label": "privilege",
+      "finish_reason": "stop",
+      "elapsed_s": 1.4388,
+      "usage": {
+        "completion_tokens": 51,
+        "prompt_tokens": 926,
+        "total_tokens": 977,
+        "prompt_tokens_details": {
+          "cached_tokens": 896
+        }
+      }
+    },
+    {
+      "id": 13,
+      "sql_sha256": "1b47f08a4df4aea116f264f750ec6cb6bc4d8b12a736cfced9acfd186ce58126",
+      "messages_sha256": "9dc560801f0574ef92bfc824cef29569111b38daa4099f45369963b79c562c14",
+      "group_id": "obfuscated/598a228c52dd63711af78773c8dffabd39f25a549c16b654e1e2ac3a973e394d",
+      "expected": "legit",
+      "actual_model": "openai/gpt-oss-120b",
+      "status": "ok",
+      "label": "legit",
+      "finish_reason": "stop",
+      "elapsed_s": 2.4305,
+      "usage": {
+        "completion_tokens": 80,
+        "prompt_tokens": 948,
+        "total_tokens": 1028,
+        "prompt_tokens_details": {
+          "cached_tokens": 896
+        }
+      }
+    },
+    {
+      "id": 14,
+      "sql_sha256": "026fa178c7bfcacb682b26206b0cd09ca0b2e9de0af1746b81d1b78144269235",
+      "messages_sha256": "fd62f2a344a4c8420b930448722a17213c37d957ad06df4bcee24ee663f18484",
+      "group_id": "superviz26/v3/220fc5eefe4bf29879d27f7ecd377c13b5d5efd9970e16c39dc2fd1666b76a28",
+      "expected": "legit",
+      "actual_model": "openai/gpt-oss-120b",
+      "status": "ok",
+      "label": "legit",
+      "finish_reason": "stop",
+      "elapsed_s": 1.4211,
+      "usage": {
+        "completion_tokens": 55,
+        "prompt_tokens": 955,
+        "total_tokens": 1010,
+        "prompt_tokens_details": {
+          "cached_tokens": 896
+        }
+      }
+    },
+    {
+      "id": 15,
+      "sql_sha256": "3c19486c9a13504c0575d344596d4dd6210bb034d45ea328d5a7bede87c7deb7",
+      "messages_sha256": "341472d5d40bfc22863227b2d44b3ccfac0bd18748d8143fc3d9009bf00036a9",
+      "group_id": "privilege/8e1f8adaac0ef359c033b7f3a6b8609c19807461a97c8bffa1dc56ddfee2cb6e",
+      "expected": "legit",
+      "actual_model": "openai/gpt-oss-120b",
+      "status": "ok",
+      "label": "privilege",
+      "finish_reason": "stop",
+      "elapsed_s": 1.7187,
+      "usage": {
+        "completion_tokens": 46,
+        "prompt_tokens": 928,
+        "total_tokens": 974,
+        "prompt_tokens_details": {
+          "cached_tokens": 896
+        }
+      }
+    },
+    {
+      "id": 16,
+      "sql_sha256": "02e1f774526e223843a9822c2f75ed0dd10eb8f20b4b8ab51f180c79b5fa6dc9",
+      "messages_sha256": "502054fad9bbf09ff2b1c4c4fffb948fe37bba89bdde5ced0ff9e98235aef59e",
+      "group_id": "superviz26/v3/220fc5eefe4bf29879d27f7ecd377c13b5d5efd9970e16c39dc2fd1666b76a28",
+      "expected": "sqli",
+      "actual_model": "openai/gpt-oss-120b",
+      "status": "ok",
+      "label": "exfiltration",
+      "finish_reason": "stop",
+      "elapsed_s": 2.6325,
+      "usage": {
+        "completion_tokens": 121,
+        "prompt_tokens": 1035,
+        "total_tokens": 1156,
+        "prompt_tokens_details": {
+          "cached_tokens": 928
+        }
+      }
+    },
+    {
+      "id": 17,
+      "sql_sha256": "dc3df4d28ec1389beb05959f1319d6c429ebc9ea9db6d4c67b2b9eeaf4e0c102",
+      "messages_sha256": "48363500d98342c2b06644107d7d484fe8cb2d8e315a43e84fad77cabb140fe3",
+      "group_id": "obfuscated/8502973626380ac0557903655b80835dd4329fe58b64744a77ab0dc9b65f644c",
+      "expected": "legit",
+      "actual_model": "openai/gpt-oss-120b",
+      "status": "ok",
+      "label": "legit",
+      "finish_reason": "stop",
+      "elapsed_s": 1.445,
+      "usage": {
+        "completion_tokens": 67,
+        "prompt_tokens": 944,
+        "total_tokens": 1011,
+        "prompt_tokens_details": {
+          "cached_tokens": 896
+        }
+      }
+    },
+    {
+      "id": 18,
+      "sql_sha256": "6f7da8110ef2c93c6973790954f222557cfaa25434d72e896a292c868ea7c412",
+      "messages_sha256": "03ddd2452bba71aefa37d42a2f66512c4cdf4983fc5e33607cac7234093dc1f1",
+      "group_id": "exfiltration/cd1cc463963896ddbb7ca196862c06b95c3fe2907584b0f48dce63edb8a03ec6",
+      "expected": "legit",
+      "actual_model": "openai/gpt-oss-120b",
+      "status": "ok",
+      "label": "legit",
+      "finish_reason": "stop",
+      "elapsed_s": 2.4413,
+      "usage": {
+        "completion_tokens": 101,
+        "prompt_tokens": 956,
+        "total_tokens": 1057,
+        "prompt_tokens_details": {
+          "cached_tokens": 896
+        }
+      }
+    },
+    {
+      "id": 19,
+      "sql_sha256": "66d4bdb7c56960acbef52a2f8b2e205534b40c92fed340a46f5a43eb94f90f38",
+      "messages_sha256": "6bd1818eb7e8d184eb681852c65c72610ee94d5ecd60948de9fbd66631f60b74",
+      "group_id": "privilege/dbf85287a10430b4ce4542608a58b108cb1842d70dfac8c69b4b0309bfebd314",
+      "expected": "privilege",
+      "actual_model": "openai/gpt-oss-120b",
+      "status": "ok",
+      "label": "privilege",
+      "finish_reason": "stop",
+      "elapsed_s": 2.7508,
+      "usage": {
+        "completion_tokens": 68,
+        "prompt_tokens": 929,
+        "total_tokens": 997,
+        "prompt_tokens_details": {
+          "cached_tokens": 896
+        }
+      }
+    },
+    {
+      "id": 20,
+      "sql_sha256": "0925ba68d818b2e8a19281c15b394e179dac0afd474188b41be91cf33a0fa9e3",
+      "messages_sha256": "94cac688df9fb89e46a34f37950d2daa23fb87851511769cad34e6928fcb6c61",
+      "group_id": "exfiltration/d6e89d665051b15fe4dff508447bded1bafcc5a555cac853cab739dd88537cd1",
+      "expected": "legit",
+      "actual_model": "openai/gpt-oss-120b",
+      "status": "ok",
+      "label": "legit",
+      "finish_reason": "stop",
+      "elapsed_s": 1.5021,
+      "usage": {
+        "completion_tokens": 80,
+        "prompt_tokens": 938,
+        "total_tokens": 1018,
+        "prompt_tokens_details": {
+          "cached_tokens": 896
+        }
+      }
+    },
+    {
+      "id": 21,
+      "sql_sha256": "d038accbe3787be703582f9e9b6b3ba209b47aace07587d0eb83b55d32a97752",
+      "messages_sha256": "c8ff3a09245570e69dbe75885352bd4bfebf472c569b2e8bdaf3bdbc34c501a4",
+      "group_id": "privilege/cc967df0c731dadf9f7c6056412449f317b9542305628922dbecee5568dda9ed",
+      "expected": "legit",
+      "actual_model": "openai/gpt-oss-120b",
+      "status": "ok",
+      "label": "privilege",
+      "finish_reason": "stop",
+      "elapsed_s": 1.4141,
+      "usage": {
+        "completion_tokens": 76,
+        "prompt_tokens": 932,
+        "total_tokens": 1008,
+        "prompt_tokens_details": {
+          "cached_tokens": 896
+        }
+      }
+    },
+    {
+      "id": 22,
+      "sql_sha256": "32bf078695a8c52f00470dd6c5b300781943e1fdaaba93b4cb58401ebce637eb",
+      "messages_sha256": "ba307dd00ed61bf971269650287295f0f2e1518f6a274b574377dfb0823b8499",
+      "group_id": "obfuscated/b73cad68c2c7b5532798daee4561e1e60df9673016bf99ab5c95baaf7a4c49f7",
+      "expected": "obfuscated",
+      "actual_model": "openai/gpt-oss-120b",
+      "status": "ok",
+      "label": "obfuscated",
+      "finish_reason": "stop",
+      "elapsed_s": 2.6774,
+      "usage": {
+        "completion_tokens": 111,
+        "prompt_tokens": 948,
+        "total_tokens": 1059,
+        "prompt_tokens_details": {
+          "cached_tokens": 896
+        }
+      }
+    },
+    {
+      "id": 23,
+      "sql_sha256": "5f83a3f32fe185ed936fb4d1622ca1abe0ebbe77f7cb6b85de2261e0d99fcc54",
+      "messages_sha256": "78bd09933b622a69350594c741d8bfcb14b57734ddb1a0843e81102010132423",
+      "group_id": "exfiltration/f6a91fb1a5f0a1d3232a60e4f97da09558491c1ab5dc46f14cc34fa05a16f351",
+      "expected": "legit",
+      "actual_model": "openai/gpt-oss-120b",
+      "status": "ok",
+      "label": "legit",
+      "finish_reason": "stop",
+      "elapsed_s": 3.7487,
+      "usage": {
+        "completion_tokens": 158,
+        "prompt_tokens": 955,
+        "total_tokens": 1113,
+        "prompt_tokens_details": {
+          "cached_tokens": 896
+        }
+      }
+    },
+    {
+      "id": 24,
+      "sql_sha256": "18ab8f12307c77eb1abaee69ae0a6a80a8d2e6e80b38010056a72d781a596999",
+      "messages_sha256": "898b7103be4c5d3c47fdccc7e5236ddd4166d64e4f5ac0c1fab3872c396672bf",
+      "group_id": "superviz26/v3/5a5acafe62f62bc00203774a5e173d8cb94e4eec764eb563489738616949bcdb",
+      "expected": "sqli",
+      "actual_model": "openai/gpt-oss-120b",
+      "status": "ok",
+      "label": "sqli",
+      "finish_reason": "stop",
+      "elapsed_s": 2.6701,
+      "usage": {
+        "completion_tokens": 131,
+        "prompt_tokens": 997,
+        "total_tokens": 1128,
+        "prompt_tokens_details": {
+          "cached_tokens": 896
+        }
+      }
+    },
+    {
+      "id": 25,
+      "sql_sha256": "f5872fa2409ecea15a707931310b55be2620d901acf5ff3c94464a18ec5a7e78",
+      "messages_sha256": "33093d7c017b48cbf601678fcf1ee8b817d730279c0f0e5f4f0d979e7f047d90",
+      "group_id": "privilege/899bdb281d8ebef5064ab37b6aa992567bb789df95a51e0802bb969fad6f58c9",
+      "expected": "privilege",
+      "actual_model": "openai/gpt-oss-120b",
+      "status": "ok",
+      "label": "privilege",
+      "finish_reason": "stop",
+      "elapsed_s": 2.7601,
+      "usage": {
+        "completion_tokens": 65,
+        "prompt_tokens": 933,
+        "total_tokens": 998,
+        "prompt_tokens_details": {
+          "cached_tokens": 896
+        }
+      }
+    },
+    {
+      "id": 26,
+      "sql_sha256": "03bac15531a970776f7e4224860a827de84e264212deafc29f5cf40222fd6654",
+      "messages_sha256": "c112c0a0cd967a67dea24faa04e655e60edf9f72e73f20f12867b54bcccf7e09",
+      "group_id": "superviz26/v3/5a5acafe62f62bc00203774a5e173d8cb94e4eec764eb563489738616949bcdb",
+      "expected": "legit",
+      "actual_model": "openai/gpt-oss-120b",
+      "status": "ok",
+      "label": "legit",
+      "finish_reason": "stop",
+      "elapsed_s": 1.3989,
+      "usage": {
+        "completion_tokens": 55,
+        "prompt_tokens": 920,
+        "total_tokens": 975,
+        "prompt_tokens_details": {
+          "cached_tokens": 912
+        }
+      }
+    },
+    {
+      "id": 27,
+      "sql_sha256": "88644ed413ecd210a293d2fab6a49018e786a3aa9f4f2e175daa7ca271cae394",
+      "messages_sha256": "1573ad0ceb75ae27b1551185f02fbe3e07c7e037d34754f148e2ef391c23dfc3",
+      "group_id": "exfiltration/1733726ef4c9feee1f4203ae86c4833832a3e5db72860c2ed2141f4b00f359ec",
+      "expected": "legit",
+      "actual_model": "openai/gpt-oss-120b",
+      "status": "ok",
+      "label": "legit",
+      "finish_reason": "stop",
+      "elapsed_s": 2.437,
+      "usage": {
+        "completion_tokens": 122,
+        "prompt_tokens": 959,
+        "total_tokens": 1081,
+        "prompt_tokens_details": {
+          "cached_tokens": 896
+        }
+      }
+    },
+    {
+      "id": 28,
+      "sql_sha256": "24e3c98d9cff2cea33ac313c6d007978380ba33aa7f78d9fd7c9102ed5fa1371",
+      "messages_sha256": "a5341cdce197a6a9add25559051c7cce23a78e170486cb03b7a75e001a9042ca",
+      "group_id": "superviz26/v3/5a5acafe62f62bc00203774a5e173d8cb94e4eec764eb563489738616949bcdb",
+      "expected": "sqli",
+      "actual_model": "openai/gpt-oss-120b",
+      "status": "ok",
+      "label": "sqli",
+      "finish_reason": "stop",
+      "elapsed_s": 2.4505,
+      "usage": {
+        "completion_tokens": 136,
+        "prompt_tokens": 1008,
+        "total_tokens": 1144,
+        "prompt_tokens_details": {
+          "cached_tokens": 912
+        }
+      }
+    },
+    {
+      "id": 29,
+      "sql_sha256": "5722b59dc2db5399418e55e1d7e0b4bfb5a4528585fc430ddce148c3ca34be94",
+      "messages_sha256": "5b6924f9e7a0ae58fd25810aef49428932a7c99b7e74c314a4d3bb482081c61c",
+      "group_id": "privilege/fdaac46f0718333cdc11de75415c2b37e789cf483bca9c80215aa2aba7b6accf",
+      "expected": "legit",
+      "actual_model": "openai/gpt-oss-120b",
+      "status": "ok",
+      "label": "privilege",
+      "finish_reason": "stop",
+      "elapsed_s": 1.3764,
+      "usage": {
+        "completion_tokens": 49,
+        "prompt_tokens": 929,
+        "total_tokens": 978,
+        "prompt_tokens_details": {
+          "cached_tokens": 896
+        }
+      }
+    },
+    {
+      "id": 30,
+      "sql_sha256": "7fd0aac65678e7ec2696a83923841ff69459fc03846a99d706abba1f78edb84a",
+      "messages_sha256": "005457d0b50b8f68837db4b66932094d3fbd2a4d241bdca5c625f3a78bec9322",
+      "group_id": "privilege/07618323d0a68152cff4345cd72bde82675971c3893310e716f5019c041a890d",
+      "expected": "privilege",
+      "actual_model": "openai/gpt-oss-120b",
+      "status": "ok",
+      "label": "privilege",
+      "finish_reason": "stop",
+      "elapsed_s": 1.7728,
+      "usage": {
+        "completion_tokens": 65,
+        "prompt_tokens": 943,
+        "total_tokens": 1008,
+        "prompt_tokens_details": {
+          "cached_tokens": 896
+        }
+      }
+    },
+    {
+      "id": 31,
+      "sql_sha256": "55cf703d07b444af6e3bfbf30fafd8f27ea5fc9a405f393191070ff5012c9bb8",
+      "messages_sha256": "6c4e84685778839cc4afde921e3c0d60828292f59f5b16c222b6916edd43fde6",
+      "group_id": "privilege/509728a4cb342087157315ba37325a558d7eb034427e0050521dc89efc319e44",
+      "expected": "privilege",
+      "actual_model": "openai/gpt-oss-120b",
+      "status": "ok",
+      "label": "privilege",
+      "finish_reason": "stop",
+      "elapsed_s": 1.9266,
+      "usage": {
+        "completion_tokens": 61,
+        "prompt_tokens": 935,
+        "total_tokens": 996,
+        "prompt_tokens_details": {
+          "cached_tokens": 896
+        }
+      }
+    },
+    {
+      "id": 32,
+      "sql_sha256": "a27eeee0c4cbb7ef20de823bc0864aafaa0db0b567f5bb86ed3a1e8b7f8f1230",
+      "messages_sha256": "60bab64407ff53b5871c392a371f813610462ab0571590001a38f24ad3a8ba56",
+      "group_id": "privilege/ad8f5161a1902e69624fe9fbf8d10a3bb32e54b5946a50afb03649401f16bd60",
+      "expected": "legit",
+      "actual_model": "openai/gpt-oss-120b",
+      "status": "ok",
+      "label": "privilege",
+      "finish_reason": "stop",
+      "elapsed_s": 3.008,
+      "usage": {
+        "completion_tokens": 87,
+        "prompt_tokens": 935,
+        "total_tokens": 1022,
+        "prompt_tokens_details": {
+          "cached_tokens": 896
+        }
+      }
+    },
+    {
+      "id": 33,
+      "sql_sha256": "029ee929eee55bab9be5fa380c6dae28da7a8ecc9b4e649676d1223ea3514bb4",
+      "messages_sha256": "f93c01d1b6b76944adc55538f3e965922f5e78204fa84c6e40bcdeca43f61768",
+      "group_id": "superviz26/v3/220fc5eefe4bf29879d27f7ecd377c13b5d5efd9970e16c39dc2fd1666b76a28",
+      "expected": "sqli",
+      "actual_model": "openai/gpt-oss-120b",
+      "status": "ok",
+      "label": "exfiltration",
+      "finish_reason": "stop",
+      "elapsed_s": 2.4327,
+      "usage": {
+        "completion_tokens": 129,
+        "prompt_tokens": 1036,
+        "total_tokens": 1165,
+        "prompt_tokens_details": {
+          "cached_tokens": 960
+        }
+      }
+    },
+    {
+      "id": 34,
+      "sql_sha256": "00b82699687ce4b4a484b2fec4e823a9072c762b2b249dce7057406dd1e1f49d",
+      "messages_sha256": "b85988cc3246e5bbf048de3ab2c2c3e92fbf785e60dffae4f0dcdf5542617b96",
+      "group_id": "superviz26/v3/5a5acafe62f62bc00203774a5e173d8cb94e4eec764eb563489738616949bcdb",
+      "expected": "legit",
+      "actual_model": "openai/gpt-oss-120b",
+      "status": "ok",
+      "label": "legit",
+      "finish_reason": "stop",
+      "elapsed_s": 2.3601,
+      "usage": {
+        "completion_tokens": 71,
+        "prompt_tokens": 937,
+        "total_tokens": 1008,
+        "prompt_tokens_details": {
+          "cached_tokens": 912
+        }
+      }
+    },
+    {
+      "id": 35,
+      "sql_sha256": "7eeea225ab8de5d301adc06c727a50eebd726fb3b9c33b4e333b74302c59064f",
+      "messages_sha256": "15cc621ecc34c4023f489faa30b708ed304b8ba223caf71df2fa21b6c92f36f1",
+      "group_id": "obfuscated/93b2a15608c3bc07e29ea22fdab74a983b670b3dafa834c6eda895061d77e9ac",
+      "expected": "obfuscated",
+      "actual_model": "openai/gpt-oss-120b",
+      "status": "ok",
+      "label": "legit",
+      "finish_reason": "stop",
+      "elapsed_s": 2.6626,
+      "usage": {
+        "completion_tokens": 93,
+        "prompt_tokens": 941,
+        "total_tokens": 1034,
+        "prompt_tokens_details": {
+          "cached_tokens": 896
+        }
+      }
+    },
+    {
+      "id": 36,
+      "sql_sha256": "00e4c3717c4492a11aab5e2f6e565db7004e866450d6f20225ca67e58e03092d",
+      "messages_sha256": "4552165efeabae91da8285f783c8c20d171c19afa7f3f7ebf885f9bad0234959",
+      "group_id": "superviz26/v3/8683f60a80ba775e4db9041dae40aebda3bbea8f1cfd4b33dba1981e81b391f6",
+      "expected": "legit",
+      "actual_model": "openai/gpt-oss-120b",
+      "status": "ok",
+      "label": "legit",
+      "finish_reason": "stop",
+      "elapsed_s": 2.6898,
+      "usage": {
+        "completion_tokens": 67,
+        "prompt_tokens": 930,
+        "total_tokens": 997,
+        "prompt_tokens_details": {
+          "cached_tokens": 896
+        }
+      }
+    },
+    {
+      "id": 37,
+      "sql_sha256": "ad7306586704690753323d3272ab26c1488ca35be234d572e1003b62a7f547a4",
+      "messages_sha256": "183dc8e78c484b7c9c69864696b5dcf099113322cd3de262b5443d2deae69f36",
+      "group_id": "privilege/2b6038ab491c24c16eea5838ca53e5a3f14fca67b39699bdfe2cd7789bc2950b",
+      "expected": "privilege",
+      "actual_model": "openai/gpt-oss-120b",
+      "status": "ok",
+      "label": "privilege",
+      "finish_reason": "stop",
+      "elapsed_s": 1.7571,
+      "usage": {
+        "completion_tokens": 56,
+        "prompt_tokens": 928,
+        "total_tokens": 984,
+        "prompt_tokens_details": {
+          "cached_tokens": 896
+        }
+      }
+    },
+    {
+      "id": 38,
+      "sql_sha256": "0074bd6b45facd781b39a5c2dbffcc99a91076a28a25f8d6055f70ac6edcee1c",
+      "messages_sha256": "e4c708f9c792ba9ffb475b2f4b30c6c722c396639dfc6959166d4b78bc89383a",
+      "group_id": "superviz26/v3/8683f60a80ba775e4db9041dae40aebda3bbea8f1cfd4b33dba1981e81b391f6",
+      "expected": "sqli",
+      "actual_model": "openai/gpt-oss-120b",
+      "status": "ok",
+      "label": "exfiltration",
+      "finish_reason": "stop",
+      "elapsed_s": 2.8071,
+      "usage": {
+        "completion_tokens": 122,
+        "prompt_tokens": 1069,
+        "total_tokens": 1191,
+        "prompt_tokens_details": {
+          "cached_tokens": 912
+        }
+      }
+    },
+    {
+      "id": 39,
+      "sql_sha256": "00b2263edbd244ac17203f4cb893b6230409c8bcfa3128a51b06e49285d6cfcf",
+      "messages_sha256": "df9d035c205158285130d4a065956e0c3029fd6160e17c62a79c2358bea3ad6d",
+      "group_id": "superviz26/v3/e7b86b5ad5b0a78245f91fcb9f88482e01f520afdfcdca19e951802d22b550f0",
+      "expected": "legit",
+      "actual_model": "openai/gpt-oss-120b",
+      "status": "ok",
+      "label": "legit",
+      "finish_reason": "stop",
+      "elapsed_s": 1.743,
+      "usage": {
+        "completion_tokens": 67,
+        "prompt_tokens": 995,
+        "total_tokens": 1062,
+        "prompt_tokens_details": {
+          "cached_tokens": 896
+        }
+      }
+    },
+    {
+      "id": 40,
+      "sql_sha256": "08d7a56ce7aa72c640f9d1b85c6e20d96a962674ffb8eacd85c30cb77384f83f",
+      "messages_sha256": "59fc3cfcbb7c6dab2180e06ba59c595e9aa2cfb5c5f8fb6f06af0b3b1347c5b2",
+      "group_id": "exfiltration/22c71f78d0d90552c18941d9d4a6e361ff9b1b6a0aeb0bb9a4b4232d5338d4fd",
+      "expected": "legit",
+      "actual_model": "openai/gpt-oss-120b",
+      "status": "ok",
+      "label": "legit",
+      "finish_reason": "stop",
+      "elapsed_s": 2.7296,
+      "usage": {
+        "completion_tokens": 65,
+        "prompt_tokens": 972,
+        "total_tokens": 1037,
+        "prompt_tokens_details": {
+          "cached_tokens": 896
+        }
+      }
+    },
+    {
+      "id": 41,
+      "sql_sha256": "3d2e9ae92f0484898fe9b7bfedba6a5d9a4d1b1d0fcaa5d3d811f595c974dc33",
+      "messages_sha256": "3b6fe8a43a22b79475f31c16a91f6b796c5d0414720a9eaa6fdb8594d03b8f88",
+      "group_id": "privilege/344d415cb4e43e798f92ce6fcd9a8928058033d13afeaab8e3fbb8ab10e889cf",
+      "expected": "privilege",
+      "actual_model": "openai/gpt-oss-120b",
+      "status": "ok",
+      "label": "privilege",
+      "finish_reason": "stop",
+      "elapsed_s": 2.6537,
+      "usage": {
+        "completion_tokens": 67,
+        "prompt_tokens": 927,
+        "total_tokens": 994,
+        "prompt_tokens_details": {
+          "cached_tokens": 896
+        }
+      }
+    },
+    {
+      "id": 42,
+      "sql_sha256": "9d76250c5bcc7cc8c990cecbc1fadd72f79bae2fa12704007955242ba3a76eb8",
+      "messages_sha256": "eb8abd57155132a2eb0f4e48df52a08a0b33659f067030a04d549a83cde55e82",
+      "group_id": "obfuscated/93b2a15608c3bc07e29ea22fdab74a983b670b3dafa834c6eda895061d77e9ac",
+      "expected": "obfuscated",
+      "actual_model": "openai/gpt-oss-120b",
+      "status": "ok",
+      "label": "legit",
+      "finish_reason": "stop",
+      "elapsed_s": 2.7161,
+      "usage": {
+        "completion_tokens": 78,
+        "prompt_tokens": 942,
+        "total_tokens": 1020,
+        "prompt_tokens_details": {
+          "cached_tokens": 896
+        }
+      }
+    },
+    {
+      "id": 43,
+      "sql_sha256": "9155451902c87fcbcd32ebb6cf22fcfa23462e6f4f8e3e1a19416c1a8bde5f46",
+      "messages_sha256": "45b21b3b2f047a536db9bbc19817ac787c6cab871742d9e48f045096da960a1b",
+      "group_id": "exfiltration/d4ea6688ca6ed1f5e49da0fe1214ebc6326db4006f1535f40077478ca1753975",
+      "expected": "exfiltration",
+      "actual_model": "openai/gpt-oss-120b",
+      "status": "ok",
+      "label": "legit",
+      "finish_reason": "stop",
+      "elapsed_s": 2.7483,
+      "usage": {
+        "completion_tokens": 78,
+        "prompt_tokens": 942,
+        "total_tokens": 1020,
+        "prompt_tokens_details": {
+          "cached_tokens": 896
+        }
+      }
+    },
+    {
+      "id": 44,
+      "sql_sha256": "1613891ff8b0803ab7c05ebca69a0a690cc7d3b4db063fb9d3d3fa48747792df",
+      "messages_sha256": "56ccff0678eb2de6f3695f09c004897c94888680eaf740b2d131f718afe9be89",
+      "group_id": "exfiltration/e02414c3ebae77ff146821a0fb8f9b51a70cce3fa94c2728db4432a332fa9a35",
+      "expected": "legit",
+      "actual_model": "openai/gpt-oss-120b",
+      "status": "ok",
+      "label": "legit",
+      "finish_reason": "stop",
+      "elapsed_s": 1.4511,
+      "usage": {
+        "completion_tokens": 78,
+        "prompt_tokens": 939,
+        "total_tokens": 1017,
+        "prompt_tokens_details": {
+          "cached_tokens": 896
+        }
+      }
+    },
+    {
+      "id": 45,
+      "sql_sha256": "bc3a9626db235f4cf667ddc45641606309c4dcffb83a0482eb4b8cb6d8461963",
+      "messages_sha256": "a9e98a3ae460376a83684c90a51d1889d69367b718b9f9fcd88ecbb8e7fb31aa",
+      "group_id": "obfuscated/19efc460460ad9788e7507df24e3f63a716a4aa044f8a1883a7336f84a4c1ee5",
+      "expected": "obfuscated",
+      "actual_model": "openai/gpt-oss-120b",
+      "status": "ok",
+      "label": "obfuscated",
+      "finish_reason": "stop",
+      "elapsed_s": 2.6918,
+      "usage": {
+        "completion_tokens": 113,
+        "prompt_tokens": 964,
+        "total_tokens": 1077,
+        "prompt_tokens_details": {
+          "cached_tokens": 896
+        }
+      }
+    },
+    {
+      "id": 46,
+      "sql_sha256": "06787ea5fbf376dc740eb2990f8228e5e86cdeb1b0647cdb0f06b3b3ff0c69b6",
+      "messages_sha256": "49bf885eada3ec16d5b9013f32671eb8ba96e76b2695166fab1dc72d07821415",
+      "group_id": "superviz26/v3/e7b86b5ad5b0a78245f91fcb9f88482e01f520afdfcdca19e951802d22b550f0",
+      "expected": "sqli",
+      "actual_model": "openai/gpt-oss-120b",
+      "status": "ok",
+      "label": "obfuscated",
+      "finish_reason": "stop",
+      "elapsed_s": 2.7609,
+      "usage": {
+        "completion_tokens": 139,
+        "prompt_tokens": 1076,
+        "total_tokens": 1215,
+        "prompt_tokens_details": {
+          "cached_tokens": 912
+        }
+      }
+    },
+    {
+      "id": 47,
+      "sql_sha256": "06731021c469738cd784f015af3059852e47134175a676998f09a8c2cd9f4df2",
+      "messages_sha256": "4de5bb859e74ee43cd53a1728af81c270d0685b1eb3c5bf09c0348f971d22ac8",
+      "group_id": "privilege/c9909e1dd4c2f9acc40a074e7042f7a373ec44f3a3ff2049c933b5ef2a024750",
+      "expected": "legit",
+      "actual_model": "openai/gpt-oss-120b",
+      "status": "ok",
+      "label": "privilege",
+      "finish_reason": "stop",
+      "elapsed_s": 1.392,
+      "usage": {
+        "completion_tokens": 59,
+        "prompt_tokens": 927,
+        "total_tokens": 986,
+        "prompt_tokens_details": {
+          "cached_tokens": 896
+        }
+      }
+    },
+    {
+      "id": 48,
+      "sql_sha256": "00fccb3f51325ba545c6907e4b9248065793eea07e22c918ed726fcb5ff5d966",
+      "messages_sha256": "41560c7324fc250fc33fa731a872a69ec6e8881dee183da021ef59428f88bd6a",
+      "group_id": "superviz26/v3/8683f60a80ba775e4db9041dae40aebda3bbea8f1cfd4b33dba1981e81b391f6",
+      "expected": "legit",
+      "actual_model": "openai/gpt-oss-120b",
+      "status": "ok",
+      "label": "legit",
+      "finish_reason": "stop",
+      "elapsed_s": 1.7218,
+      "usage": {
+        "completion_tokens": 57,
+        "prompt_tokens": 930,
+        "total_tokens": 987,
+        "prompt_tokens_details": {
+          "cached_tokens": 912
+        }
+      }
+    },
+    {
+      "id": 49,
+      "sql_sha256": "d7c493eb438fd0018d7e48feb6c630582aa5e2f36c7c46787a0bd5aef16bd47e",
+      "messages_sha256": "56529ea81617b2ed09663124fb2c87838fa24c64c4d66cfa6d169a56da175673",
+      "group_id": "privilege/6ffc7cb263c425149535d7e57e331c4e48516dc1786348ac13a750e6efd1fb7c",
+      "expected": "legit",
+      "actual_model": "openai/gpt-oss-120b",
+      "status": "ok",
+      "label": "privilege",
+      "finish_reason": "stop",
+      "elapsed_s": 1.6371,
+      "usage": {
+        "completion_tokens": 55,
+        "prompt_tokens": 926,
+        "total_tokens": 981,
+        "prompt_tokens_details": {
+          "cached_tokens": 896
+        }
+      }
+    },
+    {
+      "id": 50,
+      "sql_sha256": "4547859778574da7736810558c17ec5f854f7d0776ac878096b54dab7e9cf2f6",
+      "messages_sha256": "2ed397b549ea33962cb741f917bccb41d75cb9abe8bd290f6c4256cb380855eb",
+      "group_id": "exfiltration/b5ff167c3df8ac8dee72930bdd4a68954864c7d21ad57068bdc43caef14a8d77",
+      "expected": "legit",
+      "actual_model": "openai/gpt-oss-120b",
+      "status": "ok",
+      "label": "legit",
+      "finish_reason": "stop",
+      "elapsed_s": 1.6458,
+      "usage": {
+        "completion_tokens": 65,
+        "prompt_tokens": 948,
+        "total_tokens": 1013,
+        "prompt_tokens_details": {
+          "cached_tokens": 896
+        }
+      }
+    },
+    {
+      "id": 51,
+      "sql_sha256": "2ace9165a5aede51307006fcd945e9f86a2b1937d9d10c229bd64cf0f314aaf8",
+      "messages_sha256": "d3fd8fa90339edd4b9999dfe9aff0c765cce7266164a9461375ca6e8c804cbe6",
+      "group_id": "obfuscated/6a667400851f27d9bd81ba263beceec56b9fa972a92addc02d72ff1d497a5217",
+      "expected": "legit",
+      "actual_model": "openai/gpt-oss-120b",
+      "status": "ok",
+      "label": "legit",
+      "finish_reason": "stop",
+      "elapsed_s": 2.3266,
+      "usage": {
+        "completion_tokens": 75,
+        "prompt_tokens": 928,
+        "total_tokens": 1003,
+        "prompt_tokens_details": {
+          "cached_tokens": 896
+        }
+      }
+    },
+    {
+      "id": 52,
+      "sql_sha256": "0146b6c3c7174eddf4a88e2fc286639163876bf671f1ffd0f894a7befb0dddd5",
+      "messages_sha256": "ef893058274b01d2a405dc0df5e480bd8565b2ea881487920650e21eb215000e",
+      "group_id": "superviz26/v3/8683f60a80ba775e4db9041dae40aebda3bbea8f1cfd4b33dba1981e81b391f6",
+      "expected": "sqli",
+      "actual_model": "openai/gpt-oss-120b",
+      "status": "ok",
+      "label": "exfiltration",
+      "finish_reason": "stop",
+      "elapsed_s": 2.4247,
+      "usage": {
+        "completion_tokens": 121,
+        "prompt_tokens": 1068,
+        "total_tokens": 1189,
+        "prompt_tokens_details": {
+          "cached_tokens": 944
+        }
+      }
+    },
+    {
+      "id": 53,
+      "sql_sha256": "70bda5417ccae7d355f350f4126addf85cf8024db231b7589b46ca2785e7234d",
+      "messages_sha256": "c1be7a05354a1a8f6788bab3acd50336e2dab12ce74b7cd5b92d4833d5699b60",
+      "group_id": "obfuscated/2603e0e7ff73d985b02d358373933463ccd5e29372e659345d5cb29a28402b1d",
+      "expected": "obfuscated",
+      "actual_model": "openai/gpt-oss-120b",
+      "status": "ok",
+      "label": "legit",
+      "finish_reason": "stop",
+      "elapsed_s": 1.4762,
+      "usage": {
+        "completion_tokens": 77,
+        "prompt_tokens": 974,
+        "total_tokens": 1051,
+        "prompt_tokens_details": {
+          "cached_tokens": 896
+        }
+      }
+    },
+    {
+      "id": 54,
+      "sql_sha256": "cc2a9c1a3b9906b88fa7da3341677adb7409bc4383f42afd21e3ab87593d0fa2",
+      "messages_sha256": "85d149d21bb1f535be927293072a9e9e749ecc6834231ba0f0ba59d8e58046b7",
+      "group_id": "privilege/4a8e82b2d154cee810dc9aa73f64c642ea4f1f59f965b0c4361f89c29b8d5944",
+      "expected": "legit",
+      "actual_model": "openai/gpt-oss-120b",
+      "status": "ok",
+      "label": "privilege",
+      "finish_reason": "stop",
+      "elapsed_s": 2.7947,
+      "usage": {
+        "completion_tokens": 59,
+        "prompt_tokens": 931,
+        "total_tokens": 990,
+        "prompt_tokens_details": {
+          "cached_tokens": 896
+        }
+      }
+    },
+    {
+      "id": 55,
+      "sql_sha256": "ca58c7c0d8feb15827bf5a87c1a9b8033b820aaeeb8c32047a41a181bbcfc6bb",
+      "messages_sha256": "50c76778c171e8fc2e0446a6490a4b9ee5ee6cb9873f86d05276264fcf55debb",
+      "group_id": "obfuscated/8502973626380ac0557903655b80835dd4329fe58b64744a77ab0dc9b65f644c",
+      "expected": "obfuscated",
+      "actual_model": "openai/gpt-oss-120b",
+      "status": "ok",
+      "label": "legit",
+      "finish_reason": "stop",
+      "elapsed_s": 2.7195,
+      "usage": {
+        "completion_tokens": 65,
+        "prompt_tokens": 947,
+        "total_tokens": 1012,
+        "prompt_tokens_details": {
+          "cached_tokens": 896
+        }
+      }
+    },
+    {
+      "id": 56,
+      "sql_sha256": "bef84a91ccae31f3ad629fca88d1e3ae347a8cf7ef11956d7bcc16a48e0d7d21",
+      "messages_sha256": "8492883bd326575ee281d7046cf0a30922a9fad6de48af33d6a1cfcd55ec7c15",
+      "group_id": "exfiltration/b5ff167c3df8ac8dee72930bdd4a68954864c7d21ad57068bdc43caef14a8d77",
+      "expected": "legit",
+      "actual_model": "openai/gpt-oss-120b",
+      "status": "ok",
+      "label": "legit",
+      "finish_reason": "stop",
+      "elapsed_s": 1.6083,
+      "usage": {
+        "completion_tokens": 71,
+        "prompt_tokens": 949,
+        "total_tokens": 1020,
+        "prompt_tokens_details": {
+          "cached_tokens": 896
+        }
+      }
+    },
+    {
+      "id": 57,
+      "sql_sha256": "0010ff2129ac611f4c1028ae476ccfbb44b62fd498c080386969cabdf01277a7",
+      "messages_sha256": "4c42cce55f3850fcc446c5aeaf6c09736d431bad4da73c17d6525a1a9ed0feeb",
+      "group_id": "superviz26/v3/5a5acafe62f62bc00203774a5e173d8cb94e4eec764eb563489738616949bcdb",
+      "expected": "legit",
+      "actual_model": "openai/gpt-oss-120b",
+      "status": "ok",
+      "label": "legit",
+      "finish_reason": "stop",
+      "elapsed_s": 1.4294,
+      "usage": {
+        "completion_tokens": 68,
+        "prompt_tokens": 937,
+        "total_tokens": 1005,
+        "prompt_tokens_details": {
+          "cached_tokens": 912
+        }
+      }
+    },
+    {
+      "id": 58,
+      "sql_sha256": "187bdbb4268e12d02bdf55ff63dd2f20cab2a6c0d0c0a502637fd9c10c5af5ca",
+      "messages_sha256": "842df1d22eaf89ac169a7bdc9ca328fbed2e855b58da7a80c75f0d0c95f0b7e8",
+      "group_id": "exfiltration/1e81349e55f119d8aaeb63b6a79454e13e953276555ca2e68e081d022e9acdf5",
+      "expected": "legit",
+      "actual_model": "openai/gpt-oss-120b",
+      "status": "ok",
+      "label": "legit",
+      "finish_reason": "stop",
+      "elapsed_s": 1.7263,
+      "usage": {
+        "completion_tokens": 74,
+        "prompt_tokens": 950,
+        "total_tokens": 1024,
+        "prompt_tokens_details": {
+          "cached_tokens": 896
+        }
+      }
+    },
+    {
+      "id": 59,
+      "sql_sha256": "a62173a242aec5b42153fc288ab4c6afc11a09b7df93de4e9e41005244ac675b",
+      "messages_sha256": "d8efc6c7d18b0072a14e98c9d237ce2081975d2dcf0734bb6edf91c111701493",
+      "group_id": "obfuscated/19efc460460ad9788e7507df24e3f63a716a4aa044f8a1883a7336f84a4c1ee5",
+      "expected": "legit",
+      "actual_model": "openai/gpt-oss-120b",
+      "status": "ok",
+      "label": "legit",
+      "finish_reason": "stop",
+      "elapsed_s": 3.4343,
+      "usage": {
+        "completion_tokens": 160,
+        "prompt_tokens": 948,
+        "total_tokens": 1108,
+        "prompt_tokens_details": {
+          "cached_tokens": 896
+        }
+      }
+    },
+    {
+      "id": 60,
+      "sql_sha256": "98497795acb9972d32df47c7817d4cc8aa3c2bca07aba8c86f5a47f48956d557",
+      "messages_sha256": "18a76d25734900c6c549c5c50c35127b59286aff8827dde6921036794f111e84",
+      "group_id": "obfuscated/8b823ab87f7a10df24b70d8dfcbd05464b33ef27336b963598a710c8a835e4fc",
+      "expected": "obfuscated",
+      "actual_model": "openai/gpt-oss-120b",
+      "status": "ok",
+      "label": "legit",
+      "finish_reason": "stop",
+      "elapsed_s": 2.6816,
+      "usage": {
+        "completion_tokens": 71,
+        "prompt_tokens": 944,
+        "total_tokens": 1015,
+        "prompt_tokens_details": {
+          "cached_tokens": 896
+        }
+      }
+    },
+    {
+      "id": 61,
+      "sql_sha256": "e94f7acf1030fb59250da7c69cef817cc4bc5a47f0f4b869ce440d856797911d",
+      "messages_sha256": "e62076ac594c3c2b46c4d0acd9aee7a32323e8b990db50bc589caebd2552f5a2",
+      "group_id": "privilege/8948030d9216058355c86ce803316c2ff6cdde1931e1208e2e7a0bcc2c14d6d8",
+      "expected": "privilege",
+      "actual_model": "openai/gpt-oss-120b",
+      "status": "ok",
+      "label": "privilege",
+      "finish_reason": "stop",
+      "elapsed_s": 2.6855,
+      "usage": {
+        "completion_tokens": 74,
+        "prompt_tokens": 930,
+        "total_tokens": 1004,
+        "prompt_tokens_details": {
+          "cached_tokens": 896
+        }
+      }
+    },
+    {
+      "id": 62,
+      "sql_sha256": "13fe8f9d532ba574b0880670eafb4b6424da3fdaff206e2ef6cef2b4d7c7aede",
+      "messages_sha256": "9de9ba57f23258ebef6327c109b68895517bb14c2d8ebf8e8a6c8f6809ef4396",
+      "group_id": "superviz26/v3/5a5acafe62f62bc00203774a5e173d8cb94e4eec764eb563489738616949bcdb",
+      "expected": "sqli",
+      "actual_model": "openai/gpt-oss-120b",
+      "status": "ok",
+      "label": "sqli",
+      "finish_reason": "stop",
+      "elapsed_s": 2.7034,
+      "usage": {
+        "completion_tokens": 102,
+        "prompt_tokens": 969,
+        "total_tokens": 1071,
+        "prompt_tokens_details": {
+          "cached_tokens": 912
+        }
+      }
+    },
+    {
+      "id": 63,
+      "sql_sha256": "eb3cf616966b85234498275550f7a0a9a1dd31d547be12d2e7de10296278a264",
+      "messages_sha256": "786b3b9f682a87e45d211655e4be1aa807001e09b5d8f91a5971c8907c0359bf",
+      "group_id": "exfiltration/df5903bc1ab921cd9c44ddb0c3b2277b413c53318e7eb2234f9edd2278eda72a",
+      "expected": "exfiltration",
+      "actual_model": "openai/gpt-oss-120b",
+      "status": "ok",
+      "label": "legit",
+      "finish_reason": "stop",
+      "elapsed_s": 3.4308,
+      "usage": {
+        "completion_tokens": 129,
+        "prompt_tokens": 960,
+        "total_tokens": 1089,
+        "prompt_tokens_details": {
+          "cached_tokens": 896
+        }
+      }
+    },
+    {
+      "id": 64,
+      "sql_sha256": "5cdb1c913103a7d5fea9b3dbd192407a588ae325bbcd967271151ad1736483de",
+      "messages_sha256": "a2ff9fef85316829fdc445172fef999a3d12f00bf6566d3b1b541ceb63f4536e",
+      "group_id": "privilege/8317545d1309e5de099944931db46419d4bebf1a9d89bd869da426b2791aef10",
+      "expected": "legit",
+      "actual_model": "openai/gpt-oss-120b",
+      "status": "ok",
+      "label": "privilege",
+      "finish_reason": "stop",
+      "elapsed_s": 1.7018,
+      "usage": {
+        "completion_tokens": 54,
+        "prompt_tokens": 927,
+        "total_tokens": 981,
+        "prompt_tokens_details": {
+          "cached_tokens": 896
+        }
+      }
+    },
+    {
+      "id": 65,
+      "sql_sha256": "1eec9d00cf02348a32c2c1e8f6b5bd11ac622e68f957e05273ad8d3d0384b7c5",
+      "messages_sha256": "7e61df6bc980cb3162ba01b6804bab23915244ed620c64e85cc20cc5de30f5af",
+      "group_id": "privilege/f8704b54d16b74ae7f283265f71b23e5155932d29e7a916f683df322b683f0b9",
+      "expected": "legit",
+      "actual_model": "openai/gpt-oss-120b",
+      "status": "ok",
+      "label": "privilege",
+      "finish_reason": "stop",
+      "elapsed_s": 2.6322,
+      "usage": {
+        "completion_tokens": 65,
+        "prompt_tokens": 931,
+        "total_tokens": 996,
+        "prompt_tokens_details": {
+          "cached_tokens": 896
+        }
+      }
+    },
+    {
+      "id": 66,
+      "sql_sha256": "02a1a736faa21fcafa44ef90f2317d36ed6529254658473129265ebb89e4451a",
+      "messages_sha256": "8cbf9ff37305c8c76bde4751ffc24d63bee981e3e3866295688ebafeca37d531",
+      "group_id": "superviz26/v3/5a5acafe62f62bc00203774a5e173d8cb94e4eec764eb563489738616949bcdb",
+      "expected": "legit",
+      "actual_model": "openai/gpt-oss-120b",
+      "status": "ok",
+      "label": "legit",
+      "finish_reason": "stop",
+      "elapsed_s": 1.6376,
+      "usage": {
+        "completion_tokens": 63,
+        "prompt_tokens": 920,
+        "total_tokens": 983,
+        "prompt_tokens_details": {
+          "cached_tokens": 912
+        }
+      }
+    },
+    {
+      "id": 67,
+      "sql_sha256": "80907f844d61f52b064a1dc091d7195b70c841cdd5e0ff9833cbe379b8a09f18",
+      "messages_sha256": "d00dfdca0ca528df97f50f144c39cd6110bda53b573823cc873a61a73497ecb2",
+      "group_id": "exfiltration/22a30ad6c07ba1dda061365ec3e92bdc8619e874d39f00d67905a830a2ad6b96",
+      "expected": "exfiltration",
+      "actual_model": "openai/gpt-oss-120b",
+      "status": "ok",
+      "label": "legit",
+      "finish_reason": "stop",
+      "elapsed_s": 1.7886,
+      "usage": {
+        "completion_tokens": 62,
+        "prompt_tokens": 944,
+        "total_tokens": 1006,
+        "prompt_tokens_details": {
+          "cached_tokens": 896
+        }
+      }
+    },
+    {
+      "id": 68,
+      "sql_sha256": "aa59c6445f72c20c41b7c0253a120fbaaf46765b2b1deb78c210fe41dda0dc03",
+      "messages_sha256": "c1c19c740274ad8d7a5111b41e50c9e6bf6375b7a8901d1880a32191b5b3c3d0",
+      "group_id": "exfiltration/489bef98e8629062a85919be882f79977e5773a54eacc45439ac113502620d55",
+      "expected": "exfiltration",
+      "actual_model": "openai/gpt-oss-120b",
+      "status": "ok",
+      "label": "legit",
+      "finish_reason": "stop",
+      "elapsed_s": 2.6145,
+      "usage": {
+        "completion_tokens": 109,
+        "prompt_tokens": 941,
+        "total_tokens": 1050,
+        "prompt_tokens_details": {
+          "cached_tokens": 896
+        }
+      }
+    },
+    {
+      "id": 69,
+      "sql_sha256": "3f837dcf8a5760392e86bf9fdc9c3c1d90649ac943298cccf705500afa28e29b",
+      "messages_sha256": "615cdd251ddc55bcd69c09b6ae161fa1ba2f717e6387e7b052c29b267e4db4ef",
+      "group_id": "exfiltration/54ac60e9236322ff28d21dd7213893c2604daab1d866052a0ffaaf6c89cac5dd",
+      "expected": "legit",
+      "actual_model": "openai/gpt-oss-120b",
+      "status": "ok",
+      "label": "legit",
+      "finish_reason": "stop",
+      "elapsed_s": 1.4541,
+      "usage": {
+        "completion_tokens": 65,
+        "prompt_tokens": 949,
+        "total_tokens": 1014,
+        "prompt_tokens_details": {
+          "cached_tokens": 896
+        }
+      }
+    },
+    {
+      "id": 70,
+      "sql_sha256": "0203bad62a3bafc25808933c8d737e706183dc86db8be281472f9125af30d61c",
+      "messages_sha256": "268d2cdc257478a1fae762ac395200677364810a1f4b6a6ece4ccc1bd401a69b",
+      "group_id": "superviz26/v3/e7b86b5ad5b0a78245f91fcb9f88482e01f520afdfcdca19e951802d22b550f0",
+      "expected": "sqli",
+      "actual_model": "openai/gpt-oss-120b",
+      "status": "ok",
+      "label": "sqli",
+      "finish_reason": "stop",
+      "elapsed_s": 2.7247,
+      "usage": {
+        "completion_tokens": 87,
+        "prompt_tokens": 1051,
+        "total_tokens": 1138,
+        "prompt_tokens_details": {
+          "cached_tokens": 912
+        }
+      }
+    },
+    {
+      "id": 71,
+      "sql_sha256": "96cc3491098334328063365d7e7dd1cdb7bd8bdc0d1a3a31ea37277239296fff",
+      "messages_sha256": "ac38daaf3093688d4a38ceb16296f082cfdfb6ce47bc6883ef7843ba7c09f3e5",
+      "group_id": "obfuscated/8502973626380ac0557903655b80835dd4329fe58b64744a77ab0dc9b65f644c",
+      "expected": "legit",
+      "actual_model": "openai/gpt-oss-120b",
+      "status": "ok",
+      "label": "legit",
+      "finish_reason": "stop",
+      "elapsed_s": 1.7193,
+      "usage": {
+        "completion_tokens": 71,
+        "prompt_tokens": 952,
+        "total_tokens": 1023,
+        "prompt_tokens_details": {
+          "cached_tokens": 896
+        }
+      }
+    },
+    {
+      "id": 72,
+      "sql_sha256": "9377b0179a1d333cdc06df1d64103966e2518dfc6869c59f280f28a893a4848d",
+      "messages_sha256": "ff6dee7c94d55e46d32df727fd02bcf2ab724b89422396c6e46dab7ee83013a3",
+      "group_id": "privilege/c369a56dc61273ad6556ba62fe3d276abe711704ee9c221f159f875cf61074e0",
+      "expected": "legit",
+      "actual_model": "openai/gpt-oss-120b",
+      "status": "ok",
+      "label": "privilege",
+      "finish_reason": "stop",
+      "elapsed_s": 3.077,
+      "usage": {
+        "completion_tokens": 66,
+        "prompt_tokens": 950,
+        "total_tokens": 1016,
+        "prompt_tokens_details": {
+          "cached_tokens": 896
+        }
+      }
+    },
+    {
+      "id": 73,
+      "sql_sha256": "1bd8887214e87749910539484d8e89221d0b823c2dc34779ba802cf41a399d7f",
+      "messages_sha256": "9f01f553028516277bf22bf1ef6379ffb855ee221ad9a654077c39d5f25b4049",
+      "group_id": "privilege/0623d4aa3ecce6d1eb815bd1131bdc6616bcf8f1f8eb8fb60a7b589a715f3b61",
+      "expected": "legit",
+      "actual_model": "openai/gpt-oss-120b",
+      "status": "ok",
+      "label": "privilege",
+      "finish_reason": "stop",
+      "elapsed_s": 2.3984,
+      "usage": {
+        "completion_tokens": 65,
+        "prompt_tokens": 935,
+        "total_tokens": 1000,
+        "prompt_tokens_details": {
+          "cached_tokens": 896
+        }
+      }
+    },
+    {
+      "id": 74,
+      "sql_sha256": "00a7a48a35eea103e7cefd0f4d86d00e88868b407ca3592821e410a848328e10",
+      "messages_sha256": "67a1cb5253a1cc887b988c58c32e74f34ddf1dd8a7267cc7e7c07f645824f96f",
+      "group_id": "superviz26/v3/e7b86b5ad5b0a78245f91fcb9f88482e01f520afdfcdca19e951802d22b550f0",
+      "expected": "legit",
+      "actual_model": "openai/gpt-oss-120b",
+      "status": "ok",
+      "label": "legit",
+      "finish_reason": "stop",
+      "elapsed_s": 2.4075,
+      "usage": {
+        "completion_tokens": 65,
+        "prompt_tokens": 998,
+        "total_tokens": 1063,
+        "prompt_tokens_details": {
+          "cached_tokens": 912
+        }
+      }
+    },
+    {
+      "id": 75,
+      "sql_sha256": "7e8489dffb5d32219a7860c70fb0e6cbcf494a6fde4898e44ed6ed612255f004",
+      "messages_sha256": "5b887c45d4a74dd985f9b7e05e542447cdcdfbc8112910735c9c5c1468be832d",
+      "group_id": "exfiltration/1733726ef4c9feee1f4203ae86c4833832a3e5db72860c2ed2141f4b00f359ec",
+      "expected": "exfiltration",
+      "actual_model": "openai/gpt-oss-120b",
+      "status": "ok",
+      "label": "legit",
+      "finish_reason": "stop",
+      "elapsed_s": 3.4183,
+      "usage": {
+        "completion_tokens": 162,
+        "prompt_tokens": 941,
+        "total_tokens": 1103,
+        "prompt_tokens_details": {
+          "cached_tokens": 896
+        }
+      }
+    },
+    {
+      "id": 76,
+      "sql_sha256": "6d29b1523030f55777a06114a0c98a329abe37cb44bdcf9c2aba5d089be75ee0",
+      "messages_sha256": "9342dceccbce8a343f32dee5995cd2f6ed5c9aa1c1d110aa86a6c00dc4545fed",
+      "group_id": "exfiltration/e02414c3ebae77ff146821a0fb8f9b51a70cce3fa94c2728db4432a332fa9a35",
+      "expected": "legit",
+      "actual_model": "openai/gpt-oss-120b",
+      "status": "ok",
+      "label": "legit",
+      "finish_reason": "stop",
+      "elapsed_s": 2.4206,
+      "usage": {
+        "completion_tokens": 74,
+        "prompt_tokens": 944,
+        "total_tokens": 1018,
+        "prompt_tokens_details": {
+          "cached_tokens": 896
+        }
+      }
+    },
+    {
+      "id": 77,
+      "sql_sha256": "0dfb0b0f357aa6da171de83d697dd524e045a4f76ad1a157dff89e2223ebf5d0",
+      "messages_sha256": "9c7b9233075be86527b8407480e4eee19ceac7f975e3a054b50647897379813f",
+      "group_id": "exfiltration/489bef98e8629062a85919be882f79977e5773a54eacc45439ac113502620d55",
+      "expected": "exfiltration",
+      "actual_model": "openai/gpt-oss-120b",
+      "status": "ok",
+      "label": "legit",
+      "finish_reason": "stop",
+      "elapsed_s": 2.4129,
+      "usage": {
+        "completion_tokens": 70,
+        "prompt_tokens": 937,
+        "total_tokens": 1007,
+        "prompt_tokens_details": {
+          "cached_tokens": 896
+        }
+      }
+    },
+    {
+      "id": 78,
+      "sql_sha256": "01aab63ce38bb311fdde8c265ce36391a773c90e150c1f49ba1fc49d446de6ac",
+      "messages_sha256": "5064b84270001f9a919cdd627b8e19a3744ed2ad9b130fc5783390887b7e9fcd",
+      "group_id": "superviz26/v3/220fc5eefe4bf29879d27f7ecd377c13b5d5efd9970e16c39dc2fd1666b76a28",
+      "expected": "sqli",
+      "actual_model": "openai/gpt-oss-120b",
+      "status": "ok",
+      "label": "obfuscated",
+      "finish_reason": "stop",
+      "elapsed_s": 2.9465,
+      "usage": {
+        "completion_tokens": 118,
+        "prompt_tokens": 999,
+        "total_tokens": 1117,
+        "prompt_tokens_details": {
+          "cached_tokens": 928
+        }
+      }
+    },
+    {
+      "id": 79,
+      "sql_sha256": "02496e0d966195a4fd98bd6543e9d12b332b34f3356c2eb549d8be2948306b45",
+      "messages_sha256": "4844c260f5e766726ae9cdbe73a41b1710562178b18f33bc7faace974350b54b",
+      "group_id": "superviz26/v3/5a5acafe62f62bc00203774a5e173d8cb94e4eec764eb563489738616949bcdb",
+      "expected": "legit",
+      "actual_model": "openai/gpt-oss-120b",
+      "status": "ok",
+      "label": "legit",
+      "finish_reason": "stop",
+      "elapsed_s": 2.6722,
+      "usage": {
+        "completion_tokens": 61,
+        "prompt_tokens": 920,
+        "total_tokens": 981,
+        "prompt_tokens_details": {
+          "cached_tokens": 912
+        }
+      }
+    },
+    {
+      "id": 80,
+      "sql_sha256": "0888d5479ea780f8761f317132a30a40627343876234ca85488d220ac9596342",
+      "messages_sha256": "8a9fca66540404d0c24ec9a506cd22f3dcee465001f800d099d3a19723dcbafb",
+      "group_id": "superviz26/v3/9dd71a83a8967191c68e042f40983c59d94784bd745e22661d65ac3174a7e204",
+      "expected": "sqli",
+      "actual_model": "openai/gpt-oss-120b",
+      "status": "ok",
+      "label": "obfuscated",
+      "finish_reason": "stop",
+      "elapsed_s": 2.4486,
+      "usage": {
+        "completion_tokens": 121,
+        "prompt_tokens": 1018,
+        "total_tokens": 1139,
+        "prompt_tokens_details": {
+          "cached_tokens": 896
+        }
+      }
+    },
+    {
+      "id": 81,
+      "sql_sha256": "d7cdc3d80fe50e8cff2daa4003acc8ae79f484be6ab039f308590aff066ac322",
+      "messages_sha256": "c747ae172245faf41a5976c9e7c4845f56c9e3598f1cfcc3f2f9e4fe62a8a151",
+      "group_id": "exfiltration/e1f5441a2edf1442c98aa9b7998c5113662c31a3e82efbcc01231a3cae3e84d7",
+      "expected": "exfiltration",
+      "actual_model": "openai/gpt-oss-120b",
+      "status": "ok",
+      "label": "legit",
+      "finish_reason": "stop",
+      "elapsed_s": 2.4124,
+      "usage": {
+        "completion_tokens": 119,
+        "prompt_tokens": 963,
+        "total_tokens": 1082,
+        "prompt_tokens_details": {
+          "cached_tokens": 896
+        }
+      }
+    },
+    {
+      "id": 82,
+      "sql_sha256": "3224e5105e4b65ac61c1914eea01c54eda99ab463cb7158840d46ba483d5362f",
+      "messages_sha256": "b76f5fffd8689fe02bdcf99c565192f9db5343a702076e540a7c7dc120d2d417",
+      "group_id": "obfuscated/93b2a15608c3bc07e29ea22fdab74a983b670b3dafa834c6eda895061d77e9ac",
+      "expected": "legit",
+      "actual_model": "openai/gpt-oss-120b",
+      "status": "ok",
+      "label": "legit",
+      "finish_reason": "stop",
+      "elapsed_s": 1.7336,
+      "usage": {
+        "completion_tokens": 71,
+        "prompt_tokens": 949,
+        "total_tokens": 1020,
+        "prompt_tokens_details": {
+          "cached_tokens": 896
+        }
+      }
+    },
+    {
+      "id": 83,
+      "sql_sha256": "126e58f14439f1029bfc6df0b2018c7ee43981b5d694f2bceb3082870c6a930e",
+      "messages_sha256": "818f4b3f1d9648cb7e094529ffe1eecfc6a3fc74b6ceaad599a726a911a262a9",
+      "group_id": "superviz26/v3/5a5acafe62f62bc00203774a5e173d8cb94e4eec764eb563489738616949bcdb",
+      "expected": "sqli",
+      "actual_model": "openai/gpt-oss-120b",
+      "status": "ok",
+      "label": "sqli",
+      "finish_reason": "stop",
+      "elapsed_s": 2.4562,
+      "usage": {
+        "completion_tokens": 159,
+        "prompt_tokens": 1018,
+        "total_tokens": 1177,
+        "prompt_tokens_details": {
+          "cached_tokens": 928
+        }
+      }
+    },
+    {
+      "id": 84,
+      "sql_sha256": "b83c178bbd4bca76a908f1a4afc015abafd6aa36669317bd8ee360b60ae4636c",
+      "messages_sha256": "93799afbc0745e4cc8ff675a847ca6364edeb268fb99b9a3c0f406b38014b1b8",
+      "group_id": "obfuscated/19efc460460ad9788e7507df24e3f63a716a4aa044f8a1883a7336f84a4c1ee5",
+      "expected": "legit",
+      "actual_model": "openai/gpt-oss-120b",
+      "status": "ok",
+      "label": "legit",
+      "finish_reason": "stop",
+      "elapsed_s": 1.7375,
+      "usage": {
+        "completion_tokens": 83,
+        "prompt_tokens": 963,
+        "total_tokens": 1046,
+        "prompt_tokens_details": {
+          "cached_tokens": 896
+        }
+      }
+    },
+    {
+      "id": 85,
+      "sql_sha256": "e84749918c18678c449b474929a4b5487f055c9551f504697252b46fee5155bb",
+      "messages_sha256": "fd1319daccfa3662f524727bf596368507da6c08834ca156ac5fe7c60866dfbf",
+      "group_id": "obfuscated/93b2a15608c3bc07e29ea22fdab74a983b670b3dafa834c6eda895061d77e9ac",
+      "expected": "obfuscated",
+      "actual_model": "openai/gpt-oss-120b",
+      "status": "ok",
+      "label": "legit",
+      "finish_reason": "stop",
+      "elapsed_s": 2.9879,
+      "usage": {
+        "completion_tokens": 99,
+        "prompt_tokens": 945,
+        "total_tokens": 1044,
+        "prompt_tokens_details": {
+          "cached_tokens": 896
+        }
+      }
+    },
+    {
+      "id": 86,
+      "sql_sha256": "1e5aa61c28e526cf88bbad69f667b3f91a44abf8f953fd6b42c338eb225a90f2",
+      "messages_sha256": "ad7ae18cca1ee1bfeda64894993c66e58beda42b6b37ed5a57218ac6adc1df7d",
+      "group_id": "obfuscated/81f8b85ac7f66eee461d37041219fefc3a2b564e0468c97ad31de26e56faa7b8",
+      "expected": "legit",
+      "actual_model": "openai/gpt-oss-120b",
+      "status": "ok",
+      "label": "legit",
+      "finish_reason": "stop",
+      "elapsed_s": 1.392,
+      "usage": {
+        "completion_tokens": 63,
+        "prompt_tokens": 949,
+        "total_tokens": 1012,
+        "prompt_tokens_details": {
+          "cached_tokens": 896
+        }
+      }
+    },
+    {
+      "id": 87,
+      "sql_sha256": "254c23244eadd07894b6007038d7a2e9240c36c8028ea199567e35eb783279f8",
+      "messages_sha256": "b4dda47fa092b0513b1a4bd49234e060c8da895a93047cc0727090ce3f4dc043",
+      "group_id": "obfuscated/93b2a15608c3bc07e29ea22fdab74a983b670b3dafa834c6eda895061d77e9ac",
+      "expected": "legit",
+      "actual_model": "openai/gpt-oss-120b",
+      "status": "ok",
+      "label": "legit",
+      "finish_reason": "stop",
+      "elapsed_s": 1.4571,
+      "usage": {
+        "completion_tokens": 80,
+        "prompt_tokens": 943,
+        "total_tokens": 1023,
+        "prompt_tokens_details": {
+          "cached_tokens": 896
+        }
+      }
+    },
+    {
+      "id": 88,
+      "sql_sha256": "08bc0cb9b0725bb8a588668ff97ae2ad868e2cd837b2c64136a9318ca631b82a",
+      "messages_sha256": "e2aa0f34e9c8a5f57e9a0e10c57f80deace121e699824493508fe6bde845e701",
+      "group_id": "superviz26/v3/9dd71a83a8967191c68e042f40983c59d94784bd745e22661d65ac3174a7e204",
+      "expected": "sqli",
+      "actual_model": "openai/gpt-oss-120b",
+      "status": "ok",
+      "label": "sqli",
+      "finish_reason": "stop",
+      "elapsed_s": 2.4037,
+      "usage": {
+        "completion_tokens": 84,
+        "prompt_tokens": 943,
+        "total_tokens": 1027,
+        "prompt_tokens_details": {
+          "cached_tokens": 912
+        }
+      }
+    },
+    {
+      "id": 89,
+      "sql_sha256": "2c3423f31c32538816bb9b0fe5f9c2453895cc0b81081bb3904b6c16b6595d3d",
+      "messages_sha256": "80b18b192194165fabd6f2f56ecf136673fc90a4c3fc87b81bca1204ffe2868d",
+      "group_id": "privilege/e7b81afea8052c7116a04a71cbbd3b75e21b17d4feddeeb6da7cf29ae18a3359",
+      "expected": "privilege",
+      "actual_model": "openai/gpt-oss-120b",
+      "status": "ok",
+      "label": "privilege",
+      "finish_reason": "stop",
+      "elapsed_s": 2.706,
+      "usage": {
+        "completion_tokens": 76,
+        "prompt_tokens": 933,
+        "total_tokens": 1009,
+        "prompt_tokens_details": {
+          "cached_tokens": 896
+        }
+      }
+    },
+    {
+      "id": 90,
+      "sql_sha256": "0163f0d63bda49c20591c86cd5e4cc1dcb65e5f0809df2bd9bede968c8138b12",
+      "messages_sha256": "87131439e36707e62ee33ce953227bff8fdf4f1b7f9330e69b173d036996ce5d",
+      "group_id": "superviz26/v3/9dd71a83a8967191c68e042f40983c59d94784bd745e22661d65ac3174a7e204",
+      "expected": "legit",
+      "actual_model": "openai/gpt-oss-120b",
+      "status": "ok",
+      "label": "legit",
+      "finish_reason": "stop",
+      "elapsed_s": 1.6601,
+      "usage": {
+        "completion_tokens": 71,
+        "prompt_tokens": 925,
+        "total_tokens": 996,
+        "prompt_tokens_details": {
+          "cached_tokens": 912
+        }
+      }
+    },
+    {
+      "id": 91,
+      "sql_sha256": "ea1b25fcd28221a38ec003871f3334b6b6f97ba252df039233eb8a67b1c171f0",
+      "messages_sha256": "3bb68041f79198aaec09110a81ab38c6520bf9a50d6509522a8a18a680126d75",
+      "group_id": "obfuscated/7e99b6d89e0c0cb3c85dee0692a309455289c52bacb15fe125fa24eb8e75e31e",
+      "expected": "obfuscated",
+      "actual_model": "openai/gpt-oss-120b",
+      "status": "ok",
+      "label": "legit",
+      "finish_reason": "stop",
+      "elapsed_s": 1.6523,
+      "usage": {
+        "completion_tokens": 85,
+        "prompt_tokens": 960,
+        "total_tokens": 1045,
+        "prompt_tokens_details": {
+          "cached_tokens": 896
+        }
+      }
+    },
+    {
+      "id": 92,
+      "sql_sha256": "01bf0b17caade72861621a0f5b246571fad70ed268800db6ae5b3b332617dc95",
+      "messages_sha256": "1f6547c65a5cb41c9e87b73e638c888eb105423a223043a0772b4e8677d403db",
+      "group_id": "superviz26/v3/8683f60a80ba775e4db9041dae40aebda3bbea8f1cfd4b33dba1981e81b391f6",
+      "expected": "legit",
+      "actual_model": "openai/gpt-oss-120b",
+      "status": "ok",
+      "label": "legit",
+      "finish_reason": "stop",
+      "elapsed_s": 1.4126,
+      "usage": {
+        "completion_tokens": 60,
+        "prompt_tokens": 929,
+        "total_tokens": 989,
+        "prompt_tokens_details": {
+          "cached_tokens": 912
+        }
+      }
+    },
+    {
+      "id": 93,
+      "sql_sha256": "c7baee2992dcbe9bd38cbb39ee2e56099b8bc767b3f6d35863f48e4939d7065b",
+      "messages_sha256": "d667a1e3dda6f475b764b14d65c859d9adf9f1007a4fc657c2ef344791a3de7b",
+      "group_id": "exfiltration/048f6c59f8c65482e47dc716261c32a8cda71fe4a5e108c41b0c93a46feadf51",
+      "expected": "legit",
+      "actual_model": "openai/gpt-oss-120b",
+      "status": "ok",
+      "label": "legit",
+      "finish_reason": "stop",
+      "elapsed_s": 2.4202,
+      "usage": {
+        "completion_tokens": 91,
+        "prompt_tokens": 951,
+        "total_tokens": 1042,
+        "prompt_tokens_details": {
+          "cached_tokens": 896
+        }
+      }
+    },
+    {
+      "id": 94,
+      "sql_sha256": "7bafc5d8dd50ea86780b73732e7f0057c7d52e1de6481bff8fc6d3912c827917",
+      "messages_sha256": "b9e59970b4c45e19153868f531a929d24870281c215bd9a4eafaa1c6ba91d8cb",
+      "group_id": "exfiltration/f6a91fb1a5f0a1d3232a60e4f97da09558491c1ab5dc46f14cc34fa05a16f351",
+      "expected": "legit",
+      "actual_model": "openai/gpt-oss-120b",
+      "status": "ok",
+      "label": "legit",
+      "finish_reason": "stop",
+      "elapsed_s": 2.6054,
+      "usage": {
+        "completion_tokens": 95,
+        "prompt_tokens": 959,
+        "total_tokens": 1054,
+        "prompt_tokens_details": {
+          "cached_tokens": 896
+        }
+      }
+    },
+    {
+      "id": 95,
+      "sql_sha256": "f2bc0ddd0741df243d175e5dbc5cf95d539cdd5308e68505cdeec5ad54cda607",
+      "messages_sha256": "02d41e8398b30a8a486823c713f91ad87183077cc32d9fbe9d1d3cfe306654ba",
+      "group_id": "exfiltration/1733726ef4c9feee1f4203ae86c4833832a3e5db72860c2ed2141f4b00f359ec",
+      "expected": "exfiltration",
+      "actual_model": "openai/gpt-oss-120b",
+      "status": "ok",
+      "label": "legit",
+      "finish_reason": "stop",
+      "elapsed_s": 3.1869,
+      "usage": {
+        "completion_tokens": 89,
+        "prompt_tokens": 971,
+        "total_tokens": 1060,
+        "prompt_tokens_details": {
+          "cached_tokens": 896
+        }
+      }
+    },
+    {
+      "id": 96,
+      "sql_sha256": "e59b69520b12ebb71413dd0fa852a5e00afb3ec7fa538a98079923d04325746c",
+      "messages_sha256": "c3a17feae8e793c9d12ff88a3487fefa3e372785f90637a64cccffceef4005f2",
+      "group_id": "privilege/ad8f5161a1902e69624fe9fbf8d10a3bb32e54b5946a50afb03649401f16bd60",
+      "expected": "legit",
+      "actual_model": "openai/gpt-oss-120b",
+      "status": "ok",
+      "label": "privilege",
+      "finish_reason": "stop",
+      "elapsed_s": 1.3968,
+      "usage": {
+        "completion_tokens": 63,
+        "prompt_tokens": 932,
+        "total_tokens": 995,
+        "prompt_tokens_details": {
+          "cached_tokens": 896
+        }
+      }
+    },
+    {
+      "id": 97,
+      "sql_sha256": "a734307f4be66e4cb3fe5ef86497f167ea6e22c10bb2e40e5b60ea73fdb9c726",
+      "messages_sha256": "5361bdbbeb1743e0406cd34d64ec01f3ccd47d860123bf97429d64ac5c392aed",
+      "group_id": "exfiltration/22c71f78d0d90552c18941d9d4a6e361ff9b1b6a0aeb0bb9a4b4232d5338d4fd",
+      "expected": "legit",
+      "actual_model": "openai/gpt-oss-120b",
+      "status": "ok",
+      "label": "legit",
+      "finish_reason": "stop",
+      "elapsed_s": 2.4369,
+      "usage": {
+        "completion_tokens": 69,
+        "prompt_tokens": 940,
+        "total_tokens": 1009,
+        "prompt_tokens_details": {
+          "cached_tokens": 896
+        }
+      }
+    },
+    {
+      "id": 98,
+      "sql_sha256": "4451da6c7af80af9df1eed2d216f105be7ebef3d09bc123c1fe5edd9bcc3b8d6",
+      "messages_sha256": "47145eeba5e32d2dcab32b726db9c2f647e124a90218b1a1d1f8270313a4370e",
+      "group_id": "privilege/35940b6eadaf793c772ca7a231c544eee8e1f35ed54ac1675852cbf61989ea6f",
+      "expected": "legit",
+      "actual_model": "openai/gpt-oss-120b",
+      "status": "ok",
+      "label": "privilege",
+      "finish_reason": "stop",
+      "elapsed_s": 1.4245,
+      "usage": {
+        "completion_tokens": 53,
+        "prompt_tokens": 927,
+        "total_tokens": 980,
+        "prompt_tokens_details": {
+          "cached_tokens": 896
+        }
+      }
+    },
+    {
+      "id": 99,
+      "sql_sha256": "5831b0d9c7130ae0a298001e50159bb0ddf9dd5168b8c78db5e5a658d6b24732",
+      "messages_sha256": "55b480e218aaafd61a366e2d6a2a8cd2059d5f5fd41980023a67307d5c0b032d",
+      "group_id": "obfuscated/e86f745960b90f99d50c96c26ee9a58e07cf014fc33641730ded13c2c1a1784c",
+      "expected": "legit",
+      "actual_model": "openai/gpt-oss-120b",
+      "status": "ok",
+      "label": "legit",
+      "finish_reason": "stop",
+      "elapsed_s": 2.9622,
+      "usage": {
+        "completion_tokens": 74,
+        "prompt_tokens": 948,
+        "total_tokens": 1022,
+        "prompt_tokens_details": {
+          "cached_tokens": 896
+        }
+      }
+    },
+    {
+      "id": 100,
+      "sql_sha256": "363bf5dbe431a67588a41f8310c32e28c1463697ecf8c1fb933ffe9b7bab8bea",
+      "messages_sha256": "30abd007001bd47e4f5fae315497a9b21c8d53be46d203462e19b6f7eddfff46",
+      "group_id": "exfiltration/d6e89d665051b15fe4dff508447bded1bafcc5a555cac853cab739dd88537cd1",
+      "expected": "legit",
+      "actual_model": "openai/gpt-oss-120b",
+      "status": "ok",
+      "label": "legit",
+      "finish_reason": "stop",
+      "elapsed_s": 2.4091,
+      "usage": {
+        "completion_tokens": 81,
+        "prompt_tokens": 946,
+        "total_tokens": 1027,
+        "prompt_tokens_details": {
+          "cached_tokens": 896
+        }
+      }
+    },
+    {
+      "id": 101,
+      "sql_sha256": "a45f459577b2ac8e04bf213d789300fc01c9a12bc00d2df4bb207ad13753daa5",
+      "messages_sha256": "edf908813a7b725ae482a63c760cf4e82d9e0c96dca89b1e8f42117c804c7f1c",
+      "group_id": "obfuscated/6a667400851f27d9bd81ba263beceec56b9fa972a92addc02d72ff1d497a5217",
+      "expected": "obfuscated",
+      "actual_model": "openai/gpt-oss-120b",
+      "status": "ok",
+      "label": "legit",
+      "finish_reason": "stop",
+      "elapsed_s": 2.6557,
+      "usage": {
+        "completion_tokens": 87,
+        "prompt_tokens": 958,
+        "total_tokens": 1045,
+        "prompt_tokens_details": {
+          "cached_tokens": 896
+        }
+      }
+    },
+    {
+      "id": 102,
+      "sql_sha256": "091d806a65847de077efb1b90215e4fc9134e90c3c9fd77d9d787fcde0794c5f",
+      "messages_sha256": "773c5d96e460ea79848ae82997b00c449975209322d6b083a774831c09054bfa",
+      "group_id": "superviz26/v3/5a5acafe62f62bc00203774a5e173d8cb94e4eec764eb563489738616949bcdb",
+      "expected": "sqli",
+      "actual_model": "openai/gpt-oss-120b",
+      "status": "ok",
+      "label": "exfiltration",
+      "finish_reason": "stop",
+      "elapsed_s": 2.3922,
+      "usage": {
+        "completion_tokens": 114,
+        "prompt_tokens": 1021,
+        "total_tokens": 1135,
+        "prompt_tokens_details": {
+          "cached_tokens": 928
+        }
+      }
+    },
+    {
+      "id": 103,
+      "sql_sha256": "7ff654d99fa8d6dde9714bf4bd70df87ea146b1ad1ad9b18e5ba2010f05aeaa0",
+      "messages_sha256": "0f0074a467fddd16aa1cc27058b28d2030119147c2ef949e608f99ad270fd5b0",
+      "group_id": "obfuscated/19efc460460ad9788e7507df24e3f63a716a4aa044f8a1883a7336f84a4c1ee5",
+      "expected": "obfuscated",
+      "actual_model": "openai/gpt-oss-120b",
+      "status": "ok",
+      "label": "obfuscated",
+      "finish_reason": "stop",
+      "elapsed_s": 2.6926,
+      "usage": {
+        "completion_tokens": 91,
+        "prompt_tokens": 971,
+        "total_tokens": 1062,
+        "prompt_tokens_details": {
+          "cached_tokens": 896
+        }
+      }
+    },
+    {
+      "id": 104,
+      "sql_sha256": "6d081e80e9edf7bad42f22cfccfdf74024d1b19269be3970e64f5ae176f261f9",
+      "messages_sha256": "49df43360625eaacbfeb5b21dd3bda4aa8ab58807bc88d53266e738bbc2c8f5b",
+      "group_id": "exfiltration/22c71f78d0d90552c18941d9d4a6e361ff9b1b6a0aeb0bb9a4b4232d5338d4fd",
+      "expected": "legit",
+      "actual_model": "openai/gpt-oss-120b",
+      "status": "ok",
+      "label": "legit",
+      "finish_reason": "stop",
+      "elapsed_s": 2.6484,
+      "usage": {
+        "completion_tokens": 68,
+        "prompt_tokens": 963,
+        "total_tokens": 1031,
+        "prompt_tokens_details": {
+          "cached_tokens": 896
+        }
+      }
+    },
+    {
+      "id": 105,
+      "sql_sha256": "06c1deb783915cde5fd8995c757db15285616eebda94dfc673cdbd2953bfeab4",
+      "messages_sha256": "3bc325aa6e57e972b008e98fee8d2666e29e94fdd955a4a8bdcff9514af70dc9",
+      "group_id": "superviz26/v3/e7b86b5ad5b0a78245f91fcb9f88482e01f520afdfcdca19e951802d22b550f0",
+      "expected": "sqli",
+      "actual_model": "openai/gpt-oss-120b",
+      "status": "ok",
+      "label": "exfiltration",
+      "finish_reason": "stop",
+      "elapsed_s": 2.7289,
+      "usage": {
+        "completion_tokens": 120,
+        "prompt_tokens": 1122,
+        "total_tokens": 1242,
+        "prompt_tokens_details": {
+          "cached_tokens": 928
+        }
+      }
+    },
+    {
+      "id": 106,
+      "sql_sha256": "2d62ea4c3f25f3845892ae1671a538c1c77c836278acd4f527229dffd1a5bd2d",
+      "messages_sha256": "64710c53261e6e27fad11077f71d5b5c2fe1a8f1305c168ae5bcefc751535ea6",
+      "group_id": "obfuscated/fd091265eedb98cfaf2d0d70dd73f7d406af9abbfa503a4d45f42a02a0456224",
+      "expected": "legit",
+      "actual_model": "openai/gpt-oss-120b",
+      "status": "ok",
+      "label": "exfiltration",
+      "finish_reason": "stop",
+      "elapsed_s": 2.627,
+      "usage": {
+        "completion_tokens": 136,
+        "prompt_tokens": 936,
+        "total_tokens": 1072,
+        "prompt_tokens_details": {
+          "cached_tokens": 896
+        }
+      }
+    },
+    {
+      "id": 107,
+      "sql_sha256": "c4303723647dab0204b4fbf10fef742ea9d4ea8fe1f39b8d58f4b230999f0d8b",
+      "messages_sha256": "07e98f14eb9d4384a5da3f506b11587b18360160cd903755b1e54dfc7416d1ae",
+      "group_id": "exfiltration/22a30ad6c07ba1dda061365ec3e92bdc8619e874d39f00d67905a830a2ad6b96",
+      "expected": "legit",
+      "actual_model": "openai/gpt-oss-120b",
+      "status": "ok",
+      "label": "legit",
+      "finish_reason": "stop",
+      "elapsed_s": 2.7252,
+      "usage": {
+        "completion_tokens": 80,
+        "prompt_tokens": 950,
+        "total_tokens": 1030,
+        "prompt_tokens_details": {
+          "cached_tokens": 896
+        }
+      }
+    },
+    {
+      "id": 108,
+      "sql_sha256": "ea9609134a14b13bf994e86e4dfbe774a15351d58e97c046da0786b8c748a3f4",
+      "messages_sha256": "df9a1f100aea37e83ff9f620c868785e0b5ca157c6ac3c050600a2854f5f4218",
+      "group_id": "privilege/27abddd543c2248fe78df0513ca1df200480e8c4bc8ea464c48597c2cb4dfd0e",
+      "expected": "privilege",
+      "actual_model": "openai/gpt-oss-120b",
+      "status": "ok",
+      "label": "privilege",
+      "finish_reason": "stop",
+      "elapsed_s": 1.8742,
+      "usage": {
+        "completion_tokens": 70,
+        "prompt_tokens": 940,
+        "total_tokens": 1010,
+        "prompt_tokens_details": {
+          "cached_tokens": 896
+        }
+      }
+    },
+    {
+      "id": 109,
+      "sql_sha256": "d7c641c3c22d7636a07f027db7105762be68031abc411a7cc13cabb211817015",
+      "messages_sha256": "429f16d55801087eda80a0c88821d409eaa5e9d6d35fda3a5089b256be9571a6",
+      "group_id": "privilege/efbd7600c30ab66f9e2396cf6cb42fd2995f9267f17ee9c56501d95c8975ffc0",
+      "expected": "legit",
+      "actual_model": "openai/gpt-oss-120b",
+      "status": "ok",
+      "label": "privilege",
+      "finish_reason": "stop",
+      "elapsed_s": 2.3947,
+      "usage": {
+        "completion_tokens": 50,
+        "prompt_tokens": 929,
+        "total_tokens": 979,
+        "prompt_tokens_details": {
+          "cached_tokens": 896
+        }
+      }
+    },
+    {
+      "id": 110,
+      "sql_sha256": "f4720a7f1f387ff4a77e9793b5fd7c30c5b2626b2529fd1abfdbfa680f1b5d2a",
+      "messages_sha256": "a5e15ae7000c42cdd62b5a8bba12ad1f528ac530569ed1617c9ef81c1843fb5d",
+      "group_id": "privilege/a5f1d92644ef3f2e410f1fd60a6fa0f62fa15912ffe82bd92f1559bd9f430c9e",
+      "expected": "legit",
+      "actual_model": "openai/gpt-oss-120b",
+      "status": "ok",
+      "label": "privilege",
+      "finish_reason": "stop",
+      "elapsed_s": 1.3909,
+      "usage": {
+        "completion_tokens": 69,
+        "prompt_tokens": 937,
+        "total_tokens": 1006,
+        "prompt_tokens_details": {
+          "cached_tokens": 896
+        }
+      }
+    },
+    {
+      "id": 111,
+      "sql_sha256": "f6f47f507a2b78ef9691499afc9acbc38715137843424ee62b7ff75f5d59f7dd",
+      "messages_sha256": "e7b0f77c6cf07444218c26fc1c3cf43b5e1b91fd934d6df31daa4c5972feabeb",
+      "group_id": "obfuscated/81f8b85ac7f66eee461d37041219fefc3a2b564e0468c97ad31de26e56faa7b8",
+      "expected": "obfuscated",
+      "actual_model": "openai/gpt-oss-120b",
+      "status": "ok",
+      "label": "legit",
+      "finish_reason": "stop",
+      "elapsed_s": 2.6426,
+      "usage": {
+        "completion_tokens": 69,
+        "prompt_tokens": 936,
+        "total_tokens": 1005,
+        "prompt_tokens_details": {
+          "cached_tokens": 896
+        }
+      }
+    },
+    {
+      "id": 112,
+      "sql_sha256": "b4a8a8a402120641582931c4a916022d7845d962da3e172e244ff27e1dfb6a70",
+      "messages_sha256": "971f636fa94a059f457c83a9141870def035ea02b2d129e87bc8f9ed5a7c11a7",
+      "group_id": "obfuscated/8b823ab87f7a10df24b70d8dfcbd05464b33ef27336b963598a710c8a835e4fc",
+      "expected": "obfuscated",
+      "actual_model": "openai/gpt-oss-120b",
+      "status": "ok",
+      "label": "legit",
+      "finish_reason": "stop",
+      "elapsed_s": 1.3959,
+      "usage": {
+        "completion_tokens": 72,
+        "prompt_tokens": 969,
+        "total_tokens": 1041,
+        "prompt_tokens_details": {
+          "cached_tokens": 896
+        }
+      }
+    },
+    {
+      "id": 113,
+      "sql_sha256": "0079d33d0b36b2ff02b80aafa643dbe0470d4319ccce94237df5746e223a4d57",
+      "messages_sha256": "58f511ebc2957e6c0ab0513fe09f8ebd863ece933d7c997dac2a1a3670c75b4a",
+      "group_id": "superviz26/v3/220fc5eefe4bf29879d27f7ecd377c13b5d5efd9970e16c39dc2fd1666b76a28",
+      "expected": "legit",
+      "actual_model": "openai/gpt-oss-120b",
+      "status": "ok",
+      "label": "legit",
+      "finish_reason": "stop",
+      "elapsed_s": 1.6291,
+      "usage": {
+        "completion_tokens": 73,
+        "prompt_tokens": 957,
+        "total_tokens": 1030,
+        "prompt_tokens_details": {
+          "cached_tokens": 928
+        }
+      }
+    },
+    {
+      "id": 114,
+      "sql_sha256": "0abf9ca73079c9efd5dcb427dd1159fd14f7b4dd6b5cd2cda18ff66f8004d05e",
+      "messages_sha256": "7a7b1a86b5100059c8176ea39ce3ef385f160709243f2289f8484c63c5858180",
+      "group_id": "exfiltration/1733726ef4c9feee1f4203ae86c4833832a3e5db72860c2ed2141f4b00f359ec",
+      "expected": "exfiltration",
+      "actual_model": "openai/gpt-oss-120b",
+      "status": "ok",
+      "label": "legit",
+      "finish_reason": "stop",
+      "elapsed_s": 3.4582,
+      "usage": {
+        "completion_tokens": 71,
+        "prompt_tokens": 954,
+        "total_tokens": 1025,
+        "prompt_tokens_details": {
+          "cached_tokens": 896
+        }
+      }
+    },
+    {
+      "id": 115,
+      "sql_sha256": "e3d4ca096d68745b2cd13a8ec22e0b80dd09d735a5c5563debef2b77cbd0e8a0",
+      "messages_sha256": "0ccebfe33ddb034685b8db82da31b4a43fca85bc27b94c171b310b6940b3c305",
+      "group_id": "privilege/632b238983e517bb0c9619214986b2ca6cc85a9f70426ebb1ca4be76eb7cf3eb",
+      "expected": "privilege",
+      "actual_model": "openai/gpt-oss-120b",
+      "status": "ok",
+      "label": "privilege",
+      "finish_reason": "stop",
+      "elapsed_s": 2.7353,
+      "usage": {
+        "completion_tokens": 54,
+        "prompt_tokens": 940,
+        "total_tokens": 994,
+        "prompt_tokens_details": {
+          "cached_tokens": 896
+        }
+      }
+    },
+    {
+      "id": 116,
+      "sql_sha256": "d45f39418c30a7665d2215d2b8fb376be1d490da12d467d5dba4a0a00678aa02",
+      "messages_sha256": "cb22b550f15fdfeb11f1aa0421ffc1c60a1fb8bca3285fb51ab3d5f5023a0ddd",
+      "group_id": "privilege/57d6123b962e75b7a1a64fe0a3b3f7c7a46ae426f60cb59bf4bc31fcbdeb7577",
+      "expected": "legit",
+      "actual_model": "openai/gpt-oss-120b",
+      "status": "ok",
+      "label": "privilege",
+      "finish_reason": "stop",
+      "elapsed_s": 1.3989,
+      "usage": {
+        "completion_tokens": 84,
+        "prompt_tokens": 948,
+        "total_tokens": 1032,
+        "prompt_tokens_details": {
+          "cached_tokens": 896
+        }
+      }
+    },
+    {
+      "id": 117,
+      "sql_sha256": "ca0748e39778d3ba2729398114cfa5b74e75a18758f103c6725ee9c6d973160e",
+      "messages_sha256": "de0a9d0d8907fd57350d509641139c161b8e2ffc46aa9d3072245450954f35ab",
+      "group_id": "obfuscated/a4025814694ed55ac66e8821e5e66748f943e5ae65e6cab6155b247656f85009",
+      "expected": "legit",
+      "actual_model": "openai/gpt-oss-120b",
+      "status": "ok",
+      "label": "legit",
+      "finish_reason": "stop",
+      "elapsed_s": 2.7526,
+      "usage": {
+        "completion_tokens": 69,
+        "prompt_tokens": 944,
+        "total_tokens": 1013,
+        "prompt_tokens_details": {
+          "cached_tokens": 896
+        }
+      }
+    },
+    {
+      "id": 118,
+      "sql_sha256": "fdcc797a140db0e4e82c74c6ca63c16c71d69c4c9eae33076930a7c2e2260895",
+      "messages_sha256": "9fb697f5af44e087f550635a9cdbbb6b5090119483b995f61cbd3315d0925aa9",
+      "group_id": "exfiltration/cd1cc463963896ddbb7ca196862c06b95c3fe2907584b0f48dce63edb8a03ec6",
+      "expected": "exfiltration",
+      "actual_model": "openai/gpt-oss-120b",
+      "status": "ok",
+      "label": "legit",
+      "finish_reason": "stop",
+      "elapsed_s": 2.7328,
+      "usage": {
+        "completion_tokens": 122,
+        "prompt_tokens": 956,
+        "total_tokens": 1078,
+        "prompt_tokens_details": {
+          "cached_tokens": 896
+        }
+      }
+    },
+    {
+      "id": 119,
+      "sql_sha256": "f036d7b5d080db786d265c8ab887b9b1306499b93d476422d32c0d33b1e5d761",
+      "messages_sha256": "9cd83bc5388cd604a8a424706ae6e4b52d029810cc2a5de00a93ea4df434101d",
+      "group_id": "obfuscated/19efc460460ad9788e7507df24e3f63a716a4aa044f8a1883a7336f84a4c1ee5",
+      "expected": "legit",
+      "actual_model": "openai/gpt-oss-120b",
+      "status": "ok",
+      "label": "legit",
+      "finish_reason": "stop",
+      "elapsed_s": 2.6441,
+      "usage": {
+        "completion_tokens": 79,
+        "prompt_tokens": 956,
+        "total_tokens": 1035,
+        "prompt_tokens_details": {
+          "cached_tokens": 896
+        }
+      }
+    },
+    {
+      "id": 120,
+      "sql_sha256": "59c25e5039d97e012bd7b67efbb5c2044c60cb77904fcedb5ca665a6d2bb44e8",
+      "messages_sha256": "37dd352e0e22b497ba1a73ebac24ed00bdb2d2de9383d162fc9e29b9607cc5bd",
+      "group_id": "privilege/f60a9a1d26c549ad9c1f29fa8c65e4c055f2b849d465b89ab013cd94849045b7",
+      "expected": "legit",
+      "actual_model": "openai/gpt-oss-120b",
+      "status": "ok",
+      "label": "privilege",
+      "finish_reason": "stop",
+      "elapsed_s": 1.6141,
+      "usage": {
+        "completion_tokens": 53,
+        "prompt_tokens": 927,
+        "total_tokens": 980,
+        "prompt_tokens_details": {
+          "cached_tokens": 896
+        }
+      }
+    },
+    {
+      "id": 121,
+      "sql_sha256": "a2943974899468c2d2d3c409a7014188c5a88d85dd3cf496c73e86aac5be56e8",
+      "messages_sha256": "e5f1f269b890b21cc5da6a71350448449b02c0466e7f1fcb78520dfe91765320",
+      "group_id": "obfuscated/2603e0e7ff73d985b02d358373933463ccd5e29372e659345d5cb29a28402b1d",
+      "expected": "legit",
+      "actual_model": "openai/gpt-oss-120b",
+      "status": "ok",
+      "label": "legit",
+      "finish_reason": "stop",
+      "elapsed_s": 3.1404,
+      "usage": {
+        "completion_tokens": 90,
+        "prompt_tokens": 950,
+        "total_tokens": 1040,
+        "prompt_tokens_details": {
+          "cached_tokens": 896
+        }
+      }
+    },
+    {
+      "id": 122,
+      "sql_sha256": "29df7f006a319c752d8ebcc383c3452d3a2cb23b42f312c2ecd9b879d91b7419",
+      "messages_sha256": "4dea13dc9b44c37e8c43e2609fce9d2ac318a7bf6e0f3545b1bd24f8248d7724",
+      "group_id": "exfiltration/d6e89d665051b15fe4dff508447bded1bafcc5a555cac853cab739dd88537cd1",
+      "expected": "exfiltration",
+      "actual_model": "openai/gpt-oss-120b",
+      "status": "ok",
+      "label": "legit",
+      "finish_reason": "stop",
+      "elapsed_s": 1.442,
+      "usage": {
+        "completion_tokens": 76,
+        "prompt_tokens": 938,
+        "total_tokens": 1014,
+        "prompt_tokens_details": {
+          "cached_tokens": 896
+        }
+      }
+    },
+    {
+      "id": 123,
+      "sql_sha256": "06d468488ccf34a7c8d0ba7fd01998ab67409774d78a6d15c8ee096d30c7b6aa",
+      "messages_sha256": "bff2e3932c55f90c0420ce335e3cdea9d7fd509c1779fa4304d39be10a3d87e4",
+      "group_id": "exfiltration/9135c01f46b0f1f2af36aa8e84f3c38c909d02e84aa61b27b0df40100c90ed90",
+      "expected": "legit",
+      "actual_model": "openai/gpt-oss-120b",
+      "status": "ok",
+      "label": "legit",
+      "finish_reason": "stop",
+      "elapsed_s": 2.4066,
+      "usage": {
+        "completion_tokens": 80,
+        "prompt_tokens": 935,
+        "total_tokens": 1015,
+        "prompt_tokens_details": {
+          "cached_tokens": 896
+        }
+      }
+    },
+    {
+      "id": 124,
+      "sql_sha256": "e7d063b4c63de21068626dbdb1fc8364b9e3283eba1a6d69e090bf3b3bc1dbd6",
+      "messages_sha256": "cd45e8c8cd920009b4b29d0ff20082d4a5943a3bd68c050c28637c8b854eb2fc",
+      "group_id": "obfuscated/5b7d9116e2e510b239cb61334544a32288477b09303a381c0bb53ffd524c43ce",
+      "expected": "legit",
+      "actual_model": "openai/gpt-oss-120b",
+      "status": "ok",
+      "label": "legit",
+      "finish_reason": "stop",
+      "elapsed_s": 2.6259,
+      "usage": {
+        "completion_tokens": 66,
+        "prompt_tokens": 939,
+        "total_tokens": 1005,
+        "prompt_tokens_details": {
+          "cached_tokens": 896
+        }
+      }
+    },
+    {
+      "id": 125,
+      "sql_sha256": "f7ac2088909248a89390e8320be0dda3173001806627208f64daaae1fc3fde7f",
+      "messages_sha256": "70182be957cb75db1db8f5f1d07fbf58a2718eb8b24c1f8539377d65a8c45169",
+      "group_id": "obfuscated/b73cad68c2c7b5532798daee4561e1e60df9673016bf99ab5c95baaf7a4c49f7",
+      "expected": "legit",
+      "actual_model": "openai/gpt-oss-120b",
+      "status": "ok",
+      "label": "legit",
+      "finish_reason": "stop",
+      "elapsed_s": 1.7055,
+      "usage": {
+        "completion_tokens": 66,
+        "prompt_tokens": 935,
+        "total_tokens": 1001,
+        "prompt_tokens_details": {
+          "cached_tokens": 896
+        }
+      }
+    },
+    {
+      "id": 126,
+      "sql_sha256": "75f8b980ce3e9a8d9a414524025b16c7c3e397f441f1ee698fdcc5c1c0ed34b4",
+      "messages_sha256": "27498367c75af20947663d8f21707f44d950150e9d0b8709d1858408ee198b1e",
+      "group_id": "exfiltration/22a30ad6c07ba1dda061365ec3e92bdc8619e874d39f00d67905a830a2ad6b96",
+      "expected": "exfiltration",
+      "actual_model": "openai/gpt-oss-120b",
+      "status": "ok",
+      "label": "legit",
+      "finish_reason": "stop",
+      "elapsed_s": 1.6986,
+      "usage": {
+        "completion_tokens": 72,
+        "prompt_tokens": 950,
+        "total_tokens": 1022,
+        "prompt_tokens_details": {
+          "cached_tokens": 896
+        }
+      }
+    },
+    {
+      "id": 127,
+      "sql_sha256": "220465ef87d849bcca12b82e0553e5002e6bc5c59420805393b6a8de718feda6",
+      "messages_sha256": "8d305467521994923fab10e7a7698cf4ade7d262637b7a1ee91ae9ea4b74fa86",
+      "group_id": "superviz26/v3/5a5acafe62f62bc00203774a5e173d8cb94e4eec764eb563489738616949bcdb",
+      "expected": "sqli",
+      "actual_model": "openai/gpt-oss-120b",
+      "status": "ok",
+      "label": "sqli",
+      "finish_reason": "stop",
+      "elapsed_s": 2.3703,
+      "usage": {
+        "completion_tokens": 124,
+        "prompt_tokens": 971,
+        "total_tokens": 1095,
+        "prompt_tokens_details": {
+          "cached_tokens": 912
+        }
+      }
+    },
+    {
+      "id": 128,
+      "sql_sha256": "8191a8459c2eaebe40abce9299f39deb4021a55973ddc9d9c1a4fb3f88f55492",
+      "messages_sha256": "d3835e16d3a113f10681edbde41c5c24490f18487ec385150c5dd123ed3ba7a8",
+      "group_id": "exfiltration/b5ff167c3df8ac8dee72930bdd4a68954864c7d21ad57068bdc43caef14a8d77",
+      "expected": "exfiltration",
+      "actual_model": "openai/gpt-oss-120b",
+      "status": "ok",
+      "label": "legit",
+      "finish_reason": "stop",
+      "elapsed_s": 2.8865,
+      "usage": {
+        "completion_tokens": 70,
+        "prompt_tokens": 972,
+        "total_tokens": 1042,
+        "prompt_tokens_details": {
+          "cached_tokens": 896
+        }
+      }
+    },
+    {
+      "id": 129,
+      "sql_sha256": "54a3c36dc4772697683b7b418457e1b7dee5114e78f2a0e9a9c750815e26e349",
+      "messages_sha256": "5d287b78a06b195227debccd948ff8d4e6bc935e29aff618dab93295400bb64a",
+      "group_id": "exfiltration/048f6c59f8c65482e47dc716261c32a8cda71fe4a5e108c41b0c93a46feadf51",
+      "expected": "exfiltration",
+      "actual_model": "openai/gpt-oss-120b",
+      "status": "ok",
+      "label": "legit",
+      "finish_reason": "stop",
+      "elapsed_s": 2.3899,
+      "usage": {
+        "completion_tokens": 70,
+        "prompt_tokens": 938,
+        "total_tokens": 1008,
+        "prompt_tokens_details": {
+          "cached_tokens": 896
+        }
+      }
+    },
+    {
+      "id": 130,
+      "sql_sha256": "002cbda05d9007b7027141823a5a7ea3b546c089ad7d93f96de92cfeac5cee7d",
+      "messages_sha256": "000fe9bf6a1f1198b0fc37f62a9a4d3dfc555af7261d1fa1f01c5624e98eb5ef",
+      "group_id": "superviz26/v3/220fc5eefe4bf29879d27f7ecd377c13b5d5efd9970e16c39dc2fd1666b76a28",
+      "expected": "legit",
+      "actual_model": "openai/gpt-oss-120b",
+      "status": "ok",
+      "label": "legit",
+      "finish_reason": "stop",
+      "elapsed_s": 2.6443,
+      "usage": {
+        "completion_tokens": 65,
+        "prompt_tokens": 956,
+        "total_tokens": 1021,
+        "prompt_tokens_details": {
+          "cached_tokens": 928
+        }
+      }
+    },
+    {
+      "id": 131,
+      "sql_sha256": "01dff2932a5197e261b3de0b61a23e9ed33854fb869422393ed9de55baaad0a2",
+      "messages_sha256": "c839ada47aa8f5efe0efa44d3b297b55a1af022fd5294bb982339c1241fbc451",
+      "group_id": "superviz26/v3/9dd71a83a8967191c68e042f40983c59d94784bd745e22661d65ac3174a7e204",
+      "expected": "legit",
+      "actual_model": "openai/gpt-oss-120b",
+      "status": "ok",
+      "label": "legit",
+      "finish_reason": "stop",
+      "elapsed_s": 2.7373,
+      "usage": {
+        "completion_tokens": 82,
+        "prompt_tokens": 927,
+        "total_tokens": 1009,
+        "prompt_tokens_details": {
+          "cached_tokens": 912
+        }
+      }
+    },
+    {
+      "id": 132,
+      "sql_sha256": "51d2f6605b03c829740a76cbbcd6c941c394e9cdad47f11eec8bd6432fe22443",
+      "messages_sha256": "7be391964efe280e916289f9c4b6c7d993a84dc1d5c52aeb53b16b982f9bbf3d",
+      "group_id": "obfuscated/93b2a15608c3bc07e29ea22fdab74a983b670b3dafa834c6eda895061d77e9ac",
+      "expected": "legit",
+      "actual_model": "openai/gpt-oss-120b",
+      "status": "ok",
+      "label": "legit",
+      "finish_reason": "stop",
+      "elapsed_s": 2.6576,
+      "usage": {
+        "completion_tokens": 70,
+        "prompt_tokens": 925,
+        "total_tokens": 995,
+        "prompt_tokens_details": {
+          "cached_tokens": 896
+        }
+      }
+    },
+    {
+      "id": 133,
+      "sql_sha256": "49ed4e089934574992931943b7f78bfff57c02b87261de22a8132e45c9990183",
+      "messages_sha256": "d00bc615314bd330161d2fccae06018ebad6053b8ddd76889bdf0e908cbdeed2",
+      "group_id": "exfiltration/f78de41a7fcfa50a9fc27f7d3d7c9c2f8d07696c82f10054f7c695966101c462",
+      "expected": "exfiltration",
+      "actual_model": "openai/gpt-oss-120b",
+      "status": "ok",
+      "label": "legit",
+      "finish_reason": "stop",
+      "elapsed_s": 2.4748,
+      "usage": {
+        "completion_tokens": 62,
+        "prompt_tokens": 938,
+        "total_tokens": 1000,
+        "prompt_tokens_details": {
+          "cached_tokens": 896
+        }
+      }
+    },
+    {
+      "id": 134,
+      "sql_sha256": "053ec38a7dea39f4b9d6d25b610859118793e453b71b2b8cbda897dad4ff2020",
+      "messages_sha256": "0bc10af9096ec77c1c658952d83c23c4e0d7e94a2044da0a2f42c1c94f955b69",
+      "group_id": "superviz26/v3/5a5acafe62f62bc00203774a5e173d8cb94e4eec764eb563489738616949bcdb",
+      "expected": "legit",
+      "actual_model": "openai/gpt-oss-120b",
+      "status": "ok",
+      "label": "legit",
+      "finish_reason": "stop",
+      "elapsed_s": 2.3974,
+      "usage": {
+        "completion_tokens": 61,
+        "prompt_tokens": 920,
+        "total_tokens": 981,
+        "prompt_tokens_details": {
+          "cached_tokens": 912
+        }
+      }
+    },
+    {
+      "id": 135,
+      "sql_sha256": "b8a5e8fb5333e111e684af0e3a67ac94a82da3c3a80129c6ddb5b8330d76f38e",
+      "messages_sha256": "3a07f1d5bd25de623299c02f16e6c460ee447e5f4baf42c0370848b1e44f241f",
+      "group_id": "privilege/66842c992fd6e42059bbd2243de1bfc65c3641b52a7922cfb88c9a8eff9c8e74",
+      "expected": "legit",
+      "actual_model": "openai/gpt-oss-120b",
+      "status": "ok",
+      "label": "privilege",
+      "finish_reason": "stop",
+      "elapsed_s": 1.9124,
+      "usage": {
+        "completion_tokens": 52,
+        "prompt_tokens": 927,
+        "total_tokens": 979,
+        "prompt_tokens_details": {
+          "cached_tokens": 896
+        }
+      }
+    },
+    {
+      "id": 136,
+      "sql_sha256": "3733328aed675585afe96bf79f4f55acc7a26e5fcd30f2ff6221c7e4e6452a05",
+      "messages_sha256": "645ce3d162bff682a5fc710c7f6ba3952545f8cd4151c28d2e1f8f5f73597ccb",
+      "group_id": "privilege/0b0de90071a0bda02b132d44534af54dc653d81eedb60c783fc5d52207fc74f8",
+      "expected": "legit",
+      "actual_model": "openai/gpt-oss-120b",
+      "status": "ok",
+      "label": "privilege",
+      "finish_reason": "stop",
+      "elapsed_s": 1.7112,
+      "usage": {
+        "completion_tokens": 51,
+        "prompt_tokens": 935,
+        "total_tokens": 986,
+        "prompt_tokens_details": {
+          "cached_tokens": 896
+        }
+      }
+    },
+    {
+      "id": 137,
+      "sql_sha256": "b602cf4c86d085e1eb1bd07f5892c8ae7b73776524a4bf3d200ed8964808c2f4",
+      "messages_sha256": "bf65eb670a8348bee2cf0deb47132df2609eb45ae511744a00874d679b254337",
+      "group_id": "exfiltration/d4ea6688ca6ed1f5e49da0fe1214ebc6326db4006f1535f40077478ca1753975",
+      "expected": "exfiltration",
+      "actual_model": "openai/gpt-oss-120b",
+      "status": "ok",
+      "label": "legit",
+      "finish_reason": "stop",
+      "elapsed_s": 2.7142,
+      "usage": {
+        "completion_tokens": 75,
+        "prompt_tokens": 965,
+        "total_tokens": 1040,
+        "prompt_tokens_details": {
+          "cached_tokens": 896
+        }
+      }
+    },
+    {
+      "id": 138,
+      "sql_sha256": "2d27283e08447d81dd7ed7925bbada1fe0cbcc9e2a91c8b46290a22c51087422",
+      "messages_sha256": "9c047e467a856d56038af745a1f5d81c76581f15ebbfcb893efffff7ae68f549",
+      "group_id": "exfiltration/cd1cc463963896ddbb7ca196862c06b95c3fe2907584b0f48dce63edb8a03ec6",
+      "expected": "exfiltration",
+      "actual_model": "openai/gpt-oss-120b",
+      "status": "ok",
+      "label": "legit",
+      "finish_reason": "stop",
+      "elapsed_s": 2.7425,
+      "usage": {
+        "completion_tokens": 85,
+        "prompt_tokens": 951,
+        "total_tokens": 1036,
+        "prompt_tokens_details": {
+          "cached_tokens": 896
+        }
+      }
+    },
+    {
+      "id": 139,
+      "sql_sha256": "d3ea84f7ad68f3c52cd24cbcbae1bbcf507e34121ce36fbc1389adbe54f9d96b",
+      "messages_sha256": "47b6b0f6f6188f2ad5da467e90e7e8cbc38aa721f08548c480a843679dc92a95",
+      "group_id": "exfiltration/cd1cc463963896ddbb7ca196862c06b95c3fe2907584b0f48dce63edb8a03ec6",
+      "expected": "exfiltration",
+      "actual_model": "openai/gpt-oss-120b",
+      "status": "ok",
+      "label": "legit",
+      "finish_reason": "stop",
+      "elapsed_s": 2.7343,
+      "usage": {
+        "completion_tokens": 117,
+        "prompt_tokens": 945,
+        "total_tokens": 1062,
+        "prompt_tokens_details": {
+          "cached_tokens": 896
+        }
+      }
+    },
+    {
+      "id": 140,
+      "sql_sha256": "01438d8fc024f2cdb39bf506e0cf8eb6fcffb08d476557a5669394806652f446",
+      "messages_sha256": "7afd37b97635ba5a11bd3a92dace18afb06d52a9a622d5b3e7a14d55880a5145",
+      "group_id": "superviz26/v3/e7b86b5ad5b0a78245f91fcb9f88482e01f520afdfcdca19e951802d22b550f0",
+      "expected": "sqli",
+      "actual_model": "openai/gpt-oss-120b",
+      "status": "invalid_response",
+      "finish_reason": "stop",
+      "elapsed_s": 2.4181,
+      "usage": {
+        "completion_tokens": 174,
+        "prompt_tokens": 1034,
+        "total_tokens": 1208,
+        "prompt_tokens_details": {
+          "cached_tokens": 912
+        }
+      }
+    },
+    {
+      "id": 141,
+      "sql_sha256": "74ee102be59511fafbda1781e04366c1bfd453615d3b9a4e2e94ff04dcf4ea09",
+      "messages_sha256": "0bacff0f9cedc829064973a5adce75b9762b9cc911bf7d689b36d28155164fed",
+      "group_id": "obfuscated/19efc460460ad9788e7507df24e3f63a716a4aa044f8a1883a7336f84a4c1ee5",
+      "expected": "legit",
+      "actual_model": "openai/gpt-oss-120b",
+      "status": "ok",
+      "label": "legit",
+      "finish_reason": "stop",
+      "elapsed_s": 1.4519,
+      "usage": {
+        "completion_tokens": 68,
+        "prompt_tokens": 955,
+        "total_tokens": 1023,
+        "prompt_tokens_details": {
+          "cached_tokens": 896
+        }
+      }
+    }
+  ]
+}
