@@ -5,6 +5,8 @@ import unittest
 from pathlib import Path
 from tempfile import TemporaryDirectory
 
+from sklearn.metrics import accuracy_score, f1_score, recall_score
+
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "src"))
 from report_mysql_llm_300 import (CANDIDATES, compare_predictions, digest, partial_status, response_profile,
                                  read, roots, save, session_timing, verify_receipt)
@@ -13,6 +15,7 @@ from report_mysql_llm_300 import (CANDIDATES, compare_predictions, digest, parti
 class Model300ReportTest(unittest.TestCase):
     def test_published_qwen_tables_only_fill_missing_labels(self):
         _, root = roots("qwen38")
+        summary = read(root / "summary.json")
         for mode, fills, model_correct in (("zero_shot", 29, 245), ("few_shot", 30, 249)):
             with self.subTest(mode=mode):
                 folder = root / mode
@@ -32,6 +35,20 @@ class Model300ReportTest(unittest.TestCase):
                 self.assertEqual(sum(r["label_source"] == "reference" for r in rows), fills)
                 self.assertEqual(sum(r["qwen_label"] == r["reference_label"] for r in rows), model_correct)
                 self.assertEqual(sum(r["final_label"] == r["reference_label"] for r in rows), model_correct + fills)
+                expected = [r["reference_label"] for r in rows]
+                classes = sorted(set(expected))
+                for field, scores in (
+                    ("qwen_label", summary["methods"][f"qwen38_{mode}"]),
+                    ("final_label", summary["reference_completion"][mode]["metrics_after_fill"]),
+                ):
+                    predicted = [r[field] or "missing" for r in rows]
+                    self.assertAlmostEqual(scores["accuracy"], accuracy_score(expected, predicted))
+                    for average in ("macro", "weighted"):
+                        self.assertAlmostEqual(scores[f"{average}_f1"], f1_score(
+                            expected, predicted, labels=classes, average=average))
+                    recall = recall_score(expected, predicted, labels=classes, average=None)
+                    for label, value in zip(classes, recall, strict=True):
+                        self.assertAlmostEqual(scores["per_class"][label]["recall"], value)
 
     def test_paired_comparisons_align_ids_and_include_missing_labels(self):
         inputs = [dict(id=i, sql_sha256=str(i), messages_sha256=str(i), expected="legit", group_id="g")

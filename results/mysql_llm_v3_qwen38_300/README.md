@@ -64,7 +64,24 @@
 
 Ответ Qwen записан в `qwen_label`. Если модель не вернула метку, это поле пусто, в `final_label` записан эталон, а в `label_source` указано `reference`. Метрики моделей и матрицы ошибок выше рассчитаны по исходным ответам.
 
-| Таблица | Верных ответов Qwen | Добавлено из эталона | Совпадений после заполнения |
-| --- | --- | --- | --- |
-| [zero-shot](zero_shot/labels_with_reference.jsonl) | 245 | 29 | 274/300 |
-| [few-shot](few_shot/labels_with_reference.jsonl) | 249 | 30 | 279/300 |
+| Режим | Источник меток | Добавлено из эталона | Совпадений | Accuracy | Macro-F1 | Weighted-F1 | FPR на штатных |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| [zero-shot](zero_shot/labels_with_reference.jsonl) | Ответы Qwen | 0 | 245/300 | 0,8167 | 0,8098 | 0,8456 | 0,0133 |
+| [zero-shot](zero_shot/labels_with_reference.jsonl) | С эталонными метками | 29 | 274/300 | 0,9133 | 0,8953 | 0,9084 | 0,0133 |
+| [few-shot](few_shot/labels_with_reference.jsonl) | Ответы Qwen | 0 | 249/300 | 0,8300 | 0,8577 | 0,8711 | 0,0333 |
+| [few-shot](few_shot/labels_with_reference.jsonl) | С эталонными метками | 30 | 279/300 | 0,9300 | 0,9215 | 0,9293 | 0,0333 |
+
+### Показатели по классам после подстановки эталона
+
+| Режим | Класс | Совпадений | Precision | Recall | F1 |
+| --- | --- | --- | --- | --- | --- |
+| zero-shot | legit | 148/150 | 0,8605 | 0,9867 | 0,9193 |
+| zero-shot | sqli | 41/41 | 1,0000 | 1,0000 | 1,0000 |
+| zero-shot | privilege | 35/36 | 0,9722 | 0,9722 | 0,9722 |
+| zero-shot | exfiltration | 32/42 | 1,0000 | 0,7619 | 0,8649 |
+| zero-shot | obfuscated | 18/31 | 0,9474 | 0,5806 | 0,7200 |
+| few-shot | legit | 145/150 | 0,9062 | 0,9667 | 0,9355 |
+| few-shot | sqli | 40/41 | 1,0000 | 0,9756 | 0,9877 |
+| few-shot | privilege | 30/36 | 0,9375 | 0,8333 | 0,8824 |
+| few-shot | exfiltration | 39/42 | 0,9512 | 0,9286 | 0,9398 |
+| few-shot | obfuscated | 25/31 | 0,9259 | 0,8065 | 0,8621 |

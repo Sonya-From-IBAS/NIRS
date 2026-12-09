@@ -10,7 +10,7 @@ from mysql_ml_tuning import atomic_write
 from report_mysql_llm_models import _compare_inputs, _index, _paired_details
 from report_mysql_llm_paired_validation import METHOD_NAMES, paired_results
 from report_mysql_llm_pilot import CLASSES, MODES, _latency, _number, _score, _table
-from report_mysql_llm_prefix import COUNT, DEST, build_summary as baseline_summary
+from report_mysql_llm_prefix import COUNT, DEST, build_summary as baseline_summary, score_local
 from report_mysql_llm_validation import OUT, confusion_plot, enrich, read, reported_charges, token_detail, token_details
 from run_mysql_llm_300 import CANDIDATES, roots
 from run_mysql_llm_pilot import digest
@@ -185,8 +185,9 @@ def export_qwen_labels(folder, rows):
         })
     atomic_write(folder / "labels_with_reference.jsonl",
                  "".join(json.dumps(row, ensure_ascii=False) + "\n" for row in annotated).encode())
+    metrics = score_local([row["reference_label"] for row in annotated], [row["final_label"] for row in annotated])
     return {"filled_from_reference": sum(row["label_source"] == "reference" for row in annotated),
-            "matches_after_fill": sum(row["final_label"] == row["reference_label"] for row in annotated)}
+            "matches_after_fill": metrics["correct"], "metrics_after_fill": metrics}
 
 
 def render(summary, labels):
@@ -240,15 +241,26 @@ def render(summary, labels):
     if summary.get("model") == CANDIDATES["glm53"]["model"]:
         lines.append("[Пересчёт после повторной классификации пропусков GLM с лимитом 16 384](retry_16384/README.md)")
     if "reference_completion" in summary:
+        comparison, by_class = [], []
+        for mode, completion in summary["reference_completion"].items():
+            link = f"[{mode.replace('_', '-')}]({mode}/labels_with_reference.jsonl)"
+            filled = completion["metrics_after_fill"]
+            for source, added, score in (("Ответы Qwen", 0, methods[f"qwen38_{mode}"]),
+                                         ("С эталонными метками", completion["filled_from_reference"], filled)):
+                comparison.append([link, source, added, f"{score['correct']}/{COUNT}",
+                                   *[_number(score[k], 4) for k in ("accuracy", "macro_f1", "weighted_f1", "legit_fpr")]])
+            for label in CLASSES:
+                stats = filled["per_class"][label]
+                by_class.append([mode.replace("_", "-"), label, f"{stats['correct']}/{stats['support']}",
+                                 *[_number(stats[k], 4) for k in ("precision", "recall", "f1")]])
         lines.extend(["## Метки после заполнения пропусков",
                       "Ответ Qwen записан в `qwen_label`. Если модель не вернула метку, это поле пусто, "
                       "в `final_label` записан эталон, а в `label_source` указано `reference`. "
                       "Метрики моделей и матрицы ошибок выше рассчитаны по исходным ответам.",
-                      _table(["Таблица", "Верных ответов Qwen", "Добавлено из эталона", "Совпадений после заполнения"],
-                             [[f"[{mode.replace('_', '-')}]({mode}/labels_with_reference.jsonl)",
-                               summary["methods"][f"qwen38_{mode}"]["correct"], totals["filled_from_reference"],
-                               f"{totals['matches_after_fill']}/{COUNT}"]
-                              for mode, totals in summary["reference_completion"].items()])])
+                      _table(["Режим", "Источник меток", "Добавлено из эталона", "Совпадений", "Accuracy", "Macro-F1",
+                              "Weighted-F1", "FPR на штатных"], comparison),
+                      "### Показатели по классам после подстановки эталона",
+                      _table(["Режим", "Класс", "Совпадений", "Precision", "Recall", "F1"], by_class)])
     return "\n\n".join(lines) + "\n"
 
 
