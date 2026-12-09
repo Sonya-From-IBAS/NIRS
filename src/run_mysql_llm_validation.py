@@ -4,7 +4,9 @@ from concurrent.futures import ThreadPoolExecutor, as_completed
 from contextlib import closing
 from datetime import datetime, timezone
 import json
+from pathlib import Path
 import sqlite3
+from time import perf_counter
 
 from detector_llm import create_client
 from run_mysql_llm_kimi import MODEL
@@ -45,15 +47,35 @@ def collect(manifest, local=None, out=None):
     return rows
 
 
-def dispatch(requests, concurrency, local=None):
+def confirmed_prefix(manifest, checkpoint, local):
+    """Verify every archived result before skipping an explicitly reviewed prefix."""
+    snapshot = json.loads(checkpoint.read_text(encoding="utf-8"))
+    rows = snapshot["records"]
+    if (snapshot["manifest_sha256"] != digest(manifest) or snapshot["mode"] != manifest["prompt_mode"]
+            or snapshot["attempted"] != len(rows) or not 0 < len(rows) <= len(manifest["records"])):
+        raise ValueError("Checkpoint does not match this validation manifest")
+    valid = 0
+    for i, (saved, member) in enumerate(zip(rows, manifest["records"]), 1):
+        if saved["id"] != i or any(saved[k] != member[k] for k in ("id", "expected", "group_id", "sql_sha256", "messages_sha256")):
+            raise ValueError(f"Checkpoint differs from validation ID {i}")
+        stem = f"{i:02d}-{MODEL['name']}"
+        receipt = json.loads((local / (stem + ".json")).read_text(encoding="utf-8"))
+        if ((local / (stem + ".reserved")).read_text(encoding="ascii") != member["messages_sha256"]
+                or any(receipt.get(k) != v for k, v in saved.items())):
+            raise ValueError(f"Local receipt differs from checkpoint at ID {i}")
+        valid += receipt["status"] == "ok"
+    return len(rows), valid
+
+
+def dispatch(requests, concurrency, local=None, *, resume_after=0, previous_valid=0):
     """Announce each portion and stop admissions on the first failure, including cached errors."""
     local = LOCAL if local is None else local
-    completed, new_calls = 0, 0
+    completed, new_calls = previous_valid, 0
     with create_client(MODEL) as client, ThreadPoolExecutor(max_workers=concurrency) as pool:
-        for start in range(0, len(requests), PORTION_SIZE):
+        for start in range(resume_after // PORTION_SIZE * PORTION_SIZE, len(requests), PORTION_SIZE):
             stop = min(start + PORTION_SIZE, len(requests))
-            print(f"PORTION START {start + 1}-{stop} of {len(requests)}", flush=True)
-            cursor = start
+            cursor = max(start, resume_after)
+            print(f"PORTION START {cursor + 1}-{stop} of {len(requests)}", flush=True)
             while cursor < stop:
                 # The first call checks access. Later waves finish before the next wave starts.
                 width = concurrency if cursor else 1
@@ -79,7 +101,7 @@ def dispatch(requests, concurrency, local=None):
     return new_calls
 
 
-def run(manifest, requests):
+def run(manifest, requests, checkpoint=None):
     if (len(requests) != 500 or manifest["attempt_cap"] != len(requests)
             or manifest["sdk_retries"] != 0 or manifest["max_concurrency"] != 4):
         raise ValueError("Unexpected Kimi validation budget or concurrency")
@@ -98,14 +120,26 @@ def run(manifest, requests):
         start = json.loads(start_file.read_text(encoding="utf-8"))
         if digest(manifest) != start["manifest_sha256"]:
             raise ValueError("Saved Kimi run belongs to a different manifest")
+        resume_after, previous_valid = confirmed_prefix(manifest, checkpoint, local) if checkpoint else (0, 0)
+        # Older interrupted runs have no session timer. Their last receipt bounds the active interval.
+        original_start = datetime.fromisoformat(start["started_utc"])
+        earlier_s = 0.0
+        if resume_after:
+            last_write = max((local / f"{i:02d}-{MODEL['name']}.json").stat().st_mtime
+                             for i in range(1, resume_after + 1))
+            earlier_s = max(0.0, last_write - original_start.timestamp())
         print(f"Starting {mode} ({len(requests)} SQL)", flush=True)
-        new_calls = dispatch(requests, manifest["max_concurrency"], local)
+        session_start = perf_counter()
+        new_calls = dispatch(requests, manifest["max_concurrency"], local, resume_after=resume_after, previous_valid=previous_valid)
+        session_s = perf_counter() - session_start
         end = datetime.now(timezone.utc)
         timing_file = out / "timing.json"
         if new_calls or not timing_file.exists():
             save(timing_file, {**start, "finished_utc": end.isoformat(), "session_new_calls": new_calls,
                                "new_calls": len(list(local.glob("*.reserved"))),
-                               "wall_s": (end - datetime.fromisoformat(start["started_utc"])).total_seconds()})
+                               "wall_s": (end - original_start).total_seconds(),
+                               "current_session_s": session_s, "previous_interval_s": earlier_s,
+                               "resumed_after": resume_after})
         rows = collect(manifest, local, out)
         print(f"Saved {len(rows)} {mode} outcomes", flush=True)
 
@@ -115,12 +149,13 @@ if __name__ == "__main__":
 
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--mode", choices=("both", "zero_shot", "few_shot"), default="both")
+    parser.add_argument("--resume-zero-checkpoint", type=Path, help="Verified zero-shot outcomes to retain before resuming")
     parser.add_argument("--send", action="store_true", help="One API attempt per SQL and selected mode (500 each)")
     args = parser.parse_args()
     modes = ("zero_shot", "few_shot") if args.mode == "both" else (args.mode,)
     prepared = [prepare_validation_inputs(mode) for mode in modes]
     for manifest, requests in prepared:
         if args.send:
-            run(manifest, requests)
+            run(manifest, requests, args.resume_zero_checkpoint if manifest["prompt_mode"] == "zero_shot" else None)
         else:
             print(f"Verified {len(requests)} {manifest['prompt_mode']} inputs for {MODEL['model']}")

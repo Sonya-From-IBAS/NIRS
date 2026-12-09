@@ -60,3 +60,15 @@ class ValidationRunnerTest(unittest.TestCase):
             "PORTION START 1-25 of 27", "PORTION DONE 1-25, valid 25/27",
             "PORTION START 26-27 of 27", "PORTION DONE 26-27, valid 27/27",
         ])
+
+    def test_resume_uses_only_the_unsent_ids_with_original_portion_boundaries(self):
+        requests = [({"id": i}, []) for i in range(1, 53)]
+        ok = {"status": "ok", "actual_model": runner.MODEL["model"]}
+        with patch.object(runner, "create_client", return_value=nullcontext(None)), \
+                patch.object(runner, "attempt", return_value=(ok, True)) as api, redirect_stdout(StringIO()) as output:
+            self.assertEqual(runner.dispatch(requests, 4, resume_after=47, previous_valid=46), 5)
+        self.assertEqual(sorted(call.args[1][0]["id"] for call in api.call_args_list), [48, 49, 50, 51, 52])
+        self.assertEqual(output.getvalue().splitlines(), [
+            "PORTION START 48-50 of 52", "PORTION DONE 26-50, valid 49/52",
+            "PORTION START 51-52 of 52", "PORTION DONE 51-52, valid 51/52",
+        ])
