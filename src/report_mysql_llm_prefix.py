@@ -106,7 +106,8 @@ def render(summary):
                  f"{s['legit_false_positives']}/{summary['classes']['legit']}", _number(s["legit_fpr"], 4)]
                 for m, s in methods.items()]),
         "В знаменатель входят все 300 запросов. Пропущенная метка считается ошибкой. "
-        "Ложная тревога означает, что штатный запрос получил одну из четырёх остальных меток.",
+        "Ложная тревога означает, что штатный запрос получил одну из четырёх остальных меток. "
+        "[Пересчёт Kimi zero-shot после повтора № 95 с лимитом 8 192](retry_095/README.md)",
         "## F1 по классам",
         _table(["Класс", "Запросов", *METHOD_NAMES.values()],
                [[c, summary["classes"][c], *[_number(methods[m]["per_class"][c]["f1"], 4) for m in METHOD_NAMES]]
