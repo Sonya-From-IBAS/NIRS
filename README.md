@@ -26,6 +26,8 @@ ML-ступень каскада выбирает один из пяти кла�
 .\.venv\Scripts\python.exe -B src/train_mysql_five_class.py predict query.sql --model multinomial_nb
 ```
 
+Для проверки решения о маршрутизации добавьте `--routing-budget 5`, `--routing-budget 10` или `--routing-budget 20`. Поле `review_with_kimi` показывает, отобран ли запрос для Kimi. Вызов API при этой проверке не выполняется. [Подбор порогов и воспроизведение каскада](results/mysql_routing_v3/README.md)
+
 Для воспроизведения исходного сравнения Logistic Regression, LinearSVC и Random Forest используйте следующие команды.
 
 ```powershell

@@ -20,6 +20,7 @@ from mysql_ml_data import BALANCED_RELEASE, BUNDLE_SHA256, TARGET_VERSION, train
 from mysql_ml_evaluation import CLASSES, class_metrics
 from mysql_ml_pipeline import fitted_pipeline, make_classifier, sql_input
 from mysql_ml_tuning import atomic_write, evaluate_oof, rank
+from mysql_routing_thresholds import route
 from report_mysql_five_class import render
 from storage import ROOT, file_hash
 from train_mysql_binary import MODELS, SEED, VIEWS, make_encoder, save_fitted_pipeline
@@ -29,6 +30,7 @@ from train_mysql_ml import save_json
 OUT = ROOT / "results/mysql_five_class_v3"
 ARTIFACTS = ROOT / ".local/mysql_five_class_v3"
 PRIOR = ROOT / "results/mysql_type_v3/predictions.csv.gz"
+ROUTING_SUMMARY = ROOT / "results/mysql_routing_v3/summary.json"
 GRID = {
     "views": tuple(VIEWS),
     "values": (0.01, 0.1, 1.0, 10.0),
@@ -180,7 +182,7 @@ def fit():
     save_json(OUT / "summary.json", summary)
 
 
-def predict(sql, model):
+def predict(sql, model, *, routing_budget=None):
     if not sql.strip():
         raise ValueError("Expected one nonempty MySQL query")
     summary = json.loads((OUT / "summary.json").read_bytes())
@@ -193,8 +195,17 @@ def predict(sql, model):
     labels, raw = class_scores(pipeline.named_steps["classifier"], matrix)
     best, second = labels[0].tolist()
     scores = dict(zip(CLASSES, raw[0].tolist(), strict=True))
-    return {"class": best, "second_class": second, "top2_gap": scores[best] - scores[second],
-            "score_type": summary["models"][model]["score_type"], "scores": scores}
+    result = {"class": best, "second_class": second, "top2_gap": scores[best] - scores[second],
+              "score_type": summary["models"][model]["score_type"], "scores": scores}
+    if routing_budget is not None:
+        routing = json.loads(ROUTING_SUMMARY.read_bytes())["models"][model]
+        if routing["artifact_sha256"] != artifact["sha256"]:
+            raise ValueError("Thresholds were fitted for a different ML model")
+        policy = routing["budgets"][str(routing_budget)]["policy"]
+        row = {"predicted": best, "best_score": scores[best], "top2_gap": result["top2_gap"]}
+        result["routing"] = {"budget_percent": routing_budget, "score": policy["score"],
+                             "value": row[policy["score"]], "review_with_kimi": route(policy, row)}
+    return result
 
 
 if __name__ == "__main__":
@@ -204,8 +215,11 @@ if __name__ == "__main__":
     classify = commands.add_parser("predict", help="Predict one SQL with the frozen model")
     classify.add_argument("sql_file", type=Path)
     classify.add_argument("--model", choices=tuple(MODELS), default="linear_svc")
+    classify.add_argument("--routing-budget", type=int, choices=(5, 10, 20),
+                          help="Preview the routing decision for one of the tested budgets")
     args = parser.parse_args()
     if args.command == "fit":
         fit()
     else:
-        print(json.dumps(predict(args.sql_file.read_text(encoding="utf-8-sig"), args.model), indent=2))
+        print(json.dumps(predict(args.sql_file.read_text(encoding="utf-8-sig"), args.model,
+                                 routing_budget=args.routing_budget), indent=2))
