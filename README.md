@@ -18,7 +18,15 @@
 
 ## Обучение и прогноз
 
-Подбор Logistic Regression, LinearSVC и Random Forest, обучение на всём `train` и оценка выбранных моделей запускаются из корня проекта. Вторая команда загружает сохранённую модель и классифицирует один SQL.
+ML-ступень каскада выбирает один из пяти классов. Подбор LinearSVC и Multinomial Naive Bayes использует локальный комплект `.local/superviz26_balanced/bundle.jsonl` и зафиксированные групповые фолды. Команда `predict` читает один SQL из файла UTF-8 и возвращает класс, второй класс и оценки для маршрутизации. [Протокол и метрики](results/mysql_five_class_v3/README.md)
+
+```powershell
+.\.venv\Scripts\python.exe -B src/train_mysql_five_class.py fit
+.\.venv\Scripts\python.exe -B src/train_mysql_five_class.py predict query.sql --model linear_svc
+.\.venv\Scripts\python.exe -B src/train_mysql_five_class.py predict query.sql --model multinomial_nb
+```
+
+Для воспроизведения исходного сравнения Logistic Regression, LinearSVC и Random Forest используйте следующие команды.
 
 ```powershell
 .\.venv\Scripts\python.exe -B src/train_mysql_ml.py train --jobs 3

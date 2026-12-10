@@ -110,6 +110,10 @@ def fit_final(train_inputs, truth, config, *, artifact_dir=ARTIFACTS):
     name = config["model"]
     value = config["params"][PARAMETERS[name]]
     pipeline = fitted_pipeline(make_encoder(config["view"]), make_candidate_classifier(name, value)).fit(train_inputs, truth)
+    return save_fitted_pipeline(pipeline, artifact_dir, name)
+
+
+def save_fitted_pipeline(pipeline, artifact_dir, name):
     buffer = io.BytesIO()
     joblib.dump(pipeline, buffer, compress=3)
     data = buffer.getvalue()
