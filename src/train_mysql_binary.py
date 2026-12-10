@@ -41,7 +41,7 @@ def make_encoder(view):
     return dict(combined.transformer_list)["text"] if view == "tfidf" else combined
 
 
-def make_binary_model(name, value):
+def make_candidate_classifier(name, value):
     if name == "linear_svc":
         return make_classifier(name, {"C": value}, seed=SEED)
     return MultinomialNB(alpha=value)
@@ -86,7 +86,7 @@ def fit_on_folds(train, truth, folds):
             for name in MODELS:
                 for value in VALUES:
                     key = name, view, value
-                    model = make_binary_model(name, value).fit(fit_matrix, truth[fit])
+                    model = make_candidate_classifier(name, value).fit(fit_matrix, truth[fit])
                     labels[key][held], margins[key][held] = binary_predictions(model, held_matrix)
                     scores[key].append(float(f1_score(truth[held], labels[key][held], labels=LABELS, average="macro")))
         print(f"Fold {fold_id}: {len(held)} out-of-fold predictions per candidate", flush=True)
@@ -106,15 +106,16 @@ def fit_on_folds(train, truth, folds):
     return tuning, winners, predictions
 
 
-def fit_final(train, truth, config):
+def fit_final(train_inputs, truth, config, *, artifact_dir=ARTIFACTS):
     name = config["model"]
     value = config["params"][PARAMETERS[name]]
-    pipeline = fitted_pipeline(make_encoder(config["view"]), make_binary_model(name, value)).fit(train.inputs, truth)
+    pipeline = fitted_pipeline(make_encoder(config["view"]), make_candidate_classifier(name, value)).fit(train_inputs, truth)
     buffer = io.BytesIO()
     joblib.dump(pipeline, buffer, compress=3)
     data = buffer.getvalue()
     digest = hashlib.sha256(data).hexdigest()
-    path = ARTIFACTS / f"{name}-{digest}.joblib"
+    artifact_dir.mkdir(parents=True, exist_ok=True)
+    path = artifact_dir / f"{name}-{digest}.joblib"
     atomic_write(path, data)
     if file_hash(path) != digest:
         raise ValueError(f"Saved {name} has an unexpected checksum")
@@ -178,7 +179,7 @@ def main():
     with threadpool_limits(limits=1), warnings.catch_warnings():
         warnings.simplefilter("error", ConvergenceWarning)
         tuning, winners, oof = fit_on_folds(train, truth, folds)
-        fitted = {name: fit_final(train, truth, config) for name, config in winners.items()}
+        fitted = {name: fit_final(train.inputs, truth, config) for name, config in winners.items()}
 
     validation = load_cascade_partition("validation")
     for key in ("sql_sha256", "group_id"):

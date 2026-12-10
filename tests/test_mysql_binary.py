@@ -6,7 +6,7 @@ import numpy as np
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "src"))
 from report_mysql_binary import summarize_binary
-from train_mysql_binary import binary_predictions, make_binary_model
+from train_mysql_binary import binary_predictions, make_candidate_classifier
 
 
 class BinaryCascadeTests(unittest.TestCase):
@@ -15,7 +15,7 @@ class BinaryCascadeTests(unittest.TestCase):
         truth = ["legit", "legit", "non_legit", "non_legit"]
         for model in ("linear_svc", "multinomial_nb"):
             with self.subTest(model=model):
-                classifier = make_binary_model(model, 1.0).fit(counts, truth)
+                classifier = make_candidate_classifier(model, 1.0).fit(counts, truth)
                 labels, scores = binary_predictions(classifier, counts)
                 self.assertEqual(labels.tolist(), truth)
                 self.assertGreater(min(scores[:2]), max(scores[2:]))
