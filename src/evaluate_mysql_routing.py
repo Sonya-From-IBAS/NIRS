@@ -94,12 +94,11 @@ def align_kimi(validation, archive):
     return matched
 
 
-def replay(policy, rows, archive, decisions):
-    selection = [route(policy, row) for row in rows]
+def replay_selection(rows, archive, selection):
     final = []
     fixed = introduced = fallback = 0
     tokens = []
-    for row, receipt, sent, decision in zip(rows, archive, selection, decisions, strict=True):
+    for row, receipt, sent in zip(rows, archive, selection, strict=True):
         local, truth = row["predicted"], row["target_class"]
         label = receipt["label"] if sent else None
         outcome = label if label is not None else local
@@ -109,10 +108,19 @@ def replay(policy, rows, archive, decisions):
         if sent:
             tokens.append(receipt["total_tokens"])
         final.append(outcome)
+    return final, {
+        "routing": routing_stats(rows, selection), "metrics": class_metrics([r["target_class"] for r in rows], final),
+        "fixed": fixed, "introduced": introduced, "fallback": fallback,
+        "total_tokens": sum(tokens) if None not in tokens else None,
+    }
+
+
+def replay(policy, rows, archive, decisions):
+    selection = [route(policy, row) for row in rows]
+    final, result = replay_selection(rows, archive, selection)
+    for decision, sent, outcome in zip(decisions, selection, final, strict=True):
         decision["budgets"][str(policy["budget_percent"])] = {"routed": sent, "final_label": outcome}
-    return {"routing": routing_stats(rows, selection), "metrics": class_metrics([r["target_class"] for r in rows], final),
-            "fixed": fixed, "introduced": introduced, "fallback": fallback,
-            "total_tokens": sum(tokens) if None not in tokens else None}
+    return result
 
 
 def evaluate_model(splits, archive, decisions):
